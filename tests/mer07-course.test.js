@@ -140,3 +140,28 @@ test("Samostatná stránka je správně připojená k maturitnímu rozcestníku"
  assert.equal((listing.match(/class="question active"/g)||[]).length,7);
  assert.match(css,/\.mer07-flow/);
 });
+
+test("Zbývající interaktivní modely reagují: čip, ALU, takt, I/O, sériový přenos a přerušení",()=>{
+ const a=setup();
+ a.nav(2);a.click("mode",{value:"1"});
+ assert.match(a.el("guidedStage").innerHTML,/Mikrořadič:/);
+ a.nav(3);a.click("next");a.click("next");
+ assert.match(a.el("guidedStage").innerHTML,/ALU: provede 5 \+ 3 = 8/);
+ a.nav(9);a.click("next");a.click("next");
+ assert.match(a.el("guidedStage").innerHTML,/Hodinové hrany: <strong>2/);
+ a.click("reset-demo");
+ assert.match(a.el("guidedStage").innerHTML,/Hodinové hrany: <strong>0/);
+ a.nav(10);a.click("next");
+ assert.match(a.el("guidedStage").innerHTML,/limit překročen/);
+ a.nav(11);
+ for(let i=0;i<4;i++)a.click("next");
+ assert.match(a.el("guidedStage").innerHTML,/Odesláno: <strong>4 \/ 4 bitů/);
+ a.nav(12);a.click("sensor-event");
+ assert.match(a.el("guidedStage").innerHTML,/čeká na pravidelnou kontrolu/);
+ a.click("check-event");
+ assert.match(a.el("guidedStage").innerHTML,/Událost byla obsloužena/);
+ a.click("interrupt");a.click("sensor-event");
+ assert.match(a.el("guidedStage").innerHTML,/Událost byla obsloužena/);
+ a.nav(14);a.click("mode",{value:"1"});
+ assert.match(a.el("guidedStage").innerHTML,/Výkonnější jednodeskový počítač/);
+});
