@@ -1,0 +1,35 @@
+name: Maturita 07 · konstrukce mikropočítače
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mechatronika/maturita/07-konstrukce-mikropocitace/**"
+      - "mechatronika/maturita/index.html"
+      - "tests/mer07-course.test.js"
+      - ".github/workflows/mer07-tests.yml"
+  pull_request:
+    paths:
+      - "mechatronika/maturita/07-konstrukce-mikropocitace/**"
+      - "mechatronika/maturita/index.html"
+      - "tests/mer07-course.test.js"
+      - ".github/workflows/mer07-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntaxe dat a simulací
+        run: |
+          node --check mechatronika/maturita/07-konstrukce-mikropocitace/data.js
+          node --check mechatronika/maturita/07-konstrukce-mikropocitace/app.js
+      - name: Výklad, pokusy, ústní osnova a test
+        run: node --test tests/mer07-course.test.js
