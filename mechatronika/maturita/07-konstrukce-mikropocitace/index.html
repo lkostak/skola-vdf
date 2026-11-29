@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Maturitní otázka 07: konstrukce mikropočítačového systému, CPU, paměti, sběrnice, I/O, architektury a 15 interaktivních kroků.">
+<title>Maturitní otázka 07 | Mikropočítačové systémy</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../05a-pamet-rs/lesson.css">
+<link rel="stylesheet" href="../05-sekvencni-logika/outline.css">
+<link rel="stylesheet" href="../06-registry-citace/lesson.css">
+<link rel="stylesheet" href="../06-registry-citace/guide.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body class="lesson-page seq-page mer07-page">
+<nav class="topbar"><a href="../../../">Portál</a><span class="crumb">/</span><a href="../">Maturita</a><span class="crumb">/ 07</span></nav>
+<main class="content lesson-shell">
+<header class="hero">
+<div class="eyebrow">MATURITNÍ OTÁZKA 07 · MECHATRONIKA A ROBOTIKA</div>
+<h1>Konstrukce mikropočítačového systému</h1>
+<p class="lead">Co se musí stát, aby zařízení přečetlo teplotu, rozhodlo se a zapnulo ventilátor? Podíváme se dovnitř mikropočítače krok za krokem.</p>
+<div class="chapter-meta"><span>15 navazujících kroků</span><span>Vyzkoušej si každý princip</span><span>Otázky s vysvětlením</span><span>Ústní osnova a test na konci</span></div>
+<div class="scope-note"><strong>Jak postupovat:</strong> Přečti si vysvětlení, stiskni tlačítka v ukázce a odpověz na jednu otázku. Pokud nevíš, zobraz si vysvětlení. Další krok je vždy dostupný. Podrobnější informace otevřeš přímo u tématu.</div>
+</header>
+<section id="rychlokurz" class="lesson-guide" aria-labelledby="guideHeading">
+<div class="guide-kicker">INTERAKTIVNÍ VÝKLAD</div>
+<h2 class="guide-heading" id="guideHeading">Od snímače k rozhodnutí procesoru</h2>
+<p class="guide-lead">Celou otázkou nás provede jeden příklad: snímač měří teplotu, mikropočítač ji vyhodnocuje a podle výsledku ovládá ventilátor. V každém kroku odhalíme další část systému.</p>
+<div class="guide-progress-head"><strong>Průchod výkladem</strong><span id="guideProgressText">Načítání…</span></div>
+<div class="guide-progress-track" role="progressbar" aria-label="Průchod výukou"><span id="guideProgressBar"></span></div>
+<nav id="guideStepNav" class="guide-step-nav" aria-label="Kroky výuky"></nav>
+<div id="guidedStage" class="guide-card" aria-live="off"><h3>Začni prvním krokem</h3><p>Pro interaktivní výklad je potřeba povolit JavaScript.</p></div>
+<div class="guide-footer"><span>Poslední otevřený krok si prohlížeč pamatuje. Procvičování během výkladu není známkované.</span><button type="button" class="guide-restart" id="guideReset">Vrátit se k prvnímu kroku</button></div>
+</section>
+<section id="ustni-priprava" class="lesson-guide guide-oral" aria-labelledby="oralHeading">
+<div class="guide-kicker">PŘÍPRAVA K ÚSTNÍ MATURITĚ</div>
+<h2 class="guide-heading" id="oralHeading">Jak otázku vysvětlit souvisle</h2>
+<p class="guide-lead">U ústní zkoušky nestačí poznat správnou možnost. Zkus si celou cestu informace vysvětlit vlastními slovy a nakreslit alespoň základní blokové schéma.</p>
+<div class="oral-outline">
+<article class="oral-outline-card"><h3>Mikropočítač jako systém</h3><p><strong>Co vysvětlit:</strong> Úlohy CPU, paměti a I/O, rozdíl mezi mikroprocesorem, mikrořadičem a úplným systémem.</p><p><strong>Co nakreslit:</strong> Snímač → I/O → CPU ↔ paměť → I/O → výkonový člen.</p><a href="#rychlokurz" data-guide-jump="0">Zopakovat ve výkladu</a></article>
+<article class="oral-outline-card"><h3>Procesor a vykonání programu</h3><p><strong>Co vysvětlit:</strong> ALU, řadič, registry, programový čítač PC, načtení, dekódování a vykonání instrukce.</p><p><strong>Co ukázat:</strong> Cestu jedné instrukce od adresy v PC k výsledku.</p><a href="#rychlokurz" data-guide-jump="3">Zopakovat ve výkladu</a></article>
+<article class="oral-outline-card"><h3>Paměť, sběrnice a architektury</h3><p><strong>Co vysvětlit:</strong> Program versus data; adresovou, datovou a řídicí sběrnici; von Neumannovu a harvardskou architekturu.</p><p><strong>Co nakreslit:</strong> Propojení CPU, paměti a I/O se šipkami adres, dat a řízení.</p><a href="#rychlokurz" data-guide-jump="6">Zopakovat ve výkladu</a></article>
+<article class="oral-outline-card"><h3>Takt, periferie a komunikace</h3><p><strong>Co vysvětlit:</strong> CLK, reset, I/O, jednoduchý sériový přenos a princip přerušení.</p><p><strong>Co ukázat:</strong> Cestu změny na vstupu až k reakci programu a výstupu.</p><a href="#rychlokurz" data-guide-jump="9">Zopakovat ve výkladu</a></article>
+<article class="oral-outline-card"><h3>Praktická aplikace a výběr</h3><p><strong>Co vysvětlit:</strong> Řízení ventilátoru podle snímače a výběr vhodného procesoru či řídicí platformy.</p><p><strong>Co ukázat:</strong> Blokové schéma konkrétního zařízení a zdůvodnění zvolené platformy.</p><a href="#rychlokurz" data-guide-jump="13">Zopakovat ve výkladu</a></article>
+</div>
+<p class="guide-oral-conclusion">Dokážeš celý příklad projít bez nápovědy? Vysvětli, co se stane od změření 31 °C až po zapnutí ventilátoru, a ukaž v každém kroku, kde pracuje CPU, paměť a I/O.</p>
+</section>
+<section id="zaverecny-test" class="lesson-guide guide-final-test" aria-labelledby="finalTestTitle">
+<div class="guide-kicker">AŽ PO VÝKLADU</div>
+<h2 class="guide-heading" id="finalTestTitle">Ověř si, co už umíš</h2>
+<p class="guide-lead">Těchto 15 otázek používá jiné příklady než otázky během výkladu. Vyplň je a až potom klikni na <strong>Vyhodnotit test</strong>. Uvidíš vysvětlení správných i chybných odpovědí.</p>
+<form id="finalQuiz" class="quiz-form" novalidate>
+<div id="finalQuizQuestions"><p>Načítání otázek…</p></div>
+<div class="controls"><button type="submit">Vyhodnotit test</button><button type="reset" class="secondary">Zkusit znovu</button></div>
+<p id="quizSummary" class="feedback" aria-live="polite"></p>
+</form>
+<p class="guide-lead mer07-test-note">Při ústní maturitě si ještě zkus nakreslit schéma a vysvětlit, co se během vykonání instrukce skutečně děje.</p>
+</section>
+<details class="mer07-sources"><summary>Podklady a rozsah maturitní otázky</summary>
+<p>Základem je ŠVP Elektrotechnika – Mechatronika 2024, kapitola 6.22, zejména s. 477 a 480. ŠVP požaduje popis struktury mikroprocesoru, architektury mikropočítače, registrů, synchronizace, I/O a výběr vhodného mikroprocesoru.</p>
+<p>ALU, programový čítač, dvojice von Neumann/Harvard, podrobnější průběh instrukce a konkrétní příklady jsou didaktickým rozpracováním podle školní maturitní mapy. Nejsou tvrzením, že ŠVP každou z těchto položek výslovně předepisuje. Podrobné paměti a časovače patří také do otázky 08, algoritmizace a programování do otázek 09–10.</p>
+</details>
+<nav class="lesson-bottom-nav"><a href="../06-registry-citace/">← Registry a čítače (06)</a><a href="../">Přehled maturitních otázek →</a></nav>
+<footer class="footer">VOŠ, SPŠ a SOŠ Varnsdorf · Mechatronika a robotika · Maturitní otázka 07</footer>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
