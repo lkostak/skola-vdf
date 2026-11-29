@@ -1,0 +1,72 @@
+/* Otázka 07. Navazuje na školní typografii a interaktivní výukový styl MER06. */
+.mer07-page .hero h1{max-width:1090px}
+.mer07-page .lesson-shell{max-width:1180px}
+.mer07-page .hero .lead{max-width:930px}
+.mer07-page .guide-card>p{max-width:890px;line-height:1.88;font-size:1.025rem;margin:0 0 17px}
+.mer07-page .guide-card>p strong{color:#ffe7ab}
+.mer07-page .guide-example h4{font-size:1rem;margin:0 0 15px;color:#f5dc8e}
+.mer07-page .mer07-flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;justify-content:center;margin:15px 0 20px}
+.mer07-page .mer07-flow-box{flex:1 1 125px;min-width:100px;border:1px solid #78b4c6;border-radius:9px;padding:20px 11px;text-align:center;background:#082938;color:#fff;line-height:1.55;font-size:.98rem}
+.mer07-page .mer07-flow-box small,.mer07-page .mer07-part small{color:#b4d7e1;font-size:.79rem;line-height:1.55}
+.mer07-page .mer07-flow-box.is-highlight,.mer07-page .mer07-part.is-highlight{background:#216473;border-color:#f5d487;box-shadow:inset 0 0 0 1px #f5d487}
+.mer07-page .mer07-arrow{align-self:center;color:#e5ca86;font-size:1.45rem;font-weight:700}
+.mer07-page .mer07-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:17px 0}
+.mer07-page .mer07-part{background:#082c3a;border:1px solid #628e9b;border-radius:9px;color:#fff;padding:19px 12px;text-align:center;min-height:75px;display:flex;flex-direction:column;justify-content:center;line-height:1.55;font-weight:700}
+.mer07-page .guide-demo{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.mer07-page .guide-demo button{font-size:.87rem;line-height:1.4;padding:11px 15px}
+.mer07-page .mer07-demo-note{max-width:870px;color:#d4e9ef;line-height:1.75;font-size:.93rem;margin:11px 0 0}
+.mer07-page .mer07-demo-note strong{color:#f3e2ab}
+.mer07-page .mer07-demo-value{margin:14px 0;color:#e3eff4;font-size:1rem;line-height:1.6}
+.mer07-page .mer07-demo-value strong{color:#fff;font-size:1.28rem}
+.mer07-page .mer07-memory-list{display:grid;gap:8px;margin:15px 0}
+.mer07-page .mer07-memory-list>div{padding:10px 13px;border:1px solid #638995;border-radius:6px;color:#e0f3f8;background:#0a3443;font:600 .94rem Consolas,"DejaVu Sans Mono",monospace}
+.mer07-page .mer07-memory-list>div.is-current{background:#245d68;color:#fff;border-color:#f6d88c}
+.mer07-page .mer07-arch{display:grid;grid-template-columns:1fr .95fr 1.65fr;align-items:center;gap:9px;margin:18px 0}
+.mer07-page .mer07-arch>div{border:1px solid #7bb7c5;padding:18px 9px;border-radius:7px;background:#082b3a;color:#fff;line-height:1.65;font-size:.92rem;text-align:center}
+.mer07-page .mer07-arch>div:nth-child(2){border-style:dashed;color:#f2d896;background:transparent}
+.mer07-page .mer07-clockline,.mer07-page .mer07-serialbits{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 20px}
+.mer07-page .mer07-clockline span,.mer07-page .mer07-serialbits span{width:44px;height:44px;display:grid;place-items:center;border:1px solid #668f9e;border-radius:6px;color:#d7edf3;background:#0b3141;font:700 1.15rem Consolas,monospace}
+.mer07-page .mer07-clockline span.is-on,.mer07-page .mer07-serialbits span.is-sent{background:#245e6d;color:#fff;border-color:#f4d184}
+.mer07-page .mer07-serialbits span.is-next{border-color:#f4d184;box-shadow:inset 0 0 0 2px #f4d184}
+.mer07-page .guide-practice{background:rgba(38,51,43,.38);border:1px solid rgba(232,204,120,.35);padding:clamp(15px,3vw,24px);border-radius:11px;margin-top:24px}
+.mer07-page .guide-practice h4{font-size:1.03rem;color:#fff;line-height:1.65}
+.mer07-page .guide-practice .guide-options{display:grid;gap:9px;margin-top:13px}
+.mer07-page .guide-practice .guide-options label{display:block;cursor:pointer}
+.mer07-page .guide-practice .guide-options span{display:block;padding:13px 15px;background:#0b2f3e;border:1px solid #638995;border-radius:7px;line-height:1.55;color:#e7f2f5}
+.mer07-page .guide-practice .guide-options input{position:absolute;opacity:0;width:1px;height:1px}
+.mer07-page .guide-practice .guide-options input:checked+span{background:#235c6c;border-color:#e6cc82;color:#fff}
+.mer07-page .guide-practice .guide-options input:focus-visible+span{outline:3px solid #e6cc82;outline-offset:3px}
+.mer07-page .guide-ungraded{font-size:.8rem;color:#c5e0e6;margin:11px 0 0}
+.mer07-page .guide-explain{margin:12px 0 0;border:1px solid #95c7d2;border-radius:6px;padding:9px 14px;background:transparent;color:#e9f8fb;cursor:pointer;font:700 .88rem Raleway,Arial,sans-serif}
+.mer07-page .guide-explain:focus-visible,.mer07-page .guide-more-trigger:focus-visible{outline:3px solid #f3d37e;outline-offset:3px}
+.mer07-page .guide-more{border-top:1px solid rgba(162,226,240,.29);margin-top:22px;padding-top:20px}
+.mer07-page .guide-more-trigger{width:100%;text-align:left;padding:13px 17px;background:#0d4455;border:1px solid #73a5b2;border-radius:8px;color:#fff;cursor:pointer;font:700 .92rem Raleway,Arial,sans-serif}
+.mer07-page .guide-more-trigger::before{content:"＋";margin-right:11px;color:#f1d88e}
+.mer07-page .guide-more-trigger[aria-expanded="true"]::before{content:"−"}
+.mer07-page .mer07-deep-content{background:#0b2d3b;border:1px solid #547f8c;border-top:0;border-radius:0 0 8px 8px;padding:18px 22px}
+.mer07-page .mer07-deep-content p{color:#dcecf2;line-height:1.78;font-size:.96rem;margin:12px 0}
+.mer07-page .mer07-sources{margin:24px 0 32px;border:1px solid #426979;border-radius:8px;padding:0 20px;background:#072b39}
+.mer07-page .mer07-sources summary{cursor:pointer;color:#fff;font-weight:700;padding:18px 0}
+.mer07-page .mer07-sources p{color:#cde4e9;line-height:1.7;font-size:.9rem}
+.mer07-page .mer07-test-note{font-size:.91rem;margin-top:19px}
+.mer07-page .guide-oral .oral-outline{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mer07-page .guide-oral .oral-outline-card{padding:20px}
+.mer07-page .guide-oral .oral-outline-card h3{line-height:1.45}
+.mer07-page .guide-final-test .guide-quiz-question{padding:clamp(14px,2.4vw,25px)}
+.mer07-page .guide-final-test .guide-quiz-question legend{max-width:100%;white-space:normal}
+.mer07-page .guide-actions{margin-top:24px}
+@media(max-width:720px){
+.mer07-page .mer07-flow{gap:7px}
+.mer07-page .mer07-flow-box{flex-basis:100%}
+.mer07-page .mer07-arrow{transform:rotate(90deg);margin:0 auto}
+.mer07-page .mer07-arch{grid-template-columns:1fr;gap:6px}
+.mer07-page .mer07-arch>div:nth-child(2){padding:8px}
+.mer07-page .guide-oral .oral-outline{grid-template-columns:1fr}
+.mer07-page .guide-example{padding:13px}
+.mer07-page .mer07-memory-list>div{font-size:.78rem}
+.mer07-page .guide-demo button{flex:1 1 40%}
+}
+@media print{
+.mer07-page .guide-card,.mer07-page .guide-quiz-question,.mer07-page .guide-practice{background:#fff!important;color:#111!important;border-color:#888!important}
+.mer07-page .guide-card>p,.mer07-page .mer07-demo-note,.mer07-page .guide-practice h4{color:#111!important}
+}
