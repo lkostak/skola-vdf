@@ -323,51 +323,51 @@ window.MER07_DATA = {
     {
       "q": "Ve výrobní lince měří snímač polohu dílu. Kde se podle programu rozhodne, zda jej posunout dál?",
       "o": [
-        "V řídicím procesoru",
         "V kabelu snímače",
+        "V řídicím procesoru",
         "V napájecí zásuvce"
       ],
-      "a": 0,
+      "a": 1,
       "why": "Program vykonává řídicí procesor; snímač dodává údaj."
     },
     {
       "q": "Které bloky musí obsahovat jednoduché funkční schéma mikropočítače?",
       "o": [
-        "CPU, paměť a I/O",
         "Jen procesor a reproduktor",
-        "Jen RAM a motor"
+        "Jen RAM a motor",
+        "CPU, paměť a I/O"
       ],
-      "a": 0,
+      "a": 2,
       "why": "Základní funkční bloky jsou CPU, paměť a vstupy/výstupy."
     },
     {
       "q": "Na čipu jsou CPU, RAM, Flash a komunikační periferie. Co je to typicky za obvod?",
       "o": [
-        "Samotná ALU",
         "Mikrořadič",
+        "Samotná ALU",
         "Mechanický spínač"
       ],
-      "a": 1,
+      "a": 0,
       "why": "Integrovaná CPU, paměti a periferie jsou charakteristické pro MCU."
     },
     {
       "q": "Procesor potřebuje porovnat 12 a 9. Který vnitřní blok bude provádět logicko-aritmetickou operaci?",
       "o": [
-        "ALU",
         "Zdroj napájení",
+        "ALU",
         "Vnější ventilátor"
       ],
-      "a": 0,
+      "a": 1,
       "why": "ALU provádí aritmetické a logické operace."
     },
     {
       "q": "CPU právě načetla instrukci z paměti. Co obvykle následuje před jejím vykonáním?",
       "o": [
-        "Dekódování",
         "Vypnutí napájení",
-        "Vymazání programu"
+        "Vymazání programu",
+        "Dekódování"
       ],
-      "a": 0,
+      "a": 2,
       "why": "Zjednodušený cyklus je načíst → dekódovat → vykonat."
     },
     {
@@ -383,21 +383,21 @@ window.MER07_DATA = {
     {
       "q": "Zařízení po restartu znovu spustí stejný program, ale ztratilo pracovní proměnné. Která kombinace pamětí to dobře vysvětluje?",
       "o": [
-        "Program ve Flash, proměnné v RAM",
         "Program jen v RAM, proměnné ve Flash",
+        "Program ve Flash, proměnné v RAM",
         "Vše jen v ALU"
       ],
-      "a": 0,
+      "a": 1,
       "why": "Flash je nevolatilní, běžná RAM je volatilní."
     },
     {
       "q": "CPU vybrala adresu paměti 0x40 a přečetla číslo 17. Co se přenášelo datovou cestou?",
       "o": [
-        "Hodnota 17",
         "Adresa jako teplota",
-        "Samotný ventilátor"
+        "Samotný ventilátor",
+        "Hodnota 17"
       ],
-      "a": 0,
+      "a": 2,
       "why": "Adresa vybírá místo; datová sběrnice přenáší čtenou hodnotu."
     },
     {
@@ -413,21 +413,21 @@ window.MER07_DATA = {
     {
       "q": "Procesor má hodinovou frekvenci 8 MHz. Lze z toho bez dalších údajů určit přesný počet vykonaných instrukcí za sekundu?",
       "o": [
-        "Ne",
         "Ano, vždy 8 milionů",
-        "Ano, přesně osm"
+        "Ano, přesně osm",
+        "Ne"
       ],
-      "a": 0,
+      "a": 2,
       "why": "Počet taktů na instrukci a způsob vykonávání závisí na architektuře."
     },
     {
       "q": "Mikrořadič má rozsvítit silnější lampu. Která součást obvykle zprostředkuje výkon mezi logickým pinem a zátěží?",
       "o": [
-        "Vhodný spínací/výkonový stupeň",
         "Programový čítač",
+        "Vhodný spínací/výkonový stupeň",
         "ASCII tabulka"
       ],
-      "a": 0,
+      "a": 1,
       "why": "Výstupní pin obvykle nemůže dodávat výkon zátěže; používá se budič."
     },
     {
@@ -443,21 +443,21 @@ window.MER07_DATA = {
     {
       "q": "Snímač může CPU upozornit na událost požadavkem na obsluhu. Jak tento mechanismus nazýváme?",
       "o": [
-        "Přerušení",
         "Násobení v ALU",
-        "Mazání Flash"
+        "Mazání Flash",
+        "Přerušení"
       ],
-      "a": 0,
+      "a": 2,
       "why": "Přerušení slouží k obsluze události bez nutnosti výhradně opakovaného dotazování."
     },
     {
       "q": "Snímač ukázal novou teplotu, ale program ji ještě nepřečetl. Může výstup zůstat nastavený podle předchozí hodnoty?",
       "o": [
-        "Ano",
         "Ne, v každém zařízení se musí okamžitě změnit",
+        "Ano",
         "Ne, paměť se vždy vymaže"
       ],
-      "a": 0,
+      "a": 1,
       "why": "Výstup se řídí aktuálně zpracovanými údaji a programem; ne nutně okamžitým stavem snímače."
     },
     {
