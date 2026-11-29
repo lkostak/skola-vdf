@@ -203,7 +203,7 @@ root.addEventListener("click",event=>{
  if(action==="process"){ds.sample=ds.temp;render();return;}
  if(action==="next"){
   const max={1:2,3:3,4:3,5:3,9:8,11:4}[i];
-  ds.value=max===undefined?ds.value+1:i===5?(ds.value+1)%4:Math.min(max,ds.value+1);
+  ds.value=i===1?(ds.value+1)%3:i===5?(ds.value+1)%4:max===undefined?ds.value+1:Math.min(max,ds.value+1);
   render();return;
  }
  if(action==="poll"||action==="interrupt"){ds.mode=action==="interrupt"?1:0;ds.pending=false;ds.handled=false;render();return;}
