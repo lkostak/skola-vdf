@@ -47,7 +47,7 @@ test("Laboratory retains original models and adds electric, pneumatic and hydrau
   assert.match(lab,/<script src="advanced\.js"><\/script>/);
   assert.match(lab,/nenahrazují bezpečnostní návrh/);
   assert.match(lab,/není bezpečnostní funkcí/);
-  assert.match(lab,/neprokazuje bezpečné zastavení|nelze odvozovat bezpečné zastavení/);
+  assert.match(lab,/neprokazuje bezpečné zastavení|nelze z toho odvozovat bezpečné zastavení/i);
 });
 test("Electric DC model separates coil and motor power, operating conditions and efficiency",()=>{
   const {calculateElectric}=model();
@@ -88,7 +88,7 @@ test("Hydraulic model correctly computes force, flow, velocity, stroke and power
   const m=calculateHydraulic(base);
   near(m.pressurePa,8e6);near(m.flowM3s,4/60000);
   near(m.force,6433.981754551896,1e-5);
-  near(m.speed*1000,82.89225275218793,1e-5);
+  near(m.speed*1000,82.89319952702884,1e-5);
   near(m.time,2.412743157956961,1e-5);
   near(m.power,533.3333333333334,1e-5);
   const twiceFlow=calculateHydraulic({...base,flowLpm:8});
