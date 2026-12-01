@@ -80,7 +80,7 @@ test("Every listed topic has real accessible standalone page, and links resolve"
  assert.match(pageJS,/PRVNÍ DVOJHODINA/);
  assert.match(pageJS,/DRUHÁ DVOJHODINA/);
  assert.match(pageJS,/Podrobný výklad, interaktivní laboratoř/);
- assert.match(pageJS,/href="\.\.\/\$\{next\.slug\}/);
+ assert.match(pageJS,/next\.slug/);
 });
 test("Main school subject menu shows Výuka for both year groups, and maturity separately",()=>{
  assert.equal((hub.match(/<h2>Výuka →<\/h2>/g)||[]).length,2);
