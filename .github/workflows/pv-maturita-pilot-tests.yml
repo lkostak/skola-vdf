@@ -22,5 +22,7 @@ jobs:
           node --check programove-vybaveni/maturita-2027/web/model.js
           node --check programove-vybaveni/maturita-2027/web/app.js
           node --check programove-vybaveni/maturita-2027/web/detail.js
+          node --check programove-vybaveni/maturita-2027/web/library.js
+          node --check programove-vybaveni/maturita-2027/web/file-store.js
       - name: Run model tests
         run: node --test programove-vybaveni/maturita-2027/tests/model.test.cjs

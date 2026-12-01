@@ -1,56 +1,56 @@
-# Maturita 2027 · projektové prostředí (pilot)
+# Maturita 2027 · knihovna studijních zdrojů (pilot v0.3)
 
-> **Výukový prototyp**, nikoli oficiální seznam maturitních otázek ani hotový školní informační systém.
+> **Výukový prototyp.** Nejde o oficiální školní úložiště, databázi ani prostředí pro sdílení souborů mezi studenty.
 
-## Co ověřujeme
-Zda dokážeme na jednom skutečném úkolu propojit analýzu procesů, projektové plánování, práci s informacemi, dokumentaci a digitální nástroje. **Maturita 2027 je první použití univerzálního postupu, nikoli jeho jediný účel.**
+## Hlavní princip
+**Zdroj → popis → typ → přiřazení k jedné nebo více maturitním otázkám.**
 
-[Otevřít funkční demonstrátor](web/) · [Zadání projektu](docs/01-zadani.md) · [Průvodce první hodinou](docs/07-prvni-hodina.md)
+Maturitní otázka má být **rozcestníkem souvisejících zdrojů**, ne povinně vytvářenou osnovou ani jediným dlouhým výkladem. Osnova, studijní text a vlastní poznámky zůstávají volitelné.
 
-## Tři vrstvy
-1. **Metodika:** problém → AS-IS → TO-BE → WBS → plán → realizace → kontrola.
-2. **Projektová data:** otázky, zdroje, úkoly, rizika, milníky a jejich stav.
-3. **Aplikace:** GitHub pro verze a dokumentaci; webový demonstrátor pro každodenní orientaci; diagrams.net pro procesy; GanttProject pro harmonogram.
+## Jak používat
+1. Otevři [webový prototyp](web/) a záložku **Knihovna zdrojů**.
+2. Vyber **odkaz** nebo **nahrát soubor** (PDF/PPT/PPTX/DOC/DOCX/obrázky a další povolené formáty, max. 10 MB na soubor).
+3. Vyplň název, typ, původ a stručný popis.
+4. Přiřaď materiál k jedné nebo více otázkám. Přiřazení lze později upravit v kartě zdroje.
+5. Otevři **Maturitní otázky** → klikni na otázku a uvidíš především seznam jejích zdrojů.
+6. V případě potřeby rozbal **Osnovu**, **Studijní text** nebo **Moje poznámky**.
+7. Vytvoř **Export úplné zálohy JSON** pro přenos mezi zařízeními.
 
-## Co dnes funguje
-- **Studijní karta každé otázky:** osnova, dlouhý studijní text, vlastní poznámky, více odkazů na studijní materiály (web, PDF, prezentace, video), změna názvu otázky i předmětu.
-- Ukázka **Číselné soustavy** s odkazem na již existující školní maturitní výklad a dvě interaktivní lekce; text v kartě slouží pouze jako orientační souhrn, ne jako plná náhrada výkladu.
-- Kartu lze otevřít kliknutím na název otázky. Při starších uložených datech lze ukázku přidat tlačítkem, bez mazání práce.
-- Studijní text používá jednoduché formátování (nadpisy # / ##, odrážky -, tučně **). HTML se nespouští.
-- Starší exporty JSON verze 1 se načtou bez ztráty původních údajů; nové zálohy obsahují i osnovu, texty a zdroje.
+### Ukázka
+Ukázková otázka **Číselné soustavy** obsahuje odkazy na existující maturitní výklad a dvě interaktivní lekce školního webu. Výchozí krátký text je jen doplňkovým přehledem, nikoli oficiální úplnou studijní oporou.
 
-- Přehled otázek s **odděleným stavem materiálů a stavem naučení**.
-- Zakládání a úpravy otázek, odkazy na zdroje; filtrované zobrazení.
-- Projektové úkoly v jednoduché tabuli Kanban s posouváním stavů.
-- Souhrn pokroku, ukázka metodiky a projektová dokumentace.
-- Export a import JSON, uložení změn jen v prohlížeči přes localStorage.
+## Datový model
+- **Otázka**: identifikátor, předmět, název, volitelná osnova/text/poznámky, dva nezávislé stavy přípravy.
+- **Zdroj**: identifikátor, název, typ, původ, popis, odkaz **nebo soubor**, množina ID navázaných otázek.
+- **Úkol**: identifikátor, název, stav v Kanbanu.
+- Soubor existuje v knihovně **jednou** a může být přiřazen k **více otázkám**.
+- Odebrání vazby neodstraní materiál. Smazání zdroje z knihovny odstraní všechny jeho vazby.
 
-## Co ještě nefunguje (záměrně)
-- **Samotné soubory PDF/PPT se do aplikace přímo nenahrávají**. Zatím se ukládají jen URL a text. Pro rozsáhlé soubory je potřeba úložiště nebo integrace s GitHubem/Drive.
-- Studijní obsah uložený v prohlížeči není automaticky společný materiál třídy. GitHub obsahuje pouze výchozí ukázku a zdrojové soubory; uživatelská data jsou lokální.
+## Uložení a technická omezení
+- GitHub Pages je **statická webová služba**. **Neobsahuje serverové nahrávání, účty ani týmovou synchronizaci**.
+- Metadata otázek, zdrojů a úkolů jsou uložena v **localStorage** aktuálního prohlížeče.
+- Nahrané soubory se ukládají do **IndexedDB** téhož prohlížeče, **nikoli na GitHub**.
+- Smazání dat webu/prohlížeče může soubory a katalog trvale zničit.
+- **Úplná záloha JSON** zahrnuje i obsah místně nahraných souborů (Base64). Soubor zálohy může být velký. **Import** tato data obnoví.
+- Jestliže soubor lokálně chybí, export úplné zálohy selže s vysvětlením místo vytvoření neúplné zálohy.
+- Limit na nahraný soubor je 10 MB, limit souboru při importu 150 MB, s ohledem na limity prohlížeče. Nejde o řešení pro velká úložiště.
+- Do veřejného GitHub repozitáře **neukládejte osobní data studentů**, neveřejné školní soubory ani autorsky chráněné materiály bez oprávnění.
+- Všechny starší JSON zálohy **verze 1** se převádějí: původní odkazy u otázek se stanou samostatnými zdroji, duplicitní URL se sloučí do jednoho zdroje s více vazbami.
+- Aplikace načítá původní místní klíč \`maturita-2027-pilot-v1\`; nevyžaduje ruční smazání uložených dat.
+- Pořád jde o prototyp bez serverové infrastruktury, nikoli oficiální nasazenou aplikaci školy.
 
-- Není přihlášení, serverová databáze, synchronizace zařízení, sdílený týmový stav ani propojení s GitHub Issues / Projects.
-- Údaje zůstávají **jen v daném prohlížeči**; pro přenos je nutné exportovat JSON.
-- Ukázkové otázky a termíny jsou **fiktivní**, nikoli převzaté z oficiálního maturitního zadání.
-- Nezadávejte osobní údaje studentů ani jiné citlivé materiály do veřejného repozitáře.
-
-## Struktura
-- `docs/`: vyplněné ukázky projektové metodiky, včetně procesního schématu a rizik.
-- `web/`: funkční jednoduchá aplikace bez backendu a bez externích knihoven.
-- `data/`: ukázkový inventář (neoficiální).
-- `tests/`: testovací scénáře a kontrolní kritéria.
-
-## Jak začít s třídou
-1. Otevřete `web/` a vyzkoušejte změnu stavu ukázkové otázky.
-2. Přidejte jednu vlastní **necitlivou** otázku a jeden projektový úkol.
-3. Exportujte data a ověřte, že je umíte obnovit.
-4. Porovnejte [AS-IS](docs/02-as-is.md) a [TO-BE](docs/03-to-be.md).
-5. Rozhodněte, co patří do **obecné šablony** a co jen do maturitního projektu.
+## Výukové souvislosti
+- **AS-IS**: odkud zdroje přicházejí a jak dnes probíhá jejich evidence.
+- **TO-BE**: jednotná knihovna, metadata, vazby na témata a kontrola dostupnosti.
+- **WBS / Kanban / Gantt**: práce potřebná ke zpracování zdrojů, její stav a termíny.
+- **Use Case**: „Mám PDF, přidám ho do knihovny a přiřadím ke dvěma otázkám.“
+- **Rizika**: ztráta dat prohlížeče, duplicity, autorská práva, neoprávněné sdílení, neaktuální informace.
+- **Testování**: nahrání PDF, přiřazení ke dvěma otázkám, odebrání jedné vazby, export a import úplné zálohy.
 
 ## Další iterace
-- Převést pilot do vlastního repozitáře, který půjde použít jako GitHub Template.
-- Rozpracovat skutečné zadání a katalog na základě ověřených maturitních okruhů.
-- Vyzkoušet GitHub Issues, Projects, milníky a Pull Request jako týmový proces.
-- Ověřit přenositelnost šablony na jiný projekt (např. školní exkurzi).
+1. Skutečné společné školní úložiště a přihlášení (např. řízený backend nebo autorizovaná služba).
+2. Uživatelská práva: učitel, student, soukromé vs. společné materiály.
+3. Volitelná extrakce textu ze zdrojů, anotace, duplicity a až poté AI osnova/souhrn.
+4. Oddělit univerzální projektovou šablonu od specifického obsahu Maturita 2027.
 
-**Stav:** pilot v0.2 · studijní karta otázky · prosinec 2026.
+**Stav:** pilot v0.3 · testovací použití · prosinec 2026.

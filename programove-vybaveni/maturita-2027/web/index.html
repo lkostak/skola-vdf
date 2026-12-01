@@ -8,23 +8,26 @@
   <title>Maturita 2027 | Projektový pilot</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="model.js"></script>
+  <script defer src="file-store.js"></script>
+  <script defer src="library.js"></script>
   <script defer src="detail.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
   <header class="masthead">
-    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.2</span></div>
+    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.3</span></div>
     <div class="hero">
       <div>
         <p class="eyebrow">JEDEN PROJEKT · JEDEN SYSTÉM</p>
         <h1>Maturita <em>2027</em></h1>
-        <p class="lede">Zdroje, otázky, úkoly a postup přípravy. Všechno přehledně na jednom místě.</p>
+        <p class="lede">Nejdřív sbíráme zdroje, pak je přiřazujeme k otázkám. Materiály na jednom místě.</p>
       </div>
       <div class="hero-mark" aria-hidden="true">27<span>→</span></div>
     </div>
     <nav class="tabs" aria-label="Hlavní navigace">
       <button type="button" class="tab active" data-view="prehled" aria-current="page">Přehled</button>
+      <button type="button" class="tab" data-view="zdroje">Knihovna zdrojů</button>
       <button type="button" class="tab" data-view="otazky">Maturitní otázky</button>
       <button type="button" class="tab" data-view="ukoly">Projektové úkoly</button>
       <button type="button" class="tab" data-view="metodika">Metodika</button>
@@ -32,17 +35,18 @@
   </header>
 
   <main id="obsah" class="page">
-    <div class="notice"><strong>Tohle je experiment.</strong> Používáme fiktivní příklady. Tvoje změny se ukládají jen v tomto prohlížeči, ne na GitHub ani spolužákům. <a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/README.md">Omezení prototypu</a>.</div>
+    <div class="notice"><strong>Tohle je experiment.</strong> Používáme fiktivní příklady. Nahrané soubory ukládáme pouze v tomto prohlížeči (IndexedDB), katalog místně. Nic se nesynchronizuje na GitHub ani spolužákům. Použij úplnou zálohu JSON pro přenos mezi zařízeními. <a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/README.md">Omezení prototypu</a>.</div>
 
     <section id="panel-prehled" class="panel" aria-labelledby="heading-prehled">
       <div class="section-title"><div><p class="kicker">01 / Orientace</p><h2 id="heading-prehled">Jak jsme na tom?</h2></div><p>Materiály a znalosti jsou dvě různé věci.</p></div>
       <div id="statistiky" class="stats" aria-live="polite"></div>
+      <p class="source-overview" id="overview-source-count"></p>
       <div class="two-col">
         <article class="surface">
           <p class="kicker">První konkrétní krok</p>
-          <h3>Vyzkoušej systém na jedné otázce</h3>
-          <p>Najdi otázku, změň stav jejích materiálů a potom samostatně stav naučení. Sleduj, co se stane s přehledem.</p>
-          <button type="button" class="action" data-go="otazky">Otevřít katalog otázek →</button>
+          <h3>Začni jedním skutečným zdrojem</h3>
+          <p>Nahraj prezentaci, PDF nebo přidej odkaz. Označ typ a původ, připoj ho k jedné či více otázkám. Pak otevři otázku a podívej se na její podklady.</p>
+          <button type="button" class="action" data-go="zdroje">Otevřít knihovnu zdrojů →</button>
         </article>
         <article class="surface">
           <p class="kicker">Projektové řízení</p>
@@ -53,13 +57,36 @@
       </div>
     </section>
 
+    <section id="panel-zdroje" class="panel" aria-labelledby="heading-zdroje" hidden>
+      <div class="section-title"><div><p class="kicker">02 / Knihovna</p><h2 id="heading-zdroje">Knihovna zdrojů</h2></div><p>Jeden soubor nebo odkaz, více maturitních otázek.</p></div>
+      <div class="surface library-intro">
+        <h3>Přidej studijní materiál</h3>
+        <p>Nejdřív ulož podklad, popiš ho a vyber, ke kterým otázkám patří. Osnova ani studijní text nejsou povinné.</p>
+        <form id="source-form" class="source-input-form">
+          <div class="source-grid">
+            <label>Název zdroje <input id="source-title" maxlength="180" required placeholder="Např. Číselné soustavy · prezentace"></label>
+            <label>Typ materiálu <select id="source-kind"><option value="pdf">PDF</option><option value="slides">Prezentace</option><option value="text">Dokument</option><option value="image">Obrázek</option><option value="web">Web</option><option value="video">Video</option><option value="other">Jiné</option></select></label>
+            <label>Jak zdroj přidáváš? <select id="source-storage"><option value="link">Odkaz na web či soubor</option><option value="file">Nahrát soubor z počítače</option></select></label>
+            <label>Původ / autor <input id="source-origin" maxlength="180" placeholder="Např. Učitel, vlastní zápisky, web"></label>
+          </div>
+          <div id="source-link-field"><label>Odkaz na materiál <input id="source-url" type="url" maxlength="1200" placeholder="https://…" required></label></div>
+          <div id="source-file-field" hidden><label>Vyber soubor (max. 10 MB) <input id="source-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,.csv,.xls,.xlsx,.odt,.odp"></label><p class="meta">Uloží se pouze v tomto prohlížeči. Pro přenos na jiné zařízení vytvoř úplnou zálohu JSON.</p></div>
+          <label>Stručný popis obsahu <textarea id="source-description" maxlength="2000" rows="3" placeholder="Co obsahuje a proč se bude hodit?"></textarea></label>
+          <fieldset class="source-bindings"><legend>Přiřadit k otázkám <span class="meta">(můžeš vybrat více nebo zatím žádnou)</span></legend><div class="binding-options" id="source-questions"></div></fieldset>
+          <button type="submit" class="action">+ Přidat do knihovny</button>
+        </form>
+        <p id="source-notice" class="small-status" role="status"></p>
+      </div>
+      <div class="source-library-header"><div><h3>Všechny materiály</h3><p class="meta" id="source-stats"></p></div><label>Hledat ve zdrojích <input id="source-search" type="search" placeholder="Název, typ, původ…"></label></div>
+      <div id="source-list" class="source-list"></div>
+    </section>
+
     <section id="panel-otazky" class="panel" aria-labelledby="heading-otazky" hidden>
-      <div class="section-title"><div><p class="kicker">02 / Znalostní katalog</p><h2 id="heading-otazky">Maturitní otázky</h2></div><p>Dva nezávislé stavy: podklady a naučení.</p></div>
+      <div class="section-title"><div><p class="kicker">03 / Otázky a jejich zdroje</p><h2 id="heading-otazky">Maturitní otázky</h2></div><p>Dva nezávislé stavy: podklady a naučení.</p></div>
       <div class="surface">
         <form id="form-question" class="form-grid">
           <div><label for="q-title">Název otázky</label><input id="q-title" name="title" placeholder="Např. Datové struktury" maxlength="160" required></div>
           <div><label for="q-subject">Předmět</label><input id="q-subject" name="subject" placeholder="Např. Informatika" maxlength="100" required></div>
-          <div><label for="q-url">Odkaz na zdroj (volitelný)</label><input id="q-url" name="url" type="url" placeholder="https://…" maxlength="1200"></div>
           <button type="submit" class="action">+ Přidat otázku</button>
         </form>
         <div class="example-add"><button type="button" class="action ghost" id="add-example" hidden>+ Přidat ukázkovou otázku Číselné soustavy</button></div>
@@ -71,13 +98,13 @@
     <section id="panel-detail" class="panel" aria-label="Detail maturitní otázky" hidden><div id="detail-view"></div></section>
 
     <section id="panel-ukoly" class="panel" aria-labelledby="heading-ukoly" hidden>
-      <div class="section-title"><div><p class="kicker">03 / Kanban</p><h2 id="heading-ukoly">Projektové úkoly</h2></div><p>Přesouvej úkoly mezi třemi stavy.</p></div>
+      <div class="section-title"><div><p class="kicker">04 / Kanban</p><h2 id="heading-ukoly">Projektové úkoly</h2></div><p>Přesouvej úkoly mezi třemi stavy.</p></div>
       <form id="form-task" class="surface task-form"><div><label for="task-title">Nový projektový úkol</label><input id="task-title" maxlength="200" placeholder="Co konkrétně je potřeba udělat?" required></div><button type="submit" class="action">+ Přidat úkol</button></form>
       <div id="kanban" class="kanban" aria-live="polite"></div>
     </section>
 
     <section id="panel-metodika" class="panel" aria-labelledby="heading-metodika" hidden>
-      <div class="section-title"><div><p class="kicker">04 / Proč to děláme</p><h2 id="heading-metodika">Od problému k výsledku</h2></div><p>Metodika přežije i změnu aplikací.</p></div>
+      <div class="section-title"><div><p class="kicker">05 / Proč to děláme</p><h2 id="heading-metodika">Od problému k výsledku</h2></div><p>Metodika přežije i změnu aplikací.</p></div>
       <div class="steps">
         <article class="surface"><span>01</span><h3>Zadání</h3><p>Co je problém, proč ho řešíme a jak poznáme úspěch?</p><a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/docs/01-zadani.md">Dokument →</a></article>
         <article class="surface"><span>02</span><h3>AS-IS</h3><p>Jak současný systém doopravdy funguje?</p><a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/docs/02-as-is.md">Analýza →</a></article>
@@ -90,11 +117,11 @@
     </section>
 
     <section class="footer-tools" aria-labelledby="data-heading">
-      <div><p class="kicker">Moje data</p><h2 id="data-heading">Přenes si svoji práci</h2><p>Ulož zálohu do JSON. Další počítač sám nic nevidí, dokud soubor nenačteš.</p><p id="storage-status" class="small-status" role="status"></p></div>
-      <div class="toolbar"><button type="button" id="export" class="action">Export JSON ↓</button><button type="button" id="import-button" class="action ghost">Import JSON ↑</button><input id="import-file" class="sr-only" type="file" accept=".json,application/json"><button type="button" id="reset" class="action subtle">Obnovit ukázku</button></div>
+      <div><p class="kicker">Moje data</p><h2 id="data-heading">Přenes si svoji práci</h2><p>Úplná záloha JSON obsahuje otázky, vazby, poznámky i nahrané soubory. Bez zálohy jsou data dostupná jen na tomto zařízení.</p><p id="storage-status" class="small-status" role="status"></p></div>
+      <div class="toolbar"><button type="button" id="export" class="action">Export úplné zálohy ↓</button><button type="button" id="import-button" class="action ghost">Import JSON ↑</button><input id="import-file" class="sr-only" type="file" accept=".json,application/json"><button type="button" id="reset" class="action subtle">Obnovit ukázku</button></div>
     </section>
   </main>
 
-  <footer class="footer"><span>MATURITA 2027 · učitelský pilot</span><span>GitHub uchovává zdrojový kód, nikoli osobní data v tomto demonstrátoru.</span></footer>
+  <footer class="footer"><span>MATURITA 2027 · učitelský pilot</span><span>GitHub uchovává zdrojový kód; uživatelská data a soubory jsou jen v tvém prohlížeči.</span></footer>
 </body>
 </html>
