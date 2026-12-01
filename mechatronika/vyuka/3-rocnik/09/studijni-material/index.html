@@ -1,0 +1,120 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 09 · Kombinační logické obvody</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../../07/lesson.css"><link rel="stylesheet" href="../../08/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="9">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 09</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 09"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 09</div>
+<h1>Kombinační logické obvody</h1><p>Samostatný studijní text pro tři vyučovací hodiny: od pravdivostní tabulky přes sčítačky k dekodéru a diagnostice.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only" aria-label="Studijní plán"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
+<a href="#kombinacni"><span>1. HODINA</span><strong>Od zadání k logickému výrazu</strong></a>
+<a href="#poloscitacka"><span>2. HODINA</span><strong>Sčítačka a přenos</strong></a>
+<a href="#dekoder"><span>3. HODINA</span><strong>Dekodér a vlastní návrh</strong></a></div></nav>
+
+<section class="resource-section" id="kombinacni"><h2>1. Jaký je rozdíl mezi kombinačním a sekvenčním obvodem?</h2>
+<p>U <strong>kombinačního logického obvodu</strong> určuje výstup aktuální kombinace vstupních hodnot. Formálně Y=f(A,B,C,…). Pro stejné vstupy má ideální kombinační funkce stejný výsledek, není v ní uložen minulý stav. Například dekodér dvoubitové adresy, sčítačka nebo komparátor řeší jen aktuální zadané hodnoty.</p>
+<p><strong>Sekvenční obvod</strong> má stavovou paměť. Jeho výstup nebo další stav může záviset na tom, co se stalo před chvílí. Klopné obvody, registry a čítače patří do tématu 10. U reálné kombinatoriky navíc existuje zpoždění průchodu a krátké přechodové děje; náš výklad pracuje s ustálenými logickými výsledky.</p>
+<div class="mer-solved"><h3>Řešený příklad: dopravník a čtyři zásobníky</h3><p>Adresa 10₂ znamená číslo 2. Dekodér aktivuje cestu D2, pokud je povolen. Paměť nepotřebuje, protože se rozhoduje podle právě platné adresy. Pokud by zařízení mělo <em>počítat již roztříděné výrobky</em>, potřebovalo by informaci o minulých událostech, tedy nějakou paměť nebo čítač.</p></div></section>
+
+<section class="resource-section" id="navrh"><h2>2. Od technického zadání k pravdivostní tabulce</h2>
+<p>Při návrhu vždy postupuj tímto směrem: <strong>význam vstupů a výstupů → všechny kombinace → požadované rozhodnutí → logický výraz → schéma → kontrola</strong>. Když rovnou začneš spojovat hradla, hrozí, že zapomeneš negaci nebo jednu provozní podmínku.</p>
+<p>Máme tři vstupy: P=díl přítomen, Q=kvalita OK a R=hlášena porucha. Výstup Y=1 znamená provozní požadavek „předat díl“. Zadání: díl musí existovat, kvalita musí být OK a nesmí být porucha. Proto vyžadujeme <strong>Y=P∧Q∧¬R</strong>.</p>
+<table class="resource-table"><thead><tr><th>P</th><th>Q</th><th>R</th><th>¬R</th><th>Y</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table>
+<p>Pro tři binární vstupy existuje <strong>2³ = 8 kombinací</strong>. Tabulka musí mít všechny. Nesmíš zaměnit význam R=1: zde znamená poruchu, tedy pro předání potřebujeme negovanou podmínku ¬R.</p></section>
+
+<section class="resource-section mer-study-extension" id="minterm"><h2>Doplňující výklad A · Minterm a jednoduché zjednodušení</h2>
+<p>Každému jedničkovému řádku tabulky odpovídá součin všech vstupů v přímé nebo negované podobě. Například řádku PQR=110 odpovídá <strong>P∧Q∧¬R</strong>. Takový člen se nazývá <strong>minterm</strong>. Jestliže je výstup 1 ve více řádcích, lze tyto mintermy propojit funkcí OR a případně zjednodušit.</p>
+<div class="mer-solved"><h3>Dva jedničkové řádky: 100 a 110</h3>
+<p>Řádek 100 → P∧¬Q∧¬R. Řádek 110 → P∧Q∧¬R. Spojíme je OR:</p>
+<p><strong>Y=(P∧¬Q∧¬R)∨(P∧Q∧¬R)</strong>.</p>
+<p>Vytkneme společný člen P∧¬R: <strong>Y=P∧¬R∧(¬Q∨Q)</strong>. Protože ¬Q∨Q=1, dostaneme <strong>Y=P∧¬R</strong>. Výstup je nezávislý na Q.</p></div>
+<p>Zjednodušení platí pouze tehdy, když oba výrazy dávají stejný výsledek ve všech osmi řádcích, ne pouze v několika vybraných stavech. Karnaughovy mapy představují systematičtější rozšíření, které můžeme použít později.</p></section>
+
+<section class="resource-section"><h2>3. Z výrazu vytvoříme funkční schéma</h2>
+<p>Výraz Y=P∧Q∧¬R lze sestavit z NOT a dvou AND. Nejprve obvod obrátí R na ¬R. Současně AND vytvoří T=P∧Q. Nakonec se vyhodnotí Y=T∧¬R. V technické dokumentaci jsou důležité názvy signálů, význam jejich jedniček a cesta signálu.</p>
+<div class="mer-solved"><h3>Krok za krokem: P=1,Q=1,R=1</h3><ol>
+<li>První větev: T=P∧Q=1∧1=<strong>1</strong>.</li>
+<li>Negace poruchy: ¬R=¬1=<strong>0</strong>.</li>
+<li>Konečný AND: Y=1∧0=<strong>0</strong>. Díl se nepředává.</li>
+<li>Pokud bychom zapomněli negaci R, mohli bychom při poruše požadovat přesun, což odporuje zadání.</li></ol></div>
+<p><strong>Mez funkčního výkresu:</strong> nenahrazuje elektrickou dokumentaci konkrétních integrovaných obvodů. Prahová napětí, zatěžovací schopnost výstupu, pinout a zpoždění vyžadují datasheet.</p></section>
+
+<section class="resource-section" id="poloscitacka"><h2>4. Polosčítačka: S a C znamenají dvě různé části výsledku</h2>
+<p>Polosčítačka má dva jednobitové vstupy A a B. Vrací <strong>S=A XOR B</strong>, tedy bit součtu, a <strong>C=A AND B</strong>, tedy přenos. Přenos má váhu 2, bit součtu váhu 1. Celková hodnota je <strong>2·C+S=A+B</strong>. Zde se výstup zapisuje v pořadí C,S.</p>
+<table class="resource-table"><thead><tr><th>A</th><th>B</th><th>S (XOR)</th><th>C (AND)</th><th>Výsledek CS</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>00₂</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>01₂</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>01₂</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>10₂</td></tr></tbody></table>
+<div class="mer-solved"><h3>Řešený příklad 1 + 1</h3><p>1 XOR 1 = 0, tedy S=0. 1 AND 1=1, tedy C=1. Dvoubitový výsledek je <strong>10₂ = 2₁₀</strong>. Polosčítačka nemá vstupní přenos z nižšího řádu, proto se nehodí jako jediný stavební prvek pro všechny stupně vícibitové sčítačky.</p></div></section>
+
+<section class="resource-section" id="uplna"><h2>5. Úplná sčítačka přijímá i přenos Cin</h2>
+<p>Úplná jednobitová sčítačka zpracuje A, B a vstupní přenos <strong>Cin</strong>. Výstupy jsou <strong>S</strong> a <strong>Cout</strong>. Platí S=A XOR B XOR Cin a Cout=(A∧B)∨(Cin∧(A XOR B)). Celková hodnota je <strong>2·Cout+S=A+B+Cin</strong>.</p>
+<table class="resource-table"><thead><tr><th>A</th><th>B</th><th>Cin</th><th>Součet</th><th>S</th><th>Cout</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>2</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>2</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>2</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td></tr></tbody></table>
+<div class="mer-solved"><h3>Výpočet krok za krokem: 1 + 1 + 1</h3><ol>
+<li>První polosčítačka: S₁=1 XOR 1=0, C₁=1 AND 1=1.</li>
+<li>Druhá polosčítačka: S=S₁ XOR Cin=0 XOR 1=1, C₂=S₁ AND Cin=0.</li>
+<li>Konečný přenos: Cout=C₁ OR C₂=1.</li><li>Výstup Cout S = <strong>11₂=3₁₀</strong>.</li></ol></div></section>
+
+<section class="resource-section mer-study-extension" id="vicebit"><h2>Doplňující výklad B · Sčítání dvou dvoubitových čísel</h2>
+<p>Sečtěme <strong>01₂ + 11₂</strong>, tedy 1+3. Pracujeme od nejnižšího bitu. Ve sloupci s váhou 1: A0=1, B0=1, Cin=0. Dostaneme S0=0 a přenos C1=1. Ve sloupci s váhou 2: A1=0, B1=1, Cin=C1=1, dostaneme S1=0 a C2=1. Celkový výsledek je <strong>C2 S1 S0 = 100₂ = 4₁₀</strong>.</p>
+<p>Sčítačky lze řetězit do vícestupňových obvodů. Skutečné elektronické zapojení má zpoždění přenosu a další fyzikální omezení. Náš model počítá pouze ustálený výsledek.</p></section>
+
+<section class="resource-section" id="dekoder"><h2>6. Dekodér 2→4: dvě vstupní číslice vybírají jednu cestu</h2>
+<p>Adresa AB se skládá ze dvou bitů: A je vyšší a B nižší. Hodnoty 00,01,10,11 představují čísla 0,1,2,3. Aktivně vysoký dekodér s povolením E vytváří výstupy D0 až D3. Při E=1 je právě jeden aktivní, při E=0 není aktivní žádný.</p>
+<table class="resource-table"><thead><tr><th>E</th><th>A</th><th>B</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th></tr></thead><tbody>
+<tr><td>0</td><td>×</td><td>×</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>
+<p><strong>Rovnice:</strong> D0=E∧¬A∧¬B, D1=E∧¬A∧B, D2=E∧A∧¬B, D3=E∧A∧B. Každý výstup má vlastní kombinaci přímých a negovaných adresních bitů. Vstup E je společným faktorem všech výstupů.</p>
+<div class="mer-solved"><h3>Odvoď D2 pro E=1,A=1,B=0</h3><p>D2=1∧1∧¬0=1∧1∧1=<strong>1</strong>. Ostatní výstupy jsou 0, protože vyžadují jinou adresu. Pro E=0 je i D2=0, protože celá funkce se násobí nulovým povolením.</p></div></section>
+
+<section class="resource-section mer-study-extension" id="aktivni"><h2>Doplňující výklad C · Aktivně nízký dekodér a fyzické výstupy</h2>
+<p>Náš výukový dekodér má aktivně vysoké výstupy, tedy vybraná cesta=1 a ostatní=0. Některé skutečné čipy mají aktivně nízké výstupy: vybraná linka je pak 0 a ostatní 1. Pro adresu AB=10 by výukový aktivně vysoký dekodér v pořadí D0–D3 vydal <strong>0010</strong>, aktivně nízký by pro odpovídající model mohl vydat <strong>1101</strong>. Rozhoduje dokumentace konkrétní součástky.</p>
+<p>Funkční schéma neobsahuje skutečné piny, napájecí svorky, výstupní proudové limity ani ochrany. Žádné takové zařízení automaticky nelze přímo připojit k motoru, elektromagnetu nebo pneumoventilu bez vhodně navrženého rozhraní.</p></section>
+
+<section class="resource-section" id="komparator"><h2>7. Dvoubitový komparátor je také kombinační obvod</h2>
+<p>Kromě sčítačky a dekodéru lze s hradly navrhnout i <strong>komparátor</strong>, který porovnává dvě binární čísla. Pro A=A1A0 a B=B1B0 má výstupy A&gt;B, A=B a A&lt;B. Při A=10₂=2 a B=01₂=1 je aktivní pouze výstup A&gt;B. Při A=B jsou výstupy A&gt;B=0, A=B=1, A&lt;B=0.</p>
+<p>V laboratoři je tento příklad záměrně rozšířený, protože vyžaduje současně přemýšlet o číselné hodnotě bitového zápisu a o pravdivostní hodnotě výstupního signálu.</p></section>
+
+<section class="resource-section" id="diagnostika"><h2>8. Diagnostika: chyba funkce, adresa nebo fyzické zařízení?</h2>
+<p>Třídicí stanice má kód adresy 01 a má volit D1. Pokud se bit A před dekodérem chybně zasekne v 1, přečte se adresa 11, tedy D3. Samotný dekodér může pracovat správně <strong>podle chybné vstupní hodnoty</strong>. Technik potřebuje ověřit správnost požadované adresy, skutečné bity na vstupu obvodu a až potom výstupní linku a fyzický pohyb.</p>
+<table class="resource-table"><thead><tr><th>Jev</th><th>Co víme</th><th>Co ještě ověřit</th></tr></thead><tbody>
+<tr><td>Požadováno AB=01, čteno AB=11</td><td>Vstupní údaje neodpovídají požadavku</td><td>Zdroj dat, snímače a elektrické vedení</td></tr>
+<tr><td>Čteno AB=01, ale aktivní D3</td><td>Nesprávné logické dekódování nebo popis</td><td>Funkci obvodu a správnost značení výstupů</td></tr>
+<tr><td>Aktivní D1=1, ale díl jde jinam</td><td>Logický povel neodpovídá fyzickému výsledku</td><td>Akční členy, napájení, mechaniku a zpětnou vazbu</td></tr></tbody></table>
+<p class="mer-caution"><strong>Bezpečnost:</strong> výuková simulace neobsahuje bezpečnostní funkce, poruchovou odolnost ani skutečné elektrické přechodové děje. Není zapojovacím ani servisním návodem pro fyzický stroj.</p></section>
+
+<section class="resource-section"><h2>9. Co si zapamatovat a jaké chyby nedělat</h2>
+<ul><li>Kombinační obvod: závislost na současných vstupech, nikoli minulém stavu.</li>
+<li>První krok návrhu: jednoznačný význam vstupů a výstupů a úplná pravdivostní tabulka.</li>
+<li>Negace znamená, že pro jedničkový řádek musí být příslušný vstup nulový.</li>
+<li>Polosčítačka: S=A XOR B, C=A AND B; úplná sčítačka přidává Cin a Cout.</li>
+<li>U sčítání binárních bitů je přenos samostatný bit s dvojnásobnou váhou.</li>
+<li>Dekodér: AB=10 vybírá D2 u našeho aktivně vysokého modelu a E=1.</li>
+<li>Shodné logické výsledky u několika řádků neprokazují ekvivalenci všech funkcí.</li>
+<li>Správný signál na výstupu nemusí dokazovat fyzický pohyb nebo bezpečný stav.</li></ul></section>
+
+<section class="resource-section"><h2>10. Procvičování před závěrečným testem</h2>
+<ol><li>Kolik řádků má pravdivostní tabulka pro čtyři nezávislé vstupy?</li>
+<li>Pro Y=P∧Q∧¬R stanov Y při P=1,Q=0,R=0 a při P=1,Q=1,R=0.</li>
+<li>Převeď zadání „výstup 1 jen pro PQR=100 a 110“ na zjednodušenou funkci.</li>
+<li>Vyplň polovinu pravdivostní tabulky polosčítačky pro A=0 a obě možné B.</li>
+<li>Pro A=1,B=0,Cin=1 u úplné sčítačky urči S a Cout.</li>
+<li>U dekodéru E=1,AB=11 urč výstupní čtveřici D0–D3.</li>
+<li>U dekodéru E=0,AB=11 urč výstupní čtveřici a vysvětli proč.</li>
+<li>Jaká kombinace skutečné adresy odhalí zaseknutý bit A=1?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) 2⁴=16. 2) 0 a 1. 3) Y=P∧¬R. 4) A=0,B=0 → S=0,C=0; A=0,B=1 → S=1,C=0. 5) 1+0+1=10₂, S=0,Cout=1. 6) 0001. 7) 0000, chybí povolení E. 8) Například skutečné AB=01, které se při chybně čteném A=1 změní na 11 a vybere D3 místo D1.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main></body></html>
