@@ -9,10 +9,12 @@ document.querySelectorAll('[data-control-model]').forEach(form => {
   const fields = form.elements;
   let coil = false;
 
-  function update(start = false) {
+  function update(start = false, stop = false) {
     const permit = fields.permit?.checked ?? true;
-    coil = nextCoilState(coil, start, fields['stop-ok'].checked, permit);
-    const command = coil ? 'Cívka K je zapnutá.' : 'Cívka K je vypnutá.';
+    coil = nextCoilState(coil, start, !stop, permit);
+    const command = coil
+      ? 'ZAPNUTO · Cívka K zůstává zapnutá i po puštění START.'
+      : 'VYPNUTO · Cívka K čeká na START.';
     if (!fields.permit) {
       state.textContent = command;
       return;
@@ -25,6 +27,7 @@ document.querySelectorAll('[data-control-model]').forEach(form => {
   }
 
   form.querySelector('[data-start]').addEventListener('click', () => update(true));
+  form.querySelector('[data-stop]').addEventListener('click', () => update(false, true));
   form.addEventListener('change', () => update());
   form.addEventListener('reset', () => {
     coil = false;
