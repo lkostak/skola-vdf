@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../course.css">
   <link rel="stylesheet" href="../../01/resource.css">
   <link rel="stylesheet" href="../../05/lesson.css">
-  <link rel="stylesheet" href="../lesson.css?v=23b4e75">
+  <link rel="stylesheet" href="../lesson.css?v=rev06b">
 </head>
 <body data-lesson="6">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 06</a><span class="crumb">/ Studijní materiál</span></nav>
@@ -40,26 +40,34 @@
 <p>Relé dovoluje malým ovládacím proudem přepnout kontakty v další větvi. Stykač je určen pro časté spínání výkonových zátěží podle konkrétní kategorie. Polovodičový spínač nemá pohyblivý kontakt, jeho ztráty, únikový proud a další parametry je třeba posoudit podle typu. U indukční zátěže se při vypnutí může projevit napěťová špička. Ochrana se volí podle typu zátěže, výstupu a požadované doby odpadnutí.</p><p>V modelu má cívka relé příkon 1,2 W při 24 V. Ustálený proud je <strong>1,2 W / 24 V = 0,05 A = 50 mA</strong>. Motor má při stejném napětí za ustáleného chodu 36 W elektrického příkonu, tedy <strong>1,5 A</strong>. Při modelovém rozběhu je proud 4,5 A, tedy trojnásobek. Jmenovitý proud proto sám nestačí k výběru výkonového spínacího prvku.</p>
 <p>Pokud má výstup v zadání mez 100 mA, cívka 50 mA proudově vyhoví za uvedených podmínek. Při skutečném výběru je třeba ověřit ještě typ výstupu, souhrnné zatížení skupiny, rozběhové či přechodové jevy a kompatibilitu ochrany. U kontaktu záleží i na tom, zda je výrobcem určen ke spínání dané stejnosměrné zátěže.</p>
 </section>
+<section class="resource-section mer-study-extension" id="rozsireni-vetve"><div class="kicker">PROPOJENÍ S TÉMATEM 05 · SIGNÁL VERSUS ENERGIE</div><h2>Doplňující výklad · Dvě oddělené proudové větve</h2>
+<p>Když PLC ovládá cívku relé, <strong>malý proud výstupu PLC neprochází motorem</strong>. Cívka K přestaví kontakt, který uzavře jiný elektrický obvod. Motor dostává energii ze své výkonové větve. Přesná ochrana, jištění, napájení a oddělení se vždy určují podle výrobce.</p>
+<div class="mer-solved"><h3>Proč nestačí proudově „stejné napětí“?</h3>
+<ol><li><strong>Cívka:</strong> U = 24 V, P = 1,2 W → I = 1,2 / 24 = 0,05 A = 50 mA.</li>
+<li><strong>Motor:</strong> U = 24 V, P = 36 W → I = 36 / 24 = 1,5 A.</li>
+<li><strong>Rozběh:</strong> modelově I = 4,5 A. Je to 90× více než ustálený proud cívky.</li>
+<li><strong>Výstup PLC max. 100 mA:</strong> cívka za uvedených podmínek proudově vyhoví, motor nikoli. Pro pracovní kontakt rozhodují ještě katalogové parametry pro motorickou zátěž.</li></ol></div>
+<p><strong>Otázka k ověření:</strong> Může relé s cívkou 24 V DC / 1,2 W spínat motor 24 V / 36 W? Samotné napětí cívky a její příkon odpověď neurčují. Musíš ověřit oddělené parametry pracovního kontaktu.</p></section>
 <section class="resource-section"><h2>3. Jak číst katalog kontaktu</h2><p>Jmenovitý proud v ustáleném chodu je 2 A. Během rozběhu motor krátkodobě bere 7 A. Hledej proto údaj pro stejnosměrný motor, napětí a režim spínání. Údaj 8 A pro odporovou zátěž nestačí k určení vhodnosti.</p></section>
 <section class="resource-section" id="kontakty">
 <h2>4. Kontakty a paměť</h2>
-<p>Ze schématu čteme průchodnou cestu k cívce. V klidu sepnutý STOP může rozpojením přerušit ovládací větev. Když je cívka vypnutá, pomocný kontakt K je rozepnutý. Stisk START vytvoří cestu k cívce. Sevřený pomocný kontakt ji drží i po uvolnění START. Jakmile se přeruší společná sériová větev, cívka odpadne.</p><figure>
-<svg viewBox="0 0 640 130" role="img" aria-label="Kontakt STOP a povolení v sérii, kontakty START a K paralelně, na konci cívka K">
-  <g fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M25 51H83 M111 51H183 M211 51H295 V100 H360 M390 100H455V51 M295 51H360 M390 51H500 M530 51H600"/>
-    <path d="M83 51H111 M183 51l28 -17 M360 51l30 -17 M360 100l30 -17"/>
-    <circle cx="515" cy="51" r="15"/>
-    <circle cx="295" cy="51" r="3" fill="currentColor"/>
-    <circle cx="455" cy="51" r="3" fill="currentColor"/>
-  </g>
-  <g fill="currentColor" font-size="16" text-anchor="middle">
-    <text x="29" y="28">+24 V</text><text x="97" y="28">STOP NC</text>
-    <text x="197" y="28">Povolení NO</text><text x="375" y="28">START NO</text>
-    <text x="375" y="124">K NO</text><text x="515" y="57">K</text><text x="600" y="28">0 V</text>
-  </g>
-</svg>
-<figcaption>Funkční liniové schéma ovládací větve. Kontakt K patří k cívce K. Výkonová větev zátěže zde není zakreslena.</figcaption>
-</figure><p><code>K_nové = STOP_OK ∧ POVOLENÍ ∧ (START ∨ K_předchozí)</code></p>
+<p>Ze schématu čteme průchodnou cestu k cívce. V klidu sepnutý STOP může rozpojením přerušit ovládací větev. Když je cívka vypnutá, pomocný kontakt K je rozepnutý. Stisk START vytvoří cestu k cívce. Sevřený pomocný kontakt ji drží i po uvolnění START. Jakmile se přeruší společná sériová větev, cívka odpadne.</p><figure class="mer-figure"><svg viewBox="0 0 900 280" role="img" aria-labelledby="startstop-t startstop-d"><title id="startstop-t">Kontaktní zapojení STOP, povolení, START a samodržení K</title>
+<desc id="startstop-d">V sérii jsou STOP NC a povolení NO; za nimi se vodič rozdělí do paralelních kontaktů START NO a K NO, pak přichází cívka K. V klidu jsou START a K rozepnuté a proud neteče.</desc>
+<g stroke="#8bd6e5" stroke-width="3.5" stroke-linecap="round" fill="none">
+<path d="M60 106 H146 M188 106 H288 M330 106 H417 M417 106 H480 M530 106 H660 M417 106 V193 H480 M530 193 H660 V106 M660 106 H724 M784 106 H852"/>
+<path d="M146 84 V128 M188 84 V128 M142 130 L191 80"/>
+<path d="M288 84 V128 M330 84 V128 M288 132 L322 90"/>
+<path d="M480 84 V128 M530 84 V128 M480 132 L522 91"/>
+<path d="M480 170 V216 M530 170 V216 M480 220 L522 179"/>
+<circle cx="754" cy="106" r="30"/>
+<path d="M417 106 H417 M660 106 H660"/>
+</g>
+<g fill="#f3f8fa" font-size="19" text-anchor="middle" font-weight="700">
+<text x="80" y="74">+24 V</text><text x="167" y="60">STOP NC</text><text x="310" y="60">POVOLENÍ</text>
+<text x="506" y="59">START NO</text><text x="506" y="253">K NO</text><text x="754" y="113">K</text><text x="843" y="74">0 V</text>
+</g>
+<g fill="#ffda76" font-size="15" text-anchor="middle"><text x="167" y="160">v klidu zavřen</text><text x="310" y="160">v klidu otevřen*</text><text x="506" y="156">stiskni</text><text x="754" y="162">cívka</text></g>
+</svg><figcaption>Principová liniová kresba ovládacího obvodu. *Kontakt POVOLENÍ je při dovoleném provozu sepnutý; nejde o popis výchozího stavu přístroje. STOP, povolení, START a K zde tvoří pouze <strong>funkční</strong> řízení, nikoli bezpečnostní zapojení.</figcaption></figure><p><code>K_nové = STOP_OK ∧ POVOLENÍ ∧ (START ∨ K_předchozí)</code></p>
 <p>Sériové kontakty odpovídají AND, paralelní větev OR. Zpětná vazba přes kontakt K udrží stav. V blokovém schématu s integrovanými hradly se výstup OR spojí s průchodností STOP a povolením přes AND; stav K se vrací do OR. V časovém modelu reprezentuje předchozí stav paměťový prvek. Při ztrátě povolení K spadne i při požadavku START.</p><table class="resource-table"><thead><tr><th scope="col">Krok</th><th scope="col">START</th><th scope="col">STOP_OK</th><th scope="col">Povolení</th><th scope="col">Výsledek K</th></tr></thead><tbody>
 <tr><td>Klid</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
 <tr><td>Stisk START</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
@@ -81,13 +89,13 @@
 <section class="resource-section mer-study-extension"><h2>Doplňující výklad B · Signál z druhého stroje</h2><p>Připravenost navazující stanice zapoj do společné série nebo přidej jako samostatný vstup AND. V tabulce rozliš, zda povolení pouze chybí, nebo se právě vrátilo. Zapiš i stav tlačítka START: při přidržení může jednoduchý obvod znovu sepnout.</p></section>
 <section class="resource-section" id="diagnostika"><h2>7. Ověření diagnózy</h2><p>Pomocný kontakt potvrzuje, snímač mlčí. Zkus seřadit ověření: provozní napájení, pozorování motoru, pohyb pásu a impulzy. To, že se motor točí a pás stojí, je jiný případ než pohyb pásu bez impulzů.</p></section>
 <section class="resource-section"><h2>8. Připrav se na návrh</h2><p>Nakresli ovládací a výkonovou větev. Pak připrav čtyři kroky zkoušky: bez povolení, povolení a START, STOP, návrat povolení bez START. U každého uveď očekávaný stav K a očekávané chování pohonu.</p></section>
-<section class="resource-section mer-study-extension"><h2>Doplňující výklad C · Jak ověřit návrat povolení</h2><p>Porovnej návrat povolení při uvolněném a přidrženém START. V základním obvodu se K při přidrženém START může znovu aktivovat. Je-li vyžadován nový stisk, přidej podmínku uvolnění před přijetím nové náběžné hrany.</p></section>
+<section class="resource-section mer-study-extension"><h2>Doplňující výklad C · Proč po ztrátě povolení nestačí samotné obnovení</h2><p>Porovnej návrat povolení při uvolněném a přidrženém START. V základním obvodu se K při přidrženém START může znovu aktivovat. Je-li vyžadován nový stisk, přidej podmínku uvolnění před přijetím nové náběžné hrany.</p></section>
 <section class="resource-section">
 <h2>9. Časté chyby a opakování</h2>
 <ul><li>NC popisuje výchozí fyzickou polohu kontaktu. STOP_OK je logický stav průchodnosti.</li><li>Příkon cívky a příkon motoru patří do různých větví.</li><li>Údaj o proudu pro odporovou zátěž nelze bez podkladů použít jako údaj pro motor.</li><li>Z potvrzení pomocného kontaktu nelze vyvodit, že se výrobek posunul.</li></ul><details><summary>Co lze vyčíst z 24V cívky s příkonem 1,8 W?</summary><p>Ustálený proud je 75 mA. Z těchto dvou údajů nevyčteš způsob ochrany výstupu ani ostatní parametry.</p></details><details><summary>Jak NO kontakt K zakreslíš v logice?</summary><p>Jeho stav K z předchozího kroku spojíš s požadavkem START funkcí OR.</p></details>
 </section>
 <nav class="course-next"><a href="../">← Výklad</a><a href="../../07/">07 · Jak počítač pracuje s informacemi →</a></nav>
-</main>
+<section class="resource-section mer-study-extension" id="srovnej-udaje"><h2>10. Tři údaje, tři odlišné závěry</h2><table class="resource-table"><thead><tr><th>Pozorování</th><th>Co smíš vyvodit</th><th>Co musíš ještě ověřit</th></tr></thead><tbody><tr><td>Q = 1</td><td>Řízení žádá chod.</td><td>Napětí a stav cívky K.</td></tr><tr><td>K = 1</td><td>Spínací člen nebo jeho potvrzení hlásí sepnutí.</td><td>Napájení motoru a účinek.</td></tr><tr><td>Snímač = 1</td><td>Snímač hlásí pohyb.</td><td>Spolehlivost snímání a splnění mechanické úlohy.</td></tr></tbody></table><p>Provozní obvod START/STOP není bezpečnostní zastavovací obvod. Návod na reálné zapojení vždy vychází z dokumentace konkrétního stroje a dohledem vedené školní práce.</p></section></main>
 
 </body>
 </html>
