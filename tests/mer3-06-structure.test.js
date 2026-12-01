@@ -43,3 +43,15 @@ test('Topic 06 self-holding model releases on STOP or loss of permission', () =>
   assert.equal(state(true, true, true, false), false);
   assert.equal(state(false, false, true, true), false);
 });
+
+test('Topic 06 uses the same component order and visual stylesheet as topic 05', () => {
+  const componentOrder = html => [...html.matchAll(/<(?:header|section) class="([^"]+)"/g)]
+    .map(match => match[1]);
+  for (const file of ['index.html', 'laborator/index.html', 'studijni-material/index.html',
+    'pracovni-list/index.html', 'test/index.html']) {
+    const reference = fs.readFileSync(path.join(root, '../05', file), 'utf8');
+    const actual = read(file);
+    assert.deepEqual(componentOrder(actual), componentOrder(reference), file);
+    assert.match(actual, /href="(?:\.\.\/)+05\/lesson\.css"/);
+  }
+});

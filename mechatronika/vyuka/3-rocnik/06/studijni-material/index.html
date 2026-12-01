@@ -8,19 +8,20 @@
   <link rel="stylesheet" href="../../../../../assets/css/site.css">
   <link rel="stylesheet" href="../../course.css">
   <link rel="stylesheet" href="../../01/resource.css">
+  <link rel="stylesheet" href="../../05/lesson.css">
   <link rel="stylesheet" href="../lesson.css">
 </head>
 <body data-lesson="6">
-<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/ Téma 06</span></nav>
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 06</a><span class="crumb">/ Studijní materiál</span></nav>
 <main class="content lesson-standard lesson-subpage mer-actuator">
-<nav class="lesson-tabs" aria-label="Části tématu 06"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="../studijni-material/" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 06"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
 <header class="resource-hero">
   <div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 06</div>
-  <h1>Studijní materiál 06</h1>
+  <h1>Akční členy a ovládací obvody</h1>
   <p>Samostudium · akční členy, kontaktní schémata, logika a diagnostika.</p>
 </header>
-<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div><section class="resource-section">
-<h2>1 · Povel, energie a skutečný účinek</h2>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div><nav class="mer-hour-map screen-only" aria-label="Tři vyučovací hodiny"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid"><a href="#retezec"><span>1. HODINA</span><strong>Od povelu k pohybu</strong></a><a href="#kontakty"><span>2. HODINA</span><strong>Kontakty a paměť</strong></a><a href="#diagnostika"><span>3. HODINA</span><strong>Diagnostika</strong></a></div></nav><section class="resource-section" id="retezec">
+<h2>1. Povel, energie a skutečný účinek</h2>
 <p>Akční člen působí na proces. Motor pohání pás, elektromagnet přestavuje západku a ventil přesměruje proudění. U pneumatického podavače často pracují dva akční prvky za sebou: cívka ovládá rozváděč a stlačený vzduch pohání válec.</p><table class="resource-table"><thead><tr><th scope="col">Část</th><th scope="col">Příklad u dopravníku</th><th scope="col">Co se děje</th></tr></thead><tbody>
 <tr><td>Řízení</td><td>Výstup PLC Q</td><td>Vydá povel ke spuštění.</td></tr>
 <tr><td>Spínání</td><td>Cívka a kontakt relé K</td><td>Cívka přestaví kontakt, který ovládá větev zátěže.</td></tr>
@@ -33,13 +34,15 @@
 <tr><td>Přitáhnout západku krátkým zdvihem</td><td>Solenoid</td><td>Sílu v požadovaném zdvihu a povolenou dobu sepnutí.</td></tr>
 </tbody></table>
 </section>
+<section class="resource-section mer-study-extension"><h2>Doplňující výklad A · Motor a převod</h2><p>Při 1 200 ot/min a převodu 12 : 1 dostaneš 100 ot/min. Válec o průměru 60 mm za otáčku odvine π × 0,06 ≈ 0,188 m pásu. Po převodu na sekundy je rychlost 0,314 m/s. Pro válec stejného průměru a 50 ot/min vychází 0,157 m/s. Model zanedbává prokluz.</p></section>
 <section class="resource-section">
-<h2>2 · Relé, stykač a polovodičový spínač</h2>
+<h2>2. Relé, stykač a polovodičový spínač</h2>
 <p>Relé dovoluje malým ovládacím proudem přepnout kontakty v další větvi. Stykač je určen pro časté spínání výkonových zátěží podle konkrétní kategorie. Polovodičový spínač nemá pohyblivý kontakt, jeho ztráty, únikový proud a další parametry je třeba posoudit podle typu. U indukční zátěže se při vypnutí může projevit napěťová špička. Ochrana se volí podle typu zátěže, výstupu a požadované doby odpadnutí.</p><p>V modelu má cívka relé příkon 1,2 W při 24 V. Ustálený proud je <strong>1,2 W / 24 V = 0,05 A = 50 mA</strong>. Motor má při stejném napětí za ustáleného chodu 36 W elektrického příkonu, tedy <strong>1,5 A</strong>. Při modelovém rozběhu je proud 4,5 A, tedy trojnásobek. Jmenovitý proud proto sám nestačí k výběru výkonového spínacího prvku.</p>
 <p>Pokud má výstup v zadání mez 100 mA, cívka 50 mA proudově vyhoví za uvedených podmínek. Při skutečném výběru je třeba ověřit ještě typ výstupu, souhrnné zatížení skupiny, rozběhové či přechodové jevy a kompatibilitu ochrany. U kontaktu záleží i na tom, zda je výrobcem určen ke spínání dané stejnosměrné zátěže.</p>
 </section>
-<section class="resource-section">
-<h2>3 · Kontakty a paměť</h2>
+<section class="resource-section"><h2>3. Jak číst katalog kontaktu</h2><p>Jmenovitý proud v ustáleném chodu je 2 A. Během rozběhu motor krátkodobě bere 7 A. Hledej proto údaj pro stejnosměrný motor, napětí a režim spínání. Údaj 8 A pro odporovou zátěž nestačí k určení vhodnosti.</p></section>
+<section class="resource-section" id="kontakty">
+<h2>4. Kontakty a paměť</h2>
 <p>Ze schématu čteme průchodnou cestu k cívce. V klidu sepnutý STOP může rozpojením přerušit ovládací větev. Když je cívka vypnutá, pomocný kontakt K je rozepnutý. Stisk START vytvoří cestu k cívce. Sevřený pomocný kontakt ji drží i po uvolnění START. Jakmile se přeruší společná sériová větev, cívka odpadne.</p><figure>
 <svg viewBox="0 0 640 130" role="img" aria-label="Kontakt STOP a povolení v sérii, kontakty START a K paralelně, na konci cívka K">
   <g fill="none" stroke="currentColor" stroke-width="2">
@@ -65,8 +68,9 @@
 <tr><td>Návrat povolení</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
 </tbody></table>
 </section>
+<section class="resource-section"><h2>5. Jak ověřit samodržení</h2><p>Začni s vypnutou K. Porovnej stisk a uvolnění START. Potom rozpoj STOP, obnov jeho průchodnost a stav K vysvětli z klidové polohy pomocného kontaktu.</p></section>
 <section class="resource-section">
-<h2>4 · Vnější ovládání a potvrzení</h2>
+<h2>6. Vnější ovládání a potvrzení</h2>
 <p>Stroj A může běžet jen tehdy, když mu stroj B dává povolení. Povolení se zpracuje jako další podmínka v sérii nebo vstup AND. Chceme-li po obnovení povolení výslovně nový stisk, musí návrh počítat i s přidrženým nebo vadným tlačítkem START.</p><table class="resource-table"><thead><tr><th scope="col">Pozorování</th><th scope="col">Další krok</th></tr></thead><tbody>
 <tr><td>Povel chybí</td><td>Zkontrolovat podmínky programu a stav vnějšího povolení.</td></tr>
 <tr><td>Povel je aktivní, pomocný kontakt nepotvrzuje</td><td>Prověřit napájení a řízení cívky nebo samotnou zpětnou vazbu.</td></tr>
@@ -74,16 +78,14 @@
 <tr><td>Pohyb potvrzen při vypnutém povelu</td><td>Posoudit doběh, chybu snímače nebo poruchu spínání; samotný údaj příčinu neurčí.</td></tr>
 </tbody></table>
 </section>
+<section class="resource-section mer-study-extension"><h2>Doplňující výklad B · Signál z druhého stroje</h2><p>Připravenost navazující stanice zapoj do společné série nebo přidej jako samostatný vstup AND. V tabulce rozliš, zda povolení pouze chybí, nebo se právě vrátilo. Zapiš i stav tlačítka START: při přidržení může jednoduchý obvod znovu sepnout.</p></section>
+<section class="resource-section" id="diagnostika"><h2>7. Ověření diagnózy</h2><p>Pomocný kontakt potvrzuje, snímač mlčí. Zkus seřadit ověření: provozní napájení, pozorování motoru, pohyb pásu a impulzy. To, že se motor točí a pás stojí, je jiný případ než pohyb pásu bez impulzů.</p></section>
+<section class="resource-section"><h2>8. Připrav se na návrh</h2><p>Nakresli ovládací a výkonovou větev. Pak připrav čtyři kroky zkoušky: bez povolení, povolení a START, STOP, návrat povolení bez START. U každého uveď očekávaný stav K a očekávané chování pohonu.</p></section>
+<section class="resource-section mer-study-extension"><h2>Doplňující výklad C · Jak ověřit návrat povolení</h2><p>Porovnej návrat povolení při uvolněném a přidrženém START. V základním obvodu se K při přidrženém START může znovu aktivovat. Je-li vyžadován nový stisk, přidej podmínku uvolnění před přijetím nové náběžné hrany.</p></section>
 <section class="resource-section">
-<h2>5 · Časté chyby a opakování</h2>
+<h2>9. Časté chyby a opakování</h2>
 <ul><li>NC popisuje výchozí fyzickou polohu kontaktu. STOP_OK je logický stav průchodnosti.</li><li>Příkon cívky a příkon motoru patří do různých větví.</li><li>Údaj o proudu pro odporovou zátěž nelze bez podkladů použít jako údaj pro motor.</li><li>Z potvrzení pomocného kontaktu nelze vyvodit, že se výrobek posunul.</li></ul><details><summary>Co lze vyčíst z 24V cívky s příkonem 1,8 W?</summary><p>Ustálený proud je 75 mA. Z těchto dvou údajů nevyčteš způsob ochrany výstupu ani ostatní parametry.</p></details><details><summary>Jak NO kontakt K zakreslíš v logice?</summary><p>Jeho stav K z předchozího kroku spojíš s požadavkem START funkcí OR.</p></details>
 </section>
-
-<section class="resource-section mer-study-extension"><h2>6 · Motor a převod</h2><p>Při 1 200 ot/min a převodu 12 : 1 dostaneš 100 ot/min. Válec o průměru 60 mm za otáčku odvine π × 0,06 ≈ 0,188 m pásu. Po převodu na sekundy je rychlost 0,314 m/s. Pro válec stejného průměru a 50 ot/min vychází 0,157 m/s. Model zanedbává prokluz.</p></section>
-<section class="resource-section mer-study-extension"><h2>7 · Jak číst katalog kontaktu</h2><p>Jmenovitý proud v ustáleném chodu je 2 A. Během rozběhu motor krátkodobě bere 7 A. Hledej proto údaj pro stejnosměrný motor, napětí a režim spínání. Údaj 8 A pro odporovou zátěž nestačí k určení vhodnosti.</p></section>
-<section class="resource-section mer-study-extension"><h2>8 · Signál z druhého stroje</h2><p>Připravenost navazující stanice zapoj do společné série nebo přidej jako samostatný vstup AND. V tabulce rozliš, zda povolení pouze chybí, nebo se právě vrátilo. Zapiš i stav tlačítka START: při přidržení může jednoduchý obvod znovu sepnout.</p></section>
-<section class="resource-section mer-study-extension"><h2>9 · Ověření diagnózy</h2><p>Pomocný kontakt potvrzuje, snímač mlčí. Zkus seřadit ověření: provozní napájení, pozorování motoru, pohyb pásu a impulzy. To, že se motor točí a pás stojí, je jiný případ než pohyb pásu bez impulzů.</p></section>
-<section class="resource-section mer-study-extension"><h2>10 · Připrav se na návrh</h2><p>Nakresli ovládací a výkonovou větev. Pak připrav čtyři kroky zkoušky: bez povolení, povolení a START, STOP, návrat povolení bez START. U každého uveď očekávaný stav K a očekávané chování pohonu.</p></section>
 <nav class="course-next"><a href="../">← Výklad</a><a href="../../07/">07 · Jak počítač pracuje s informacemi →</a></nav>
 </main>
 
