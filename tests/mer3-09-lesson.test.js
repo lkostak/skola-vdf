@@ -99,7 +99,7 @@ test("Decoder selects one active-high output and enable zero blocks all outputs"
  assert.equal(m.decoder(2,1,0),null);
 });
 test("Comparator and faulty address model distinguish hidden and visible failures",()=>{
- const win={};vm.runInNewContext(read("lesson.js"),{window:win,document:{querySelectorAll:[]}},{timeout:2000});
+ const win={};vm.runInNewContext(read("lesson.js"),{window:win,document:{querySelectorAll:()=>[]}},{timeout:2000});
  const m=win.MER3Lesson09Model;
  for(let a=0;a<4;a++)for(let b=0;b<4;b++){
   const r=m.comparator(a>>1,a&1,b>>1,b&1);
