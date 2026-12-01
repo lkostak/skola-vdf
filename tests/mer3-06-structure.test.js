@@ -34,14 +34,38 @@ test('Topic 06 follows the full web lesson structure used by previous topics', (
 });
 
 test('Topic 06 self-holding model releases on STOP or loss of permission', () => {
-  const context = { document: { querySelectorAll: () => [] } };
-  vm.runInNewContext(read('lesson.js'), context);
-  const state = context.nextCoilState;
+  const context = { window: {}, document: { querySelectorAll: () => [] } };
+  vm.runInNewContext(read('lesson.js'), context, { timeout: 1000 });
+  const model = context.window.MER3Lesson06Model;
+  assert.ok(model);
+  const state = model.nextCoilState;
   assert.equal(state(false, true, true, true), true);
   assert.equal(state(true, false, true, true), true);
   assert.equal(state(true, true, false, true), false);
   assert.equal(state(true, true, true, false), false);
   assert.equal(state(false, false, true, true), false);
+  const normal = model.evaluate(true, true, 'none');
+  assert.equal(normal.coil, true);
+  assert.equal(normal.contact, true);
+  assert.equal(normal.motion, true);
+  assert.equal(normal.sensor, true);
+  const contactFailure = model.evaluate(true, true, 'contact');
+  assert.equal(contactFailure.coil, true);
+  assert.equal(contactFailure.contact, false);
+  assert.equal(contactFailure.motion, false);
+  const supplyFailure = model.evaluate(true, true, 'supply');
+  assert.equal(supplyFailure.contact, true);
+  assert.equal(supplyFailure.supply, false);
+  assert.equal(supplyFailure.motion, false);
+  const jam = model.evaluate(true, true, 'jam');
+  assert.equal(jam.supply, true);
+  assert.equal(jam.motion, false);
+  const sensorFailure = model.evaluate(true, true, 'sensor');
+  assert.equal(sensorFailure.motion, true);
+  assert.equal(sensorFailure.sensor, false);
+  const forbidden = model.evaluate(true, false, 'none');
+  assert.equal(forbidden.coil, false);
+  assert.equal(forbidden.motion, false);
 });
 
 test('Topic 06 uses the same component order and visual stylesheet as topic 05', () => {
@@ -54,4 +78,39 @@ test('Topic 06 uses the same component order and visual stylesheet as topic 05',
     assert.deepEqual(componentOrder(actual), componentOrder(reference), file);
     assert.match(actual, /href="(?:\.\.\/)+05\/lesson\.css"/);
   }
+});
+
+test('Topic 06 visibly explains electrical principles before the exercise', () => {
+  const main = read('index.html');
+  for (const anchor of ['retezec','vetve','volba','proud','ochrana','kontakty','samodrzeni',
+    'restart','napajeni','diagnostika','navrh']) {
+    assert.match(main,new RegExp('id="'+anchor+'"'));
+  }
+  for(const name of ['startstop-t','startstop-d','vyklad-vetve-t','vyklad-vetve-d']) {
+    assert.match(main,new RegExp('id="'+name+'"'));
+  }
+  assert.match(main, /samodržení/);
+  assert.match(main, /výkonov/);
+  assert.match(main, /1,5 A/);
+  assert.match(main, /4,5 A/);
+  assert.match(main, /50 mA/);
+  assert.match(main, /STOP_OK ∧ POVOLENÍ ∧/);
+  assert.match(main, /KROK ZA KROKEM|krok za krokem|čtyřech krocích/);
+  assert.match(main, /Bezpečnost/);
+  assert.ok((main.match(/class="lesson-predict"/g)||[]).length >= 3);
+  assert.equal((main.match(/<section\b/g)||[]).length,(main.match(/<\/section>/g)||[]).length);
+});
+test('Topic 06 controls are explicit buttons and diagnostic outputs are separate', () => {
+  const main=read('index.html'), lab=read('laborator/index.html');
+  for(const html of [main,lab]){
+    for(const key of ['data-start','data-stop','data-permit','data-reset','data-stage="contact"',
+      'data-stage="motion"','data-stage="sensor"'])assert.ok(html.includes(key),key);
+    assert.ok(!/<input[^>]+type="checkbox"/i.test(html), 'avoid confusing switches presented as checkmarks');
+  }
+  assert.ok(lab.includes('data-mode="diagnostic"'));
+  for(const fault of ['contact','supply','jam','sensor'])assert.ok(lab.includes('data-fault="'+fault+'"'));
+  const study=read('studijni-material/index.html');
+  assert.match(study,/id="rozsireni-vetve"/);
+  assert.match(study,/id="srovnej-udaje"/);
+  assert.match(read('pracovni-list/index.html'),/Pracovní kontakt se neuzavřel/);
 });
