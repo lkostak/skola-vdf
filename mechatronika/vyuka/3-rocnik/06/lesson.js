@@ -62,3 +62,22 @@ document.querySelectorAll('[data-quiz]').forEach(form => {
     });
   });
 });
+
+document.querySelectorAll('[data-current-model]').forEach(form => {
+  const format = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 });
+  const result = form.querySelector('[data-current]');
+  const fields = form.elements;
+
+  function calculate() {
+    const voltage = fields.voltage.valueAsNumber;
+    const power = fields.power.valueAsNumber;
+    const milliamps = 1000 * power / voltage;
+    result.textContent = `${format.format(power)} W ÷ ${format.format(voltage)} V = ${format.format(milliamps)} mA.`;
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    calculate();
+  });
+  form.addEventListener('reset', () => queueMicrotask(calculate));
+});
