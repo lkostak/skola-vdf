@@ -6,7 +6,7 @@
 <main class="content lesson-standard lesson-subpage mer-actuator mer-digital"><a class="course-back" href="../">← Zpět k výkladu</a>
 <nav class="lesson-tabs" aria-label="Části tématu 07"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
 <header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 07</div><h1>Jak počítač pracuje s informacemi</h1><p>Samostatně čitelný studijní text: bity, bajty, převody, logika a praktická diagnostika.</p></header>
-<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<div class="resource-callout"><strong>Úplná studijní opora:</strong> Tento text obsahuje také vyřešené příklady a úplnou pravdivostní tabulku. Ve vyučování je nejprve samostatně odvoď podle zadání a teprve potom porovnávej s touto pomůckou. Větší hloubku nevypouštíme; pouze dáváme přednost vlastnímu objevu.</div><div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
 <nav class="mer-hour-map screen-only" aria-label="Tři vyučovací hodiny"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
 <a href="#bit"><span>1. HODINA</span><strong>Bit a význam informace</strong></a>
 <a href="#soustavy"><span>2. HODINA</span><strong>Dvojkový zápis a převody</strong></a>
@@ -75,7 +75,7 @@
 <div class="mer-solved"><h3>Příklad bitové masky</h3><p>Stav <strong>00001010₂ = 10</strong>. Chceme zjistit bit 3, tedy příznak s vahou 8. Maska <strong>00001000₂ = 8</strong>. Bitové AND dává <strong>00001000₂</strong>, nenulový výsledek, tedy tento bit je 1. Pro bit 0 (porucha) použijeme masku <strong>00000001₂</strong>; výsledek je nula, tedy porucha není tímto příznakem hlášena.</p></div>
 <p>U komplexnějších operací s maskami a hradly budeme pokračovat v tématu 08. V tomto tématu jde hlavně o pochopení významu bitového zápisu a jednoduchého rozhodování.</p></section>
 
-<section class="resource-section" id="navrh"><h2>8. Navrhni provozní logiku třídicí stanice</h2>
+<section class="resource-section" id="navrh"><h2>8. Navrhni provozní logiku třídicí stanice</h2><p class="mer-model-prompt"><strong>Před otevřením vzoru:</strong> definuj P, K a S. Zkus sestavit vlastní logický výraz, čtyři řádky tabulky a jednu kontrolu fyzického účinku. Vlastní návrh ve výuce má 16 minut. Až pak pokračuj ke kompletnímu řešení níže.</p>
 <p>Podavač má předat díl, pokud <strong>P = díl přítomen</strong>, <strong>K = kvalita vyhovuje</strong> a <strong>S = druhá stanice připravena</strong>. Výstup je <strong>POVEL = P ∧ K ∧ S</strong>. Všech osm kombinací lze ověřit pravdivostní tabulkou.</p>
 <table class="resource-table"><thead><tr><th>P</th><th>K</th><th>S</th><th>POVEL</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>

@@ -37,6 +37,24 @@
     for(const bit of bits){const item=document.createElement("span");item.className="mer-bit";item.dataset.on=String(bit==="1");item.textContent=bit;target.appendChild(item);}
   };
   const fmt=n=>new Intl.NumberFormat("cs-CZ").format(n);
+  // Student dříve sestaví odpověď, než mu interaktivní model prozradí výsledek.
+  document.querySelectorAll("[data-prediction-check]").forEach(panel => {
+    const input=panel.querySelector("[data-prediction-input]");
+    const button=panel.querySelector("[data-prediction-evaluate]");
+    const result=panel.querySelector("[data-prediction-output]");
+    if(!input || !button || !result) return;
+    button.addEventListener("click", () => {
+      const expected=panel.dataset.expected;
+      const answer=input.value.trim().replace(/\s+/g,"");
+      const valid=/^[01]{1,8}$/.test(answer);
+      if(!valid){result.textContent="Zadej pouze nuly a jedničky (nejvýše osm bitů).";return;}
+      if(fromBinary(answer) === fromBinary(expected)){
+        result.textContent="Správně! 27 = 16 + 8 + 2 + 1. Binární zápis je 11011₂. Nyní porovnej se simulátorem.";
+      }else{
+        result.textContent="Zatím to nesouhlasí. Napiš váhy 16, 8, 4, 2, 1, označ používané pozice a zkus odpověď opravit. Výsledek stále neprozrazujeme.";
+      }
+    });
+  });
   document.querySelectorAll("[data-binary-model]").forEach(panel=>{
     let current=13;
     const valueInput=panel.querySelector("[data-decimal-input]");

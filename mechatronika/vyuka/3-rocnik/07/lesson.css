@@ -39,3 +39,18 @@
 .mer-digital .mer-model [data-switch-flags]{line-height:1.8;font-size:.91rem;}
 @media(max-width:740px){.mer-digital .mer-model-row,.mer-digital .mer-diagnostic-grid{grid-template-columns:1fr;}.mer-digital .mer-binary-weights{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media print{.mer-digital .mer-model{break-inside:avoid;}.mer-digital .mer-control-buttons,.mer-digital .mer-bit-buttons{display:none;}}
+
+/* Didaktická revize 07c: předpověď, ověření až po vlastní práci. */
+.mer-digital .mer-guided-activity{margin:1rem 0;padding:1rem 1.15rem;border-left:5px solid #ffd06a;background:rgba(87,66,21,.14);}
+.mer-digital .mer-reveal{margin:1rem 0;padding:1rem 1.15rem;border:1px solid rgba(115,201,219,.48);border-radius:11px;background:rgba(3,53,70,.46);}
+.mer-digital .mer-reveal summary{font-weight:750;color:#ffe0a2;cursor:pointer;line-height:1.55;}
+.mer-digital .mer-reveal summary:focus-visible{outline:3px solid #ffdc65;outline-offset:3px;}
+.mer-digital .mer-reveal[open] summary{margin-bottom:.8rem;}
+.mer-digital .mer-prediction-check{padding:1rem 1.15rem;border:1px solid #f3cb77;border-radius:12px;background:rgba(121,87,20,.18);margin:1rem 0;}
+.mer-digital .mer-prediction-check label{display:block;color:#ffefb9;font-size:1.05rem;margin-bottom:.7rem;}
+.mer-digital .mer-predict-row{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;}
+.mer-digital .mer-predict-row input{min-width:140px;max-width:230px;padding:.65rem .8rem;font-size:1.12rem;background:#052f3d;color:#fff;border:1px solid #99d3e2;border-radius:8px;}
+.mer-digital .mer-predict-row button{font:inherit;font-weight:700;padding:.65rem 1rem;border-radius:8px;border:1px solid #f4d184;background:#195c70;color:#fff;cursor:pointer;}
+.mer-digital .mer-predict-row button:focus-visible,.mer-digital .mer-predict-row input:focus-visible{outline:3px solid #ffdc65;outline-offset:3px;}
+.mer-digital .mer-prediction-check [role=status]{font-size:.96rem;line-height:1.5;color:#fff3bb;margin-top:.7rem;}
+@media print{.mer-digital .mer-reveal>div{display:block!important;}.mer-digital .mer-guided-activity{break-inside:avoid;}}
