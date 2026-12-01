@@ -7,7 +7,7 @@
 <nav class="lesson-tabs" aria-label="Části tématu 08"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
 <header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 08</div>
 <h1>Logická hradla a obvody</h1><p>Samostatně čitelný výklad: funkční značky, pravdivostní tabulky, spojování hradel a vlastní návrh.</p></header>
-<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<div class="resource-callout"><strong>Úplná studijní opora:</strong> materiál záměrně obsahuje také řešené příklady a úplné tabulky. Při výuce nejdřív samostatně vypočítej a nakresli obvod; až potom otevři kontrolní řešení. Na návrh podavače ve třetí hodině máš 17 minut.</div><div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
 <nav class="mer-hour-map screen-only" aria-label="Tři vyučovací hodiny"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
 <a href="#hradlo"><span>1. HODINA</span><strong>Hradla AND, OR, NOT</strong></a><a href="#negace"><span>2. HODINA</span><strong>NAND, NOR, XOR a obvody</strong></a><a href="#navrh"><span>3. HODINA</span><strong>Navrhni, ověř a obhaj</strong></a></div></nav>
 
@@ -65,6 +65,7 @@
 <div class="mer-solved"><h3>Výpočet pro A=1,B=0</h3><p>Levá strana prvního zákona: ¬(1∧0)=¬0=1. Pravá strana: (¬1)∨(¬0)=0∨1=1. Pro celý důkaz je třeba prověřit i zbývající kombinace.</p></div>
 <p><strong>Další zajímavost:</strong> Pro jednoduché hradlové obvody se používá také princip dvojité negace, ¬(¬A)=A. Nedělej ale automaticky závěr, že dvojí negace ruší i všechna časová zpoždění skutečných obvodů.</p></section>
 
+<div class="mer-model-prompt"><strong>Před vzorovým řešením:</strong> vypracuj úlohu 9 z pracovního listu bez nápovědy. Potom se sem vrať a porovnej výraz, tři hradla a kontrolní stavy.</div>
 <section class="resource-section" id="navrh"><h2>6. Zadání skutečného stroje převádíme na logický výraz</h2>
 <p>Podavač má společné provozní povolení <strong>E</strong>. V automatu má podavač běžet tehdy, když automatický režim <strong>A</strong> a přítomnost dílu <strong>P</strong> jsou současně 1. Obsluha může navíc vydat ruční požadavek <strong>M</strong>. Ten však nesmí obejít společné E.</p>
 <div class="mer-solved"><h3>Od zadání k zapojení ve třech krocích</h3><ol>
