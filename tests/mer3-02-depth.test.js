@@ -48,7 +48,7 @@ test("Laboratory adds three advanced experiments while preserving original two",
   assert.match(lab,/<script src="advanced\.js"><\/script>/);
   assert.equal((lab.match(/class="mer-demo"/g)||[]).length,2);
   assert.match(lab,/Nejde o spustitelný program obrábění/);
-  assert.match(lab,/není zvolena pro konkrétního výrobce|není převzata z konkrétního ABS/);
+  assert.match(lab,/není zvolena pro konkrétního výrobce|nikoli převzata z konkrétního ABS/);
 });
 test("Robot cycle model computes takt and throughput, rejects invalid inputs",()=>{
   const {calculateCycle}=model();
