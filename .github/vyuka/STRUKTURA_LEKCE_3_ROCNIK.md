@@ -11,7 +11,7 @@ Každé téma má **stejnou navigační a pedagogickou osu**, ale přiměřený 
 ## Pět propojených pohledů, stejně jako u maturity
 
 1. **Výklad**: souvislé vysvětlení, přiměřený počet obsahových kapitol, průběžné ukázky a rozbalovací **Co musíš umět vysvětlit a předvést** (analogie maturitní Kostry otázky).
-2. **Laboratoř**: tytéž interaktivní modely jako ve výkladu; předpovědi, scénáře, vysvětlení a reset. Vlastní implementace modelu a interakce se neduplikuje.
+2. **Laboratoř**: znovu využívá modely z výkladu bez duplikace logiky, ale **musí přidat novou, náročnější aplikaci**, diagnostiku, měření, rozhodnutí nebo rozšířený model; předpovědi, scénáře, vysvětlení a reset.
 3. **Studijní materiál**: samostatně čitelný text, příklady, tabulky, časté chyby a opakování; tisková úprava A4 a možnost **Uložit jako PDF** z prohlížeče.
 4. **Pracovní list**: tisknutelné úlohy s místem pro odpověď, schémata a hodnoticí kritéria. Učitelské podklady neoznačovat za utajené, pokud jsou ve veřejném repozitáři.
 5. **Test**: uzavřené otázky s vysvětlením a otevřené úlohy s kontrolními body; žádné ukládání ani odesílání výsledků.
@@ -31,6 +31,27 @@ Na rozdíl od maturity nepřidáváme samostatnou ústní maturitu nanečisto. J
 | 7 | **Shrnutí a pokračování** | 3–5 klíčových myšlenek, přechod na další téma |
 
 Nejde o sedm povinných velkých kapitol. Bod 4 je součástí bodu 3. Jednotná je orientace a didaktická logika, nikoli délka lekce.
+
+## Didaktická hloubka: jedno téma = tři skutečné hodiny
+
+**Pouhých pět hotových stránek ještě neznamená tři vyučovací hodiny.** Pro každé téma musí existovat tři navazující, samostatně smysluplné výukové oblouky po 45 minutách:
+
+1. **Pochopit princip:** názorné technické schéma, výklad od známého k novému, alespoň jeden důkladně řešený příklad a krátká samostatná otázka.
+2. **Vypočítat / ověřit / experimentovat:** nový problém, předpověď, měření nebo model, vysvětlení rozdílů mezi předpovědí a výsledkem; jasně pojmenované meze modelu.
+3. **Samostatně navrhnout / diagnostikovat / obhájit:** technické zadání s omezeními, volba řešení, kontrola správnosti, možnost chyby a kritéria hodnocení.
+
+Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradace a důkaz činnosti studenta.** Zvlášť ověřit:
+
+- Umí student vysvětlit, **proč** zařízení funguje, ne jen vyjmenovat součásti?
+- Je na webu skutečné **schéma, průběh, tabulka nebo rozbor konkrétního zařízení**? Je odborně správný a má popisky?
+- Jsou alespoň některé výpočty a rozhodnutí **odvozeny krok za krokem** včetně jednotek, omezení a chyb?
+- Má laboratoř vlastní obtížnější problém, nebo pouze opakuje výklad a přepisuje odpovědi?
+- Obsahuje třetí hodina **nezávislé zadání**, jehož řešení není hned vedle vypsané v tabulce?
+- Má učitel konkrétní rozvrh 3×45 minut, průběžné kontrolní otázky, variantu bez vybavení a kritéria dokončení?
+- Jsou reálné přístroje, jejich dokumentace, bezpečnost a meze simulace jasně oddělené?
+- Testuje závěrečné ověření **aplikaci a diagnostiku**, nikoli jen rozpoznání definic?
+
+**Referenční hloubka:** téma 05 po přepracování: tři hodinové bloky, schéma Wheatstoneova můstku, dvouvodičové smyčky, číselné příklady offsetu a napěťové rezervy, neideální model v laboratoři, servisní případy a obhajoba výběru převodníku. Neznamená to, že každé téma musí obsahovat můstek nebo stejné množství obrázků; principy přizpůsobit příslušnému ŠVP.
 
 ## Technická pravidla
 
@@ -68,8 +89,8 @@ Nejde o sedm povinných velkých kapitol. Bod 4 je součástí bodu 3. Jednotná
 - Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (rozbor čtyř systémů a logický model ABS).
 - Laboratoř: stejné modely a vykreslování jako ve výkladu; čtyři scénáře ABS a vlastní srovnání.
 - Studijní materiál: devět oddílů, technické příklady a tisk A4 / uložit jako PDF.
-- Pracovní list: deset úloh / 50 orientačních bodů.
-- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
+- Pracovní list: deset úloh / 50 orientačních bodů a doplňkový laboratorní protokol pro třetí hodinu.
+- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy s katalogovou citlivostí a diagnostikou škálování.
 - Omezení: model ABS je rozhodovací, **není fyzikální simulací brzdění**; z výsledku nelze odvodit brzdnou dráhu.
 - Vazby na ŠVP: dílčí V004, V005, V015, V039. Robotika je didaktický příklad, ne samostatný povinný blok.
 - Učitelský scénář a stav revize: [VY_3_02_2026_27.md](VY_3_02_2026_27.md).
@@ -110,9 +131,9 @@ Nejde o sedm povinných velkých kapitol. Bod 4 je součástí bodu 3. Jednotná
 
 - Úvodní problém: Tenzometrický můstek vytváří milivolty, ale PLC očekává signál 0–10 V. Jak zajistit správnou cestu informace?
 - Cíle: rozlišit typy signálů; vypočítat zesílení G; poznat saturaci; přepočítat 4–20 mA na napětí a A/D kód; vybrat zesilovač a napájení.
-- Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (zesílení slabého napětí s omezením 0–10 V, proudová smyčka 4–20 mA pro tlak 0–10 bar).
-- Laboratoř: stejné modely a vykreslování jako ve výkladu; tři experimenty včetně volby zesilovače pro různé typy signálů.
-- Studijní materiál: devět oddílů, výpočty G, I, U a 12bitového A/D, tisk A4 / uložit jako PDF.
+- Výklad: tři výukové oblouky po 45 minutách, sedm základních kapitol a sedm rozbalovacích bodů; schémata Wheatstoneova můstku a dvouvodičové smyčky, příklady diferenčního napětí, offsetu a napěťové rezervy; dvě interaktivní ukázky (zesílení s omezením 0–10 V, proudová smyčka 4–20 mA).
+- Laboratoř: sdílené modely A/B z výkladu, samostatný výběr měřicí cesty C, nový neideální model D (offset, šum, saturace) a servisní rozhodování E.
+- Studijní materiál: devět základních oddílů a tři hlubší rozšíření (most a CMRR; 4–20mA smyčka a napěťová rezerva; diagnostika), tisk A4 / uložit jako PDF.
 - Pracovní list: deset úloh / 50 orientačních bodů.
 - Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
 - Omezení: model zesilovače je idealizovaný a má umělé omezení 0–10 V; model 4–20 mA má ideální lineární charakteristiku, odpor 250 Ω a 12bitový A/D jsou příklad, ne univerzální zapojení PLC.
