@@ -1,4 +1,4 @@
-/* 5 oblastí, 32 × 3 hodiny; lekce 01–03 mají výklad, laboratoř a materiály (k revizi), ostatní jsou osnovy. */
+/* 5 oblastí, 32 × 3 hodiny; lekce 01–05 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
 window.MER3_COURSE={
   "version": "2026-11-25-mechatronika-svp-practice",
   "hours": 96,
@@ -128,7 +128,7 @@ window.MER3_COURSE={
       "svpOutcomes": [
         7
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 6,
