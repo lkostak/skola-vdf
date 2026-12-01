@@ -111,3 +111,36 @@ a{color:var(--cyan);text-underline-offset:3px}button,input,select{font:inherit}b
 .file-status{margin:10px 0 0!important;font-size:.88rem;color:#c1d9e2}
 .file-status.invalid,.small-status.invalid{color:#ffb6b6!important;font-weight:700}
 .upload-first [hidden]{display:none!important}
+
+
+/* Hierarchie Předmět → Otázka → Studijní zdroje, pilot v0.4 */
+.subjects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.subject-card{background:var(--pane);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.subject-open{display:flex;align-items:flex-start;text-align:left;flex:1;flex-direction:column;gap:8px;background:transparent;color:var(--text);border:0;padding:25px;min-height:180px;width:100%;cursor:pointer}
+.subject-open:hover{background:#164150}
+.subject-open strong{font-size:clamp(1.14rem,2.4vw,1.55rem);line-height:1.28;overflow-wrap:anywhere}
+.subject-eyebrow{font-size:.72rem;color:var(--yellow);font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.subject-counts{color:#d8e9ef;font-size:.95rem}
+.subject-progress{color:var(--muted);font-size:.82rem}
+.subject-enter{margin-top:auto;color:var(--cyan);font-size:.9rem;font-weight:800}
+.subject-delete{margin:0 20px 14px;align-self:flex-start;border:0;background:transparent;color:#ffc2c4;font-size:.78rem;text-decoration:underline;padding:4px;cursor:pointer}
+.subject-create,.subject-question-create{display:flex;align-items:end;gap:18px}
+.subject-create>div{flex:1}
+.subject-create h3{margin:0}
+.subject-create p{margin:6px 0 0}
+.subject-create label,.subject-question-create label{flex:1;max-width:500px}
+.subject-create button,.subject-question-create button{flex-shrink:0}
+.subject-question-search{display:block;max-width:520px;margin-top:22px}
+.subject-question-search input{margin-top:5px}
+.subject-heading .action{margin-bottom:5px}
+.binding-options{display:block}
+.binding-subject{border:1px solid #335866;border-radius:9px;padding:8px 10px;margin-bottom:10px}
+.binding-subject-name{font-weight:850;font-size:.84rem;color:var(--yellow);padding:5px 3px 8px}
+.binding-subject .bind-check{margin:5px 0}
+.source-edit .binding-subject{padding:7px}
+@media(max-width:720px){
+  .subjects-grid{grid-template-columns:1fr}
+  .subject-create,.subject-question-create{flex-direction:column;align-items:stretch}
+  .subject-create label,.subject-question-create label{max-width:none;width:100%}
+  .subject-heading .action{margin:0 0 18px}
+}

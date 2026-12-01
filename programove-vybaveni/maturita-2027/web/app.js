@@ -9,7 +9,7 @@
     todo:'K vyřízení', doing:'Rozpracováno', done:'Hotovo'
   };
   let state;
-  let studyDetail, sourceLibrary;
+  let studyDetail, sourceLibrary, activeSubjectId=null;
   let storageAvailable = true;
   try {
     const saved = localStorage.getItem(KEY);
@@ -51,19 +51,44 @@
       {label:'Otázky zvládnuté',num:s.learned + ' / ' + s.total,detail:s.learnedPercent + ' % umím',percent:s.learnedPercent,green:true}
     ];
     $('statistiky').innerHTML = cards.map(c => '<article class="stat"><div class="stat-label">' + esc(c.label) + '</div><strong>' + esc(c.num) + '</strong><small>' + esc(c.detail) + '</small>' + (c.percent == null ? '' : '<div class="track" role="progressbar" aria-label="' + esc(c.label) + '" aria-valuenow="' + c.percent + '" aria-valuemin="0" aria-valuemax="100"><div class="bar ' + (c.green?'green':'') + '" style="width:' + c.percent + '%"></div></div>') + '</article>').join('');
-    $('overview-source-count').textContent = 'Knihovna obsahuje ' + s.sourceCount + ' zdrojů, z toho ' + s.unassigned + ' bez přiřazení k otázce.';
+    $('overview-source-count').textContent = s.subjectCount + ' předmětů · ' + s.sourceCount + ' zdrojů · ' + s.unassigned + ' bez přiřazení.';
     const next = state.tasks.filter(t => t.status !== 'done').slice(0,4);
     $('next-tasks').innerHTML = next.length ? '<ul class="task-list">' + next.map(t => '<li>' + esc(t.title) + '</li>').join('') + '</ul>' : '<p>Všechny současné úkoly jsou hotové.</p>';
   }
-  function renderQuestions() {
-    $('add-example').hidden = state.questions.some(q => q.id === 'q7');
-    const filter = $('q-filter'), previous = filter.value;
-    const subjects = [...new Set(state.questions.map(q=>q.subject))].sort((a,b)=>a.localeCompare(b,'cs'));
-    filter.innerHTML = '<option value="">Všechny</option>' + subjects.map(s=>'<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
-    filter.value = subjects.includes(previous) ? previous : '';
-    const search = $('q-search').value.toLocaleLowerCase('cs').trim();
-    const found = state.questions.filter(q => (!filter.value || q.subject === filter.value) && (q.title + ' ' + q.subject).toLocaleLowerCase('cs').includes(search));
-    $('questions-table').innerHTML = found.length ? found.map(q => '<article class="question-row"><div><h3><button type="button" class="question-open" data-open-question="' + esc(q.id) + '">' + esc(q.title) + ' →</button></h3><p class="meta">' + esc(q.subject) + '</p>' + '<span class="meta">' + state.sources.filter(s => s.questionIds.includes(q.id)).length + ' přiřazených zdrojů</span>' + '</div><div><label>Materiály <select aria-label="Stav materiálů: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="materials">' + options(M.MATERIALS,q.materials) + '</select></label></div><div><label>Naučení <select aria-label="Stav naučení: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="learning">' + options(M.LEARNING,q.learning) + '</select></label></div><button class="del" type="button" data-remove-question="' + esc(q.id) + '" aria-label="Smazat otázku ' + esc(q.title) + '">Smazat</button></article>').join('') : '<p class="empty">Pro tento filtr nemáme žádné otázky.</p>';
+
+  function renderQuestions(){
+    const sub=state.subjects.find(x=>x.id===activeSubjectId);
+    $('subjects-overview').hidden=!!sub;
+    $('subject-questions').hidden=!sub;
+    if(!sub){
+      activeSubjectId=null;
+      $('subjects-grid').innerHTML=state.subjects.length ?
+        [...state.subjects].sort((a,b)=>a.name.localeCompare(b.name,'cs')).map(s=>{
+          const x=M.subjectStats(state,s.id);
+          return '<article class="subject-card"><button class="subject-open" type="button" data-open-subject="'+esc(s.id)+'">'+
+            '<span class="subject-eyebrow">Maturitní předmět</span><strong>'+esc(s.name)+'</strong>'+
+            '<span class="subject-counts">'+x.questions+' otázek · '+x.sources+' zdrojů</span>'+
+            '<span class="subject-progress">Materiály: '+x.prepared+'/'+x.questions+' · Naučeno: '+x.learned+'/'+x.questions+'</span>'+
+            '<span class="subject-enter">Otevřít otázky →</span></button>'+
+            (x.questions===0?'<button type="button" class="subject-delete" data-remove-subject="'+esc(s.id)+'">Smazat prázdný předmět</button>':'')+
+          '</article>';
+        }).join(''):'<p class="empty">Zatím není založený žádný předmět.</p>';
+      return;
+    }
+    const counts=M.subjectStats(state,sub.id);
+    $('current-subject-title').textContent=sub.name;
+    $('current-subject-stats').textContent=counts.questions+' maturitních otázek · '+counts.sources+' přiřazených zdrojů';
+    $('add-example').hidden=state.questions.some(q=>q.id==='q7')||
+      !sub.name.toLocaleLowerCase('cs').includes('mechatron');
+    const search=$('q-search').value.toLocaleLowerCase('cs').trim();
+    const found=state.questions.filter(q=>q.subjectId===sub.id&&q.title.toLocaleLowerCase('cs').includes(search));
+    $('questions-table').innerHTML=found.length?found.map(q=>
+      '<article class="question-row"><div><h3><button type="button" class="question-open" data-open-question="'+esc(q.id)+'">'+esc(q.title)+' →</button></h3>'+
+      '<p class="meta">'+state.sources.filter(s=>s.questionIds.includes(q.id)).length+' přiřazených zdrojů</p></div>'+
+      '<div><label>Materiály <select aria-label="Stav materiálů: '+esc(q.title)+'" data-question="'+esc(q.id)+'" data-field="materials">'+options(M.MATERIALS,q.materials)+'</select></label></div>'+
+      '<div><label>Naučení <select aria-label="Stav naučení: '+esc(q.title)+'" data-question="'+esc(q.id)+'" data-field="learning">'+options(M.LEARNING,q.learning)+'</select></label></div>'+
+      '<button class="del" type="button" data-remove-question="'+esc(q.id)+'" aria-label="Smazat otázku '+esc(q.title)+'">Smazat</button></article>'
+    ).join(''):'<p class="empty">Tento předmět zatím nemá žádné otázky nebo žádná neodpovídá hledání.</p>';
   }
   function renderTasks() {
     const titles = {todo:'K vyřízení',doing:'Rozpracováno',done:'Hotovo'};
@@ -76,35 +101,75 @@
     }).join('');
   }
   document.querySelectorAll('[data-view], [data-go]').forEach(button => button.addEventListener('click', () => show(button.dataset.view || button.dataset.go)));
-  $('form-question').addEventListener('submit', event => {
+
+  $('form-subject').addEventListener('submit',event=>{
     event.preventDefault();
-    const title = $('q-title').value.trim().slice(0,160);
-    const subject = $('q-subject').value.trim().slice(0,100);
-    if (!title || !subject) return;
-    if (state.questions.length >= 300) {alert('Limit ukázky je 300 otázek.');return;}
-    state.questions.push({id:uid(),title,subject,materials:'chybi',learning:'nezacato',outline:'',content:'',notes:''});
+    const name=$('subject-title').value.trim().slice(0,100);
+    if(!name)return;
+    if(state.subjects.length>=100){alert('Limit pilotu je 100 předmětů.');return;}
+    if(state.subjects.some(s=>s.name.toLocaleLowerCase('cs')===name.toLocaleLowerCase('cs'))){
+      alert('Předmět s tímto názvem už existuje.');return;
+    }
+    const item={id:uid(),name};state.subjects.push(item);activeSubjectId=item.id;
     event.target.reset();save();renderQuestions();
   });
-  $('add-example').addEventListener('click',() => {
-    if (state.questions.some(q=>q.id==='q7')) return;
-    const bundle=M.sampleBundle();
+  $('subjects-grid').addEventListener('click',event=>{
+    const open=event.target.closest('[data-open-subject]');
+    if(open&&state.subjects.some(s=>s.id===open.dataset.openSubject)){
+      activeSubjectId=open.dataset.openSubject;$('q-search').value='';renderQuestions();return;
+    }
+    const remove=event.target.closest('[data-remove-subject]');
+    if(!remove)return;
+    const id=remove.dataset.removeSubject,subject=state.subjects.find(s=>s.id===id);
+    if(subject&&!state.questions.some(q=>q.subjectId===id)&&confirm('Smazat prázdný předmět „'+subject.name+'“?')){
+      state.subjects=state.subjects.filter(s=>s.id!==id);save();renderQuestions();
+    }
+  });
+  $('subject-back').addEventListener('click',()=>{
+    activeSubjectId=null;$('q-search').value='';renderQuestions();
+  });
+  $('rename-subject').addEventListener('click',()=>{
+    const subject=state.subjects.find(s=>s.id===activeSubjectId);if(!subject)return;
+    const answer=prompt('Nový název předmětu:',subject.name);if(answer==null)return;
+    const name=answer.trim().slice(0,100);
+    if(!name){alert('Název nesmí být prázdný.');return;}
+    if(state.subjects.some(s=>s.id!==subject.id&&s.name.toLocaleLowerCase('cs')===name.toLocaleLowerCase('cs'))){
+      alert('Předmět s tímto názvem už existuje.');return;
+    }
+    subject.name=name;
+    state.questions.filter(q=>q.subjectId===subject.id).forEach(q=>q.subject=name);
+    save();renderQuestions();
+  });
+  $('form-question').addEventListener('submit',event=>{
+    event.preventDefault();
+    const subject=state.subjects.find(s=>s.id===activeSubjectId);
+    const title=$('q-title').value.trim().slice(0,160);
+    if(!title||!subject)return;
+    if(state.questions.length>=300){alert('Limit pilotu je 300 otázek.');return;}
+    state.questions.push({id:uid(),title,subjectId:subject.id,subject:subject.name,
+      materials:'chybi',learning:'nezacato',outline:'',content:'',notes:''});
+    event.target.reset();save();renderQuestions();
+  });
+  $('add-example').addEventListener('click',()=>{
+    if(state.questions.some(q=>q.id==='q7'))return;
+    const subject=state.subjects.find(s=>s.id===activeSubjectId);if(!subject)return;
+    const bundle=M.sampleBundle();bundle.question.subjectId=subject.id;bundle.question.subject=subject.name;
     state.questions.push(bundle.question);
     bundle.sources.forEach(source=>{
-      const same=state.sources.find(s=>s.storage==='link' && s.url===source.url);
+      const same=state.sources.find(s=>s.storage==='link'&&s.url===source.url);
       if(same){if(!same.questionIds.includes(bundle.question.id))same.questionIds.push(bundle.question.id);}
       else{source.id=uid();state.sources.push(source);}
     });
     save();renderQuestions();
   });
   $('q-search').addEventListener('input',renderQuestions);
-  $('q-filter').addEventListener('change',renderQuestions);
   $('questions-table').addEventListener('change',event => {
     const item = event.target.closest('[data-question]');
     if (!item) return;
     const q = state.questions.find(x => x.id === item.dataset.question);
     const field = item.dataset.field;
     if (q && ((field === 'materials' && M.MATERIALS.includes(item.value)) || (field === 'learning' && M.LEARNING.includes(item.value)))) {
-      q[field] = item.value;save();
+      q[field] = item.value;save();renderQuestions();
     }
   });
   $('questions-table').addEventListener('click',event => {
@@ -165,7 +230,7 @@
       if(!confirm('Import nahradí stávající katalog a všechny vazby. Pokračovat?'))return;
       await F.restoreFiles(raw,incoming);
       state=incoming;
-      save();$('q-search').value='';$('q-filter').value='';$('source-search').value='';
+      save();$('q-search').value='';$('source-search').value='';activeSubjectId=null;
       show('prehled');
       alert('Záloha byla obnovena včetně všech přiložených souborů.');
     }catch(e){alert('Import se nezdařil: '+e.message);}
@@ -175,7 +240,7 @@
     if(!confirm('Obnovit ukázku? Přepíšeme veškeré otázky, zdroje, poznámky i nahrané soubory v tomto prohlížeči. Nejdříve vytvoř úplnou zálohu.'))return;
     const files=state.sources.filter(s=>s.storage==='file').map(s=>s.id);
     state=M.newState();
-    save();$('q-search').value='';$('q-filter').value='';$('source-search').value='';
+    save();$('q-search').value='';$('source-search').value='';activeSubjectId=null;
     show('prehled');
     for(const id of files)try{await F.remove(id);}catch(e){/* smazání může odmítnout prohlížeč */}
   });
@@ -183,6 +248,7 @@
     show:()=>show('zdroje'),refresh:()=>{if(!$('panel-detail').hidden)studyDetail.render();}});
   studyDetail=window.StudyDetail.create({model:M,files:F,getState:()=>state,save,
     show:()=>show('detail'),back:()=>show('otazky'),
+    onSubjectChanged:id=>{activeSubjectId=id;},
     addSource:id=>sourceLibrary.openForQuestion(id)});
   save();
   show('prehled');

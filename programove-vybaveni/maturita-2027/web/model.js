@@ -39,24 +39,47 @@
     } catch (e) {return '';}
   }
 
-  /* v2: zdroje jsou samostatné objekty a vztah ke každé otázce je N:M.
-     Při prvním načtení se všechna stará data z v1 převedou bez ztráty. */
+
+  /* v3: předmět je samostatný objekt; otázka odkazuje subjectId.
+     Starší katalogy v1/v2 se převedou bez ztráty zdrojů a poznámek. */
   function newState() {return normalizeState(JSON.parse(JSON.stringify(seed)));}
   function normalizeState(raw) {
-    if (!raw || typeof raw!=='object' || ![1,2].includes(raw.version) ||
+    if (!raw || typeof raw!=='object' || ![1,2,3].includes(raw.version) ||
         !Array.isArray(raw.questions) || !Array.isArray(raw.tasks))
-      throw new Error('Neplatný formát dat. Očekáváme export Maturita 2027 (v1 nebo v2).');
-    if (raw.questions.length>MAX_RECORDS || raw.tasks.length>MAX_RECORDS ||
-        (Array.isArray(raw.sources) && raw.sources.length>1000))
+      throw new Error('Neplatný formát dat. Očekáváme export Maturita 2027 (v1, v2 nebo v3).');
+    if(raw.questions.length>MAX_RECORDS || raw.tasks.length>MAX_RECORDS ||
+      (Array.isArray(raw.sources)&&raw.sources.length>1000))
       throw new Error('Příliš mnoho záznamů.');
 
-    const questionIds=new Set(), taskIds=new Set(), sourceIds=new Set();
+    const subjectIds=new Set(), byName=new Map(), subjects=[];
+    function registerSubject(id,name) {
+      id=text(id,80);name=text(name,100);
+      const key=name.toLocaleLowerCase('cs');
+      if(!id||!name||subjectIds.has(id)||byName.has(key))throw new Error('Chybějící nebo duplicitní předmět.');
+      subjectIds.add(id);byName.set(key,id);
+      subjects.push({id,name});
+    }
+    if(raw.version===3) {
+      if(!Array.isArray(raw.subjects)||raw.subjects.length>100)throw new Error('Seznam předmětů chybí nebo je příliš dlouhý.');
+      raw.subjects.forEach(s=>registerSubject(s&&s.id,s&&s.name));
+    }else{
+      /* Stabilní identifikátory pro názvy předmětů ze starších otázek. */
+      raw.questions.forEach(q=>{
+        const name=text(q&&q.subject,100),key=name.toLocaleLowerCase('cs');
+        if(name&&!byName.has(key))registerSubject('sub-'+(subjects.length+1),name);
+      });
+    }
+    const questionIds=new Set(),taskIds=new Set(),sourceIds=new Set();
     const questions=raw.questions.map((q,idx)=>{
-      if(!q||typeof q!=='object') throw new Error('Neplatná otázka č. '+(idx+1));
-      const id=text(q.id,80), title=text(q.title,160), subject=text(q.subject,100);
-      if(!id||!title||!subject||questionIds.has(id)) throw new Error('Chybějící nebo duplicitní otázka.');
+      if(!q||typeof q!=='object')throw new Error('Neplatná otázka č. '+(idx+1));
+      const id=text(q.id,80),title=text(q.title,160);
+      const subjectId=raw.version===3?text(q.subjectId,80):
+        byName.get(text(q.subject,100).toLocaleLowerCase('cs'));
+      if(!id||!title||questionIds.has(id)||!subjectIds.has(subjectId))
+        throw new Error('Otázka chybí, je duplicitní nebo nepatří k platnému předmětu.');
       questionIds.add(id);
-      return {id,title,subject,
+      const subject=subjects.find(s=>s.id===subjectId).name;
+      return {id,title,subjectId,subject,
         materials:MATERIALS.includes(q.materials)?q.materials:'chybi',
         learning:LEARNING.includes(q.learning)?q.learning:'nezacato',
         outline:text(q.outline,10000),content:text(q.content,45000),notes:text(q.notes,10000)};
@@ -69,7 +92,7 @@
       return {id,title,status:TASKS.includes(t.status)?t.status:'todo'};
     });
     const sources=[];
-    if(raw.version===2 && Array.isArray(raw.sources)) {
+    if(raw.version>=2 && Array.isArray(raw.sources)) {
       raw.sources.forEach((s,idx)=>{
         if(!s||typeof s!=='object')throw new Error('Neplatný zdroj č. '+(idx+1));
         const id=text(s.id,80),title=text(s.title,180);
@@ -77,26 +100,24 @@
         const storage=s.storage==='file'?'file':'link',url=storage==='link'?safeUrl(s.url):'';
         const fileName=storage==='file'?text(s.fileName,200):'';
         const fileSize=storage==='file'&&Number.isSafeInteger(s.fileSize)&&s.fileSize>=0?s.fileSize:0;
-        if(storage==='link'&&!url) throw new Error('Zdroj „'+title+'“ má neplatnou adresu.');
-        if(storage==='file'&&!fileName) throw new Error('U souboru chybí název.');
+        if(storage==='link'&&!url)throw new Error('Zdroj „'+title+'“ má neplatnou adresu.');
+        if(storage==='file'&&!fileName)throw new Error('U souboru chybí název.');
         sourceIds.add(id);
         sources.push({id,title,kind:RESOURCE_KINDS.includes(s.kind)?s.kind:'other',
           origin:text(s.origin,180),description:text(s.description,2000),
           questionIds:[...new Set((Array.isArray(s.questionIds)?s.questionIds:[]).filter(q=>typeof q==='string'&&questionIds.has(q)))],
           storage,url,fileName,fileSize,mime:text(s.mime,120)});
       });
-    } else {
-      /* Starší q.url a q.resources přesuneme do jediné knihovny podle URL. */
+    }else{
       const byUrl=new Map();
-      function addLegacy(title,url,kind,qid) {
-        const cleaned=safeUrl(url);
-        if(!cleaned)return;
-        if(byUrl.has(cleaned)) {
+      function addLegacy(title,url,kind,qid){
+        const cleaned=safeUrl(url);if(!cleaned)return;
+        if(byUrl.has(cleaned)){
           const s=sources[byUrl.get(cleaned)];
           if(!s.questionIds.includes(qid))s.questionIds.push(qid);
           return;
         }
-        const id='migrated-'+(sources.length+1), index=sources.length;
+        const id='migrated-'+(sources.length+1),index=sources.length;
         byUrl.set(cleaned,index);
         sources.push({id,title:text(title,180)||'Studijní materiál',
           kind:RESOURCE_KINDS.includes(kind)?kind:'web',origin:'Převzato z původní verze',
@@ -110,17 +131,25 @@
         });
       });
     }
-    return {version:2,questions,tasks,sources};
+    return {version:3,subjects,questions,tasks,sources};
+  }
+  function subjectStats(state,id) {
+    const questions=state.questions.filter(q=>q.subjectId===id);
+    const questionSet=new Set(questions.map(q=>q.id));
+    const sources=(state.sources||[]).filter(s=>s.questionIds.some(q=>questionSet.has(q)));
+    return {questions:questions.length,sources:sources.length,
+      prepared:questions.filter(q=>q.materials==='hotovo').length,
+      learned:questions.filter(q=>q.learning==='umim').length};
   }
   function stats(s) {
     const total = s.questions.length, completed = s.questions.filter(x => x.materials === 'hotovo').length;
     const learned = s.questions.filter(x => x.learning === 'umim').length;
     const done = s.tasks.filter(x => x.status === 'done').length;
-    return {total,completed,learned,allTasks:s.tasks.length,done,sourceCount:(s.sources||[]).length,unassigned:(s.sources||[]).filter(x=>!x.questionIds.length).length,
+    return {total,completed,learned,allTasks:s.tasks.length,done,subjectCount:(s.subjects||[]).length,sourceCount:(s.sources||[]).length,unassigned:(s.sources||[]).filter(x=>!x.questionIds.length).length,
       materialPercent:total?Math.round(100*completed/total):0,learnedPercent:total?Math.round(100*learned/total):0};
   }
   function sampleQuestion() {return JSON.parse(JSON.stringify(demoSample));}
   function sampleBundle() {const q=sampleQuestion();const migrated=normalizeState({version:1,questions:[q],tasks:[]});return {question:migrated.questions[0],sources:migrated.sources};}
   const demoSample = seed.questions.find(q => q.id === 'q7');
-  return {newState,normalizeState,stats,safeUrl,sampleQuestion,sampleBundle,MATERIALS,LEARNING,TASKS,RESOURCE_KINDS};
+  return {newState,normalizeState,stats,safeUrl,sampleQuestion,sampleBundle,subjectStats,MATERIALS,LEARNING,TASKS,RESOURCE_KINDS};
 });

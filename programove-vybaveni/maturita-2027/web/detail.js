@@ -64,6 +64,8 @@
       const q=get();
       if(!q){mount.innerHTML='<div class="surface">Otázku se nepodařilo najít. <button class="action ghost" data-detail-back>Zpět</button></div>';return;}
       const sources=(config.getState().sources||[]).filter(s=>s.questionIds.includes(q.id));
+      const subjectOptions=config.getState().subjects.map(s=>
+        '<option value="'+esc(s.id)+'"'+(q.subjectId===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('');
       const cards=sources.map(s=>
         '<article class="question-source-card">'+
         '<div class="question-source-info">'+
@@ -78,7 +80,7 @@
         '<button class="del" type="button" data-unlink-source="'+esc(s.id)+'">Odebrat od otázky</button></div>'+
         '</article>').join('');
       mount.innerHTML=
-        '<button class="back-to-list" type="button" data-detail-back>← Všechny otázky</button>'+
+        '<button class="back-to-list" type="button" data-detail-back>← Otázky předmětu '+esc(q.subject)+'</button>'+
         '<div class="detail-heading"><p class="kicker">'+esc(q.subject)+'</p><h2>'+esc(q.title)+'</h2>'+
         '<p class="detail-caption">Přehled všech materiálů přiřazených k této otázce</p></div>'+
         '<section class="surface detail-source-first"><div class="source-first-top"><div><p class="kicker">01 / Kde se učit</p>'+
@@ -99,7 +101,7 @@
           '<details class="surface study-extra" id="detail-editor"><summary>Upravit otázku, poznámky a texty</summary>'+
           '<form class="editor" id="detail-edit-form">'+
             '<label>Název otázky <input id="detail-title" maxlength="160" required value="'+esc(q.title)+'"></label>'+
-            '<label>Předmět <input id="detail-subject" maxlength="100" required value="'+esc(q.subject)+'"></label>'+
+            '<label>Předmět <select id="detail-subject" required>'+subjectOptions+'</select></label>'+
             '<label>Osnova (volitelné) <textarea id="detail-outline" maxlength="10000" rows="6">'+esc(q.outline||'')+'</textarea></label>'+
             '<label>Studijní text (volitelné) <textarea id="detail-content" maxlength="45000" rows="14">'+esc(q.content||'')+'</textarea></label>'+
             '<p class="meta">Jednoduché formátování: # nadpis, ## podnadpis, - odrážka, **tučně**.</p>'+
@@ -146,9 +148,11 @@
       event.preventDefault();
       const q=get();if(!q)return;
       const title=document.getElementById('detail-title').value.trim().slice(0,160);
-      const subject=document.getElementById('detail-subject').value.trim().slice(0,100);
+      const subjectId=document.getElementById('detail-subject').value;
+      const subject=config.getState().subjects.find(s=>s.id===subjectId);
       if(!title||!subject)return;
-      q.title=title;q.subject=subject;
+      q.title=title;q.subject=subject.name;q.subjectId=subject.id;
+      if(config.onSubjectChanged)config.onSubjectChanged(subject.id);
       q.outline=document.getElementById('detail-outline').value.slice(0,10000);
       q.content=document.getElementById('detail-content').value.slice(0,45000);
       q.notes=document.getElementById('detail-notes').value.slice(0,10000);
