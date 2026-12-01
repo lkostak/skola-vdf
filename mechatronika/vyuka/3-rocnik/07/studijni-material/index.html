@@ -1,0 +1,104 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 07 · Jak počítač pracuje s informacemi</title><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="7">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 07</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 07"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 07</div><h1>Jak počítač pracuje s informacemi</h1><p>Samostatně čitelný studijní text: bity, bajty, převody, logika a praktická diagnostika.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only" aria-label="Tři vyučovací hodiny"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
+<a href="#bit"><span>1. HODINA</span><strong>Bit a význam informace</strong></a>
+<a href="#soustavy"><span>2. HODINA</span><strong>Dvojkový zápis a převody</strong></a>
+<a href="#logika"><span>3. HODINA</span><strong>Logické podmínky a podavač</strong></a></div></nav>
+
+<section class="resource-section" id="bit"><h2>1. Co se stane se signálem snímače v počítači?</h2>
+<p>U skutečného stroje existuje přímá vazba mezi fyzikálním jevem a elektrickým signálem. Snímač může například zjistit, že na dopravníku stojí výrobek. Elektronické rozhraní vyhodnotí signál a na digitální vstup řídicí jednotky přenese jednu z logických hodnot <strong>0 nebo 1</strong>. <strong>Bit</strong> (binary digit) je nejmenší jednotka takové dvojhodnotové informace.</p>
+<p>Čísla 0 a 1 nejsou univerzálním popisem konkrétního napětí. U jednoho průmyslového vstupu může být aktivním stavem vysoké napětí, jinde může být logika opačná. Prahové hodnoty, polarita a přípustné napětí jsou parametry konkrétního zapojení. Také může být snímač aktivní, ale naměřená informace chybná.</p>
+<table class="resource-table"><thead><tr><th>Jev</th><th>Informace pro řízení</th><th>Co ještě musíme znát</th></tr></thead><tbody>
+<tr><td>Na pásu se objeví výrobek</td><td>DÍL = 1</td><td>Pravidlo snímání a jeho spolehlivost</td></tr>
+<tr><td>Druhá stanice není připravená</td><td>POVOLENÍ = 0</td><td>Význam signálu a jeho zdroj</td></tr>
+<tr><td>PLC vydává povel k chodu</td><td>Q = 1</td><td>Zda se opravdu sepnul kontakt a motor běží</td></tr></tbody></table>
+<p><strong>Návaznost na téma 06:</strong> Povel PLC a fyzický pohyb jsou různé informace. Výstupní bit Q = 1 není důkaz otáčení motoru.</p></section>
+
+<section class="resource-section"><h2>2. Bit, bajt a počet kombinací</h2>
+<p>Jeden bit má dvě hodnoty. Dva bity dávají 2² = 4 různé kombinace; tři bity 2³ = 8; čtyři bity 2⁴ = 16. Běžný <strong>bajt (byte)</strong> má osm bitů, tedy 2⁸ = 256 kombinací. Osmibitové <strong>neznaménkové celé číslo</strong> proto může představovat hodnoty <strong>0 až 255 včetně</strong>.</p>
+<p>Často používané pojmy: <strong>MSB</strong> je nejvíce významný bit, <strong>LSB</strong> nejméně významný bit, <strong>nibble</strong> čtveřice bitů. <strong>Slovo</strong> (word) může mít 8, 16, 32 nebo jinou šířku podle architektury a dokumentace. Význam samotného slova „word“ tedy není univerzální konkrétní počet bitů.</p>
+<div class="mer-solved"><h3>Řešený příklad: kolik stavů?</h3><p>Pět stavových bitů přenáší 2⁵ = <strong>32 různých kombinací</strong>. Pokud však potřebujeme uchovávat desítkové číslo 32 jako neznaménkovou hodnotu, pět bitů nestačí: pětibitový rozsah je 0–31. K číslu 32 potřebujeme <strong>šest bitů: 100000₂</strong>.</p></div></section>
+
+<section class="resource-section mer-study-extension" id="soustavy"><h2>Doplňující výklad A · Proč je dvojková soustava poziční?</h2>
+<p>V desítkové soustavě používáme deset číslic a pozice mají váhy 1, 10, 100, 1000, … Například 345₁₀ = 3 × 100 + 4 × 10 + 5. Ve dvojkové soustavě používáme dvě číslice 0 a 1. Váhy zprava jsou 2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, …</p>
+<figure class="mer-figure"><svg viewBox="0 0 860 185" role="img" aria-labelledby="byte-t byte-d"><title id="byte-t">Osm bitových pozic a jejich váhy</title><desc id="byte-d">Osm pozic 128, 64, 32, 16, 8, 4, 2, 1 odpovídá číslu 00001101, tedy 13.</desc>
+<g fill="#063c51" stroke="#8acbdd" stroke-width="2"><rect x="20" y="45" width="92" height="96" rx="8"/><rect x="124" y="45" width="92" height="96" rx="8"/><rect x="228" y="45" width="92" height="96" rx="8"/><rect x="332" y="45" width="92" height="96" rx="8"/><rect x="436" y="45" width="92" height="96" rx="8"/><rect x="540" y="45" width="92" height="96" rx="8"/><rect x="644" y="45" width="92" height="96" rx="8"/><rect x="748" y="45" width="92" height="96" rx="8"/></g>
+<g fill="#eaf9fa" font-size="23" text-anchor="middle" font-weight="700"><text x="66" y="105">0</text><text x="170" y="105">0</text><text x="274" y="105">0</text><text x="378" y="105">0</text><text x="482" y="105">1</text><text x="586" y="105">1</text><text x="690" y="105">0</text><text x="794" y="105">1</text></g>
+<g fill="#ffdb85" font-size="18" text-anchor="middle"><text x="66" y="31">128</text><text x="170" y="31">64</text><text x="274" y="31">32</text><text x="378" y="31">16</text><text x="482" y="31">8</text><text x="586" y="31">4</text><text x="690" y="31">2</text><text x="794" y="31">1</text><text x="430" y="172">00001101₂ = 8 + 4 + 1 = 13₁₀</text></g></svg><figcaption>Osmibitový neznaménkový zápis. Vlevo jsou vyšší váhy, vpravo nejnižší váha 1.</figcaption></figure><p>Číslo <strong>00001101₂</strong> má aktivní váhy 8, 4 a 1. Tedy <strong>13₁₀</strong>. Úvodní nuly jeho číselnou hodnotu nemění, ale určují počet zapsaných bitových pozic.</p></section>
+
+<section class="resource-section"><h2>3. Z dvojkové soustavy do desítkové</h2>
+<p>Při převodu čísla z dvojkové soustavy najdi každou pozici s jedničkou a sečti její váhu. Nuly přispívají nulou.</p>
+<div class="mer-solved"><h3>Příklad krok za krokem: 10110₂ → ?₁₀</h3><ol>
+<li>Zprava označ váhy <strong>1, 2, 4, 8, 16</strong>.</li>
+<li>Uspořádej dvojkový zápis s váhami: 1×16 + 0×8 + 1×4 + 1×2 + 0×1.</li>
+<li>Spočí­tej: <strong>16 + 4 + 2 = 22</strong>.</li>
+<li>Výsledek: <strong>10110₂ = 22₁₀</strong>.</li></ol></div>
+<p><strong>Častá chyba:</strong> když student sečte 16 + 8 + 4 + 2, považuje i pozici s nulou za aktivní. Kontrola: přečti bity jednotlivě a u každé jedničky ukaž příslušnou váhu.</p></section>
+
+<section class="resource-section"><h2>4. Z desítkové soustavy do dvojkové</h2>
+<p>Vybírej největší mocniny dvojky, jejichž součet dá požadované číslo. Alternativně opakovaně děl číslo dvěma, zapisuj zbytky a přečti je zdola nahoru.</p>
+<div class="mer-solved"><h3>Příklad A: 19₁₀ → ?₂ podle vah</h3><p>19 = 16 + 2 + 1. Pro váhy 16, 8, 4, 2, 1 dostáváme bity <strong>1 0 0 1 1</strong>, tedy <strong>10011₂</strong>.</p></div>
+<div class="mer-solved"><h3>Příklad B: 13₁₀ → ?₂ dělením</h3><table class="resource-table"><thead><tr><th>Dělení</th><th>Zbytek</th></tr></thead><tbody>
+<tr><td>13 : 2 = 6</td><td>1</td></tr><tr><td>6 : 2 = 3</td><td>0</td></tr><tr><td>3 : 2 = 1</td><td>1</td></tr><tr><td>1 : 2 = 0</td><td>1</td></tr></tbody></table>
+<p>Zbytky zdola nahoru: <strong>1101₂</strong>. Ověření součtem aktivních vah: 8 + 4 + 1 = 13.</p></div>
+<details><summary>Samostatná kontrola: 27₁₀ a 100101₂</summary><p>27₁₀ = 16 + 8 + 2 + 1 = <strong>11011₂</strong>. 100101₂ = 32 + 4 + 1 = <strong>37₁₀</strong>.</p></details></section>
+
+<section class="resource-section"><h2>5. Přetečení: výsledek se nemusí vejít</h2>
+<p>Čtyřbitové neznaménkové číslo má rozsah 0–15. Číslo 1111₂ znamená 15. Přičtení 1 matematicky dá <strong>10000₂ = 16</strong>, tedy pět bitů. Pokud obvod uchová jen dolní čtyři bity a vyšší ignoruje, dostane 0000₂. Výpočet se tedy může lišit podle toho, jak zařízení se šířkou a přetečením nakládá.</p>
+<p>To je důležité například u čítače kusů na dopravníku. Údaj o počtu nemá začít nečekaně znovu od nuly, pokud to zadání nežádá. Proto návrh musí definovat rozsah, šířku dat a chování při překročení limitu.</p></section>
+
+<section class="resource-section mer-study-extension" id="interpretace"><h2>Doplňující výklad B · Jedna čtveřice bitů, různé významy</h2>
+<p>Číslo <strong>0101₂</strong> jako neznaménková hodnota znamená 5. Ale u čtyř stavových příznaků může znamenat něco jiného. Dohodneme pořadí zleva: <strong>[díl přítomen, kvalita OK, další stanice připravena, porucha]</strong>.</p>
+<table class="resource-table"><thead><tr><th>Bit</th><th>Význam</th><th>Hodnota u 0101</th><th>Věcný stav</th></tr></thead><tbody>
+<tr><td>3 (váha 8)</td><td>Díl přítomen</td><td>0</td><td>Výrobek není přítomen</td></tr>
+<tr><td>2 (váha 4)</td><td>Kvalita OK</td><td>1</td><td>Kvalita vyhovuje</td></tr>
+<tr><td>1 (váha 2)</td><td>Připravenost</td><td>0</td><td>Navazující stanice není připravena</td></tr>
+<tr><td>0 (váha 1)</td><td>Porucha</td><td>1</td><td>Je hlášena porucha</td></tr></tbody></table>
+<p><strong>Technické pravidlo:</strong> nikdy nepřiřazuj význam bitům jen podle jejich číselné hodnoty. Pořadí bitů a význam příznaků musí být popsány ve specifikaci nebo v programu.</p></section>
+
+<section class="resource-section" id="logika"><h2>6. Logické podmínky: AND, OR, NOT</h2>
+<p>Booleova algebra používá logické hodnoty <strong>nepravda (0)</strong> a <strong>pravda (1)</strong>. Pravidlo AND vyžaduje současné splnění, OR vyžaduje alespoň jednu pravdivou podmínku, NOT obrací jednu hodnotu. Nejde o sčítání v desítkové soustavě.</p>
+<table class="resource-table"><thead><tr><th>A</th><th>B</th><th>A ∧ B</th><th>A ∨ B</th><th>¬A</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<div class="mer-solved"><h3>Příklad s dopravníkem</h3><p>A = výrobek přítomen, B = navazující stanice připravena. Povel smí vzniknout jen při A = 1 a B = 1, takže <strong>POVEL = A ∧ B</strong>. Jestliže A = 1 a B = 0, je výsledek <strong>0</strong>.</p></div>
+<p><strong>Priorita operací:</strong> závorkami vyjadřujeme, které podmínky se mají posoudit společně. Výrazy R ∨ (A ∧ P) a (R ∨ A) ∧ P nejsou obecně stejné. Pro R=1, A=0, P=0 dávají první výraz 1 a druhý 0.</p></section>
+
+<section class="resource-section"><h2>7. Logické AND versus bitové AND</h2>
+<p>Při <strong>logickém AND</strong> posuzujeme pravdivost dvou podmínek. Při <strong>bitovém AND</strong> porovnáváme jednotlivé pozice dvou binárních slov. Tím lze například z osmibitového stavového slova vybrat jeden příznak.</p>
+<div class="mer-solved"><h3>Příklad bitové masky</h3><p>Stav <strong>00001010₂ = 10</strong>. Chceme zjistit bit 3, tedy příznak s vahou 8. Maska <strong>00001000₂ = 8</strong>. Bitové AND dává <strong>00001000₂</strong>, nenulový výsledek, tedy tento bit je 1. Pro bit 0 (porucha) použijeme masku <strong>00000001₂</strong>; výsledek je nula, tedy porucha není tímto příznakem hlášena.</p></div>
+<p>U komplexnějších operací s maskami a hradly budeme pokračovat v tématu 08. V tomto tématu jde hlavně o pochopení významu bitového zápisu a jednoduchého rozhodování.</p></section>
+
+<section class="resource-section" id="navrh"><h2>8. Navrhni provozní logiku třídicí stanice</h2>
+<p>Podavač má předat díl, pokud <strong>P = díl přítomen</strong>, <strong>K = kvalita vyhovuje</strong> a <strong>S = druhá stanice připravena</strong>. Výstup je <strong>POVEL = P ∧ K ∧ S</strong>. Všech osm kombinací lze ověřit pravdivostní tabulkou.</p>
+<table class="resource-table"><thead><tr><th>P</th><th>K</th><th>S</th><th>POVEL</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<p><strong>Odborné omezení:</strong> jde pouze o provozní logiku příkazu. Reálný stroj musí mít samostatně navržené bezpečnostní funkce, jištění, správná rozhraní a bezpečné chování při poruše.</p></section>
+
+<section class="resource-section mer-study-extension" id="rozsireni-diagnostika"><h2>Doplňující výklad C · Co když snímač hlásí nepravdu?</h2>
+<p>Uvažuj P = 1, K = 1, S = 1. Program správně vyhodnotí POVEL = 1. Pokud ale snímač P zůstal zaseknutý v 1, zatímco díl fyzicky chybí, je logický výpočet správný nad chybnými údaji. Technik musí ověřit fyzickou realitu, připojení snímače a význam vstupního signálu. Tím propojujeme téma 07 s diagnostikou tématu 06.</p>
+<p>V laboratoři vyzkoušej nový model chybného snímače. Vysvětli rozdíl mezi <strong>správnou funkcí algoritmu</strong> a <strong>správností vstupních dat</strong>. Nelze předpokládat, že logická 1 automaticky potvrzuje bezpečný nebo úspěšný výsledek.</p></section>
+
+<section class="resource-section"><h2>9. Nejdůležitější pojmy a časté chyby</h2>
+<ul><li><strong>bit</strong>: jedna dvojhodnotová informace 0/1; <strong>bajt</strong>: osm bitů.</li>
+<li><strong>dvojková soustava</strong>: poziční číselný systém se základem 2.</li>
+<li><strong>váha pozice</strong>: mocnina dvojky, například 1, 2, 4, 8.</li>
+<li><strong>bitový příznak</strong>: jednotlivá pozice s určeným významem.</li>
+<li><strong>Booleova algebra</strong>: pravidla kombinace logických hodnot AND, OR, NOT.</li>
+<li><strong>častá chyba:</strong> číst 1010₂ jako desítkové „tisíc deset“; správně 10₁₀.</li>
+<li><strong>častá chyba:</strong> považovat všechny 1 za „napájení 24 V“ bez dokumentace vstupu.</li>
+<li><strong>častá chyba:</strong> zaměnit výstupní povel za skutečný pohyb zařízení.</li></ul></section>
+
+<section class="resource-section"><h2>10. Ověření před testem</h2>
+<ol><li>Co znamená, že osm bitů má 256 kombinací?</li><li>Převeď 110101₂ do desítkové soustavy.</li><li>Převeď 29₁₀ do dvojkové soustavy.</li><li>Vysvětli rozdíl mezi hodnotou 0101₂ a stejným slovem stavových příznaků.</li><li>Vyhodnoť A ∧ (¬B) pro A = 1, B = 1.</li><li>Proč je při diagnostice důležité porovnat vstup PLC s fyzickým stavem?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) 2⁸ = 256 možností, rozsah neznaménkově 0–255. 2) 32 + 16 + 4 + 1 = 53. 3) 29 = 16 + 8 + 4 + 1 = 11101₂. 4) Číslo 5 versus čtyři informace podle dokumentace. 5) 1 ∧ 0 = 0. 6) Program může správně počítat s nesprávným signálem snímače.</p></details></section>
+
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">07 · Závěrečný test →</a></nav>
+</main></body></html>
