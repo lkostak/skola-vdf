@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../course.css">
   <link rel="stylesheet" href="../01/resource.css">
   <link rel="stylesheet" href="../05/lesson.css">
-  <link rel="stylesheet" href="./lesson.css?v=23b4e75">
+  <link rel="stylesheet" href="./lesson.css?v=rev06b">
 </head>
 <body data-lesson="6">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span><a href="../">3. ročník</a><span class="crumb">/ Téma 06</span></nav>
@@ -88,13 +88,32 @@
 </figure>
 
 <div class="mer-stop" id="samodrzeni"><div class="kicker">PŘEDPOVĚZ A VYZKOUŠEJ</div><h2>Co si obvod pamatuje po uvolnění START?</h2>
-<h3>Předpověz, vyzkoušej a vysvětli</h3><p>Klikni na <strong>START</strong>. Kliknutí představuje krátký stisk a puštění tlačítka. Sleduj, jestli K zůstane zapnutá. Potom klikni na <strong>STOP</strong>. Proč K zůstane vypnutá i po puštění STOP? Zkus ji znovu zapnout tlačítkem START.</p><form data-control-model class="mer-signal-grid"><div class="mer-signal-controls">
-<div class="resource-actions control-buttons">
-<button type="button" data-start>START</button>
-<button type="button" data-stop>STOP</button>
-<button type="reset">Obnovit výchozí stav</button>
+<h3>Předpověz, vyzkoušej a vysvětli</h3><p>Klikni na <strong>START</strong>. Kliknutí představuje krátký stisk a puštění tlačítka. Sleduj, jestli K zůstane zapnutá. Potom klikni na <strong>STOP</strong>. Proč K zůstane vypnutá i po puštění STOP? Zkus ji znovu zapnout tlačítkem START.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="basic">
+  <h3>Model B · START, STOP a samodržení</h3>
+  <p>Tlačítka představují krátký stisk a uvolnění. Zelený START sepne cívku; červený STOP ji vypne. Pak odeber a vrať povolení.</p>
+  <div class="mer-signal-grid"><div class="mer-signal-controls">
+    <div class="control-buttons" role="group" aria-label="Ovládání modelu">
+      <button type="button" data-start>START</button>
+      <button type="button" data-stop>STOP</button>
+      <button type="button" data-permit aria-pressed="true">Povolení: ZAPNUTO</button>
+      <button type="button" data-reset>Obnovit model</button>
+    </div>
+    
+  </div><div class="mer-signal-result">
+    <span class="mini-label">STAV ZAŘÍZENÍ</span><strong role="status" aria-live="polite" data-state>Motor stojí. Stiskni START.</strong>
+    <p data-explain>V klidu je cívka K vypnutá a její pracovní kontakt otevřený.</p>
+    <div class="actuator-signal-chain" aria-label="Řetězec povelu a potvrzení">
+      <div data-stage="permit"><small>1 · Povolení</small><strong data-stage-value="permit">ANO</strong></div>
+      <div data-stage="coil"><small>2 · Cívka K</small><strong data-stage-value="coil">0</strong></div>
+      <div data-stage="contact"><small>3 · Kontakt</small><strong data-stage-value="contact">OTEVŘEN</strong></div>
+      <div data-stage="supply"><small>4 · Napájení</small><strong data-stage-value="supply">ANO</strong></div>
+      <div data-stage="motion"><small>5 · Pohyb</small><strong data-stage-value="motion">NE</strong></div>
+      <div data-stage="sensor"><small>6 · Snímač</small><strong data-stage-value="sensor">0</strong></div>
+    </div>
+  </div></div>
+  <p class="mer-small" data-action-log>Poslední krok: výchozí stav.</p>
+  <p class="mer-caution"><strong>Co model zjednodušuje:</strong> Uvažuje DC motor a ideální okamžité kontakty. Nerozlišuje doběh, zpoždění cívky ani ochrany. Stav snímače je v diagnostické variantě modelový, nikoliv skutečné měření. Provozní STOP zde <strong>není</strong> bezpečnostní zastavení stroje.</p>
 </div>
-</div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-state><strong>VYPNUTO</strong> · Cívka K čeká na START.</p></div></form>
 <details><summary>Co když je START při obnovení povolení pořád přidržený?</summary><p>Toto základní zapojení může sepnout. Má-li být vyžadováno uvolnění a nový stisk, přidej detekci nové hrany s podmínkou opětovného vyzbrojení po uvolnění.</p></details>
 <div class="mer-solved"><h3>Změna podmínky krok za krokem</h3><ol><li>K je vypnutá a povolení platí. Stisk START se stane jedinou průchodnou větví.</li><li>K se přitáhne a sepne vlastní pomocný kontakt. Po uvolnění START zůstane tato větev průchodná.</li><li>Povolení se ztratí. Přeruší se společná cesta, K odpadne a její pomocný kontakt se otevře.</li><li>Po návratu povolení jsou START i K rozepnuté. Při uvolněném tlačítku se K sama znovu nepřitáhne.</li></ol></div></div>
 </section>
@@ -129,6 +148,6 @@
 
 <div class="quiz-actions"><button type="submit">Vyhodnotit odpovědi</button><button type="reset">Zkusit znovu</button></div><p class="quiz-result" role="status" data-score></p></form><p><a href="test/">Přejít na závěrečný test →</a></p></section><section class="mer-summary"><div class="kicker">SHRNUTÍ</div><h2>Pět myšlenek, které si odnes</h2><ol><li>Povel, stav spínače a pohyb jsou tři různé informace.</li><li>Série odpovídá AND, paralela OR a samodržení uchovává stav.</li><li>Vnější podmínku ověř změnou vstupu. Výsledek ověř nezávislým snímačem.</li><li>Podmínky spínání posuzuj i při rozběhu.</li><li>Po ztrátě povolení prověř chování při jeho návratu.</li></ol><p>V tématu 07 přejdeme od kontaktů k bitům a logickým hodnotám.</p><nav class="course-next" aria-label="Pokračování"><a href="../05/">← 05 · Signály, zesilovače a napájení</a><a href="../07/">07 · Jak počítač pracuje s informacemi →</a></nav></section>
 </main>
-<script src="./lesson.js?v=23b4e75"></script>
+<script src="./lesson.js?v=rev06b"></script>
 </body>
 </html>
