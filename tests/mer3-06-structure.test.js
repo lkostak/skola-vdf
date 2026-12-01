@@ -63,6 +63,14 @@ test('Topic 06 self-holding model releases on STOP or loss of permission', () =>
   const sensorFailure = model.evaluate(true, true, 'sensor');
   assert.equal(sensorFailure.motion, true);
   assert.equal(sensorFailure.sensor, false);
+  const coilFailure = model.evaluate(true, true, 'coil');
+  assert.equal(coilFailure.command, true);
+  assert.equal(coilFailure.coil, false);
+  assert.equal(coilFailure.contact, false);
+  assert.equal(coilFailure.motion, false);
+  // Znovunaběhnutí při drženém START po obnovení povolení.
+  assert.equal(state(false, true, true, false), false);
+  assert.equal(state(false, true, true, true), true);
   const forbidden = model.evaluate(true, false, 'none');
   assert.equal(forbidden.coil, false);
   assert.equal(forbidden.motion, false);
@@ -113,4 +121,21 @@ test('Topic 06 controls are explicit buttons and diagnostic outputs are separate
   assert.match(study,/id="rozsireni-vetve"/);
   assert.match(study,/id="srovnej-udaje"/);
   assert.match(read('pracovni-list/index.html'),/Pracovní kontakt se neuzavřel/);
+});
+
+test('Topic 06 revision has a prediction-before-solution workflow and held START control', () => {
+  const overview=read('index.html');
+  assert.match(overview,/mer-guided-activity/);
+  assert.match(overview,/mer-reveal/);
+  assert.match(overview,/15 minut vlastní práce/);
+  const lab=read('laborator/index.html');
+  for(const html of [overview,lab]){
+    assert.match(html,/data-start-hold/);
+    assert.match(html,/data-stage="command"/);
+  }
+  assert.match(lab,/data-fault="coil"/);
+  assert.match(lab,/Držený START/);
+  const js=read('lesson.js');
+  assert.match(js,/heldStart/);
+  assert.match(js,/fault !== "coil"/);
 });
