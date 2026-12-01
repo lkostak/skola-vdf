@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–09 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–10 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -219,7 +219,23 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Omezení:** idealizovaná ustálená logika, neznaménkové binární vstupy, aktivně vysoký dekodér, bez elektrického časování nebo zatěžovacích limitů a bez bezpečnostních funkcí. Logický povel neprokazuje mechanický pohyb.
 - **Stav:** K REVIZI. [Učitelský scénář](VY_3_09_2026_27.md).
 
-## Postup pro témata 10–32
+## Desátý pilot: téma 10 · Sekvenční obvody a paměť
+
+**URL:** `/mechatronika/vyuka/3-rocnik/10/`.
+
+- **Hodina 1 (0–45):** od kombinačního chování k uloženému Q, zpětná vazba a základní RS z NOR s aktivně vysokými vstupy; SET, RESET, držení, nepřípustné S=R=1. Důraz na tabulku se starým a novým stavem.
+- **Hodina 2 (45–90):** hodiny CLK a náběžná hrana, hranově řízený D flip-flop, přechodová tabulka JK včetně překlápění při J=K=1, paralelní čtyřbitový registr zapisovaný společnou hranou. Rozlišení D latch a D flip-flop.
+- **Hodina 3 (90–135):** tříbitový čítač modulo 8, povolení E a RESET, přetečení 111→000; dělení pamětí registr/SRAM/DRAM/flash/ROM podle těkavosti a dalších vlastností; návrh START/STOP s prioritou STOP a zkoumání nežádoucího restartu.
+- **Výklad:** tři hodinové oblouky, sedm hlavních kapitol, čtyři hlubší oddíly, sedm rozbalovacích bodů, funkční schéma se zpětnou vazbou a čtyři interaktivní modely (RS, D, registr, čítač).
+- **Laboratoř:** šest experimentů A–F, čtyři sdílené modely, nový model JK a samostatná tlačítka START a STOP se zřejmou prioritou STOP. Model provozního povolení E učí, proč Y=E∧Q bez dalšího řízení restartu může být nebezpečné.
+- **Studijní materiál:** deset samostatných kapitol, tři hlubší části, řešené příklady a kontrolní otázky; tisk A4/PDF z prohlížeče.
+- **Pracovní list:** deset úloh / 50 bodů a laboratorní protokol šesti experimentů.
+- **Test:** sedm uzavřených otázek s vysvětlením + dvě samostatné konstrukční úlohy.
+- **Vazby na ŠVP:** MER3-U04 / MER3-V012 (sekvenční část) a MER3-V013 (dělení pamětí). Skutečné dosažení výstupu musí ověřit samostatná práce studenta. Téma 11 naváže na mikroprocesory a mikrořadiče.
+- **Omezení:** idealizovaná 0/1 logika a ručně vyvolané hodiny bez setup/hold, metastability, zákmitu kontaktů a fyzických výstupů. Základní NOR RS při S=R=1 je jiná funkce než STOP-prioritní provozní model. Žádné zdejší ovládání není bezpečnostní funkce.
+- **Stav:** K REVIZI. [Učitelský scénář](VY_3_10_2026_27.md).
+
+## Postup pro témata 11–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).

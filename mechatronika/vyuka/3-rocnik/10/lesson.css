@@ -1,0 +1,38 @@
+/* Téma 10: stejné výukové podklady jako 09, navíc viditelné stavové přechody. */
+.mer-sequence{--seq-border:rgba(131,207,225,.42);--seq-bg:rgba(2,39,56,.74);}
+.mer-sequence .mer-state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin:1.2rem 0;}
+.mer-sequence .mer-state-grid article{min-width:0;padding:1rem;background:var(--seq-bg);border:1px solid var(--seq-border);border-radius:8px;}
+.mer-sequence .mer-state-grid article strong{display:block;color:#ffdc89;font-size:clamp(1.35rem,3vw,2.1rem);font-variant-numeric:tabular-nums;}
+.mer-sequence .mer-state-grid article small{display:block;color:#dbf0f3;}
+.mer-sequence .mer-model .mer-state-display{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;color:#ffe08a;letter-spacing:.06em;font-variant-numeric:tabular-nums;word-break:break-word;}
+.mer-sequence .mer-state-status{font-weight:700;color:#fff4bb;margin:1rem 0;}
+.mer-sequence .mer-state-table tr td{font-variant-numeric:tabular-nums;}
+.mer-sequence .mer-seq-lamp{display:inline-flex;align-items:center;justify-content:center;min-height:70px;min-width:75px;border-radius:12px;background:#133e4d;border:2px solid #609cae;color:#b9dbe2;font-weight:900;font-size:1.7rem;}
+.mer-sequence .mer-seq-lamp[data-on=true]{color:#252519;background:#ffdd85;border-color:#fff1b6;box-shadow:0 0 16px #f6c95d65;}
+.mer-sequence .mer-seq-lamp[data-on=unknown]{color:#fff;background:#793e38;border-color:#ffb1a1;}
+.mer-sequence .mer-clock{border:2px solid #ffdc7f!important;background:#775921!important;color:#fff!important;font-weight:900!important;}
+.mer-sequence .mer-stop-button{font-size:1.2rem!important;min-width:135px;border:2px solid #ffc1af!important;background:#963b32!important;color:white!important;font-weight:900!important;}
+.mer-sequence .mer-start-button{font-size:1.2rem!important;min-width:135px;border:2px solid #a6e9c2!important;background:#236a51!important;color:white!important;font-weight:900!important;}
+.mer-sequence .mer-model [data-counter-bits],.mer-sequence .mer-model [data-reg-input],.mer-sequence .mer-model [data-reg-output]{font-variant-numeric:tabular-nums;letter-spacing:.11em;}
+.mer-sequence .mer-seq-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1rem 0;}
+.mer-sequence .mer-seq-columns>article{background:var(--seq-bg);border:1px solid var(--seq-border);border-radius:10px;padding:1rem;min-width:0;}
+.mer-sequence .mer-seq-columns h4{margin:.1rem 0 .4rem;}
+.mer-sequence .mer-timeline{display:flex;flex-wrap:wrap;gap:.55rem;align-items:stretch;margin:.9rem 0;}
+.mer-sequence .mer-timeline span{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;min-width:72px;min-height:64px;border:1px solid var(--seq-border);background:#104d64;padding:.45rem;border-radius:7px;}
+.mer-sequence .mer-timeline span strong{font-size:1.2rem;color:#ffe2a0;}
+.mer-sequence .mer-d-visual{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.mer-sequence .mer-d-visual .mer-step{font-size:1.1rem;font-weight:900;color:#ffe3a1;}
+.mer-sequence .mer-tech-warning{padding:1rem;border-left:4px solid #ffcd7c;background:rgba(74,54,24,.25);margin:1rem 0;}
+.mer-sequence .mer-tech-warning strong{color:#fff2c0;}
+.mer-sequence .mer-clear-info{padding:.75rem 1rem;border:1px solid var(--seq-border);border-radius:8px;color:#d9eef4;background:rgba(5,51,70,.6);}
+.mer-sequence .mer-model label{color:#ecf9fc;}
+.mer-sequence .mer-control-buttons button:disabled{opacity:.5;cursor:default;}
+.mer-sequence .mer-control-buttons button[data-on=true]{box-shadow:inset 0 0 0 1px #98e3be;}
+.mer-sequence .mer-model .mer-big-readout{font-size:clamp(1.35rem,3vw,2rem);}
+.mer-sequence .mer-memory-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0;}
+.mer-sequence .mer-memory-compare article{padding:.9rem;border:1px solid var(--seq-border);background:var(--seq-bg);border-radius:9px;min-width:0;}
+.mer-sequence .mer-memory-compare h3{margin:.25rem 0 .55rem;font-size:1.15rem;}
+.mer-sequence .mer-memory-compare p{margin:.3rem 0;}
+@media(max-width:700px){.mer-sequence .mer-state-grid,.mer-sequence .mer-memory-compare{grid-template-columns:1fr 1fr}.mer-sequence .mer-seq-columns{grid-template-columns:1fr;}}
+@media(max-width:480px){.mer-sequence .mer-state-grid,.mer-sequence .mer-memory-compare{grid-template-columns:1fr}}
+@media print{.mer-sequence .mer-clock,.mer-sequence .mer-stop-button,.mer-sequence .mer-start-button{display:none!important}.mer-sequence .mer-model{break-inside:avoid;}}
