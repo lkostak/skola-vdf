@@ -8,12 +8,13 @@
   <title>Maturita 2027 | Projektový pilot</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="model.js"></script>
+  <script defer src="detail.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
   <header class="masthead">
-    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.1</span></div>
+    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.2</span></div>
     <div class="hero">
       <div>
         <p class="eyebrow">JEDEN PROJEKT · JEDEN SYSTÉM</p>
@@ -61,10 +62,13 @@
           <div><label for="q-url">Odkaz na zdroj (volitelný)</label><input id="q-url" name="url" type="url" placeholder="https://…" maxlength="1200"></div>
           <button type="submit" class="action">+ Přidat otázku</button>
         </form>
+        <div class="example-add"><button type="button" class="action ghost" id="add-example" hidden>+ Přidat ukázkovou otázku Číselné soustavy</button></div>
         <div class="filters"><label for="q-search">Vyhledat <input id="q-search" type="search" placeholder="Název nebo předmět…"></label><label for="q-filter">Předmět <select id="q-filter"><option value="">Všechny</option></select></label></div>
       </div>
       <div id="questions-table" class="question-list" aria-live="polite"></div>
     </section>
+
+    <section id="panel-detail" class="panel" aria-label="Detail maturitní otázky" hidden><div id="detail-view"></div></section>
 
     <section id="panel-ukoly" class="panel" aria-labelledby="heading-ukoly" hidden>
       <div class="section-title"><div><p class="kicker">03 / Kanban</p><h2 id="heading-ukoly">Projektové úkoly</h2></div><p>Přesouvej úkoly mezi třemi stavy.</p></div>

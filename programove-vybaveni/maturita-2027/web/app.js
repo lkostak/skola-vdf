@@ -9,6 +9,7 @@
     todo:'K vyřízení', doing:'Rozpracováno', done:'Hotovo'
   };
   let state;
+  let studyDetail;
   let storageAvailable = true;
   try {
     const saved = localStorage.getItem(KEY);
@@ -27,7 +28,7 @@
     $('storage-status').textContent = storageAvailable ? 'Změny jsou uloženy v tomto prohlížeči.' : 'Místní uložení není dostupné. Použij export JSON.';
   }
   function show(view) {
-    ['prehled','otazky','ukoly','metodika'].forEach(v => {
+    ['prehled','otazky','detail','ukoly','metodika'].forEach(v => {
       $('panel-' + v).hidden = v !== view;
       document.querySelectorAll('.tab[data-view="' + v + '"]').forEach(button => {
         button.classList.toggle('active', v === view);
@@ -38,6 +39,7 @@
     if (view === 'prehled') renderOverview();
     if (view === 'otazky') renderQuestions();
     if (view === 'ukoly') renderTasks();
+    if (view === 'detail' && studyDetail) studyDetail.render();
   }
   function renderOverview() {
     const s = M.stats(state);
@@ -51,13 +53,14 @@
     $('next-tasks').innerHTML = next.length ? '<ul class="task-list">' + next.map(t => '<li>' + esc(t.title) + '</li>').join('') + '</ul>' : '<p>Všechny současné úkoly jsou hotové.</p>';
   }
   function renderQuestions() {
+    $('add-example').hidden = state.questions.some(q => q.id === 'q7');
     const filter = $('q-filter'), previous = filter.value;
     const subjects = [...new Set(state.questions.map(q=>q.subject))].sort((a,b)=>a.localeCompare(b,'cs'));
     filter.innerHTML = '<option value="">Všechny</option>' + subjects.map(s=>'<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
     filter.value = subjects.includes(previous) ? previous : '';
     const search = $('q-search').value.toLocaleLowerCase('cs').trim();
     const found = state.questions.filter(q => (!filter.value || q.subject === filter.value) && (q.title + ' ' + q.subject).toLocaleLowerCase('cs').includes(search));
-    $('questions-table').innerHTML = found.length ? found.map(q => '<article class="question-row"><div><h3>' + esc(q.title) + '</h3><p class="meta">' + esc(q.subject) + '</p>' + (q.url ? '<a class="source" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">Otevřít podklad ↗</a>' : '<span class="meta">Bez odkazu na zdroj</span>') + '</div><div><label>Materiály <select aria-label="Stav materiálů: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="materials">' + options(M.MATERIALS,q.materials) + '</select></label></div><div><label>Naučení <select aria-label="Stav naučení: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="learning">' + options(M.LEARNING,q.learning) + '</select></label></div><button class="del" type="button" data-remove-question="' + esc(q.id) + '" aria-label="Smazat otázku ' + esc(q.title) + '">Smazat</button></article>').join('') : '<p class="empty">Pro tento filtr nemáme žádné otázky.</p>';
+    $('questions-table').innerHTML = found.length ? found.map(q => '<article class="question-row"><div><h3><button type="button" class="question-open" data-open-question="' + esc(q.id) + '">' + esc(q.title) + ' →</button></h3><p class="meta">' + esc(q.subject) + '</p>' + (q.url ? '<a class="source" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">Otevřít podklad ↗</a>' : '<span class="meta">Bez odkazu na zdroj</span>') + '</div><div><label>Materiály <select aria-label="Stav materiálů: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="materials">' + options(M.MATERIALS,q.materials) + '</select></label></div><div><label>Naučení <select aria-label="Stav naučení: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="learning">' + options(M.LEARNING,q.learning) + '</select></label></div><button class="del" type="button" data-remove-question="' + esc(q.id) + '" aria-label="Smazat otázku ' + esc(q.title) + '">Smazat</button></article>').join('') : '<p class="empty">Pro tento filtr nemáme žádné otázky.</p>';
   }
   function renderTasks() {
     const titles = {todo:'K vyřízení',doing:'Rozpracováno',done:'Hotovo'};
@@ -79,8 +82,12 @@
     if (!title || !subject) return;
     if (rawUrl && !url) {alert('Zadej platnou adresu http:// nebo https://.');return;}
     if (state.questions.length >= 300) {alert('Limit ukázky je 300 otázek.');return;}
-    state.questions.push({id:uid(),title,subject,url,materials:'chybi',learning:'nezacato'});
+    state.questions.push({id:uid(),title,subject,url,materials:'chybi',learning:'nezacato',outline:'',content:'',notes:'',resources:[]});
     event.target.reset();save();renderQuestions();
+  });
+  $('add-example').addEventListener('click',() => {
+    if (state.questions.some(q=>q.id==='q7')) return;
+    state.questions.push(M.sampleQuestion());save();renderQuestions();
   });
   $('q-search').addEventListener('input',renderQuestions);
   $('q-filter').addEventListener('change',renderQuestions);
@@ -94,6 +101,8 @@
     }
   });
   $('questions-table').addEventListener('click',event => {
+    const open = event.target.closest('[data-open-question]');
+    if (open) {studyDetail.open(open.dataset.openQuestion);return;}
     const button = event.target.closest('[data-remove-question]');
     if (!button) return;
     const q = state.questions.find(x => x.id === button.dataset.removeQuestion);
@@ -148,6 +157,8 @@
     if (!confirm('Obnovit ukázková data? Současné změny se v tomto prohlížeči přepíšou.')) return;
     state=M.newState();save();$('q-search').value='';$('q-filter').value='';show('prehled');
   });
+  studyDetail = window.StudyDetail.create({model:M,getState:()=>state,save,
+    show:()=>show('detail'),back:()=>show('otazky')});
   save();
   show('prehled');
 })();
