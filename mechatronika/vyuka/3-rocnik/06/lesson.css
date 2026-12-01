@@ -37,3 +37,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+.mer-actuator .control-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.mer-actuator .control-buttons button[data-start] { background: #185e40; color: #fff; border-color: #9de0ac; }
+.mer-actuator .control-buttons button[data-stop] { background: #8d292d; color: #fff; border-color: #ffc1bf; }
+.mer-actuator [data-state] { font-size: 1.1rem; font-weight: 700; }

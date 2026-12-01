@@ -88,16 +88,13 @@
 </figure>
 
 <div class="mer-stop" id="samodrzeni"><div class="kicker">PŘEDPOVĚZ A VYZKOUŠEJ</div><h2>Co si obvod pamatuje po uvolnění START?</h2>
-<h3>Předpověz, vyzkoušej a vysvětli</h3><p>Odhadni stav po uvolnění START. Potom rozpoj STOP a opět ho sepni. Proč je tentokrát K vypnutá?</p><form data-control-model class="mer-signal-grid"><div class="mer-signal-controls">
-<fieldset>
-<legend>Vstupy a stav modelu</legend>
-<label><input type="checkbox" name="stop-ok" checked> Obvod STOP je průchodný</label>
-</fieldset>
-<div class="resource-actions">
-<button type="button" data-start>Stisknout a pustit START</button>
+<h3>Předpověz, vyzkoušej a vysvětli</h3><p>Klikni na <strong>START</strong>. Kliknutí představuje krátký stisk a puštění tlačítka. Sleduj, jestli K zůstane zapnutá. Potom klikni na <strong>STOP</strong>. Proč K zůstane vypnutá i po puštění STOP? Zkus ji znovu zapnout tlačítkem START.</p><form data-control-model class="mer-signal-grid"><div class="mer-signal-controls">
+<div class="resource-actions control-buttons">
+<button type="button" data-start>START</button>
+<button type="button" data-stop>STOP</button>
 <button type="reset">Obnovit výchozí stav</button>
 </div>
-</div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-state>Cívka K je vypnutá.</p></div></form>
+</div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-state><strong>VYPNUTO</strong> · Cívka K čeká na START.</p></div></form>
 <details><summary>Co když je START při obnovení povolení pořád přidržený?</summary><p>Toto základní zapojení může sepnout. Má-li být vyžadováno uvolnění a nový stisk, přidej detekci nové hrany s podmínkou opětovného vyzbrojení po uvolnění.</p></details>
 <div class="mer-solved"><h3>Změna podmínky krok za krokem</h3><ol><li>K je vypnutá a povolení platí. Stisk START se stane jedinou průchodnou větví.</li><li>K se přitáhne a sepne vlastní pomocný kontakt. Po uvolnění START zůstane tato větev průchodná.</li><li>Povolení se ztratí. Přeruší se společná cesta, K odpadne a její pomocný kontakt se otevře.</li><li>Po návratu povolení jsou START i K rozepnuté. Při uvolněném tlačítku se K sama znovu nepřitáhne.</li></ol></div></div>
 </section>
