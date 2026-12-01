@@ -8,20 +8,21 @@
   <link rel="stylesheet" href="../../../../../assets/css/site.css">
   <link rel="stylesheet" href="../../course.css">
   <link rel="stylesheet" href="../../01/resource.css">
+  <link rel="stylesheet" href="../../05/lesson.css">
   <link rel="stylesheet" href="../lesson.css">
 </head>
 <body data-lesson="6">
-<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/ Téma 06</span></nav>
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 06</a><span class="crumb">/ Test</span></nav>
 <main class="content lesson-standard lesson-subpage mer-actuator">
-<nav class="lesson-tabs" aria-label="Části tématu 06"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="../studijni-material/">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/" class="active" aria-current="page">Test</a></nav>
+<a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 06"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="../studijni-material/">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="./" class="active" aria-current="page">Test</a></nav>
 <header class="resource-hero">
   <div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 06</div>
-  <h1>Test 06</h1>
+  <h1>Ověř si, co už umíš</h1>
   <p>Sedm uzavřených otázek a dvě úlohy na samostatné použití.</p>
 </header>
 <section class="resource-section">
-<h2>Krátké ověření</h2>
-<form data-quiz>
+<div class="resource-callout"><strong>Postup:</strong> Vyřeš otázky bez nápovědy, potom si přečti vysvětlení a porovnej řešení otevřených úloh.</div>
+<form class="lesson-quiz" data-quiz>
 <fieldset data-answer="1"><legend>1. Co provádí motor dopravníku?</legend><div class="quiz-options"><label><input type="radio" name="q1" value="0"> Uzavírá vstup PLC</label><label><input type="radio" name="q1" value="1"> Přeměňuje energii na pohyb</label><label><input type="radio" name="q1" value="2"> Zaručuje pohyb podle hodnoty Q</label></div><p data-feedback hidden>Motor dodává mechanický pohyb. Povel Q sám stav motoru nedokládá.</p></fieldset>
 <fieldset data-answer="0"><legend>2. Jaký ustálený proud má cívka 24 V / 1,2 W?</legend><div class="quiz-options"><label><input type="radio" name="q2" value="0"> 50 mA</label><label><input type="radio" name="q2" value="1"> 0,5 A</label><label><input type="radio" name="q2" value="2"> 20 mA</label></div><p data-feedback hidden>P / U = 1,2 / 24 = 0,05 A.</p></fieldset>
 <fieldset data-answer="2"><legend>3. Která funkce odpovídá paralelním kontaktům START a K?</legend><div class="quiz-options"><label><input type="radio" name="q3" value="0"> AND</label><label><input type="radio" name="q3" value="1"> NOT</label><label><input type="radio" name="q3" value="2"> OR</label></div><p data-feedback hidden>Stačí jedna průchodná větev, tedy OR.</p></fieldset>
@@ -29,9 +30,7 @@
 <fieldset data-answer="2"><legend>5. Povolení se vrátilo, START je uvolněný a K před návratem odpadla. Co se stane?</legend><div class="quiz-options"><label><input type="radio" name="q5" value="0"> K sepne automaticky</label><label><input type="radio" name="q5" value="1"> Záleží výhradně na výkonu motoru</label><label><input type="radio" name="q5" value="2"> K zůstane vypnutá</label></div><p data-feedback hidden>START i pomocný kontakt K jsou rozepnuté, takže žádná paralelní cesta nevede proud.</p></fieldset>
 <fieldset data-answer="1"><legend>6. Co doloží skutečný pohyb pásu?</legend><div class="quiz-options"><label><input type="radio" name="q6" value="0"> Samotný povel Q</label><label><input type="radio" name="q6" value="1"> Nezávislé snímání pohybu</label><label><input type="radio" name="q6" value="2"> Jmenovité napětí cívky</label></div><p data-feedback hidden>Pohyb zjišťujeme měřením, například impulzy od snímače otáček.</p></fieldset>
 <fieldset data-answer="2"><legend>7. Co je třeba znát při výběru kontaktu pro motor?</legend><div class="quiz-options"><label><input type="radio" name="q7" value="0"> Jen jmenovitý proud motoru</label><label><input type="radio" name="q7" value="1"> Jen napětí cívky</label><label><input type="radio" name="q7" value="2"> Druh zátěže, napětí a podmínky spínání včetně rozběhu</label></div><p data-feedback hidden>Hodnocení kontaktu musí odpovídat konkrétnímu režimu zátěže.</p></fieldset>
-<div class="resource-actions"><button type="submit">Vyhodnotit odpovědi</button><button type="reset">Zkusit znovu</button></div><p role="status" data-score></p></form>
-</section>
-<section class="resource-section">
+<div class="quiz-actions"><button type="submit">Vyhodnotit odpovědi</button><button type="reset">Zkusit znovu</button></div><p class="quiz-result" role="status" data-score></p></form>
 <h2>Otevřené úlohy</h2>
 <fieldset><legend>A · Obvod s povolením</legend>
 <p>Nakresli kontaktní a logickou podobu samodržení se STOP a vnějším povolením. Urči K po ztrátě povolení a po jeho návratu při uvolněném START. Popiš i situaci, kdy START zůstane stisknutý.</p><details><summary>Kontrolní body</summary><p>STOP a povolení jsou v sérii, START a K paralelně. Logika je STOP_OK AND POVOLENÍ AND (START OR K_předchozí). K při ztrátě povolení odpadne. Při uvolněném START se sama nevrátí. Při trvale stisknutém START může základní obvod znovu sepnout.</p></details>
@@ -41,7 +40,8 @@
 </fieldset>
 </section>
 
-<nav class="course-next"><a href="../">← Výklad</a><a href="../../07/">07 · Jak počítač pracuje s informacemi →</a></nav>
+<section class="resource-section"><h2>Co dál?</h2><p>Vrať se k <a href="../">výkladu</a>, projdi <a href="../studijni-material/">studijní materiál</a> nebo zopakuj scénář v <a href="../laborator/">laboratoři</a>.</p></section>
+<nav class="course-next"><a href="../pracovni-list/">← Pracovní list</a><a href="../../07/">07 · Jak počítač pracuje s informacemi →</a></nav>
 </main>
 <script src="../lesson.js"></script>
 </body>

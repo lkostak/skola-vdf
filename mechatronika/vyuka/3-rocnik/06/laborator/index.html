@@ -8,25 +8,26 @@
   <link rel="stylesheet" href="../../../../../assets/css/site.css">
   <link rel="stylesheet" href="../../course.css">
   <link rel="stylesheet" href="../../01/resource.css">
+  <link rel="stylesheet" href="../../05/lesson.css">
   <link rel="stylesheet" href="../lesson.css">
 </head>
 <body data-lesson="6">
-<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/ Téma 06</span></nav>
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 06</a><span class="crumb">/ Laboratoř</span></nav>
 <main class="content lesson-standard lesson-subpage mer-actuator">
-<nav class="lesson-tabs" aria-label="Části tématu 06"><a href="../">Výklad</a><a href="../laborator/" class="active" aria-current="page">Laboratoř</a><a href="../studijni-material/">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 06"><a href="../">Výklad</a><a href="./" class="active" aria-current="page">Laboratoř</a><a href="../studijni-material/">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
 <header class="resource-hero">
   <div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 06</div>
-  <h1>Laboratoř 06</h1>
+  <h1>Proč se dopravník nerozběhne?</h1>
   <p>Předpověz, vyzkoušej a vysvětli chování ovládacího obvodu.</p>
 </header>
-<section class="resource-section"><h2>Jak pracovat v laboratoři</h2><p>Nejprve zapiš předpověď, potom uprav model a porovnej výsledek. Po každém pokusu vysvětli, co se změnilo. <a href="../pracovni-list/#protokol">Otevřít protokol →</a></p></section>
-<section class="resource-section" id="proud"><h2>A · Ustálený proud</h2><p>Předpověz, jak se změní proud při změně 24 V na 12 V a stejném příkonu. Potom srovnej modelovou cívku 1,2 W s motorem 36 W. Tento model počítá pouze známý provozní bod. U skutečné cívky nelze při změně napětí předpokládat stejný příkon.</p><form data-current-model><fieldset><legend>Model ustáleného stejnosměrného proudu</legend>
+<section class="resource-section"><div class="resource-callout"><strong>Jak pracovat v laboratoři:</strong><p>Nejprve zapiš předpověď, potom uprav model a porovnej výsledek. Po každém pokusu vysvětli, co se změnilo. <a href="../pracovni-list/#protokol">Otevřít protokol →</a></p></div></section>
+<section class="resource-section" id="proud"><div class="kicker">EXPERIMENT A</div><h2>Ustálený proud</h2><p>Předpověz, jak se změní proud při změně 24 V na 12 V a stejném příkonu. Potom srovnej modelovou cívku 1,2 W s motorem 36 W. Tento model počítá pouze známý provozní bod. U skutečné cívky nelze při změně napětí předpokládat stejný příkon.</p><form data-current-model class="mer-signal-grid"><div class="mer-signal-controls"><fieldset><legend>Model ustáleného stejnosměrného proudu</legend>
 <label>Napětí (V) <input name="voltage" type="number" min="1" max="60" step="1" value="24" required></label>
 <label>Příkon (W) <input name="power" type="number" min="0.1" max="100" step="0.1" value="1.2" required></label>
-</fieldset><div class="resource-actions"><button type="submit">Spočítat</button><button type="reset">Obnovit hodnoty</button></div><p role="status" data-current>1,2 W ÷ 24 V = 50 mA.</p></form><details><summary>Kontrolní hodnoty</summary><p>Při 24 V má modelová cívka 50 mA a motor 1 500 mA. Při 12 V a stejném zadaném příkonu 1,2 W vyjde 100 mA.</p></details></section>
+</fieldset><div class="resource-actions"><button type="submit">Spočítat</button><button type="reset">Obnovit hodnoty</button></div></div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-current>1,2 W ÷ 24 V = 50 mA.</p></div></form><details><summary>Kontrolní hodnoty</summary><p>Při 24 V má modelová cívka 50 mA a motor 1 500 mA. Při 12 V a stejném zadaném příkonu 1,2 W vyjde 100 mA.</p></details></section>
 <section class="resource-section" id="samodrzeni">
 <h2>B · Ověř samodržení</h2>
-<p>Předem zakresli K po každém kroku. Stiskni START, rozpoj STOP, obnov STOP a znovu stiskni START. Srovnej s předpovědí a vysvětli roli kontaktu K.</p><form data-control-model>
+<p>Předem zakresli K po každém kroku. Stiskni START, rozpoj STOP, obnov STOP a znovu stiskni START. Srovnej s předpovědí a vysvětli roli kontaktu K.</p><form data-control-model class="mer-signal-grid"><div class="mer-signal-controls">
 <fieldset>
 <legend>Vstupy a stav modelu</legend>
 <label><input type="checkbox" name="stop-ok" checked> Obvod STOP je průchodný</label>
@@ -35,8 +36,7 @@
 <button type="button" data-start>Stisknout a pustit START</button>
 <button type="reset">Obnovit výchozí stav</button>
 </div>
-<p role="status" data-state>Cívka K je vypnutá.</p>
-</form>
+</div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-state>Cívka K je vypnutá.</p></div></form>
 
 </section>
 <section class="resource-section">
@@ -46,7 +46,7 @@
 
 <section class="resource-section" id="diagnostika">
 <h2>D · Najdi závadu na podavači</h2>
-<p>Zaškrtávací pole modelují pozorování zvnějšku. Napájení zátěže je stav výkonové větve, pomocný kontakt a snímač jsou samostatně zadané údaje. Model nepředpokládá, že sepnutí kontaktu znamená pohyb.</p><form data-control-model>
+<p>Zaškrtávací pole modelují pozorování zvnějšku. Napájení zátěže je stav výkonové větve, pomocný kontakt a snímač jsou samostatně zadané údaje. Model nepředpokládá, že sepnutí kontaktu znamená pohyb.</p><form data-control-model class="mer-signal-grid"><div class="mer-signal-controls">
 <fieldset>
 <legend>Vstupy a stav modelu</legend>
 <label><input type="checkbox" name="stop-ok" checked> Obvod STOP je průchodný</label><label><input type="checkbox" name="permit" checked> Vnější povolení je aktivní</label><label><input type="checkbox" name="load-supply" checked> Napájení zátěže je k dispozici</label><label><input type="checkbox" name="contact-feedback"> Zpětný kontakt potvrzuje sepnutí</label><label><input type="checkbox" name="motion-feedback"> Snímač potvrzuje pohyb</label>
@@ -55,8 +55,7 @@
 <button type="button" data-start>Stisknout a pustit START</button>
 <button type="reset">Obnovit výchozí stav</button>
 </div>
-<p role="status" data-state>Cívka K je vypnutá.</p>
-</form>
+</div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-state>Cívka K je vypnutá.</p></div></form>
 <table class="resource-table"><thead><tr><th scope="col">Scénář</th><th scope="col">Změň</th><th scope="col">Rozhodni</th></tr></thead><tbody>
 <tr><td>Podavač čeká</td><td>Vypni vnější povolení, zkus START a obnov povolení.</td><td>Proč K zůstane vypnutá? Co ji znovu sepne?</td></tr>
 <tr><td>Chybí výkonové napájení</td><td>Po START potvrď kontakt, vypni napájení zátěže, pohyb nech nepotvrzený.</td><td>Která část funguje a kde začneš hledat?</td></tr>
@@ -64,8 +63,9 @@
 <tr><td>Rozpor</td><td>Zadej potvrzený pohyb při vypnuté K.</td><td>Rozliš doběh, závadu spínání a chybu snímače. Co bys sledoval v čase?</td></tr>
 </tbody></table><p>Do protokolu zapiš předpověď, pozorování a další ověření. Model zanedbává dynamiku a přechodové jevy. Údaje z pozorování nejsou automaticky správné.</p>
 </section>
-<section class="resource-section" id="obhajoba"><h2>E · Obhaj postup hledání závady</h2><p>Ve dvojici si vyměňte role. Jeden zadá dva rozdílné stavy modelu, které oba vedou k hlášení „pohyb nepotvrzen“. Druhý musí určit, co lze vyčíst z jednotlivých údajů a jakým dodatečným ověřením stavy rozliší.</p><details><summary>Kontrolní kritéria</summary><p>Začni porovnáním povelu a potvrzení kontaktu. Potom rozliš napájení zátěže od mechanického pohybu. Prověř nezávislé snímání nebo jeho referenci. Závěr formuluj jako ověřenou příčinu nebo hypotézu.</p></details></section>
-<nav class="course-next"><a href="../">← Výklad</a><a href="../../07/">07 · Jak počítač pracuje s informacemi →</a></nav>
+<section class="resource-section" id="obhajoba"><div class="kicker">EXPERIMENT E</div><h2>Obhaj postup hledání závady</h2><p>Ve dvojici si vyměňte role. Jeden zadá dva rozdílné stavy modelu, které oba vedou k hlášení „pohyb nepotvrzen“. Druhý musí určit, co lze vyčíst z jednotlivých údajů a jakým dodatečným ověřením stavy rozliší.</p><details><summary>Kontrolní kritéria</summary><p>Začni porovnáním povelu a potvrzení kontaktu. Potom rozliš napájení zátěže od mechanického pohybu. Prověř nezávislé snímání nebo jeho referenci. Závěr formuluj jako ověřenou příčinu nebo hypotézu.</p></details></section>
+<section class="resource-section"><h2>Vlastní závěr</h2><p>Vysvětli na jednom příkladu rozdíl mezi povelem, stavem spínače a skutečným účinkem. Navrhni, kterým dalším pozorováním bys ověřil svou diagnózu.</p></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
 </main>
 <script src="../lesson.js"></script>
 </body>
