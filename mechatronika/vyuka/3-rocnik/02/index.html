@@ -1,24 +1,128 @@
-<!doctype html>
-<html lang="cs">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Téma 02 | Mechatronika a robotika</title>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../../../assets/css/site.css">
-  <link rel="stylesheet" href="../course.css">
-</head>
-<body data-lesson="2">
-  <nav class="topbar" aria-label="Drobečková navigace">
-    <a href="../../../../">Výukový portál</a>
-    <span class="crumb">/</span>
-    <a href="../../../">Mechatronika a robotika</a>
-    <span class="crumb">/</span>
-    <a href="../">3. ročník</a>
-    <span class="crumb">/ 02</span>
-  </nav>
-  <main class="content course-detail" id="detail"></main>
-  <script src="../lessons.js"></script>
-  <script src="../lesson-page.js"></script>
-</body>
-</html>
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Mechatronika a robotika kolem nás: průmyslový robot, manipulátor, CNC a ABS. Interaktivní rozbor systémů a brzdění, výklad a samostatná úloha."><title>Téma 02 · Mechatronika a robotika kolem nás</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../../assets/css/site.css"><link rel="stylesheet" href="../course.css"><link rel="stylesheet" href="../01/resource.css"><link rel="stylesheet" href="lesson.css"></head><body data-lesson="2">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span><a href="../">3. ročník</a><span class="crumb">/ Téma 02</span></nav>
+<main class="content mechatronika-02 lesson-standard"><a href="../" class="course-back">← Všechna témata 3. ročníku</a><nav class="lesson-tabs" aria-label="Části tématu 02"><a href="./" class="active" aria-current="page">Výklad</a><a href="laborator/">Laboratoř</a><a href="studijni-material/">Studijní materiál</a><a href="pracovni-list/">Pracovní list</a><a href="test/">Test</a></nav><header class="mer-hero"><div class="mer-hero-copy"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · TÉMA 02</div><h1>Mechatronika<br>a robotika<br>kolem nás</h1><p class="mer-lead">Robot v továrně, CNC obráběcí stroj i brzdy automobilu. <strong>Různé úkoly, stejná logika spolupráce.</strong></p><div class="lesson-meta"><span>3 × 45 minut</span><span>Oblast A · Mechatronika v praxi</span></div></div>
+<svg class="mer-hero-svg" viewBox="0 0 500 350" role="img" aria-labelledby="mer-hero-title mer-hero-desc">
+<title id="mer-hero-title">Robotické rameno, obrobek a řízení</title><desc id="mer-hero-desc">Schematické robotické rameno nad pracovním stolem a signálové propojení se snímačem a řídicí jednotkou.</desc>
+<rect x="28" y="267" width="430" height="17" fill="#116078" stroke="#55d8f1" stroke-width="2"/><rect x="43" y="283" width="14" height="37" fill="#176078"/><rect x="425" y="283" width="14" height="37" fill="#176078"/>
+<rect x="97" y="228" width="60" height="37" fill="#94b7c1" stroke="#e0f6fa" stroke-width="2"/><path d="M99 228 L127 207 L155 228" stroke="#ffce55" stroke-width="2" fill="none"/>
+<path d="M325 264 L313 194 L387 116 L443 154" stroke="#ffb965" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#073b4b" stroke="#ffb965" stroke-width="6"><circle cx="325" cy="264" r="24"/><circle cx="313" cy="194" r="22"/><circle cx="387" cy="116" r="21"/></g>
+<g fill="#55d8f1"><circle cx="325" cy="264" r="7"/><circle cx="313" cy="194" r="7"/><circle cx="387" cy="116" r="7"/></g>
+<path d="M444 155 L463 181 M444 155 L472 144" stroke="#d7f4fa" stroke-width="5" stroke-linecap="round"/>
+<rect x="241" y="271" width="170" height="15" fill="#00516a" stroke="#55d8f1" stroke-width="2"/>
+<rect x="52" y="64" width="153" height="86" fill="#084a5f" stroke="#55d8f1" stroke-width="2"/>
+<text x="128" y="94" fill="#ffd65a" text-anchor="middle" font-size="16" font-weight="700">ŘÍZENÍ</text>
+<path d="M75 111 H184 M75 125 H154" stroke="#a9dce6" stroke-width="3"/>
+<path d="M205 109 H270 V171 L313 194" fill="none" stroke="#ffd65a" stroke-width="2.5" stroke-dasharray="6 5"/>
+<circle cx="270" cy="171" r="6" fill="#ffd65a"/>
+<rect x="102" y="176" width="67" height="29" fill="#063c4b" stroke="#55d8f1" stroke-width="2"/>
+<text x="136" y="195" text-anchor="middle" fill="#fff" font-size="12">SNÍMAČ</text>
+<path d="M135 205 V228" stroke="#55d8f1" stroke-width="2.5" stroke-dasharray="5 5"/>
+</svg></header>
+<section class="mer-opening"><div class="kicker">ZÁHADA NA ZAČÁTEK</div><h2>Co mají společného robot, CNC stroj a ABS v autě?</h2><p>Robot přemísťuje díly, CNC obrábí kov a ABS pomáhá při brzdění. Vypadají úplně jinak. Přesto u všech najdeme podobné funkce.</p><div class="mer-three"><p><span>01</span> Co systém potřebuje zjistit?</p><p><span>02</span> Kdo rozhoduje o zásahu?</p><p><span>03</span> Čím změní skutečný svět?</p></div></section>
+<section class="lesson-goals" id="cile"><div class="kicker">NEŽ ZAČNEME</div><h2>Co se v této lekci naučíš?</h2><p>Navážeme na téma 01. Stejné části systému teď objevíš v různých technologiích.</p>
+<div class="lesson-goals-grid"><article><span class="mini-label">01 · ROZLIŠÍM</span><h3>Robot, manipulátor a CNC</h3><p>Vysvětlím, čím se liší jejich účel, pohyb a řízení.</p></article><article><span class="mini-label">02 · ROZEBERU</span><h3>Pět funkcí zařízení</h3><p>Na čtyřech příkladech najdu snímač, řízení, pohon, mechaniku a energii.</p></article><article><span class="mini-label">03 · VYSVĚTLÍM</span><h3>Princip ABS</h3><p>Předpovím zásah při riziku zablokování kola a vysvětlím zpětnou vazbu.</p></article><article><span class="mini-label">04 · POROVNÁM</span><h3>Druhy pohonů</h3><p>Rozeznám elektrické, pneumatické a hydraulické vykonání pohybu.</p></article></div>
+<div class="lesson-before"><strong>Co už potřebuješ znát?</strong><p>Ze 1. tématu: snímač, řídicí jednotka, akční člen, mechanika, zdroj energie a základní představa o zpětné vazbě.</p><p><strong>Úvodní předpověď:</strong> Musí průmyslový robot a automobilové ABS používat stejný typ pohonu?</p></div></section>
+<section class="lesson-outline" id="kostra"><div class="kicker">PŘEHLED K OPAKOVÁNÍ</div><h2>Co musíš umět vysvětlit a předvést</h2><p>Každý bod otevři a zkus si odpovědět bez nápovědy. Potom ho ukaž na konkrétním zařízení.</p><div class="lesson-outline-list"><details><summary><span>01</span> Jak poznáme mechatronický systém v praxi?</summary><div class="outline-answer"><p>U každého zařízení najdi snímač, řídicí jednotku, akční člen, mechaniku a zdroj energie. Nestačí říct, že má počítač.</p><p><strong>Předveď:</strong> vysvětli princip vlastními slovy a pojmenuj konkrétní technické prvky.</p><a href="#prehled">Přejít k výkladu</a></div></details><details><summary><span>02</span> Jaký je rozdíl mezi robotem a manipulátorem?</summary><div class="outline-answer"><p>Manipulátor je mechanismus pro manipulaci s předměty. Průmyslový robot bývá programovatelný manipulátor s více osami; kategorie se překrývají.</p><p><strong>Předveď:</strong> vysvětli princip vlastními slovy a pojmenuj konkrétní technické prvky.</p><a href="#robot">Přejít k výkladu</a></div></details><details><summary><span>03</span> Jak se řídí pohyb CNC stroje?</summary><div class="outline-answer"><p>Program určuje požadovanou dráhu a technologické operace. Řídicí systém ovládá pohony os a podle konstrukce využívá zpětnou vazbu o jejich poloze.</p><p><strong>Předveď:</strong> vysvětli princip vlastními slovy a pojmenuj konkrétní technické prvky.</p><a href="#cnc">Přejít k výkladu</a></div></details><details><summary><span>04</span> Co měří ABS a co mění?</summary><div class="outline-answer"><p>ABS vyhodnocuje otáčení kol a při hrozícím zablokování moduluje hydraulický brzdný tlak. Neměří přímo brzdnou dráhu.</p><p><strong>Předveď:</strong> vysvětli princip vlastními slovy a pojmenuj konkrétní technické prvky.</p><a href="#abs">Přejít k výkladu</a></div></details><details><summary><span>05</span> Jak se liší elektrické, pneumatické a hydraulické pohony?</summary><div class="outline-answer"><p>Elektromotor využívá elektřinu, pneumatický válec stlačený vzduch a hydraulický válec tlakovou kapalinu. Signál a přenos výkonu nejsou totéž.</p><p><strong>Předveď:</strong> vysvětli princip vlastními slovy a pojmenuj konkrétní technické prvky.</p><a href="#media">Přejít k výkladu</a></div></details><details><summary><span>06</span> Dokážeš najít pět funkcí u čtyř různých zařízení?</summary><div class="outline-answer"><p>U robota, CNC, ABS i automatických dveří pojmenuj snímání, rozhodování, akční člen, mechaniku a zdroj energie. Využij interaktivní rozbor.</p><p><strong>Předveď:</strong> vysvětli princip vlastními slovy a pojmenuj konkrétní technické prvky.</p><a href="#rozbor">Přejít k výkladu</a></div></details><details><summary><span>07</span> Kdy automatika potřebuje zpětnou vazbu a bezpečnostní opatření?</summary><div class="outline-answer"><p>Porovnej automatické dveře a ABS. Zpětná vazba pomáhá reagovat na skutečný stav; bezpečnost musí být navržena samostatně podle rizik.</p><p><strong>Předveď:</strong> vysvětli princip vlastními slovy a pojmenuj konkrétní technické prvky.</p><a href="#ukol">Přejít k výkladu</a></div></details></div></section>
+<nav class="mer-contents" aria-label="Obsah výkladu"><a href="#prehled">01 · Společný princip</a><a href="#robot">02 · Robot a manipulátor</a><a href="#cnc">03 · CNC</a><a href="#abs">04 · ABS</a><a href="#media">05 · Pohony</a><a href="#rozbor">06 · Rozbor systémů</a><a href="#ukol">07 · Vlastní návrh</a><a href="#overeni">Ověření</a></nav>
+<section class="mer-section" id="prehled"><div class="kicker">01 · SPOLEČNÝ PRINCIP</div><h2>Různé stroje, stejná otázka</h2><p>Mechatroniku nepotkáš jen v robotické továrně. Je v obráběcích strojích, automatických dveřích, automobilových systémech a dalších zařízeních. Všude spolupracují mechanické části, elektronika, informace a řízení.</p>
+<div class="mer-cards"><article><span class="mer-card-icon">01</span><h3>Průmyslový robot</h3><p>Opakovaně přemisťuje, svařuje nebo montuje. Musí řídit pohyb několika os.</p></article><article><span class="mer-card-icon">02</span><h3>CNC stroj</h3><p>Podle programu vede nástroj nebo obrobek po požadované dráze.</p></article><article><span class="mer-card-icon">03</span><h3>ABS</h3><p>Při brzdění vyhodnocuje otáčení kol a podle potřeby mění brzdný tlak.</p></article><article><span class="mer-card-icon">04</span><h3>Automatické dveře</h3><p>Rozpoznají příchod člověka a ovládají otevírací mechanismus.</p></article></div>
+<p class="mer-point"><strong>Klíč:</strong> Nehledej jen název stroje. Hledej, jak získává informaci, jak rozhoduje a co fyzicky mění.</p></section>
+<section class="mer-section" id="robot"><div class="kicker">02 · ROBOTIKA</div><h2>Robot a manipulátor: není to totéž, ale překrývají se</h2>
+<p><strong>Manipulátor</strong> je mechanismus, který polohuje nebo přemisťuje předměty. Může být jednoduchý, pevně řízený, ruční i programově ovládaný. <strong>Průmyslový robot</strong> je obvykle automaticky řízený, programovatelný a víceúčelový manipulátor s více osami. Ne každý manipulátor je robot; průmyslový robot často manipulátorem je.</p>
+<div class="mer-compare"><article><h3>Jednoúčelový manipulátor</h3><p>Například pneumatický podavač přesouvá díl mezi dvěma polohami. Má omezenou úlohu a jednoduchou posloupnost.</p><p><strong>Typický pohon:</strong> pneumatický válec.</p></article><article><h3>Průmyslový robot</h3><p>Více os a programovatelná trajektorie umožňují měnit úkoly: manipulace, svařování nebo montáž.</p><p><strong>Typický pohon:</strong> elektrické servomotory.</p></article></div>
+<p>Robot potřebuje řídit polohu a pohyb kloubů. Snímače polohy (například enkodéry) poskytují informaci o skutečném stavu os. Řadič porovnává požadovaný a skutečný pohyb a ovládá motory. Koncový nástroj může být chapadlo, svařovací hlavice nebo jiný nástroj.</p>
+<p class="lesson-predict"><strong>Nejdřív předpověz:</strong> Kdyby robot znal program, ale neznal skutečnou polohu svých os, co by se mohlo pokazit? Odpověz před pokračováním.</p>
+<p class="mer-point"><strong>Bezpečnost:</strong> Průmyslový robot není hračka. Jeho pracoviště vyžaduje odpovídající ochranná opatření, bezpečnostní funkce a pravidla obsluhy.</p></section>
+<section class="mer-section" id="cnc"><div class="kicker">03 · OBRÁBĚNÍ</div><h2>CNC: program se promění v přesný pohyb</h2><p>CNC znamená <strong>Computer Numerical Control</strong>, počítačové číslicové řízení. Program obsahuje příkazy pro pohyb os a technologické operace. Řídicí systém z nich vytváří povely pro pohony stroje.</p>
+<ol class="mer-steps"><li><strong>Program:</strong> požadovaná dráha nástroje a pracovní operace.</li><li><strong>Řídicí jednotka:</strong> plánuje a koordinuje pohyb os.</li><li><strong>Pohon:</strong> motor a výkonové řízení pohybují osou.</li><li><strong>Zpětná vazba:</strong> podle konstrukce snímač polohy nebo otáček pomáhá přesně sledovat pohyb.</li><li><strong>Mechanika:</strong> vedení, šroubový převod, vřeteno a nástroj vykonávají práci.</li></ol>
+<div class="mer-flow static"><div><small>Program</small><strong>Požadovaná dráha</strong></div><b>→</b><div><small>Řídicí jednotka</small><strong>Povely osám</strong></div><b>→</b><div><small>Pohon</small><strong>Motory</strong></div><b>→</b><div><small>Mechanika</small><strong>Pohyb nástroje</strong></div></div>
+<p>Program sám o sobě neobrábí. Musí existovat správně seřízený stroj, nástroj, obrobek a bezpečné pracovní podmínky. Na přesnost mají vliv i mechanická vůle, zatížení a správná kalibrace.</p>
+<p class="lesson-predict"><strong>Zkus vysvětlit:</strong> Jaký je rozdíl mezi údajem „osa se má posunout o 10 mm“ a skutečnou informací „osa je na požadované poloze“?</p></section>
+<section class="mer-section" id="abs"><div class="kicker">04 · AUTOMOBIL</div><h2>ABS: stroj, který během brzdění reaguje</h2>
+<p><strong>ABS</strong> (Anti-lock Braking System) pomáhá omezovat blokování kol při brzdění. Snímače poskytují informaci o otáčení kol. Řídicí jednotka rozpoznává riziko zablokování a prostřednictvím hydraulického modulátoru podle potřeby snižuje, drží nebo zvyšuje brzdný tlak. Cyklus může opakovat mnohokrát za sekundu.</p>
+<p>Smyslem není „brzdit co nejslaběji“. Cílem je využít brzdnou sílu a omezit situaci, kdy se kolo přestane otáčet a začne se smýkat. To pomáhá zachovat možnost řídit vozidlo v řadě situací. <strong>ABS nemusí na každém povrchu zkrátit brzdnou dráhu.</strong></p>
+<p class="lesson-predict"><strong>Nejdřív předpověz:</strong> Pokud při intenzivním brzdění hrozí zablokování kola, má ABS tlak v daném okamžiku zvýšit, nebo snížit?</p>
+<div class="mer-demo" id="abs-demo">
+  <h3>Interaktivní model: co udělá ABS?</h3>
+  <p>Uvažuj brzdění, při němž elektronika pozná riziko zablokování kola. Vyzkoušej dvě situace se zapnutým a vypnutým ABS.</p>
+  <div class="mer-controls" role="group" aria-label="Stav kola">
+    <button type="button" data-wheel="normal" aria-pressed="true">Kolo se otáčí přiměřeně</button>
+    <button type="button" data-wheel="risk" aria-pressed="false">Hrozí zablokování kola</button>
+  </div>
+  <div class="mer-controls" role="group" aria-label="Stav ABS">
+    <button type="button" data-abs="on" aria-pressed="true">ABS zapnuto</button>
+    <button type="button" data-abs="off" aria-pressed="false">ABS vypnuto</button>
+  </div>
+  <div class="mer-abs-layout">
+    <svg viewBox="0 0 360 200" role="img" aria-labelledby="abs-diagram-title abs-diagram-desc">
+      <title id="abs-diagram-title">Kolo, snímač otáček a hydraulická brzda</title>
+      <desc id="abs-diagram-desc">Schéma zobrazuje kolo, snímač otáček, řídicí jednotku ABS a hydraulický modulátor.</desc>
+      <circle cx="92" cy="106" r="63" fill="#063e4d" stroke="#57d8ef" stroke-width="8"/>
+      <circle cx="92" cy="106" r="34" fill="none" stroke="#9cd6e3" stroke-width="4"/>
+      <circle cx="92" cy="106" r="9" fill="#ffcf50"/>
+      <g stroke="#9cd6e3" stroke-width="3"><path d="M92 73 V139 M59 106 H125 M68 82 L116 130 M116 82 L68 130"/></g>
+      <rect x="162" y="24" width="177" height="57" fill="#07536a" stroke="#55d5ee" stroke-width="2"/>
+      <text x="250" y="48" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Řídicí jednotka</text>
+      <text x="250" y="68" text-anchor="middle" fill="#ffd65d" font-size="13">ABS</text>
+      <rect x="162" y="123" width="177" height="54" fill="#07536a" stroke="#ffcf50" stroke-width="2"/>
+      <text x="250" y="145" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Hydraulický</text>
+      <text x="250" y="163" text-anchor="middle" fill="#fff" font-size="15">modulátor</text>
+      <path d="M135 82 L162 54 M250 81 V123 M162 151 L137 137" stroke="#ffd65d" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+      <circle cx="142" cy="74" r="6" fill="#ffd65d"/>
+    </svg>
+    <div class="mer-abs-state" aria-live="polite">
+      <span class="mini-label">ROZHODNUTÍ MODELU</span>
+      <strong id="abs-result">Bez zásahu ABS</strong>
+      <p id="abs-detail">Snímač nehlásí riziko blokování. ABS nemusí snižovat brzdný tlak.</p>
+      <p id="abs-feedback">V reálném vozidle ABS vyhodnocuje rychlosti kol opakovaně a tlak podle potřeby moduluje.</p>
+    </div>
+  </div>
+  <p class="mer-caution"><strong>Pozor:</strong> Jde o rozhodovací model, nikoli fyzikální simulaci vozidla. Neurčuje brzdnou dráhu ani neslibuje, že ABS vždy zkrátí zastavení. Jeho důležitým přínosem je omezení blokování kol a zachování možnosti řízení v řadě situací.</p>
+</div>
+</section>
+<section class="mer-section" id="media"><div class="kicker">05 · ZDROJE POHYBU</div><h2>Elektřina, vzduch a kapalina: tři cesty k pohybu</h2>
+<p>Řídicí jednotka vydává povel, ale fyzický pohyb potřebuje energii. Různé stroje používají různé typy akčních členů a prostředků přenosu výkonu.</p>
+<div class="mer-cards mer-three-cards"><article><h3>Elektrický pohon</h3><p>Elektromotor mění elektrickou energii na pohyb. Typicky osy robota a CNC.</p></article><article><h3>Pneumatický pohon</h3><p>Stlačený vzduch pohybuje pístem. Typicky jednoduchý podavač nebo uchopovač.</p></article><article><h3>Hydraulický pohon</h3><p>Tlaková kapalina přenáší sílu. Například brzdový okruh nebo silový válec.</p></article></div>
+<p><strong>Nezaměňuj médium signálu a energie:</strong> elektronický signál může řídit hydraulický ventil. To neznamená, že hydraulický válec vykonává práci elektrickým signálem. Podrobnější porovnání elektrických, pneumatických a hydraulických systémů bude v <a href="../03/">tématu 03</a>.</p></section>
+<section class="mer-section" id="rozbor"><div class="kicker">06 · INTERAKTIVNÍ ROZBOR</div><h2>Najdi pět funkcí ve čtyřech zařízeních</h2><p>Vrať se k úvodní otázce. Při každém přepnutí pojmenuj snímač, řízení, akční člen, mechaniku a zdroj energie. Zkus si také všimnout, kde se používá zpětná vazba.</p>
+<p class="lesson-predict"><strong>Nejdřív předpověz:</strong> U kterého ze čtyř zařízení bude akčním členem hydraulický modulátor, a u kterého elektromotor?</p>
+<div class="mer-demo" id="system-demo">
+  <h3>Interaktivní rozbor zařízení</h3>
+  <p>Vyber zařízení. Sleduj, co měří, kdo rozhoduje a čím se vykonává práce. Potom zkus najít zpětnou vazbu.</p>
+  <div class="mer-controls" role="group" aria-label="Vyber mechatronický systém">
+    <button type="button" data-system="robot" aria-pressed="true">Průmyslový robot</button>
+    <button type="button" data-system="cnc" aria-pressed="false">CNC stroj</button>
+    <button type="button" data-system="abs" aria-pressed="false">ABS</button>
+    <button type="button" data-system="door" aria-pressed="false">Automatické dveře</button>
+  </div>
+  <div class="mer-device">
+    <div class="mer-device-head"><span class="mini-label">PRÁVĚ VYBRANÝ SYSTÉM</span><strong id="system-title">Průmyslový robot</strong><p id="system-purpose">Přemísťuje díly mezi pracovišti.</p></div>
+    <div class="mer-flow" aria-label="Tok informace a vykonání činnosti">
+      <div><small>Snímač</small><strong id="role-sensor">Snímač polohy os</strong></div><b aria-hidden="true">→</b>
+      <div><small>Řídicí jednotka</small><strong id="role-controller">Řadič robota</strong></div><b aria-hidden="true">→</b>
+      <div><small>Akční člen</small><strong id="role-actuator">Servomotory</strong></div><b aria-hidden="true">→</b>
+      <div><small>Mechanika</small><strong id="role-mechanics">Rameno a chapadlo</strong></div>
+    </div>
+    <p class="mer-energy"><strong>Zdroj energie:</strong> <span id="role-energy">Elektrické napájení</span></p>
+    <p class="mer-feedback"><strong>Zpětná vazba:</strong> <span id="role-feedback">Měření polohy os pomáhá řídit pohyb.</span></p>
+    <p class="mer-caution" id="role-limits" aria-live="polite">Ukázka je funkční schéma, nikoli úplný návrh robotické buňky.</p>
+  </div>
+</div>
+<p class="mer-point"><strong>Přemýšlej:</strong> Je správně říct, že „robot je elektronický“ a „ABS je hydraulické“? Každé zařízení kombinuje více technologií. Popisuj konkrétní funkci a tok energie.</p></section>
+<section class="mer-section" id="ukol"><div class="kicker">07 · SAMOSTATNÉ POUŽITÍ</div><h2>Navrhni automatickou balicí stanici</h2><p>Na dopravníku přijede výrobek. Stanice ho má rozpoznat, uchopit a vložit do krabice. Krabice nesmí být přeplněná a zařízení se nesmí nebezpečně rozběhnout při otevřeném ochranném krytu.</p>
+<div class="mer-task"><h3>Tvůj úkol</h3><ol><li>Vyber vhodný manipulátor nebo robot a obhaj volbu.</li><li>Urči snímače, řídicí jednotku, akční členy, mechaniku a energii.</li><li>Nakresli tok informace od příchodu výrobku po jeho uložení.</li><li>Navrhni kontrolu zaplnění krabice a jedno bezpečnostní opatření.</li></ol></div>
+<p class="lesson-criterion"><strong>Hotovo máš, když:</strong> tvůj návrh obsahuje všech pět funkcí, vysvětlený postup, vhodný druh pohonu, kontrolu výsledku a konkrétní bezpečnostní podmínku.</p>
+<details class="mer-solution"><summary>Zobrazit možné řešení</summary><p>Pro pevnou jednoduchou trajektorii může stačit jednoúčelový pneumatický manipulátor. Při různých tvarech a polohách dílů může být vhodnější programovatelný robot s chapadlem. Snímač dílu dá informaci PLC, to řídí pohon a mechanika výrobek přesune. Snímač počtu nebo obsazení krabice ověřuje zaplnění. Ochranný kryt s odpovídajícím bezpečnostním blokováním zabrání nebezpečnému provozu při přístupu do prostoru stroje. Konkrétní řešení musí vycházet z posouzení rizik.</p></details></section>
+<section class="lesson-check" id="overeni"><div class="kicker">PRŮBĚŽNÉ OVĚŘENÍ</div><h2>Ověř si, že rozumíš</h2><p>Odpověz bez nápovědy. Výsledek se nikam neodesílá ani neukládá.</p>
+<form id="lesson-check-form" class="lesson-quiz">
+<fieldset><legend><span>01</span> Co je správné tvrzení o průmyslovém robotu?</legend><div class="quiz-options"><label><input type="radio" name="mer3-02-q1" value="a"> Je to vždy humanoidní stroj.</label><label><input type="radio" name="mer3-02-q1" value="b"> Obvykle jde o programovatelný víceosý manipulátor.</label><label><input type="radio" name="mer3-02-q1" value="c"> Nemůže mít snímače polohy.</label></div></fieldset>
+<fieldset><legend><span>02</span> K čemu slouží program CNC?</legend><div class="quiz-options"><label><input type="radio" name="mer3-02-q2" value="a"> K zadání požadovaných pohybů a operací.</label><label><input type="radio" name="mer3-02-q2" value="b"> K mechanickému přenosu síly bez pohonu.</label><label><input type="radio" name="mer3-02-q2" value="c"> K měření tlaku v pneumatikách.</label></div></fieldset>
+<fieldset><legend><span>03</span> Co ABS dělá při riziku blokování kola?</legend><div class="quiz-options"><label><input type="radio" name="mer3-02-q3" value="a"> Vždy trvale vypne brzdy.</label><label><input type="radio" name="mer3-02-q3" value="b"> Zvyšuje tlak bez ohledu na stav kola.</label><label><input type="radio" name="mer3-02-q3" value="c"> Podle potřeby upravuje brzdný tlak.</label></div></fieldset>
+<fieldset><legend><span>04</span> Co pohání pneumatický válec?</legend><div class="quiz-options"><label><input type="radio" name="mer3-02-q4" value="a"> Stlačený vzduch.</label><label><input type="radio" name="mer3-02-q4" value="b"> Samotný datový signál.</label><label><input type="radio" name="mer3-02-q4" value="c"> Výhradně hydraulický olej.</label></div></fieldset>
+<div class="quiz-actions"><button type="button" id="check-answers">Vyhodnotit odpovědi</button><button type="reset">Zkusit znovu</button></div><div id="quiz-result" class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></div></form></section>
+<section class="mer-summary"><div class="kicker">SHRNUTÍ</div><h2>Čtyři myšlenky, které si odnes</h2><ol><li>Mechatronické systémy mají podobné funkce, i když vykonávají odlišné úkoly.</li><li>Průmyslový robot bývá programovatelný manipulátor; CNC řídí pohyb stroje podle programu.</li><li>ABS využívá snímání otáčení kol a řízenou změnu brzdného tlaku.</li><li>Elektrické, pneumatické a hydraulické pohony se liší médiem, které přenáší energii.</li></ol><blockquote>Nejdřív pochop funkce. Teprve potom se uč názvy zařízení.</blockquote>
+<div class="lesson-resource-links"><a href="laborator/">Laboratoř</a><a href="studijni-material/">Studijní materiál</a><a href="pracovni-list/">Pracovní list</a><a href="test/">Závěrečný test</a></div>
+<nav class="course-next" aria-label="Pokračování"><a href="../01/">← Téma 01</a><a href="../03/">Téma 03: Elektrické, pneumatické a hydraulické systémy →</a></nav></section>
+</main><script src="lesson.js"></script></body></html>
