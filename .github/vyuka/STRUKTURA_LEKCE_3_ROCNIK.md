@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01 a 02 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–03 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -74,7 +74,22 @@ Nejde o sedm povinných velkých kapitol. Bod 4 je součástí bodu 3. Jednotná
 - Vazby na ŠVP: dílčí V004, V005, V015, V039. Robotika je didaktický příklad, ne samostatný povinný blok.
 - Učitelský scénář a stav revize: [VY_3_02_2026_27.md](VY_3_02_2026_27.md).
 
-## Postup pro témata 03–32
+## Třetí pilot: téma 03
+
+**URL:** `/mechatronika/vyuka/3-rocnik/03/`.
+
+- Úvodní problém: Jak může slabý elektrický signál z PLC rozhýbat těžké břemeno?
+- Cíle: rozlišit informaci a energii, popsat elektrický/pneumatický/hydraulický pohon, poznat základní schematické značky, spočítat ideální sílu válce.
+- Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (povel a cesta výkonu, tlak–průměr–síla).
+- Laboratoř: stejné modely a vykreslování jako ve výkladu; tři experimenty včetně čtení pěti výukových značek.
+- Studijní materiál: devět oddílů, dva řešené příklady F = p × A, tisk A4 / uložit jako PDF.
+- Pracovní list: deset úloh / 50 orientačních bodů.
+- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
+- Omezení: model síly je **ideální vysouvací síla**, ne nosnost; značky jsou zjednodušené, ne úplná normová dokumentace; bezpečnost je řešena odděleně.
+- Vazby na ŠVP: U02 / V005. Snímače V006 a další akční členy následují v tématech 04–06.
+- Učitelský scénář a stav revize: [VY_3_03_2026_27.md](VY_3_03_2026_27.md).
+
+## Postup pro témata 04–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
