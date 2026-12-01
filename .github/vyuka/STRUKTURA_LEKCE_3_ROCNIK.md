@@ -89,8 +89,8 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (rozbor čtyř systémů a logický model ABS).
 - Laboratoř: stejné modely a vykreslování jako ve výkladu; čtyři scénáře ABS a vlastní srovnání.
 - Studijní materiál: devět oddílů, technické příklady a tisk A4 / uložit jako PDF.
-- Pracovní list: deset úloh / 50 orientačních bodů a doplňkový laboratorní protokol pro třetí hodinu.
-- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy s katalogovou citlivostí a diagnostikou škálování.
+- Pracovní list: deset úloh / 50 orientačních bodů.
+- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
 - Omezení: model ABS je rozhodovací, **není fyzikální simulací brzdění**; z výsledku nelze odvodit brzdnou dráhu.
 - Vazby na ŠVP: dílčí V004, V005, V015, V039. Robotika je didaktický příklad, ne samostatný povinný blok.
 - Učitelský scénář a stav revize: [VY_3_02_2026_27.md](VY_3_02_2026_27.md).
@@ -134,8 +134,8 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - Výklad: tři výukové oblouky po 45 minutách, sedm základních kapitol a sedm rozbalovacích bodů; schémata Wheatstoneova můstku a dvouvodičové smyčky, příklady diferenčního napětí, offsetu a napěťové rezervy; dvě interaktivní ukázky (zesílení s omezením 0–10 V, proudová smyčka 4–20 mA).
 - Laboratoř: sdílené modely A/B z výkladu, samostatný výběr měřicí cesty C, nový neideální model D (offset, šum, saturace) a servisní rozhodování E.
 - Studijní materiál: devět základních oddílů a tři hlubší rozšíření (most a CMRR; 4–20mA smyčka a napěťová rezerva; diagnostika), tisk A4 / uložit jako PDF.
-- Pracovní list: deset úloh / 50 orientačních bodů.
-- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
+- Pracovní list: deset úloh / 50 orientačních bodů a doplňkový laboratorní protokol pro třetí hodinu.
+- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy s katalogovou citlivostí a diagnostikou škálování.
 - Omezení: model zesilovače je idealizovaný a má umělé omezení 0–10 V; model 4–20 mA má ideální lineární charakteristiku, odpor 250 Ω a 12bitový A/D jsou příklad, ne univerzální zapojení PLC.
 - Vazby na ŠVP: U02 / V007. Akční členy a ovládací obvody následují v tématu 06.
 - Učitelský scénář a stav revize: [VY_3_05_2026_27.md](VY_3_05_2026_27.md).
