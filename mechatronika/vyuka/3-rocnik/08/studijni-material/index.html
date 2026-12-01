@@ -1,0 +1,118 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 08 · Logická hradla a obvody</title><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../../07/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="8">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 08</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 08"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 08</div>
+<h1>Logická hradla a obvody</h1><p>Samostatně čitelný výklad: funkční značky, pravdivostní tabulky, spojování hradel a vlastní návrh.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only" aria-label="Tři vyučovací hodiny"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
+<a href="#hradlo"><span>1. HODINA</span><strong>Hradla AND, OR, NOT</strong></a><a href="#negace"><span>2. HODINA</span><strong>NAND, NOR, XOR a obvody</strong></a><a href="#navrh"><span>3. HODINA</span><strong>Navrhni, ověř a obhaj</strong></a></div></nav>
+
+<section class="resource-section" id="hradlo"><h2>1. Co je logické hradlo?</h2>
+<p>Z tématu 07 známe binární hodnoty 0 a 1 a logické operace AND, OR, NOT. Hradlo je fyzická nebo funkční realizace jednoho takového pravidla. Dostává jednu či více logických hodnot a vytváří výstup Y. <strong>Kombinační logika</strong> neukládá vlastní předchozí stav: pro stejné současné vstupy vytváří stejný výstup. V reálném obvodu se výstup změní až po krátkém průchodovém zpoždění.</p>
+<p>U třídicího podavače může A znamenat „díl přítomen“, B „navazující stanice připravena“ a Y „povel k předání“. V zadání vyžadujícím současné splnění A i B je správně <strong>Y=A∧B</strong>. Když konstruktér zamění AND za OR, může podavač dostat povel i při nesplněné podmínce.</p>
+<table class="resource-table"><thead><tr><th>Údaj</th><th>Co vyjadřuje</th></tr></thead><tbody>
+<tr><td>Vstup A, B</td><td>Binární údaj, jehož význam určuje zadání a dokumentace</td></tr>
+<tr><td>Logický symbol &amp;, ≥1, NOT</td><td>Funkční operaci nad vstupy</td></tr>
+<tr><td>Výstup Y</td><td>Výsledné logické rozhodnutí, nikoli automaticky mechanický pohyb</td></tr>
+<tr><td>Napájecí svorky čipu</td><td>Fyzické provozní napájení konkrétního integrovaného obvodu, nikoli logickou podmínku</td></tr>
+</tbody></table>
+<p>Všechna funkční schémata v této lekci jsou <strong>výukově zjednodušená</strong>. Jejich kreslení má připravit studenty na čtení ovládacích obvodů založených na integrované logice (ŠVP V009). Zapojovací dokumentaci konkrétních čipů zde nenahrazujeme.</p></section>
+
+<section class="resource-section"><h2>2. AND, OR a NOT bez učení nazpaměť</h2>
+<p><strong>AND</strong> (a zároveň, ∧) je 1 pouze při aktivních obou vstupech. <strong>OR</strong> (nebo, ∨) je 1, jestliže je aktivní alespoň jeden vstup. <strong>NOT</strong> (negace, ¬) má jeden vstup a výsledek obrací.</p>
+<table class="resource-table"><thead><tr><th>A</th><th>B</th><th>A ∧ B</th><th>A ∨ B</th><th>¬A</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<div class="mer-solved"><h3>Příklad krok za krokem: A=1, B=0</h3><ol>
+<li>U AND musí platit A i B. Protože B=0, je <strong>Y_AND=0</strong>.</li>
+<li>U OR stačí jedna aktivní podmínka A=1, proto <strong>Y_OR=1</strong>.</li>
+<li>NOT A obrátí A=1 na <strong>Y_NOT=0</strong>.</li>
+<li>U NOT B se obrací B=0 a vyjde 1. Vždy čti, který vstup je skutečně negován.</li></ol></div>
+<p><strong>Jedna otázka ke kontrole:</strong> Jsou AND a OR zaměnitelné, když pro A=B=1 dávají oba výstup 1? Ne. Otestuj například A=1,B=0.</p></section>
+
+<section class="resource-section mer-study-extension" id="znacky"><h2>Doplňující výklad A · Jak číst funkční značky</h2>
+<p>Logická schémata se kreslí různými zavedenými způsoby. V obdélníkovém stylu se AND často značí symbolem <strong>&amp;</strong>, OR symbolem <strong>≥1</strong>. Písmena A,B označují vstupy a Y výstup. Výstupní negace bývá značena malým kroužkem. To je jiná informace než napěťová úroveň na konkrétní svorce.</p>
+<div class="mer-two-col"><article><h3>Funkční značka</h3><p>Určíš logické pravidlo. AND s výstupní bublinou je NAND, OR s bublinou je NOR.</p></article><article><h3>Katalog integrovaného obvodu</h3><p>Určíš rozložení pinů, napájení, vstupní prahy, proudovou zatížitelnost, zpoždění a ostatní provozní omezení.</p></article></div>
+<p>V tématu 08 kreslíme především <strong>funkční schéma</strong>, aby bylo zřejmé, proč obvod dává výstup 0 nebo 1. Nejde o přímé zapojení hradla na motor.</p></section>
+
+<section class="resource-section" id="negace"><h2>3. NAND a NOR: negovaný výstup</h2>
+<p>NAND znamená <strong>NOT AND</strong>: ¬(A∧B). Nejprve spočítáme AND a pak jeho hodnotu obrátíme. NOR znamená <strong>NOT OR</strong>: ¬(A∨B). Proto NAND=0 jedině při dvou jedničkách, zatímco NOR=1 jedině při dvou nulách.</p>
+<table class="resource-table"><thead><tr><th>A</th><th>B</th><th>AND</th><th>NAND</th><th>OR</th><th>NOR</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+<div class="mer-solved"><h3>Proč je NAND univerzální hradlo?</h3><p>Jestliže na oba vstupy NAND přivedeš A, dostaneš <strong>NAND(A,A)=¬(A∧A)=¬A</strong>. Tedy NOT. Z více NAND lze sestavit také AND a OR. Neznamená to, že jediný čip NAND automaticky umí bezpečně řídit jakékoli elektrické zařízení.</p></div></section>
+
+<section class="resource-section"><h2>4. XOR a XNOR: rozdíl a shoda</h2>
+<p><strong>XOR</strong> je výlučné OR: jednička vzniká právě tehdy, když se dva vstupy liší. <strong>XNOR</strong> je jeho negace: jednička znamená shodu. Pro A=B=1 tedy OR=1, XOR=0 a XNOR=1. Je to hlavní rozdíl, který musíš umět vysvětlit.</p>
+<table class="resource-table"><thead><tr><th>A</th><th>B</th><th>OR</th><th>XOR</th><th>XNOR</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+<div class="mer-solved"><h3>Příklad: dvě čidla téže stanice</h3><p>Vytvoříme příznak <strong>NESOULAD = A XOR B</strong>. Je-li A=1, B=0, nesoulad je 1 a technik má důvod prověřit čidla. Pokud oba snímače hlásí 0, XOR je 0, ale z toho ještě neplyne, že oba měří správně. Shoda může být shodnou chybou.</p></div></section>
+
+<section class="resource-section" id="schema"><h2>5. Dvě hradla za sebou: mezivýsledek</h2>
+<p>Pro správné čtení schématu postupuj po jednotlivých stupních. Příklad: <strong>Y₁=(A∧B)∨C</strong>. Nejprve do AND přijdou A a B, na jeho výstupu vznikne T=A∧B. Pak do OR přijdou T a C; dostaneme Y=T∨C. Cesta signálu určuje závorky.</p>
+<div class="mer-solved"><h3>Příklad: A=0, B=1, C=1</h3><ol>
+<li>První hradlo: T=A∧B=0∧1=<strong>0</strong>.</li><li>Druhé hradlo: Y=T∨C=0∨1=<strong>1</strong>.</li>
+<li>Při jiném propojení A∧(B∨C) nejprve získáme B∨C=1, ale výsledný AND dává <strong>0</strong>.</li><li>Na jediném řádku jsme našli důkaz, že funkce nejsou ekvivalentní.</li></ol></div>
+<p><strong>Proč to potřebujeme?</strong> Technická chyba nemusí vzniknout v samotném hradle, ale také v tom, na kterou vstupní větev je zapojeno. Protipříklad pro jeden stav stačí k vyvrácení rovnosti dvou funkcí. Na potvrzení úplné ekvivalence ale potřebuješ ověřit všechny kombinace nebo provést správnou logickou úpravu.</p></section>
+
+<section class="resource-section mer-study-extension" id="demorgan"><h2>Doplňující výklad B · De Morganovy zákony</h2>
+<p>Dvě důležitá pravidla dovolují přesunout negaci: <strong>¬(A∧B)=(¬A)∨(¬B)</strong> a <strong>¬(A∨B)=(¬A)∧(¬B)</strong>. Když se negace přesune dovnitř závorky, AND se vymění za OR a OR za AND. Lze to ověřit kompletní čtyřřádkovou tabulkou.</p>
+<div class="mer-solved"><h3>Výpočet pro A=1,B=0</h3><p>Levá strana prvního zákona: ¬(1∧0)=¬0=1. Pravá strana: (¬1)∨(¬0)=0∨1=1. Pro celý důkaz je třeba prověřit i zbývající kombinace.</p></div>
+<p><strong>Další zajímavost:</strong> Pro jednoduché hradlové obvody se používá také princip dvojité negace, ¬(¬A)=A. Nedělej ale automaticky závěr, že dvojí negace ruší i všechna časová zpoždění skutečných obvodů.</p></section>
+
+<section class="resource-section" id="navrh"><h2>6. Zadání skutečného stroje převádíme na logický výraz</h2>
+<p>Podavač má společné provozní povolení <strong>E</strong>. V automatu má podavač běžet tehdy, když automatický režim <strong>A</strong> a přítomnost dílu <strong>P</strong> jsou současně 1. Obsluha může navíc vydat ruční požadavek <strong>M</strong>. Ten však nesmí obejít společné E.</p>
+<div class="mer-solved"><h3>Od zadání k zapojení ve třech krocích</h3><ol>
+<li>Automatická větev: <strong>T₁=A∧P</strong>.</li><li>Celkový požadavek: <strong>T₂=T₁∨M</strong>.</li>
+<li>Výstupní provozní povel: <strong>Y=E∧T₂=E∧((A∧P)∨M)</strong>.</li></ol>
+<p>Je-li E=0, musí být Y=0. Je-li E=1 a M=1, vznikne Y=1, i když A=P=0; takové chování jsme výslovně zvolili jako modelové provozní zadání, nikoliv jako obecný bezpečný návrh.</p></div>
+<table class="resource-table"><thead><tr><th>E</th><th>A</th><th>P</th><th>M</th><th>Výstup Y</th><th>Vysvětlení</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>Automatika má díl a povolení</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>V automatu chybí díl</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>Ruční požadavek s platným E</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>Chybí společné povolení E</td></tr></tbody></table>
+<p>Chybně uzávorkovaný výraz <strong>(E∧A∧P)∨M</strong> by ve čtvrtém řádku dával 1. Máme konkrétní stav, který odhalí závadu v návrhu.</p></section>
+
+<section class="resource-section"><h2>7. Pravdivostní tabulka pro více vstupů a kontrola návrhu</h2>
+<p>Pro dva vstupy existují 2²=4 kombinace, pro tři vstupy 2³=8 a pro čtyři 2⁴=16 kombinací. U vlastního schématu musí být každému řádku přiřazena jednoznačná hodnota Y. Pro model podavače lze systematicky zkontrolovat všechny řádky rozdělením podle společného E:</p>
+<ul><li>Když <strong>E=0</strong>, zbývající A,P,M mohou mít libovolný stav, ale Y musí být 0. Tím kontrolujeme celou polovinu tabulky (osm řádků).</li>
+<li>Když <strong>E=1</strong>, kontrolujeme výsledek automatické větve A∧P a ručního požadavku M. Výsledek Y=1, právě když je M=1 nebo A=P=1.</li></ul>
+<div class="mer-solved"><h3>Jak objevit chybu pomocí protipříkladu</h3><p>Správně: Y=E∧((A∧P)∨M). Chybně: Y'=(E∧A∧P)∨M. Při E=0 a M=1 dostaneme Y=0, Y'=1. To dokazuje, že chybný obvod nesplňuje základní podmínku. Při jiných stavech mohou být obě funkce shodné, což však chybu neomlouvá.</p></div></section>
+
+<section class="resource-section mer-study-extension" id="diagnostika"><h2>Doplňující výklad C · Chybná funkce, chybná data a fyzický účinek</h2>
+<p>Technik musí rozlišit tři různé problémy: (1) logické schéma neodpovídá zadání; (2) schéma počítá správně, ale jeden vstup je nepravdivý, například čidlo P se zaseklo v 1; (3) logický výstup je správný, ale výkonný člen nemá energii nebo se motor nepohybuje. Každý problém vyžaduje jinou diagnostickou kontrolu.</p>
+<table class="resource-table"><thead><tr><th>Příznak</th><th>Možné vysvětlení</th><th>Další rozlišující kontrola</th></tr></thead><tbody>
+<tr><td>E=0, M=1, ale Y=1</td><td>Ruční větev obchází E</td><td>Porovnat logický výraz a zapojení bloků, zkontrolovat závorky</td></tr>
+<tr><td>P=1, ale fyzicky díl není</td><td>Chybná informace čidla</td><td>Ověřit čidlo, jeho vstup PLC a skutečnou přítomnost</td></tr>
+<tr><td>Y=1, ale podavač stojí</td><td>Napájení, spínání, motor či mechanika</td><td>Kontrola řídicí a výkonové větve a nezávislé zpětné vazby</td></tr></tbody></table>
+<p>Jednoduché logické modely v laboratoři nejsou bezpečnostní zapojení a neprokazují skutečné elektrické ani mechanické chování. Neprováděj na stroji žádné změny podle výukového diagramu bez odpovídající dokumentace a bezpečnostního posouzení.</p></section>
+
+<section class="resource-section"><h2>8. Technické hranice integrovaných obvodů</h2>
+<p>Hradla v katalogových součástkách mají konkrétní napájecí napětí, vstupní prahové úrovně, povolené proudy, zpoždění průchodu, výstupní schopnosti a pouzdra. Čip s několika hradly není automaticky vhodným silovým prvkem. Výstup logického obvodu zpravidla musí ovládat vhodný výkonový stupeň, má-li pohánět motor či solenoid.</p>
+<p>Na této úrovni je důležité umět <strong>nakreslit a vysvětlit funkční schéma</strong>. Zapojování konkrétní integrované rodiny podle pinů a katalogových hodnot vyžaduje samostatný návrh. V dalších tématech se více soustředíme na kombinační obvody, dekodéry a sekvenční paměťové prvky.</p></section>
+
+<section class="resource-section"><h2>9. Časté chyby</h2><ul>
+<li>OR zaměněné za XOR, například při A=B=1.</li>
+<li>Negace NAND připočítána jako další vstup místo obrácení výstupu AND.</li>
+<li>NOT A vyhodnocené ze vstupu B.</li>
+<li>Obvod posouzen pouze pro jediný řádek, přestože má více možných kombinací.</li>
+<li>Špatné závorky umožňující ruční větvi obejít společné provozní povolení.</li>
+<li>Považování shody dvou čidel za důkaz jejich fyzické správnosti.</li>
+<li>Považování výstupu hradla Y=1 za důkaz, že se motor rozběhl.</li></ul></section>
+
+<section class="resource-section"><h2>10. Procvičování před závěrečným testem</h2>
+<ol><li>Doplň AND, OR, NOT A pro A=0,B=1.</li>
+<li>Doplň NAND, NOR a XOR pro A=1,B=1.</li>
+<li>Odvoď NAND(A,A) jako jinou logickou funkci.</li>
+<li>Rozhodni, zda (A∧B)∨C a A∧(B∨C) jsou ekvivalentní; uveď protipříklad.</li>
+<li>Pro E=0,A=1,P=1,M=1 spočítej Y=E∧((A∧P)∨M).</li>
+<li>Proč XOR=0 u dvou snímačů ještě nedokazuje fyzickou správnost snímání?</li>
+<li>Uveď dva údaje, které se nedají vyčíst z čistě funkční značky hradla.</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) AND=0, OR=1, NOT A=1. 2) NAND=0, NOR=0, XOR=0. 3) NOT A. 4) Ne; pro A=0,B=1,C=1 vyjdou 1 a 0. 5) Y=0, společné E chybí. 6) Oba snímače mohou být shodně chybné. 7) Například prahové napětí, dovolený výstupní proud nebo zpoždění.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main></body></html>
