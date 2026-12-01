@@ -133,6 +133,7 @@ test("Course lists topic 05 as draft and preserves 32 topics and future outlines
   assert.equal(course.lessons.length,32);
   assert.equal(course.lessons[4].title,"Signály, zesilovače a napájení");
   assert.equal(course.lessons[4].status,"draft");
-  assert.equal(course.lessons[6].status,"outline");
+  assert.equal(course.lessons[6].status,"draft");
+  assert.equal(course.lessons[7].status,"outline");
   assert.deepEqual(course.lessons[4].svpOutcomes,[7]);
 });
