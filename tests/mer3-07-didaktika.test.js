@@ -40,8 +40,8 @@ test('three-hour student sequence does not give the station formula before own w
   assert.ok(html.includes('mer-guided-activity'),'student prompts');
   assert.ok(html.includes('mer-design-reveal'),'model opens only after own solution');
   assert.ok(html.indexOf('Sám odvoď logický výraz')<html.indexOf('mer-design-reveal'));
-  assert.equal((html.match(/<section\\b/g)||[]).length,(html.match(/<\\/section>/g)||[]).length,'paired sections');
-  assert.equal((html.match(/<details\\b/g)||[]).length,(html.match(/<\\/details>/g)||[]).length,'paired details');
+  assert.equal(html.split('<section').length-1, html.split('</section>').length-1,'paired sections');
+  assert.equal(html.split('<details').length-1, html.split('</details>').length-1,'paired details');
 });
 
 test('laboratory offers delayed feedback and optional mask in addition to sensor diagnostics',()=>{
