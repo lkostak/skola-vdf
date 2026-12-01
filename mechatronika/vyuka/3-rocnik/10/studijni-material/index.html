@@ -1,0 +1,116 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 10 · Sekvenční obvody a paměť</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../../07/lesson.css"><link rel="stylesheet" href="../../08/lesson.css"><link rel="stylesheet" href="../../09/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="10">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 10</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sequence"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 10"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 10</div>
+<h1>Sekvenční obvody a paměť</h1><p>Souvislý studijní výklad: předchozí stav, RS, D a JK, hodiny, registry, čítače a dělení pamětí. Řešené příklady a kontrola porozumění.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only" aria-label="Studijní cesta"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
+<a href="#stav"><span>1. HODINA</span><strong>Paměťový stav a RS</strong></a>
+<a href="#hodiny"><span>2. HODINA</span><strong>Hodiny, D, JK a registr</strong></a>
+<a href="#citac"><span>3. HODINA</span><strong>Čítač, druhy pamětí a návrh</strong></a></div></nav>
+
+<section class="resource-section" id="stav"><h2>1. Co znamená, že obvod si pamatuje minulost?</h2>
+<p>Z tématu 09 známe <strong>kombinační obvody</strong>, u nichž je výstup logickou funkcí právě platných vstupů: Y=f(X). Například dekodér 2→4 vybírá jednu cestu podle současné adresy. <strong>Sekvenční obvod</strong> má navíc uložený stav Q. Pro výpočet dalšího stavu používá současné vstupy X i starý stav Q: <strong>Q⁺=f(X,Q)</strong>. Právě Q obsahuje informaci o tom, co se stalo před chvílí.</p>
+<p>Pokud je tlačítko START uvolněno, obvod může přesto držet povel zapnuto, protože byl START dříve stisknut. Když je uvolněno i STOP, může být Q=0 nebo Q=1 podle poslední události. To nejde vysvětlit pouze tabulkou aktuálních START=0 a STOP=0 bez uvedení dřívějšího Q.</p>
+<div class="mer-solved"><h3>Příklad: dvě historie, stejné vstupy</h3><p>Historie A: po resetu Q=0 a oba vstupy 0 → Q zůstane 0. Historie B: krátký START nastavil Q=1, nyní jsou oba vstupy opět 0 → Q zůstane 1. Stejné aktuální hodnoty vstupů, různý uložený stav. Proto jde o sekvenční chování.</p></div></section>
+
+<section class="resource-section" id="rs"><h2>2. Základní RS paměťový obvod</h2>
+<p>Základní RS obvod lze realizovat vzájemně propojenými hradly NOR. U varianty s <strong>aktivně vysokými vstupy S, R</strong> platí: S=1,R=0 nastavuje Q=1; S=0,R=1 nastavuje Q=0; S=R=0 zachovává Q. Dvojice S=R=1 je pro tuto realizaci nepřípustná. Každý stavový výpočet musí obsahovat <strong>starou hodnotu Q</strong>.</p>
+<table class="resource-table"><thead><tr><th>Předchozí Q</th><th>S</th><th>R</th><th>Q⁺</th><th>Popis</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>Držení nuly</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>Držení jedničky</td></tr>
+<tr><td>libovolné</td><td>1</td><td>0</td><td>1</td><td>SET</td></tr><tr><td>libovolné</td><td>0</td><td>1</td><td>0</td><td>RESET</td></tr>
+<tr><td>libovolné</td><td>1</td><td>1</td><td>?</td><td>Nepřípustná kombinace</td></tr></tbody></table>
+<div class="mer-solved"><h3>Řešený příklad: uchování informace</h3><ol>
+<li>Obvod začíná s Q=0, S=R=0.</li><li>Změníme S=1,R=0: výsledek je Q=1.</li>
+<li>Vrátíme S=0: nyní jsou vstupy 0 a Q zůstává 1.</li><li>Krátce nastavíme R=1,S=0: Q přejde na 0.</li>
+<li>Po uvolnění R zůstává nula uložena.</li></ol></div>
+<p class="mer-tech-warning"><strong>Zakázaná kombinace RS:</strong> u fyzické dvojice NOR budou při současném S=R=1 oba výstupy nízké, nikoliv vzájemně doplňkové. Po uvolnění může být výsledný ustálený stav závislý na časování. Výukový model proto reprezentuje Q jako „?“ a nepředstírá jeho předvídatelnost. U varianty RS z NAND s aktivně nízkými vstupy jsou pravidla odlišná.</p></section>
+
+<section class="resource-section mer-study-extension" id="zpetna"><h2>Doplňující výklad A · Zpětná vazba a bistabilita</h2>
+<p>Obvod s pamětí může mít dva stabilní stavy: Q=0 a Q=1. Když jsou oba řídicí vstupy neaktivní, výstup jednoho hradla přes zpětnou vazbu pomáhá udržet druhé hradlo ve stejném stabilním stavu. Krátký SET nebo RESET obvod přepne do druhého stavu; není nutné trvale držet tlačítko aktivní.</p>
+<p>Odtud pochází pojem <strong>bistabilní obvod</strong>. U multivibrátorů rozlišujeme také monostabilní a astabilní chování, ale nejsou to automaticky tři stejné typy pamětí. Pro téma 10 je zásadní bistabilní uložení jednoho bitu.</p></section>
+
+<section class="resource-section" id="hodiny"><h2>3. Hodiny CLK: kdy se smí změnit stav?</h2>
+<p>U <strong>synchronních sekvenčních obvodů</strong> určují hodiny CLK okamžiky aktualizace stavu. Náběžná hrana ↑ je změna hodinového signálu z 0 na 1. Hranově řízený D flip-flop převezme D do Q při této hraně. Změny D mezi hranami se bez dalšího přenosu do Q neprojeví.</p>
+<table class="resource-table"><thead><tr><th>Událost</th><th>D</th><th>Q před</th><th>Q po</th></tr></thead><tbody>
+<tr><td>Změna D bez CLK</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>↑ CLK</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>Změna D bez CLK</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>↑ CLK</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+<p><strong>Pozor:</strong> výuková tlačítka reprezentují ideální jednotlivé hrany. U fyzických obvodů existují průchodová zpoždění a časová omezení vstupů kolem hodiny. Nelze vydávat jeden klik v prohlížeči za přesný elektrický impulz.</p></section>
+
+<section class="resource-section" id="d"><h2>4. Klopný obvod D</h2>
+<p>D flip-flop se vzorkováním na náběžné hraně má datový vstup D, hodinový vstup CLK a výstup Q. <strong>Na ↑ CLK: Q⁺=D.</strong> Mimo aktivní hranu: <strong>Q⁺=Q.</strong> Není správné tvrdit, že každý D obvod reaguje stejně: <strong>D latch</strong> může být v aktivním povolení transparentní, zatímco zde probíráme <strong>hranově řízený D flip-flop</strong>.</p>
+<div class="mer-solved"><h3>Řešený příklad: přenos na hraně</h3><p>Q=0 a D se změní na 1. Bez ↑ CLK se Q nemění. Při první ↑ CLK se uloží Q=1. D poté přejde na 0, ale Q drží 1. Při druhé ↑ CLK se uloží Q=0. Proto lze D flip-flop použít jako paměťový bit synchronního registru.</p></div></section>
+
+<section class="resource-section" id="jk"><h2>5. Klopný obvod JK a jeho čtyři přechody</h2>
+<p>JK klopný obvod má dva logické vstupy J,K a hodinový signál. U zde studované <strong>hranově řízené varianty</strong> platí následující tabulka na aktivní hodinové hraně:</p>
+<table class="resource-table"><thead><tr><th>J</th><th>K</th><th>Q⁺</th><th>Význam</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>Q</td><td>Držení</td></tr><tr><td>0</td><td>1</td><td>0</td><td>RESET</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>SET</td></tr><tr><td>1</td><td>1</td><td>¬Q</td><td>Překlopení</td></tr></tbody></table>
+<div class="mer-solved"><h3>Krok za krokem: J=K=1</h3><ol><li>Začínáme s Q=0.</li>
+<li>J=K=1 bez aktivní hrany CLK: Q stále 0.</li><li>První ↑ CLK: Q=1, protože 1−0=1.</li>
+<li>Druhá ↑ CLK: Q=0, protože 1−1=0.</li></ol></div>
+<p>To je <strong>podstatný rozdíl proti RS</strong>: kombinace J=K=1 je u popsaného JK povolená a smysluplná, kdežto S=R=1 u základního aktivně vysokého RS z NOR je nepřípustná.</p></section>
+
+<section class="resource-section" id="registr"><h2>6. Čtyřbitový registr: více paměťových buněk společně</h2>
+<p>Čtyřbitový paralelní registr lze vytvořit čtyřmi D klopnými obvody se stejnou aktivní hranou CLK. Každý vstup Di je připojen k vlastnímu D flip-flopu, každý výstup Qi uchovává bit. Všechny čtyři bity se při hodinové hraně vzorkují společně, takže registr může držet například slovo 1010.</p>
+<div class="mer-solved"><h3>Řešený příklad: Q versus D</h3><ol>
+<li>Počáteční Q3Q2Q1Q0=0000.</li><li>Na vstupech D3D2D1D0 se připraví 1010. Q se nezmění.</li>
+<li>Náběžná hrana CLK: uloží se Q=1010.</li><li>Na vstupech změníme 0101, ale Q stále 1010.</li><li>Další hrana CLK: Q=0101.</li></ol></div>
+<p>Obsah registru může představovat číslo, adresu, stavové příznaky nebo jiný binární kód. Není zaručeno, že slovo 1010 znamená vždy desítkové číslo 10.</p></section>
+
+<section class="resource-section mer-study-extension" id="posuv"><h2>Doplňující výklad B · Paralelní a posuvné registry</h2>
+<p><strong>Paralelní registr</strong> přijímá více bitů současně. <strong>Posuvný registr</strong> naopak při hodinových hranách přesouvá bity mezi pozicemi a může převádět sériová data na paralelní nebo obráceně. Ne každé posunutí nutně znamená aritmetické násobení: záleží na interpretaci dat, výplňovém bitu i na tom, co se se ztraceným bitem stane.</p>
+<div class="mer-solved"><h3>Příklad posunu</h3><p>Uvažuj čtyřbitový registr Q=0101. Při logickém posunu doleva o jednu pozici a doplnění nuly zprava vznikne 1010; nejvyšší starý bit by v jiném stavu mohl vypadnout. Naše interaktivní registr C je <strong>paralelní paměťový registr</strong>, ne posuvný.</p></div></section>
+
+<section class="resource-section" id="citac"><h2>7. Čítač uchovává počet do zvolené hranice</h2>
+<p>Čítač je sekvenční obvod, jehož uložený stav reprezentuje číslo. Tříbitový <strong>čítač modulo 8</strong> má osm možných stavů od 000 do 111. Při každém povoleném impulsu CLK přechází do následujícího číselného stavu; při hodnotě 111 a dalším impulsu přechází na 000. To je <strong>přetečení modulo 8</strong>.</p>
+<table class="resource-table"><thead><tr><th>Staré Q</th><th>E</th><th>Událost</th><th>Nové Q</th></tr></thead><tbody>
+<tr><td>000</td><td>1</td><td>↑ CLK</td><td>001</td></tr><tr><td>010</td><td>1</td><td>↑ CLK</td><td>011</td></tr>
+<tr><td>110</td><td>1</td><td>↑ CLK</td><td>111</td></tr><tr><td>111</td><td>1</td><td>↑ CLK</td><td>000</td></tr>
+<tr><td>101</td><td>0</td><td>↑ CLK</td><td>101</td></tr><tr><td>101</td><td>libovolně</td><td>RESET</td><td>000</td></tr></tbody></table>
+<div class="mer-solved"><h3>Proč po deseti impulsech máme na výstupu 010?</h3><p>Čítač začíná na 000. Po osmi povolených impulsech se otočí na 000. Devátý dá 001 a desátý dá 010, tedy číslo 2. Z aktuálního tříbitového stavu <strong>nelze zpětně určit, zda proběhly 2, 10 nebo 18 impulsů</strong> bez další informace. Větší rozsah vyžaduje více bitů nebo další evidenci.</p></div></section>
+
+<section class="resource-section" id="pameti"><h2>8. Rozdělení pamětí podle vlastností</h2>
+<p>ŠVP požaduje, aby student <strong>rozdělil paměti dle jejich vlastnosti</strong>. Paměti lze dělit podle toho, zda po vypnutí napájení zachovají obsah, jak jsou data adresována a jak se do nich zapisuje. Malý registr, čítač, SRAM, DRAM a flash jsou různé technické prostředky s odlišným chováním.</p>
+<table class="resource-table"><thead><tr><th>Typ paměti</th><th>Těkavá?</th><th>Hlavní vlastnost</th><th>Příklad využití</th></tr></thead><tbody>
+<tr><td>Registr z klopných obvodů</td><td>Ano</td><td>Několik bitů, zápis řízený CLK</td><td>Stav procesoru, řídicí logika</td></tr>
+<tr><td>SRAM</td><td>Ano</td><td>Rychlý přístup bez průběžného obnovování jako u DRAM</td><td>Vyrovnávací paměť a cache</td></tr>
+<tr><td>DRAM</td><td>Ano</td><td>Pravidelný refresh uchovaných dat</td><td>Operační paměť</td></tr>
+<tr><td>Flash</td><td>Ne</td><td>Elektrický zápis, mazání obvykle po blocích</td><td>Firmware, datová úložiště</td></tr>
+<tr><td>ROM (obecně)</td><td>Ne</td><td>Primární účel čtení; existují programovatelné varianty</td><td>Stálé programy, tabulky</td></tr></tbody></table>
+<p><strong>Těkavost:</strong> obsah se při odpojení napájení běžně ztratí (typicky RAM a registry). <strong>Netěkavost:</strong> obsah zůstane i bez napájení (například flash), byť i netěkavé technologie mají omezení doby uchování a počtu zápisů. <strong>Čítač</strong> není samostatná kategorie dlouhodobého úložiště: je to stavový obvod, který ukládá a automaticky mění binární číslo.</p>
+<div class="mer-solved"><h3>Tři rychlé otázky</h3><ol><li>Chci krátkodobě uchovat čtyři bity na hraně CLK? Registr.</li>
+<li>Chci po výpadku napájení zachovat program? Netěkavou paměť, například flash.</li>
+<li>Chci běžná pracovní data za provozu rychle číst a přepisovat? Těkavou RAM, podle potřeby například SRAM či DRAM.</li></ol></div></section>
+
+<section class="resource-section mer-study-extension" id="realne-casovani"><h2>Doplňující výklad C · Setup, hold, metastabilita a zákmit tlačítek</h2>
+<p>Skutečný hranově řízený klopný obvod vyžaduje, aby datový vstup byl stabilní v určitém časovém okolí hodinové hrany. <strong>Setup time</strong> udává požadovanou dobu před aktivní hranou, <strong>hold time</strong> dobu po ní. Jejich porušení může vést k neurčitému nebo opožděnému ustálení, označovanému jako <strong>metastabilita</strong>.</p>
+<p>Mechanické tlačítko často při stisku nevyprodukuje jediný ideální elektrický přechod, ale několik zákmitů. Vstup čítače tak může bez filtrace započítat více impulsů. Pro návrh skutečného zařízení je třeba správné přizpůsobení signálu, synchronizace a příslušné ochranné funkce. Klikání v našich modelech zobrazuje <strong>ideální jednotlivé události</strong>, ne fyziku elektrotechnické součástky.</p></section>
+
+<section class="resource-section" id="startstop"><h2>9. Návrhová úloha: START/STOP s prioritou STOP</h2>
+<p>Požadujeme, aby tlačítko START nastavilo požadavek Q=1, tlačítko STOP jej vymazalo na 0 a při neaktivních tlačítkách se stav uchoval. Pro současný START=STOP=1 stanovujeme <strong>prioritu STOP</strong>. To je výslovně navržené provozní chování, které se <strong>liší od základního NOR RS při zakázaném S=R=1</strong>.</p>
+<table class="resource-table"><thead><tr><th>START</th><th>STOP</th><th>Q⁺</th><th>Význam</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>Q</td><td>Držení</td></tr><tr><td>1</td><td>0</td><td>1</td><td>START</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>STOP</td></tr><tr><td>1</td><td>1</td><td>0</td><td>STOP má přednost</td></tr></tbody></table>
+<p>Přidáme-li společné provozní povolení E a výstup <strong>Y=E∧Q</strong>, může při E=0 výstup zhasnout bez vymazání uloženého Q. Při návratu E=1 by se Y samo znovu aktivovalo, což může být u fyzického zařízení <strong>nebezpečné</strong>. V laboratoři to záměrně ukazujeme jako chybu nedostatečného návrhu, nikoliv jako doporučený způsob bezpečného spouštění strojů.</p></section>
+
+<section class="resource-section"><h2>10. Procvičování před závěrečným testem</h2><ol>
+<li>Jaký údaj chybí v tabulce kombinačního obvodu, abys mohl správně vyhodnotit RS?</li>
+<li>Základní aktivně vysoký RS má Q=1, S=R=0. Jaké je nové Q a proč?</li>
+<li>Co je problematické na současném S=R=1 u NOR RS?</li>
+<li>D flip-flop má Q=0,D=1, žádná aktivní hrana. Jaké je Q?</li>
+<li>JK má Q=0,J=K=1. Jaké Q bude po první a po druhé aktivní hraně?</li>
+<li>Čtyřbitový registr má Q=1010,D=0101. Co se stane bez hrany a co při ↑ CLK?</li>
+<li>Čítač modulo 8 je na Q=111. Co nastane při aktivním impulsu E=1 a při E=0?</li>
+<li>Proč je SRAM těkavá a flash netěkavá? Která paměť běžně vyžaduje refresh?</li>
+<li>Jaký risk představuje model Y=E∧Q, pokud E krátce vypadne při Q=1?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) Předchozí stav Q. 2) Q=1, držení. 3) Zakázaná kombinace, fyzické výstupy nemusí být doplňkové a po uvolnění není garantován stav. 4) Q=0. 5) 1 a pak 0. 6) Bez hrany Q=1010, při hraně Q=0101. 7) E=1 → 000, E=0 → 111. 8) Obě ztratí obsah po odpojení napájení, protože SRAM je těkavá; flash data uchová, DRAM potřebuje refresh. 9) Návrat E může automaticky obnovit výstup, je nutné vhodné bezpečné řešení restartu.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main></body></html>
