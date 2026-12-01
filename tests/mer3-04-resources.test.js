@@ -132,6 +132,7 @@ test("Course lists topic 04 as draft and preserves 32 topics and future outlines
   assert.equal(course.lessons[3].status,"draft");
   assert.equal(course.lessons[4].status,"draft");
   assert.equal(course.lessons[6].status,"draft");
-  assert.equal(course.lessons[7].status,"outline");
+  assert.equal(course.lessons[7].status,"draft");
+  assert.equal(course.lessons[8].status,"outline");
   assert.deepEqual(course.lessons[3].svpOutcomes,[6]);
 });
