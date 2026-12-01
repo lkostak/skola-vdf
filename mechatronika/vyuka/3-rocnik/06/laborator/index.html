@@ -27,7 +27,7 @@
 </fieldset><div class="resource-actions"><button type="submit">Spočítat</button><button type="reset">Obnovit hodnoty</button></div></div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-current>1,2 W ÷ 24 V = 50 mA.</p></div></form><details><summary>Kontrolní hodnoty</summary><p>Při 24 V má modelová cívka 50 mA a motor 1 500 mA. Při 12 V a stejném zadaném příkonu 1,2 W vyjde 100 mA.</p></details></section>
 <section class="resource-section" id="samodrzeni">
 <h2>B · Ověř samodržení</h2>
-<p>Předem odhadni, co se stane s cívkou K. Klikni postupně na <strong>START → STOP → START</strong>, potom odeber a obnov povolení a po každém kliknutí se podívej na výsledek. Každé kliknutí představuje stisk a puštění tlačítka. Vysvětli, proč po puštění START zůstane cívka zapnutá a po puštění STOP vypnutá.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="basic">
+<p>Předem odhadni, co se stane s cívkou K. Klikni na <strong>START → STOP → START</strong>. Pak vypni povolení a znovu je zapni. Po každém kroku zapiš stav K a motoru. Každé kliknutí představuje stisk a puštění tlačítka. Vysvětli, proč po puštění START zůstane cívka zapnutá a po puštění STOP vypnutá.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="basic">
   <h3>Model B · START, STOP a samodržení</h3>
   <p>Tlačítka představují krátký stisk a uvolnění. Zelený START sepne cívku; červený STOP ji vypne. Pak odeber a vrať povolení.</p>
   <div class="mer-signal-grid"><div class="mer-signal-controls">
@@ -62,7 +62,7 @@
 
 <section class="resource-section" id="diagnostika">
 <h2>D · Najdi závadu na podavači</h2>
-<p>Vyber závadu pomocí pojmenovaného tlačítka, ne pomocí kombinace nejasných zaškrtávacích polí. Stavový řetězec ukáže, co je skutečně zapnuté a co hlásí snímač. Nejprve stanov hypotézu, pak ji ověř.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="diagnostic">
+<p>Pracuj s jednou závadou najednou. Stiskni START a pak postupně vyber různé situace. Sleduj, který stupeň řetězce přestane fungovat a co ukáže nezávislý snímač. Nejprve stanov hypotézu, potom ji ověř.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="diagnostic">
   <h3>Model D · Proč stojí dopravník?</h3>
   <p>Nejprve spusť motor, potom vyber jedinou závadu. Sleduj rozdíl mezi povelem, kontaktem, napájením, pohybem a údajem snímače.</p>
   <div class="mer-signal-grid"><div class="mer-signal-controls">
@@ -92,10 +92,10 @@
 <tr><td>Podavač čeká</td><td>Tlačítkem vypni vnější povolení, stiskni START a povolení obnov.</td><td>Proč K zůstane vypnutá? Co ji znovu sepne?</td></tr>
 <tr><td>Chybí výkonové napájení</td><td>Stiskni START a vyber „Chybí napájení motoru“.</td><td>Která část funguje a kde začneš hledat?</td></tr>
 <tr><td>Zátěž se nepohne</td><td>Stiskni START a vyber „Pohon je zablokovaný“.</td><td>Navrhni dva odlišné důvody a ke každému ověřování.</td></tr>
-<tr><td>Rozpor</td><td>Vyber „Snímač selhal“ a porovnej skutečný pohyb s jeho signálem.</td><td>Rozliš doběh, závadu spínání a chybu snímače. Co bys sledoval v čase?</td></tr>
+<tr><td>Rozpor</td><td>Vyber „Snímač selhal“ a porovnej skutečný pohyb s jeho signálem.</td><td>Proč snímač hlásí 0, ačkoli se motor skutečně otáčí? Jak bys jeho chybu nezávisle potvrdil?</td></tr>
 </tbody></table><p>Do protokolu zapiš předpověď, pozorování a další ověření. Model zanedbává dynamiku a přechodové jevy. Údaje z pozorování nejsou automaticky správné.</p>
 </section>
-<section class="resource-section" id="obhajoba"><div class="kicker">EXPERIMENT E</div><h2>Obhaj postup hledání závady</h2><p>Ve dvojici si vyměňte role. Jeden zadá dva rozdílné stavy modelu, které oba vedou k hlášení „pohyb nepotvrzen“. Druhý musí určit, co lze vyčíst z jednotlivých údajů a jakým dodatečným ověřením stavy rozliší.</p><details><summary>Kontrolní kritéria</summary><p>Začni porovnáním povelu a potvrzení kontaktu. Potom rozliš napájení zátěže od mechanického pohybu. Prověř nezávislé snímání nebo jeho referenci. Závěr formuluj jako ověřenou příčinu nebo hypotézu.</p></details></section>
+<section class="resource-section" id="obhajoba"><div class="kicker">EXPERIMENT E</div><h2>Obhaj postup hledání závady</h2><p>Ve dvojici si vyměňte role. Jeden zadá dvě různé závady, které obě vedou ke stavu „pohyb nepotvrzen“. Druhý musí určit, co lze vyčíst z jednotlivých údajů a jakým dodatečným ověřením stavy rozliší.</p><details><summary>Kontrolní kritéria</summary><p>Začni porovnáním povelu a potvrzení kontaktu. Potom rozliš napájení zátěže od mechanického pohybu. Prověř nezávislé snímání nebo jeho referenci. Závěr formuluj jako ověřenou příčinu nebo hypotézu.</p></details></section>
 <section class="resource-section"><h2>Vlastní závěr</h2><p>Vysvětli na jednom příkladu rozdíl mezi povelem, stavem spínače a skutečným účinkem. Navrhni, kterým dalším pozorováním bys ověřil svou diagnózu.</p></section>
 <nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
 </main>
