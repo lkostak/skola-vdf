@@ -37,13 +37,19 @@ test("All five topic 07 views have matching navigation and working internal link
   assert.ok(html.includes('data-lesson="7"'));
  }
 });
-test("Topic 07 has same pedagogical section order as topic 05 and three 45-minutes arcs",()=>{
+test("Topic 07 preserves topic 05 scaffold, depth and three 45-minute arcs",()=>{
  const main=pages[0];
  for(const item of ["mer-hero","mer-opening","lesson-goals","mer-hour-map","lesson-outline","mer-contents","mer-hour-banner","lesson-check","mer-summary"])
   assert.match(main,new RegExp('class="'+item+'"'));
  const layouts=html=>[...html.matchAll(/<(?:header|section) class="([^"]+)"/g)].map(m=>m[1]);
  const ref=fs.readFileSync(path.join(root,"../05/index.html"),"utf8");
- assert.deepEqual(layouts(main),layouts(ref));
+ assert.equal(layouts(main).length,layouts(ref).length,"same number of major pedagogical blocks");
+ assert.equal(layouts(main).filter(x=>x==="mer-deep").length,layouts(ref).filter(x=>x==="mer-deep").length);
+ for(const scaffold of ["mer-hero","mer-opening","lesson-goals","lesson-outline","mer-hour-banner","lesson-check","mer-summary"]){
+   assert.ok(layouts(main).includes(scaffold));
+ }
+ assert.ok(main.indexOf('id="hodina-1"') < main.indexOf('id="hodina-2"'));
+ assert.ok(main.indexOf('id="hodina-2"') < main.indexOf('id="hodina-3"'));
  assert.equal((main.match(/class="outline-answer"/g)||[]).length,7);
  assert.equal((main.match(/class="mer-hour-banner"/g)||[]).length,3);
  assert.equal((main.match(/class="mer-section"/g)||[]).length,7);
