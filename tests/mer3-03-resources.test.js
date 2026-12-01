@@ -125,6 +125,7 @@ test("Course lists topic 03 as draft while preserving 32 topics and future outli
   assert.equal(course.lessons.length,32);
   assert.equal(course.lessons[2].title,"Elektrické, pneumatické a hydraulické systémy");
   assert.equal(course.lessons[2].status,"draft");
-  assert.equal(course.lessons[3].status,"outline");
+  assert.equal(course.lessons[3].status,"draft");
+  assert.equal(course.lessons[4].status,"outline");
   assert.deepEqual(course.lessons[2].svpOutcomes,[5]);
 });
