@@ -1,0 +1,41 @@
+/* Téma 08 používá stejnou pětizáložkovou šablonu a interaktivní ovládání jako 07. */
+.mer-gates{--g-line:rgba(127,203,222,.32);--g-card:rgba(2,42,58,.65);}
+.mer-gates .mer-gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.2rem 0;}
+.mer-gates .mer-gate-grid article{min-width:0;background:var(--g-card);border:1px solid var(--g-line);padding:16px;border-radius:9px;}
+.mer-gates .mer-gate-grid svg{width:100%;height:auto;max-height:125px;}
+.mer-gates .mer-gate-grid h3{margin:.65rem 0 .45rem;}
+.mer-gates .mer-gate-grid p{margin:.3rem 0;font-size:.95rem;}
+.mer-gates .mer-schematic{width:100%;height:auto;max-width:980px;margin:.7rem auto;display:block;}
+.mer-gates figure.mer-figure{margin:1rem 0;}
+.mer-gates .mer-lamp{width:55px;height:55px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:3px solid #6c93a2;background:#173943;color:#fff;font-size:1.4rem;font-weight:800;box-shadow:inset 0 0 12px rgba(0,0,0,.4);}
+.mer-gates .mer-lamp[data-on=true]{color:#252315;background:#ffd773;border-color:#ffeab3;box-shadow:0 0 18px rgba(255,215,115,.45);}
+.mer-gates .mer-live-status{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:15px 0;}
+.mer-gates .mer-live-status strong{color:#ffdc79;font-size:clamp(1.3rem,3vw,2.1rem);}
+.mer-gates .mer-gate-table{width:100%;}
+.mer-gates .mer-gate-table tr.is-current td{background:#195f72!important;color:#fff4b1;font-weight:800;border-color:#79d6d5;}
+.mer-gates .mer-model .mer-control-buttons>button{flex-grow:0;}
+.mer-gates .mer-model [data-gate-state]{color:#ffe28c;font-weight:800;letter-spacing:.04em;}
+.mer-gates .mer-model [data-circuit-status]{font-weight:700;color:#fff1b1;}
+.mer-gates .mer-model .mer-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:.9rem 0;}
+.mer-gates .mer-model .mer-branches article{background:rgba(8,62,81,.5);border:1px solid var(--g-line);border-radius:8px;padding:1rem;}
+.mer-gates .mer-model .mer-branches article strong{display:block;color:#ffdd85;font-size:1.2rem;margin:.45rem 0;}
+.mer-gates .mer-model .mer-branches article em{display:block;color:#d4eff5;font-style:normal;font-size:.91rem;}
+.mer-gates .mer-contrast{background:rgba(66,41,20,.25);border-left:4px solid #edc46f;padding:1.1rem;margin:1rem 0;}
+.mer-gates .mer-prediction-check{padding:1rem;border:1px solid rgba(255,214,129,.42);background:rgba(48,42,23,.32);border-radius:9px;margin:1rem 0 1.4rem;}
+.mer-gates .mer-prediction-check label{color:#ffe1a3;font-weight:800;line-height:1.6;}
+.mer-gates .mer-predict-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:.7rem;}
+.mer-gates .mer-predict-row input{width:110px;min-height:44px;background:#082f3e;color:white;font:inherit;border:1px solid #90cbd9;border-radius:7px;padding:.65rem;text-align:center;}
+.mer-gates .mer-predict-row button{font:inherit;font-weight:800;border:1px solid #edcf87;color:#fff;background:#07536b;border-radius:7px;padding:.7rem .85rem;min-height:44px;cursor:pointer;}
+.mer-gates .mer-predict-row button:focus-visible{outline:3px solid #ffdc65;outline-offset:3px;}
+.mer-gates .mer-prediction-check [role=status]{color:#fff3ca;}
+.mer-gates .mer-stage{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.6rem 0;}
+.mer-gates .mer-stage span{padding:.65rem 1rem;background:#0a5369;border:1px solid var(--g-line);border-radius:8px;color:#fff;}
+.mer-gates .mer-stage strong{color:#ffdf86;}
+.mer-gates .mer-two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.1rem 0;}
+.mer-gates .mer-two-col article{border:1px solid var(--g-line);background:var(--g-card);padding:1.1rem;border-radius:9px;}
+.mer-gates .mer-two-col h3{margin:.2rem 0 .5rem;}
+.mer-gates .mer-link-next{color:#ffe098;font-weight:700;}
+.mer-gates [data-gate-result],.mer-gates [data-station-result],.mer-gates [data-mismatch-result],.mer-gates [data-match-result],.mer-gates [data-left-result],.mer-gates [data-right-result]{font-variant-numeric:tabular-nums;}
+@media(max-width:850px){.mer-gates .mer-gate-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){.mer-gates .mer-gate-grid,.mer-gates .mer-model .mer-branches,.mer-gates .mer-two-col{grid-template-columns:1fr;}}
+@media print{.mer-gates .mer-prediction-check{border-color:#777}.mer-gates .mer-model .mer-control-buttons{display:none;}}
