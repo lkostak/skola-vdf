@@ -45,7 +45,7 @@ test("Topic 02 has the seven-point outline, two demonstrations and formative qui
   assert.equal((html.match(/<details><summary><span>0[1-7]<\/span>/g)||[]).length,7);
   for(const id of ["cile","kostra","prehled","robot","cnc","abs","media","rozbor","ukol","overeni"])
     assert.match(html,new RegExp('id="'+id+'"'));
-  assert.equal((html.match(/class="lesson-predict"/g)||[]).length,3);
+  assert.equal((html.match(/class="lesson-predict"/g)||[]).length,4);
   assert.equal((html.match(/class="lesson-criterion"/g)||[]).length,1);
   assert.equal((html.match(/name="mer3-02-q[1-4]"/g)||[]).length,12);
 });
