@@ -1,0 +1,40 @@
+.mer-actuator [data-control-model] fieldset,
+.mer-actuator [data-quiz] fieldset {
+  margin-block: 0.8rem;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.6rem;
+}
+
+.mer-actuator [data-control-model] label,
+.mer-actuator .quiz-options label {
+  display: block;
+  padding-block: 0.3rem;
+}
+
+.mer-actuator figure {
+  margin: 1rem 0;
+}
+
+.mer-actuator svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin-bottom: 0.6rem;
+  color: inherit;
+}
+
+.mer-actuator details {
+  margin-block: 0.75rem;
+}
+
+.mer-actuator summary {
+  cursor: pointer;
+}
+
+@media print {
+  .mer-actuator .resource-table {
+    break-inside: avoid;
+  }
+}
