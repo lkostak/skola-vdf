@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../course.css">
   <link rel="stylesheet" href="../01/resource.css">
   <link rel="stylesheet" href="../05/lesson.css">
-  <link rel="stylesheet" href="./lesson.css?v=23b4e75">
+  <link rel="stylesheet" href="./lesson.css?v=rev06b">
 </head>
 <body data-lesson="6">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span><a href="../">3. ročník</a><span class="crumb">/ Téma 06</span></nav>
@@ -23,17 +23,44 @@
 <g stroke="#ffce55" stroke-width="4" fill="none"><path d="M145 106h45m-10 -8 10 8 -10 8 M320 106h45m-10 -8 10 8 -10 8 M430 154v55H80v-55m-8 10 8 -10 8 10"/></g>
 <g fill="#eaf7fa" font-size="17" font-weight="700" text-anchor="middle"><text x="80" y="100">PLC</text><text x="255" y="100">RELÉ</text><text x="430" y="100">MOTOR</text><text x="80" y="130">povel</text><text x="255" y="130">spínání</text><text x="430" y="130">pohyb</text><text x="255" y="240">Zpětná vazba od snímače pohybu</text></g>
 </svg></header>
-<section class="mer-opening"><div class="kicker">TECHNICKÁ ZÁHADA</div><h2>Proč dopravník stojí, když výstup PLC hlásí zapnuto?</h2><p>Navazující stanice je připravená a výstup Q svítí. Pás stojí. Kde se povel přestal měnit v účinek?</p><div class="mer-three"><p><span>01</span> Dostala cívka povel?</p><p><span>02</span> Má motor napájení?</p><p><span>03</span> Potvrdil snímač pohyb?</p></div></section>
-<section class="lesson-goals" id="cile"><div class="kicker">CO SE NAUČÍŠ</div><h2>Od příkazu k ověřenému pohybu</h2><div class="lesson-goals-grid"><article><span class="mini-label">01 · ROZLIŠÍM</span><h3>Rozliším obě větve</h3><p>Popíšu cestu povelu, energie a potvrzení účinku.</p></article><article><span class="mini-label">02 · VYPOČTU</span><h3>Vypočtu proud</h3><p>Porovnám odběr cívky, motoru a rozběhovou špičku.</p></article><article><span class="mini-label">03 · NAKRESLÍM</span><h3>Nakreslím obvod</h3><p>Převedu START/STOP mezi kontakty a logickými bloky.</p></article><article><span class="mini-label">04 · NAVRHNU</span><h3>Najdu příčinu závady</h3><p>Ověřím vnější povolení a navrhnu další diagnostický krok.</p></article></div><div class="lesson-before"><strong>Co už znáš?</strong><p>Z témat 03–05: rozdíl mezi řídicí informací a energií, signály snímačů a vztah P = U × I pro stejnosměrný příklad.</p></div></section><nav class="mer-hour-map" aria-label="Plán tří vyučovacích hodin"><p class="kicker">JAK BUDEME POSTUPOVAT · 135 MINUT</p><div class="mer-hour-grid"><a href="#hodina-1"><span>01 · 45 MIN</span><strong>Od povelu k pohybu</strong><small>Povel, výkonová větev, volba členu a výpočet proudu.</small></a><a href="#hodina-2"><span>02 · 45 MIN</span><strong>Kontakty a logika</strong><small>START/STOP, samodržení a bloky AND a OR.</small></a><a href="#hodina-3"><span>03 · 45 MIN</span><strong>Vnější řízení a diagnostika</strong><small>Povolení, zpětná vazba a vlastní návrh podavače.</small></a></div></nav><section class="lesson-outline" id="kostra"><div class="kicker">PŘEHLED K OPAKOVÁNÍ</div><h2>Co musíš umět vysvětlit a předvést</h2><p>Nejdřív odpověz vlastními slovy. Pak porovnej své řešení.</p><div class="lesson-outline-list"><details><summary><span>01</span> Co dokládá výstup PLC?</summary><div class="outline-answer"><p>Dokládá povel. Pohyb potvrdí až nezávislé snímání.</p><p><strong>Předveď:</strong> Rozliš všechny stupně od Q po pohyb pásu.</p><a href="#retezec">Přejít k výkladu</a></div></details><details><summary><span>02</span> Jak zvolíš akční člen?</summary><div class="outline-answer"><p>Podle požadovaného účinku, pohybu a parametrů zátěže.</p><p><strong>Předveď:</strong> Vyber člen pro pás, rozváděč a západku.</p><a href="#volba">Přejít k výkladu</a></div></details><details><summary><span>03</span> Proč počítáme proud ve dvou větvích?</summary><div class="outline-answer"><p>Cívka a motor mají samostatné provozní podmínky. U motoru zohledníš i rozběh.</p><p><strong>Předveď:</strong> Přepočítej 24 V a 1,2 W na miliampéry.</p><a href="#proud">Přejít k výkladu</a></div></details><details><summary><span>04</span> Kde má být START, STOP a kontakt K?</summary><div class="outline-answer"><p>STOP je ve společné sérii, START a samodržný kontakt K jsou paralelně.</p><p><strong>Předveď:</strong> Nakresli schéma a dvě cesty proudu.</p><a href="#kontakty">Přejít k výkladu</a></div></details><details><summary><span>05</span> Jak převedeš samodržení do logiky?</summary><div class="outline-answer"><p>Série znamená AND, paralela OR. Kontakt K zastupuje uložený předchozí stav.</p><p><strong>Předveď:</strong> Překresli kontakty jako hradlové bloky.</p><a href="#kontakty">Přejít k výkladu</a></div></details><details><summary><span>06</span> Co se stane po návratu povolení?</summary><div class="outline-answer"><p>Při uvolněném START zůstane K vypnutá. Přidržený START má v základním obvodu jiné chování.</p><p><strong>Předveď:</strong> Vyzkoušej ztrátu a návrat povolení v laboratoři.</p><a href="#samodrzeni">Přejít k výkladu</a></div></details><details><summary><span>07</span> Jak zjistíš, proč motor stojí?</summary><div class="outline-answer"><p>Porovnej povel, pomocný kontakt, napájení zátěže a nezávislé potvrzení pohybu.</p><p><strong>Předveď:</strong> Navrhni kontrolu pro dva různé možné zdroje závady.</p><a href="#diagnostika">Přejít k výkladu</a></div></details></div></section><nav class="mer-contents" aria-label="Obsah výkladu"><a href="#retezec">01 · Povel a účinek</a><a href="#volba">02 · Volba členu</a><a href="#proud">03 · Proud a rozběh</a><a href="#model-proudu">04 · Model proudu</a><a href="#kontakty">05 · Kontakty a samodržení</a><a href="#napajeni">06 · Napájení a zpětná vazba</a><a href="#navrh">07 · Návrh</a></nav><section class="mer-hour-banner" id="hodina-1"><span>HODINA 1 · 45 MINUT</span><h2>Od povelu k pohybu</h2><p><strong>Na konci:</strong> Vysvětlíš cestu povelu, vybereš akční člen a vypočteš proud cívky i motoru.</p></section>
-<section class="mer-section" id="retezec"><div class="kicker">01 · ŘÍDICÍ A VÝKONOVÁ VĚTEV</div><h2>Kde končí povel a začíná pohyb?</h2>
-<p>PLC vyšle povel, ovládací větev přestaví spínací prvek a výkonová větev napájí zátěž. Snímač může nezávisle ověřovat výsledek.</p><table class="resource-table"><thead><tr><th scope="col">Část</th><th scope="col">Příklad u dopravníku</th><th scope="col">Co se děje</th></tr></thead><tbody>
-<tr><td>Řízení</td><td>Výstup PLC Q</td><td>Vydá povel ke spuštění.</td></tr>
-<tr><td>Spínání</td><td>Cívka a kontakt relé K</td><td>Cívka přestaví kontakt, který ovládá větev zátěže.</td></tr>
-<tr><td>Akční člen</td><td>Motor M</td><td>Přeměňuje elektrickou energii na otáčivý pohyb.</td></tr>
-<tr><td>Přenos</td><td>Převod a pás</td><td>Přenese pohyb na výrobek.</td></tr>
-<tr><td>Potvrzení</td><td>Snímač otáček</td><td>Ukáže, zda se dopravník skutečně pohybuje.</td></tr>
-</tbody></table></section>
-<section class="mer-deep" id="vetve"><div class="kicker">TECHNICKÉ SCHÉMA · KROK ZA KROKEM</div><h2>Kudy teče proud v ovládací a ve výkonové větvi?</h2><p>Výstup Q ovládá cívku K. Pomocný kontakt může hlásit její stav, pracovní kontakt v samostatné větvi spíná motor. Když výstup svítí, zkontroluj postupně povel, cívku, pracovní kontakt a napájení motoru.</p><div class="mer-compare"><article><h3>Ovládací větev</h3><p>Výstup Q → cívka K → návrat ke zdroji ovládání.</p></article><article><h3>Výkonová větev</h3><p>Zdroj zátěže → pracovní kontakt K → motor → návrat ke zdroji zátěže.</p></article></div></section>
+<section class="mer-opening"><div class="kicker">TECHNICKÁ ZÁHADA</div><h2>Proč dopravník stojí, když PLC hlásí zapnuto?</h2><p>Navazující stanice je připravená a výstup Q svítí. Pás stojí. Kde se povel přestal měnit v účinek?</p><div class="mer-three"><p><span>01</span> Dostala cívka povel?</p><p><span>02</span> Má motor napájení?</p><p><span>03</span> Potvrdil snímač pohyb?</p></div></section>
+<section class="lesson-goals" id="cile"><div class="kicker">CO SE NAUČÍŠ</div><h2>Od příkazu k ověřenému pohybu</h2><div class="lesson-goals-grid"><article><span class="mini-label">01 · ROZLIŠÍM</span><h3>Rozliším obě větve</h3><p>Popíšu cestu povelu, energie a potvrzení účinku.</p></article><article><span class="mini-label">02 · VYPOČTU</span><h3>Vypočtu proud</h3><p>Porovnám odběr cívky, motoru a rozběhovou špičku.</p></article><article><span class="mini-label">03 · NAKRESLÍM</span><h3>Nakreslím obvod</h3><p>Převedu START/STOP mezi kontakty a logickými bloky.</p></article><article><span class="mini-label">04 · NAVRHNU</span><h3>Najdu příčinu závady</h3><p>Ověřím vnější povolení a navrhnu další diagnostický krok.</p></article></div><div class="lesson-before"><strong>Co už znáš?</strong><p>Z témat 03–05: rozdíl mezi řídicí informací a energií, signály snímačů a vztah P = U × I pro stejnosměrný příklad.</p></div></section><nav class="mer-hour-map" aria-label="Plán tří vyučovacích hodin"><p class="kicker">JAK BUDEME POSTUPOVAT · 135 MINUT</p><div class="mer-hour-grid"><a href="#hodina-1"><span>01 · 45 MIN</span><strong>Od povelu k pohybu</strong><small>Povel, výkonová větev, volba členu a výpočet proudu.</small></a><a href="#hodina-2"><span>02 · 45 MIN</span><strong>Kontakty a logika</strong><small>START/STOP, samodržení a bloky AND a OR.</small></a><a href="#hodina-3"><span>03 · 45 MIN</span><strong>Vnější řízení a diagnostika</strong><small>Povolení, zpětná vazba a vlastní návrh podavače.</small></a></div></nav><section class="lesson-outline" id="kostra"><div class="kicker">PŘEHLED K OPAKOVÁNÍ</div><h2>Co musíš umět vysvětlit a předvést</h2><p>Nejdřív odpověz vlastními slovy. Pak porovnej své řešení.</p><div class="lesson-outline-list"><details><summary><span>01</span> Co dokládá výstup PLC?</summary><div class="outline-answer"><p>Dokládá povel. Pohyb potvrdí až nezávislé snímání.</p><p><strong>Předveď:</strong> Rozliš všechny stupně od Q po pohyb pásu.</p><a href="#retezec">Přejít k výkladu</a></div></details><details><summary><span>02</span> Jak zvolíš akční člen?</summary><div class="outline-answer"><p>Podle požadovaného účinku, pohybu a parametrů zátěže.</p><p><strong>Předveď:</strong> Vyber člen pro pás, rozváděč a západku.</p><a href="#volba">Přejít k výkladu</a></div></details><details><summary><span>03</span> Proč počítáme proud ve dvou větvích?</summary><div class="outline-answer"><p>Cívka a motor mají samostatné provozní podmínky. U motoru zohledníš i rozběh.</p><p><strong>Předveď:</strong> Přepočítej 24 V a 1,2 W na miliampéry.</p><a href="#proud">Přejít k výkladu</a></div></details><details><summary><span>04</span> Kde má být START, STOP a kontakt K?</summary><div class="outline-answer"><p>STOP je ve společné sérii, START a samodržný kontakt K jsou paralelně.</p><p><strong>Předveď:</strong> Nakresli schéma a dvě cesty proudu.</p><a href="#kontakty">Přejít k výkladu</a></div></details><details><summary><span>05</span> Jak převedeš samodržení do logiky?</summary><div class="outline-answer"><p>Série znamená AND, paralela OR. Kontakt K zastupuje uložený předchozí stav.</p><p><strong>Předveď:</strong> Překresli kontakty jako hradlové bloky.</p><a href="#kontakty">Přejít k výkladu</a></div></details><details><summary><span>06</span> Co se stane po návratu povolení?</summary><div class="outline-answer"><p>Při uvolněném START zůstane K vypnutá. Přidržený START má v základním obvodu jiné chování.</p><p><strong>Předveď:</strong> Vyzkoušej ztrátu a návrat povolení v laboratoři.</p><a href="#samodrzeni">Přejít k výkladu</a></div></details><details><summary><span>07</span> Jak zjistíš, proč motor stojí?</summary><div class="outline-answer"><p>Porovnej povel, pomocný kontakt, napájení zátěže a nezávislé potvrzení pohybu.</p><p><strong>Předveď:</strong> Navrhni kontrolu pro dva různé možné zdroje závady.</p><a href="#diagnostika">Přejít k výkladu</a></div></details></div></section><nav class="mer-contents" aria-label="Obsah výkladu"><a href="#retezec">01 · Povel a účinek</a><a href="#volba">02 · Volba členu</a><a href="#proud">03 · Proud a rozběh</a><a href="#model-proudu">04 · Model proudu</a><a href="#kontakty">05 · Kontakty a samodržení</a><a href="#napajeni">06 · Napájení a zpětná vazba</a><a href="#navrh">07 · Návrh</a></nav><section class="mer-hour-banner" id="hodina-1"><span>HODINA 1 · 45 MINUT</span><h2>Od povelu ke skutečnému pohybu</h2><p><strong>Na konci:</strong> Vysvětlíš cestu povelu, vybereš akční člen a vypočteš proud cívky i motoru.</p></section>
+<section class="mer-section" id="retezec"><div class="kicker">01 · OD POVELU K POHYBU</div>
+<h2>Kde končí povel a začíná skutečný pohyb?</h2>
+<p>Představ si dopravník, který má převézt krabici. Řídicí jednotka PLC vydá povel <strong>Q = 1</strong>. To ale není totéž co roztočený motor. Výstup PLC může napájet cívku spínacího prvku, její pracovní kontakt pak umožní přívod energie motoru. Teprve motor a převod rozpohybují pás. <strong>Snímač</strong> přidá nezávislou informaci, zda se pás skutečně pohybuje.</p>
+<div class="mer-signal-chain" aria-label="Cesta od povelu ke skutečnému pohybu"><span>PLC Q</span><b>→</b><span>Cívka K</span><b>→</b><span>Kontakt K</span><b>→</b><span>Motor M</span><b>→</b><span>Pás</span></div>
+<p class="mer-caution"><strong>Pozor na pojmy:</strong> <em>Motor, elektromagnet nebo pneumatický válec</em> vykonávají fyzickou práci a jsou akčními členy. <em>Relé či stykač</em> jsou v tomto zapojení spínací prvky. Samy pás neposouvají.</p>
+<table class="resource-table"><thead><tr><th>Část řetězce</th><th>Co dělá</th><th>Co ještě nedokazuje</th></tr></thead><tbody>
+<tr><td>PLC Q = 1</td><td>Program žádá zapnutí</td><td>Že cívka dostala správné napětí</td></tr>
+<tr><td>Cívka K</td><td>Ovládá mechaniku relé nebo stykače</td><td>Že je výkonový kontakt elektricky v pořádku</td></tr>
+<tr><td>Pracovní kontakt K</td><td>Spíná samostatnou výkonovou větev</td><td>Že motor skutečně běží</td></tr>
+<tr><td>Motor a převod</td><td>Mění energii v pohyb pásu</td><td>Že pás není zaseknutý či přetržený</td></tr>
+<tr><td>Snímač pohybu</td><td>Dává údaj o pozorovaném pohybu</td><td>Že celý systém funguje bez chyby měření</td></tr>
+</tbody></table>
+<div class="lesson-predict"><strong>Nejdřív rozhodni:</strong> PLC ukazuje Q = 1, ale snímač otáček nic nehlásí. Napiš dvě odlišné možné příčiny. Který údaj bys musel ověřit, abys je rozlišil?</div>
+</section>
+<section class="mer-deep" id="vetve"><div class="kicker">TECHNICKÉ SCHÉMA · DVA RŮZNÉ OBVODY</div>
+<h2>Proč PLC nesmí napájet motor přímo?</h2><p>Ovládací obvod pracuje s malým proudem cívky; výkonový obvod dodává energii motoru. <strong>Kontakt je mechanická vazba mezi oběma větvemi, nikoli vodič, kterým by proud motoru tekl skrz PLC.</strong> V jednoduché ilustraci jsou obě větve stejnosměrné a mají vlastní jištění a vhodné spínací prvky.</p>
+<figure class="mer-figure"><svg viewBox="0 0 860 350" role="img" aria-labelledby="vyklad-vetve-t vyklad-vetve-d">
+<title id="vyklad-vetve-t">Oddělený ovládací a výkonový obvod dopravníku</title><desc id="vyklad-vetve-d">Nahoře výstup Q spíná cívku K. Dole pracovní kontakt K spíná motor ze samostatného zdroje, nikoliv přímo z výstupu PLC.</desc>
+<g fill="none" stroke="#80d7e8" stroke-width="4" stroke-linecap="round">
+<path d="M75 91 H224 M274 91 H385 M485 91 H690 M75 255 H224 M274 255 H385 M485 255 H690"/>
+<path d="M224 91 V72 M274 91 V72 M224 255 V236 M274 255 V236"/>
+<circle cx="435" cy="91" r="44"/><circle cx="435" cy="255" r="44"/>
+<path d="M224 255 L269 227"/>
+</g>
+<g fill="#eaf7fa" font-size="21" font-weight="700" text-anchor="middle">
+<text x="435" y="98">K</text><text x="435" y="262">M</text><text x="150" y="61">PLC Q</text>
+<text x="130" y="225">Zdroj motoru</text><text x="248" y="69">výstup</text><text x="248" y="232">kontakt K</text>
+<text x="680" y="66">návrat řízení</text><text x="685" y="231">návrat výkonu</text>
+</g>
+<g fill="#ffda76" font-size="15" font-weight="700"><text x="70" y="134">OVLÁDÁNÍ · malý proud cívky</text><text x="70" y="306">VÝKON · proud motoru, i při rozběhu</text></g>
+<rect x="28" y="16" width="800" height="144" rx="14" fill="none" stroke="#7ab6c6" stroke-dasharray="6 7"/>
+<rect x="28" y="178" width="800" height="146" rx="14" fill="none" stroke="#ffda76" stroke-dasharray="6 7"/>
+</svg><figcaption>Principové blokové schéma, nikoliv zapojovací návod: cívka K je v ovládací větvi, pracovní kontakt K a motor M ve větvi výkonové. Konkrétní polarita, svorky, ochrany a jištění se určují podle katalogu použitých prvků.</figcaption></figure>
+<div class="actuator-flow"><article><h3>Ovládací větev</h3><p><strong>Příklad:</strong> PLC má výstup 24 V DC / max. 100 mA. Cívka K potřebuje 50 mA. Po ověření kompatibility může výstup cívku ovládat.</p></article><article><h3>Výkonová větev</h3><p><strong>Příklad:</strong> Motor potřebuje při chodu 1,5 A a při rozběhu modelově 4,5 A. Výstup 100 mA ho nesmí přímo napájet. Potřebujeme vhodný výkonový spínací prvek a ochranu.</p></article></div>
+<div class="mer-stop"><strong>Ukaž na schématu:</strong> Kde je proud 50 mA? Kde může být proud 4,5 A? A která fyzická vazba způsobí sepnutí kontaktu K?</div>
+</section>
 <section class="mer-section" id="volba"><div class="kicker">02 · AKČNÍ ČLENY</div><h2>Jaký člen se hodí k úloze?</h2>
 <h3>Vyber člen podle úkolu</h3><table class="resource-table"><thead><tr><th scope="col">Potřebný účinek</th><th scope="col">Akční člen</th><th scope="col">Co ověřit</th></tr></thead><tbody>
 <tr><td>Souvisle posouvat pás</td><td>Motor s převodem</td><td>Otáčky po převodu, moment, rozběh a způsob řízení.</td></tr>
@@ -44,32 +71,41 @@
 <h3>Kolik proudu teče ve které větvi?</h3><p>V modelu má cívka relé příkon 1,2 W při 24 V. Ustálený proud je <strong>1,2 W / 24 V = 0,05 A = 50 mA</strong>. Motor má při stejném napětí za ustáleného chodu 36 W elektrického příkonu, tedy <strong>1,5 A</strong>. Při modelovém rozběhu je proud 4,5 A, tedy trojnásobek. Jmenovitý proud proto sám nestačí k výběru výkonového spínacího prvku.</p>
 <p>Pokud má výstup v zadání mez 100 mA, cívka 50 mA proudově vyhoví za uvedených podmínek. Při skutečném výběru je třeba ověřit ještě typ výstupu, souhrnné zatížení skupiny, rozběhové či přechodové jevy a kompatibilitu ochrany. U kontaktu záleží i na tom, zda je výrobcem určen ke spínání dané stejnosměrné zátěže.</p><details><summary>Zkus to: jaký proud odebírá cívka 24 V / 2,4 W?</summary><p>2,4 W / 24 V = 0,10 A. To odpovídá celé modelové mezi 100 mA, před výběrem se kontrolují další pracovní podmínky.</p></details>
 </section>
-<section class="mer-deep" id="ochrana"><div class="kicker">INDUKČNÍ ZÁTĚŽ · SKUTEČNÝ SPÍNAČ</div><h2>Co se děje při vypnutí cívky?</h2><p>Cívka při změně proudu vytváří napětí, které změně odporuje. Po rozpojení může napěťová špička zatížit výstup. Vhodná ochrana závisí na typu cívky a výstupu. U DC cívky může ochranná dioda omezit špičku a zároveň zpomalit odpadnutí. Z katalogu proto ověř také dobu uvolnění.</p></section>
+<section class="mer-deep" id="ochrana"><div class="kicker">INDUKČNÍ ZÁTĚŽ · SKUTEČNÝ SPÍNAČ</div><h2>Proč nestačí pouze údaj „kontakt 8 A“?</h2>
+<p>Výběr relé nebo stykače nezávisí jen na velikosti jmenovitého proudu. Motor je zátěž s rozběhem a indukčností; při rozpojování může vzniknout elektrický oblouk. Stejná číselná hodnota proudu pro odporovou zátěž proto nemusí znamenat povolené spínání motoru. Hledáme konkrétní údaje výrobce pro <strong>napětí, stejnosměrný motor, provozní režim a počet sepnutí</strong>.</p>
+<div class="mer-solved"><h3>Praktický výběr podle katalogu</h3><p>Motor 24 V DC odebírá za chodu 1,5 A; při rozběhu modelově 4,5 A. Kontakt A má uvedeno „8 A, odporová zátěž“. Kontakt B má doložené použití pro příslušný DC motor a jeho rozběh. <strong>Pro tento motor nelze A potvrdit jen z čísla 8 A.</strong> U B ověříme ještě životnost, jištění, napětí a potřebné vypínací parametry.</p></div>
+<p><strong>A co cívka K?</strong> Cívka ukládá energii v magnetickém poli. Při vypnutí se snaží udržet proud a může vytvořit napěťovou špičku. U vhodné DC cívky může být použita ochranná dioda; její zapojení a polarita se řídí dokumentací. Dioda může prodloužit dobu odpadnutí, proto ji nelze automaticky zvolit pro každý pohon.</p>
+<div class="lesson-predict"><strong>Předpověz:</strong> Vyhoví kontakt pro odporovou zátěž 8 A automaticky motoru s rozběhem 4,5 A? Proč ne? Jaká dvě další katalogová data potřebuješ?</div>
+</section>
 <section class="mer-section" id="model-proudu"><div class="kicker">04 · INTERAKTIVNÍ UKÁZKA</div><h2>Jaký proud vychází při změně příkonu?</h2><div class="lesson-predict"><strong>Předpověz:</strong> Co se změní, když při stejném napětí zdvojnásobíš příkon? Potom ověř v modelu.</div><form data-current-model class="mer-signal-grid"><div class="mer-signal-controls"><fieldset><legend>Model ustáleného stejnosměrného proudu</legend>
 <label>Napětí (V) <input name="voltage" type="number" min="1" max="60" step="1" value="24" required></label>
 <label>Příkon (W) <input name="power" type="number" min="0.1" max="100" step="0.1" value="1.2" required></label>
 </fieldset><div class="resource-actions"><button type="submit">Spočítat</button><button type="reset">Obnovit hodnoty</button></div></div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-current>1,2 W ÷ 24 V = 50 mA.</p></div></form></section>
-<section class="mer-hour-banner" id="hodina-2"><span>HODINA 2 · 45 MINUT</span><h2>Kontakty a logika</h2><p><strong>Na konci:</strong> Nakreslíš START/STOP a ověříš samodržení v kontaktech i hradlové logice.</p></section>
-<section class="mer-section" id="kontakty"><div class="kicker">05 · SCHÉMA A LOGIKA</div><h2>Jak se čte obvod START/STOP?</h2>
-<p>NO a NC popisují klidovou polohu kontaktu. START (NO) je v klidu rozepnutý, STOP (NC) je v klidu sepnutý. NO pomocný kontakt K se zavře, když je cívka K přitažená. Sepne-li se K, pomocný kontakt po uvolnění START vede proud paralelní větví.</p><figure class="mer-figure">
-<svg viewBox="0 0 640 130" role="img" aria-label="Kontakt STOP a povolení v sérii, kontakty START a K paralelně, na konci cívka K">
-  <g fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M25 51H83 M111 51H183 M211 51H295 V100 H360 M390 100H455V51 M295 51H360 M390 51H500 M530 51H600"/>
-    <path d="M83 51H111 M183 51l28 -17 M360 51l30 -17 M360 100l30 -17"/>
-    <circle cx="515" cy="51" r="15"/>
-    <circle cx="295" cy="51" r="3" fill="currentColor"/>
-    <circle cx="455" cy="51" r="3" fill="currentColor"/>
-  </g>
-  <g fill="currentColor" font-size="16" text-anchor="middle">
-    <text x="29" y="28">+24 V</text><text x="97" y="28">STOP NC</text>
-    <text x="197" y="28">Povolení NO</text><text x="375" y="28">START NO</text>
-    <text x="375" y="124">K NO</text><text x="515" y="57">K</text><text x="600" y="28">0 V</text>
-  </g>
-</svg>
-<figcaption>Funkční liniové schéma ovládací větve. Kontakt K patří k cívce K. Výkonová větev zátěže zde není zakreslena.</figcaption>
-</figure><p><code>K_nové = STOP_OK ∧ POVOLENÍ ∧ (START ∨ K_předchozí)</code></p>
-<p>Sériové kontakty odpovídají AND, paralelní větev OR. Zpětná vazba přes kontakt K udrží stav. V blokovém schématu s integrovanými hradly se výstup OR spojí s průchodností STOP a povolením přes AND; stav K se vrací do OR. V časovém modelu reprezentuje předchozí stav paměťový prvek. Při ztrátě povolení K spadne i při požadavku START.</p><figure class="mer-figure">
-<svg viewBox="0 0 640 200" role="img" aria-label="START a minulé K vstupují do OR. Výstup OR, STOP_OK a povolení vstupují do AND. Nové K se uloží do paměti.">
+<section class="mer-hour-banner" id="hodina-2"><span>HODINA 2 · 45 MINUT</span><h2>Od dvou tlačítek k paměti stavu</h2><p><strong>Na konci:</strong> nakreslíš skutečně průchodné cesty proudu, odvodíš samodržení a vyzkoušíš STOP i návrat povolení.</p><p><strong>Otázka na úvod:</strong> Proč se motor nezastaví hned poté, co pustíme tlačítko START?</p></section>
+<section class="mer-section" id="kontakty"><div class="kicker">05 · OD TLAČÍTKA KE KONTAKTŮM</div><h2>Proč motor běží i po uvolnění START?</h2>
+<p>U běžného tlačítka se po uvolnění obnoví klidový stav. <strong>START (NO)</strong> je v klidu otevřený a stisk ho dočasně sepne. <strong>STOP (NC)</strong> je v klidu zavřený a stisk ho otevře. Při samodržení se vedle START přidá <strong>pomocný kontakt K (NO)</strong>, který se uzavře, jakmile se přitáhne cívka K.</p>
+<div class="mer-solved"><h3>Postav obvod ve čtyřech krocích</h3><ol><li><strong>Jen START a cívka:</strong> proud prochází cívkou pouze po dobu stisku.</li><li><strong>Přidej kontakt K paralelně k START:</strong> cívka si sepnutím svého pomocného kontaktu vytvoří náhradní cestu.</li><li><strong>Přidej STOP v sérii před obě cesty:</strong> jedním stiskem přerušíš proud obou paralelních větví.</li><li><strong>Přidej povolení v sérii:</strong> druhá stanice může chod podavače zakázat, a tím zrušit samodržení.</li></ol></div>
+<figure class="mer-figure"><svg viewBox="0 0 900 280" role="img" aria-labelledby="startstop-t startstop-d"><title id="startstop-t">Kontaktní zapojení STOP, povolení, START a samodržení K</title>
+<desc id="startstop-d">V sérii jsou STOP NC a povolení NO; za nimi se vodič rozdělí do paralelních kontaktů START NO a K NO, pak přichází cívka K. V klidu jsou START a K rozepnuté a proud neteče.</desc>
+<g stroke="#8bd6e5" stroke-width="3.5" stroke-linecap="round" fill="none">
+<path d="M60 106 H146 M188 106 H288 M330 106 H417 M417 106 H480 M530 106 H660 M417 106 V193 H480 M530 193 H660 V106 M660 106 H724 M784 106 H852"/>
+<path d="M146 84 V128 M188 84 V128 M142 130 L191 80"/>
+<path d="M288 84 V128 M330 84 V128 M288 132 L322 90"/>
+<path d="M480 84 V128 M530 84 V128 M480 132 L522 91"/>
+<path d="M480 170 V216 M530 170 V216 M480 220 L522 179"/>
+<circle cx="754" cy="106" r="30"/>
+<path d="M417 106 H417 M660 106 H660"/>
+</g>
+<g fill="#f3f8fa" font-size="19" text-anchor="middle" font-weight="700">
+<text x="80" y="74">+24 V</text><text x="167" y="60">STOP NC</text><text x="310" y="60">POVOLENÍ</text>
+<text x="506" y="59">START NO</text><text x="506" y="253">K NO</text><text x="754" y="113">K</text><text x="843" y="74">0 V</text>
+</g>
+<g fill="#ffda76" font-size="15" text-anchor="middle"><text x="167" y="160">v klidu zavřen</text><text x="310" y="160">v klidu otevřen*</text><text x="506" y="156">stiskni</text><text x="754" y="162">cívka</text></g>
+</svg><figcaption>Principová liniová kresba ovládacího obvodu. *Kontakt POVOLENÍ je při dovoleném provozu sepnutý; nejde o popis výchozího stavu přístroje. STOP, povolení, START a K zde tvoří pouze <strong>funkční</strong> řízení, nikoli bezpečnostní zapojení.</figcaption></figure>
+<p><strong>Čti schéma od zdroje k cívce:</strong> proud musí projít STOP a POVOLENÍ. Potom stačí jedna ze dvou paralelních cest: krátce sepnutý START, nebo již sepnutý pomocný kontakt K.</p>
+<p><code>K_nové = STOP_OK ∧ POVOLENÍ ∧ (START ∨ K_předchozí)</code></p>
+<div class="mer-solved"><h3>Od vodičů k logice</h3><p><strong>Série = AND:</strong> musí současně platit STOP_OK i POVOLENÍ. <strong>Paralela = OR:</strong> stačí START nebo K. Hodnota K z předchozího okamžiku představuje paměť samodržení, kterou v mechanickém obvodu vytváří pomocný kontakt a cívka. V čistě logickém obvodu by bylo nutné ji realizovat vhodným paměťovým prvkem, nikoli pouhým zpětným propojením libovolných hradel.</p></div>
+<figure class="mer-figure"><svg viewBox="0 0 640 200" role="img" aria-label="START a minulé K vstupují do OR. Výstup OR, STOP_OK a povolení vstupují do AND. Nové K se uloží do paměti.">
  <g stroke="currentColor" stroke-width="2" fill="none">
   <path d="M75 41H143 M102 67H143 M206 54H378 M323 80H378 M323 104H378 M449 86H550 M491 86V165H365 M251 165H102V67"/>
   <rect x="143" y="24" width="63" height="59"/>
@@ -83,37 +119,73 @@
   <text x="239" y="91">STOP_OK</text><text x="231" y="115">POVOLENÍ</text>
   <text x="557" y="91">K nové</text><text x="260" y="171">Paměť stavu</text>
  </g>
-</svg>
-<figcaption>Logický model téhož obvodu po krocích. Paměť poskytuje hodnotu K z předchozího kroku.</figcaption>
-</figure>
-
+</svg><figcaption>Logické vyjádření stejné funkce. Označení „K minulé“ není další tlačítko, ale uchovaný předchozí stav.</figcaption></figure>
+<div class="lesson-predict"><strong>Před experimentem:</strong> (1) K sepnula a START pustíme. (2) Stiskneme STOP. (3) Pustíme STOP. Zapiš v každém kroku stav K a vysvětli, kterou cestou mohl téct proud.</div>
 <div class="mer-stop" id="samodrzeni"><div class="kicker">PŘEDPOVĚZ A VYZKOUŠEJ</div><h2>Co si obvod pamatuje po uvolnění START?</h2>
-<h3>Předpověz, vyzkoušej a vysvětli</h3><p>Klikni na <strong>START</strong>. Kliknutí představuje krátký stisk a puštění tlačítka. Sleduj, jestli K zůstane zapnutá. Potom klikni na <strong>STOP</strong>. Proč K zůstane vypnutá i po puštění STOP? Zkus ji znovu zapnout tlačítkem START.</p><form data-control-model class="mer-signal-grid"><div class="mer-signal-controls">
-<div class="resource-actions control-buttons">
-<button type="button" data-start>START</button>
-<button type="button" data-stop>STOP</button>
-<button type="reset">Obnovit výchozí stav</button>
+<p>Nejprve předpověz stav K a motoru. Stiskni START, potom STOP a nakonec ještě jednou START. Ve druhém pokusu odeber a obnov povolení. U každého kroku si všimni, že <strong>motor se rozběhne až díky sepnutí kontaktu a dostupnému napájení</strong>, nikoliv jen proto, že na obrazovce vidíš Q = 1.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="basic">
+  <h3>Model B · START, STOP a samodržení</h3>
+  <p>Tlačítka představují krátký stisk a uvolnění. Zelený START sepne cívku; červený STOP ji vypne. Pak odeber a vrať povolení.</p>
+  <div class="mer-signal-grid"><div class="mer-signal-controls">
+    <div class="control-buttons" role="group" aria-label="Ovládání modelu">
+      <button type="button" data-start>START</button>
+      <button type="button" data-stop>STOP</button>
+      <button type="button" data-permit aria-pressed="true">Povolení: ZAPNUTO</button>
+      <button type="button" data-reset>Obnovit model</button>
+    </div>
+    
+  </div><div class="mer-signal-result">
+    <span class="mini-label">STAV ZAŘÍZENÍ</span><strong role="status" aria-live="polite" data-state>Motor stojí. Stiskni START.</strong>
+    <p data-explain>V klidu je cívka K vypnutá a její pracovní kontakt otevřený.</p>
+    <div class="actuator-signal-chain" aria-label="Řetězec povelu a potvrzení">
+      <div data-stage="permit"><small>1 · Povolení</small><strong data-stage-value="permit">ANO</strong></div>
+      <div data-stage="coil"><small>2 · Cívka K</small><strong data-stage-value="coil">0</strong></div>
+      <div data-stage="contact"><small>3 · Kontakt</small><strong data-stage-value="contact">OTEVŘEN</strong></div>
+      <div data-stage="supply"><small>4 · Napájení</small><strong data-stage-value="supply">ANO</strong></div>
+      <div data-stage="motion"><small>5 · Pohyb</small><strong data-stage-value="motion">NE</strong></div>
+      <div data-stage="sensor"><small>6 · Snímač</small><strong data-stage-value="sensor">0</strong></div>
+    </div>
+  </div></div>
+  <p class="mer-small" data-action-log>Poslední krok: výchozí stav.</p>
+  <p class="mer-caution"><strong>Co model zjednodušuje:</strong> Uvažuje DC motor a ideální okamžité kontakty. Nerozlišuje doběh, zpoždění cívky ani ochrany. Stav snímače je v diagnostické variantě modelový, nikoliv skutečné měření. Provozní STOP zde <strong>není</strong> bezpečnostní zastavení stroje.</p>
 </div>
-</div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-state><strong>VYPNUTO</strong> · Cívka K čeká na START.</p></div></form>
 <details><summary>Co když je START při obnovení povolení pořád přidržený?</summary><p>Toto základní zapojení může sepnout. Má-li být vyžadováno uvolnění a nový stisk, přidej detekci nové hrany s podmínkou opětovného vyzbrojení po uvolnění.</p></details>
 <div class="mer-solved"><h3>Změna podmínky krok za krokem</h3><ol><li>K je vypnutá a povolení platí. Stisk START se stane jedinou průchodnou větví.</li><li>K se přitáhne a sepne vlastní pomocný kontakt. Po uvolnění START zůstane tato větev průchodná.</li><li>Povolení se ztratí. Přeruší se společná cesta, K odpadne a její pomocný kontakt se otevře.</li><li>Po návratu povolení jsou START i K rozepnuté. Při uvolněném tlačítku se K sama znovu nepřitáhne.</li></ol></div></div>
 </section>
-<section class="mer-deep" id="restart"><div class="kicker">ČASOVÝ PRŮBĚH · NEČEKANÝ RESTART</div><h2>Co když START zůstane stisknutý?</h2><p>Pokud je tlačítko START při návratu povolení stále stisknuté, vstup OR má jedničku a základní obvod může sepnout. Pokud technické zadání vyžaduje nový stisk, zaznamenej uvolnění tlačítka a až potom přijmi novou náběžnou hranu. V modelu stisk a uvolnění proběhnou v jednom kroku.</p></section>
-<section class="mer-section" id="napajeni"><div class="kicker">06 · NAPÁJENÍ A ZPĚTNÁ VAZBA</div><h2>Co potřebuješ pro ověření pohonu?</h2><p>Rozliš výstupní povel, dostupné napájení zátěže a nezávislý údaj o účinku. U motoru můžeš sledovat otáčky hřídele i samotný pohyb pásu. U pneumatického válce lze ověřovat koncovou polohu a dostupnost pracovního média.</p></section>
-<section class="mer-hour-banner" id="hodina-3"><span>HODINA 3 · 45 MINUT</span><h2>Vnější řízení a diagnostika</h2><p><strong>Na konci:</strong> Rozlišíš ztrátu povolení, napájení a potvrzení pohybu a obhájíš návrh podavače.</p></section>
-<section class="mer-deep" id="diagnostika"><div class="kicker">SERVISNÍ PŘÍPADY · NEJDŘÍV HYPOTÉZA</div><h2>Kde se povel ztratil?</h2>
-<p>Vnější ovládání může přijít jako bezpotenciálový kontakt navazující stanice nebo jako signál přes kompatibilní vstup. Povolení popisuje podmínku provozu. Potvrzení hlásí pozorovaný výsledek.</p><table class="resource-table"><thead><tr><th scope="col">Krok</th><th scope="col">START</th><th scope="col">STOP_OK</th><th scope="col">Povolení</th><th scope="col">Výsledek K</th></tr></thead><tbody>
-<tr><td>Klid</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-<tr><td>Stisk START</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-<tr><td>Uvolnění START</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
-<tr><td>Ztráta povolení</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
-<tr><td>Návrat povolení</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-</tbody></table><h3>Kde se povel ztratil?</h3><table class="resource-table"><thead><tr><th scope="col">Pozorování</th><th scope="col">Další krok</th></tr></thead><tbody>
-<tr><td>Povel chybí</td><td>Zkontrolovat podmínky programu a stav vnějšího povolení.</td></tr>
-<tr><td>Povel je aktivní, pomocný kontakt nepotvrzuje</td><td>Prověřit napájení a řízení cívky nebo samotnou zpětnou vazbu.</td></tr>
-<tr><td>Kontakt potvrzuje, pohyb nepotvrzen</td><td>Prověřit větev zátěže, mechaniku i snímač pohybu.</td></tr>
-<tr><td>Pohyb potvrzen při vypnutém povelu</td><td>Posoudit doběh, chybu snímače nebo poruchu spínání; samotný údaj příčinu neurčí.</td></tr>
-</tbody></table><p>Provozní STOP a tento výukový model nenahrazují bezpečnostní funkce stroje. V laboratoři sleduj zvlášť povel K, napájení zátěže, pomocný kontakt a snímač pohybu.</p><p><a href="laborator/">Pokračuj diagnostickou laboratoří →</a></p><div class="mer-solved"><h3>Servisní případ: po zásahu se pás stále nehýbe</h3><p>Povel i pomocný kontakt jsou aktivní. Nejprve ověř, zda je dostupné napájení zátěže. Pokud je k dispozici, rozděl hypotézy: motor se nehýbe, nebo se hýbe a snímač to nehlásí. Samostatné pozorování pohybu je odliší. Pohyb motoru při stojícím pásu přesouvá pozornost k převodu, spojce či pásu.</p></div></section>
+<section class="mer-deep" id="restart"><div class="kicker">SITUACE, KTEROU MUSÍŠ PŘEDPOVĚDĚT</div><h2>Co se stane po návratu povolení?</h2>
+<p>Vyzkoušej následující sled: <strong>START → uvolnit → povolení vypnout → povolení obnovit</strong>. Po ztrátě povolení cívka K odpadne a její pomocný kontakt se otevře. Samotné obnovení povolení ji znovu nesepne, protože ani START, ani kontakt K nejsou sepnuté. Student musí umět tento závěr odvodit z obvodu, ne pouze přečíst ze stavové hlášky.</p>
+<table class="resource-table"><thead><tr><th>Okamžik</th><th>START</th><th>Povolení</th><th>K</th><th>Proč?</th></tr></thead><tbody>
+<tr><td>Před stiskem</td><td>0</td><td>1</td><td>0</td><td>Obě paralelní cesty jsou otevřené.</td></tr>
+<tr><td>Krátký stisk</td><td>1</td><td>1</td><td>1</td><td>START vytvoří cestu k cívce.</td></tr>
+<tr><td>Po uvolnění</td><td>0</td><td>1</td><td>1</td><td>Pomocný kontakt K nahradí START.</td></tr>
+<tr><td>Ztráta povolení</td><td>0</td><td>0</td><td>0</td><td>Společná série přeruší proud.</td></tr>
+<tr><td>Návrat povolení</td><td>0</td><td>1</td><td>0</td><td>START ani K nejsou sepnuté.</td></tr>
+</tbody></table>
+<div class="mer-stop"><strong>Hraniční případ:</strong> Jestliže START zůstane při návratu povolení fyzicky stisknutý, základní obvod může okamžitě znovu sepnout. Požadavek na nový vědomý stisk proto vyžaduje doplněnou logiku, například detekci uvolnění a nové náběžné hrany. Náš model pracuje pouze s krátkými stisky a tento případ sám nesimuluje.</div>
+</section>
+<section class="mer-section" id="napajeni"><div class="kicker">06 · POVEL NENÍ DŮKAZ POHYBU</div><h2>Jak rozlišíme povel, kontakt a skutečný účinek?</h2>
+<p>Ve skutečné automatizaci sledujeme několik různých informací. <strong>Povel Q</strong> vychází z PLC. <strong>Pomocný kontakt</strong> může potvrdit polohu spínacího prvku. <strong>Snímač otáček nebo přítomnosti</strong> měří teprve mechanický výsledek. Každý údaj může mít vlastní poruchu. Ztracené napájení motoru neznamená automaticky ztracené napájení cívky.</p>
+<div class="mer-cards"><article><h3>Q = 1, K = 0</h3><p>Řídicí povel je zapnutý, ale cívka či její potvrzení nefunguje. Ověř kompatibilitu výstupu, napájení ovládací větve a obvod cívky.</p></article><article><h3>K = 1, pohyb = 0</h3><p>Sepnutí spínače neprokazuje, že motor má napájení, není zablokovaný a převod skutečně zabírá.</p></article><article><h3>Motor běží, snímač = 0</h3><p>Prověř snímač, jeho napájení a polohu. Bez nezávislého pozorování není možné vyloučit mechanický problém.</p></article></div>
+<p><strong>U pneumatického zařízení</strong> může být akčním členem válec, rozváděč řídí přívod vzduchu a koncový spínač potvrzuje polohu pístu. Stejná logika rozlišování povelu, energie a výsledku funguje i zde.</p>
+<p class="mer-caution"><strong>Bezpečnost:</strong> Model používá provozní povely START/STOP. Nouzové zastavení, ochrana před neočekávaným rozběhem a bezpečnostní blokování vyžadují zvláštní návrh a vhodné bezpečnostní prvky. Do reálných silových obvodů se bez dozoru a schválené školní sestavy nezasahuje.</p>
+</section>
+<section class="mer-hour-banner" id="hodina-3"><span>HODINA 3 · 45 MINUT</span><h2>Závada na dopravníku: jak zjistit příčinu?</h2><p><strong>Na konci:</strong> Rozlišíš ztrátu povolení, napájení a potvrzení pohybu a obhájíš návrh podavače.</p></section>
+<section class="mer-deep" id="diagnostika"><div class="kicker">HODINA 3 · DIAGNOSTICKÁ PRÁCE</div><h2>Čtyři závady, jeden stejný příznak: pás stojí</h2>
+<p>Začni <strong>pozorováním</strong>, ne výměnou součástek. „Nehýbe se“ je příznak. Příčina může být v povelu, kontaktu, napájení, mechanice nebo v chybném hlášení snímače. Každá hypotéza potřebuje odlišující kontrolu. Diagnostikujeme jen na školou určených bezpečných měřicích místech.</p>
+<div class="mer-case-grid">
+<article><span>PŘÍPAD A</span><h3>Q = 0, pás stojí</h3><p>Není požadavek na chod. Zkontroluj programové podmínky, STOP a povolení od druhé stanice. Nesnaž se závadu řešit výměnou motoru.</p></article>
+<article><span>PŘÍPAD B</span><h3>Q = 1, kontakt nehlásí sepnutí</h3><p>Problém je mezi povelem a přestavením kontaktu, anebo v jeho zpětné vazbě. Zkontroluj ovládání cívky a její potvrzení.</p></article>
+<article><span>PŘÍPAD C</span><h3>Kontakt sepnut, motor stojí</h3><p>Ověř přívod energie do výkonové větve. Je-li napájení dostupné, pokračuj k ochranám, zablokování a přenosu pohybu.</p></article>
+<article><span>PŘÍPAD D</span><h3>Motor se otáčí, snímač mlčí</h3><p>Skutečný pohyb ověř jiným bezpečným způsobem. Pak prověř snímač otáček, jeho napájení a nastavení.</p></article>
+</div>
+<div class="mer-solved"><h3>Řešená diagnostika krok za krokem</h3><ol>
+<li>U dopravníku svítí Q = 1. <strong>Hypotéza:</strong> PLC žádá chod, ale ještě nevíme nic o motoru.</li>
+<li>Pomocný kontakt K potvrzuje sepnutí. <strong>Nový závěr:</strong> spínací prvek pravděpodobně zareagoval; pohyb stále není potvrzen.</li>
+<li>Na určeném kontrolním místě není napájecí napětí výkonové větve. <strong>Zúžení závady:</strong> nejdřív řešíme napájení a jištění, ne mechaniku.</li>
+<li>Po odstranění výpadku napájení je třeba znovu ověřit skutečný pohyb a správnou reakci snímače. <strong>Teprve pak je oprava prověřena.</strong></li>
+</ol></div>
+<div class="lesson-predict"><strong>Samostatně:</strong> Povel i pomocný kontakt jsou aktivní, zdroj motoru dostupný, ale snímač pohyb nepotvrzuje. Napiš dvě možné příčiny a kontrolu, která je odliší. Pak je vyzkoušej v <a href="laborator/#diagnostika">diagnostické laboratoři</a>.</div>
+<p class="mer-caution">Provozní STOP ani zde uvedené schéma nejsou návrhem bezpečnostní funkce. Při skutečné závadě se postupuje podle bezpečnostních pravidel a dokumentace pracoviště.</p>
+</section>
 
 <section class="mer-section" id="navrh"><div class="kicker">07 · SAMOSTATNÁ ÚLOHA</div><h2>Navrhni řízení podavače</h2>
 <h3>Samostatný návrh</h3><p>Navrhni podavač, který po stisku START běží do stisku STOP nebo do ztráty povolení z navazující stanice. Po návratu povolení má zůstat vypnutý až do nového stisku START. Předpokládej, že START je mezi pokusy uvolněný. Přidej snímání pohybu pro diagnostiku.</p>
@@ -129,6 +201,6 @@
 
 <div class="quiz-actions"><button type="submit">Vyhodnotit odpovědi</button><button type="reset">Zkusit znovu</button></div><p class="quiz-result" role="status" data-score></p></form><p><a href="test/">Přejít na závěrečný test →</a></p></section><section class="mer-summary"><div class="kicker">SHRNUTÍ</div><h2>Pět myšlenek, které si odnes</h2><ol><li>Povel, stav spínače a pohyb jsou tři různé informace.</li><li>Série odpovídá AND, paralela OR a samodržení uchovává stav.</li><li>Vnější podmínku ověř změnou vstupu. Výsledek ověř nezávislým snímačem.</li><li>Podmínky spínání posuzuj i při rozběhu.</li><li>Po ztrátě povolení prověř chování při jeho návratu.</li></ol><p>V tématu 07 přejdeme od kontaktů k bitům a logickým hodnotám.</p><nav class="course-next" aria-label="Pokračování"><a href="../05/">← 05 · Signály, zesilovače a napájení</a><a href="../07/">07 · Jak počítač pracuje s informacemi →</a></nav></section>
 </main>
-<script src="./lesson.js?v=23b4e75"></script>
+<script src="./lesson.js?v=rev06b"></script>
 </body>
 </html>

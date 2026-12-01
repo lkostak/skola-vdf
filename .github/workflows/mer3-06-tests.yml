@@ -1,0 +1,29 @@
+name: MER3-06 actuator lesson tests
+
+on:
+  push:
+    paths:
+      - 'mechatronika/vyuka/3-rocnik/06/**'
+      - 'mechatronika/vyuka/3-rocnik/05/lesson.css'
+      - 'tests/mer3-*.test.js'
+      - '.github/workflows/mer3-06-tests.yml'
+  pull_request:
+    paths:
+      - 'mechatronika/vyuka/3-rocnik/06/**'
+      - 'mechatronika/vyuka/3-rocnik/05/lesson.css'
+      - 'tests/mer3-*.test.js'
+      - '.github/workflows/mer3-06-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax check
+        run: node --check mechatronika/vyuka/3-rocnik/06/lesson.js
+      - name: All third-year regression tests
+        run: node --test tests/mer3-*.test.js

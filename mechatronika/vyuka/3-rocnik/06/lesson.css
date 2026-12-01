@@ -1,44 +1,26 @@
-.mer-actuator [data-control-model] fieldset,
-.mer-actuator [data-quiz] fieldset {
-  margin-block: 0.8rem;
-  padding: 1rem;
-  border: 1px solid currentColor;
-  border-radius: 0.6rem;
-}
-
-.mer-actuator [data-control-model] label,
-.mer-actuator .quiz-options label {
-  display: block;
-  padding-block: 0.3rem;
-}
-
-.mer-actuator figure {
-  margin: 1rem 0;
-}
-
-.mer-actuator details {
-  margin-block: 0.75rem;
-}
-
-.mer-actuator summary {
-  cursor: pointer;
-}
-
-@media print {
-  .mer-actuator .resource-table {
-    break-inside: avoid;
-  }
-}
-
-@media (max-width: 760px) {
-  .mer-actuator .mer-hero,
-  .mer-actuator .mer-three,
-  .mer-actuator .mer-hour-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.mer-actuator .control-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.mer-actuator .control-buttons button[data-start] { background: #185e40; color: #fff; border-color: #9de0ac; }
-.mer-actuator .control-buttons button[data-stop] { background: #8d292d; color: #fff; border-color: #ffc1bf; }
-.mer-actuator [data-state] { font-size: 1.1rem; font-weight: 700; }
+/* Téma 06 používá stejné společné bloky jako referenční téma 05. */
+.mer-actuator .control-buttons {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0;}
+.mer-actuator .control-buttons button,.mer-actuator .actuator-fault-buttons button {cursor:pointer;border:1px solid #78b9c9;border-radius:8px;padding:.7rem 1rem;background:#093f50;color:#fff;font:inherit;font-weight:700;line-height:1.35;}
+.mer-actuator .control-buttons button[data-start] {background:#176443;border-color:#94deb2;}
+.mer-actuator .control-buttons button[data-stop] {background:#8c2f35;border-color:#ffc4c4;}
+.mer-actuator .control-buttons button[data-permit][aria-pressed="false"] {background:#784820;border-color:#f6cb82;}
+.mer-actuator .control-buttons button:focus-visible,.mer-actuator .actuator-fault-buttons button:focus-visible {outline:3px solid #ffdc72;outline-offset:3px;}
+.mer-actuator .actuator-signal-chain {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0;}
+.mer-actuator .actuator-signal-chain>div {border:1px solid rgba(133,201,220,.32);background:rgba(0,31,43,.5);padding:.65rem;border-radius:10px;display:flex;flex-direction:column;justify-content:center;min-height:73px;gap:.25rem;}
+.mer-actuator .actuator-signal-chain small {font-size:.77rem;letter-spacing:.02em;opacity:.88;}
+.mer-actuator .actuator-signal-chain strong {color:#ffd86d;font-size:.95rem;}
+.mer-actuator .actuator-signal-chain>div[data-active="true"] {border-color:#8adbba;background:rgba(21,102,79,.45);}
+.mer-actuator .actuator-signal-chain>div[data-active="true"] strong {color:#a6f5ca;}
+.mer-actuator .mer-actuator-demo {margin:1.2rem 0;}
+.mer-actuator .mer-actuator-demo [data-state] {display:block;font-size:1.2rem;margin:.5rem 0;color:#ffdf86;}
+.mer-actuator .mer-actuator-demo [data-action-log] {font-size:.93rem;margin:.7rem 0;}
+.mer-actuator .actuator-fault-panel {margin:1rem 0;padding:.85rem;border:1px solid rgba(133,201,220,.3);border-radius:8px;}
+.mer-actuator .actuator-fault-buttons {display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0;}
+.mer-actuator .actuator-fault-buttons button {font-size:.85rem;padding:.45rem .65rem;font-weight:600;}
+.mer-actuator .actuator-fault-buttons button[aria-pressed="true"] {background:#85601c;border-color:#f6cf73;}
+.mer-actuator .mer-figure svg {height:auto;max-width:100%;}
+.mer-actuator .actuator-flow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0;}
+.mer-actuator .actuator-flow article {border:1px solid rgba(133,201,220,.3);border-radius:12px;padding:1rem;background:rgba(0,31,43,.38);}
+.mer-actuator .actuator-flow article strong {color:#ffdc72;}
+@media(max-width:760px){.mer-actuator .actuator-signal-chain{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-actuator .actuator-flow{grid-template-columns:1fr;}.mer-actuator .mer-hero,.mer-actuator .mer-three,.mer-actuator .mer-hour-grid{grid-template-columns:1fr;}}
+@media print {.mer-actuator .mer-actuator-demo {break-inside:avoid;}.mer-actuator .control-buttons,.mer-actuator .actuator-fault-buttons {display:none;}}
