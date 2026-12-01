@@ -77,7 +77,7 @@ test("Energy medium and ideal cylinder force models are correct and limited",()=
   assert.ok(Math.abs(m.idealForce(6,64).forceN/pneu-4)<1e-10,"double diameter quadruples area and force");
   assert.equal(m.presets.pneumatic.pressure,6);
   assert.equal(m.presets.hydraulic.pressure,80);
-  assert.match(pages[0].html,/nezahrnuje tření, protitlak/);
+  assert.match(pages[0].html,/Nezahrnuje tření, protitlak/);
   assert.match(pages[1].html,/nenahrazují bezpečnostní návrh/);
 });
 test("Study material and 50-point worksheet are printable and explain correct units",()=>{
