@@ -99,3 +99,43 @@
 .mechatronika-05 .mer-solved p{margin:9px 0}
 @media(max-width:700px){.mechatronika-05 .mer-signal-grid{grid-template-columns:1fr}.mechatronika-05 .mer-signal-controls,.mechatronika-05 .mer-signal-result{padding:19px}}
 @media(prefers-reduced-motion:reduce){.mechatronika-05 .mer-meter>div{transition:none}}
+
+/* Rozšířená tříhodinová lekce: mapa hodin, technická schémata, postupné příklady a servisní případy. */
+.mechatronika-05 .mer-hour-map{margin:38px 0 22px;padding:24px 0 31px;border-top:1px solid var(--m-line);border-bottom:1px solid var(--m-line)}
+.mechatronika-05 .mer-hour-map>.kicker{margin:0 0 15px}
+.mechatronika-05 .mer-hour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.mechatronika-05 .mer-hour-grid a{display:flex;flex-direction:column;gap:8px;min-height:145px;padding:20px 21px;background:rgba(0,65,84,.78);border:1px solid rgba(106,208,231,.45);color:#fff;text-decoration:none}
+.mechatronika-05 .mer-hour-grid a:hover,.mechatronika-05 .mer-hour-grid a:focus-visible{border-color:#ffdc65;background:rgba(0,87,107,.9)}
+.mechatronika-05 .mer-hour-grid a span{font-size:.77rem;letter-spacing:.08em;color:#ffdc65;font-weight:700}
+.mechatronika-05 .mer-hour-grid a strong{font-size:1.16rem;line-height:1.3}
+.mechatronika-05 .mer-hour-grid a small{font-size:.87rem;line-height:1.5;color:#c7e3e9}
+.mechatronika-05 .mer-map-note{font-size:.92rem;margin:16px 0 0}
+.mechatronika-05 .mer-hour-banner{scroll-margin-top:25px;margin:50px 0 20px;padding:28px 30px;background:linear-gradient(110deg,#064d64,#083746);border-left:6px solid #ffdc65}
+.mechatronika-05 .mer-hour-banner>span{display:block;color:#ffdc65;font-size:.81rem;letter-spacing:.11em;font-weight:700}
+.mechatronika-05 .mer-hour-banner h2{font-size:clamp(1.7rem,3.2vw,2.7rem);margin:10px 0}
+.mechatronika-05 .mer-hour-banner p{max-width:950px;margin:10px 0}
+.mechatronika-05 .mer-deep{scroll-margin-top:25px;margin:26px 0 40px;padding:30px 34px;background:rgba(0,35,48,.75);border:1px solid rgba(114,198,219,.33)}
+.mechatronika-05 .mer-deep h2{font-size:clamp(1.55rem,2.6vw,2.3rem);margin:12px 0 18px}
+.mechatronika-05 .mer-deep p{margin:13px 0}
+.mechatronika-05 .mer-figure{margin:24px 0;padding:16px 18px 13px;background:#062d3e;border:1px solid rgba(121,205,225,.38)}
+.mechatronika-05 .mer-figure svg{display:block;width:100%;height:auto;max-height:430px}
+.mechatronika-05 .mer-figure figcaption{font-size:.85rem;line-height:1.55;color:#c2dfe7;margin:12px 0 0}
+.mechatronika-05 .mer-stop{padding:18px 21px;margin:23px 0;background:rgba(0,70,83,.75);border-left:4px solid #fbd55e;color:#fff;line-height:1.65}
+.mechatronika-05 .mer-stop>strong{display:block;margin-bottom:8px}
+.mechatronika-05 .mer-stop details{border-top:1px solid rgba(144,207,222,.35);margin-top:11px;padding-top:10px}
+.mechatronika-05 .mer-stop summary{color:#ffdc65;cursor:pointer;font-weight:700}
+.mechatronika-05 .mer-stop details p{margin:10px 0 0}
+.mechatronika-05 .mer-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:25px 0}
+.mechatronika-05 .mer-case-grid article{min-width:0;padding:21px 23px;border:1px solid rgba(121,205,225,.34);background:#063b4d}
+.mechatronika-05 .mer-case-grid article>span{font-size:.76rem;letter-spacing:.08em;color:#ffdc65;font-weight:700}
+.mechatronika-05 .mer-case-grid h3{margin:11px 0;font-size:1.19rem}
+.mechatronika-05 .mer-case-grid p{margin:9px 0}
+.mechatronika-05 .mer-case-grid details{border-top:1px solid rgba(121,205,225,.35);margin-top:15px;padding-top:12px}
+.mechatronika-05 .mer-case-grid summary{color:#ffdc65;cursor:pointer;font-weight:700}
+.mechatronika-05 .mer-design-criteria{margin:24px 0;padding:23px 25px;border:1px solid rgba(121,205,225,.35);background:#073d4d}
+.mechatronika-05 .mer-design-criteria h3{margin:0 0 15px}
+.mechatronika-05 .mer-design-criteria>div{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid rgba(121,205,225,.25)}
+.mechatronika-05 .mer-design-criteria span{font-size:.88rem;color:#cbe3e9}
+.mechatronika-05 .mer-design-criteria strong{font-size:.92rem;color:#fff;text-align:right}
+@media(max-width:760px){.mechatronika-05 .mer-hour-grid,.mechatronika-05 .mer-case-grid{grid-template-columns:1fr}.mechatronika-05 .mer-deep{padding:22px 18px}.mechatronika-05 .mer-hour-banner{padding:23px 19px}.mechatronika-05 .mer-figure{padding:8px}.mechatronika-05 .mer-design-criteria>div{display:block}.mechatronika-05 .mer-design-criteria strong{display:block;text-align:left;margin-top:5px}}
+@media print{.mechatronika-05 .mer-hour-banner,.mechatronika-05 .mer-deep,.mechatronika-05 .mer-figure,.mechatronika-05 .mer-stop,.mechatronika-05 .mer-case-grid article{background:#fff!important;color:#111!important;border-color:#aaa!important}.mechatronika-05 .mer-hour-banner h2,.mechatronika-05 .mer-deep h2,.mechatronika-05 .mer-case-grid h3{color:#111!important}.mechatronika-05 .mer-figure svg{max-height:260px}}
