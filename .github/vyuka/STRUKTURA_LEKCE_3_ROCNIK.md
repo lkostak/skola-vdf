@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–08 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–09 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -203,7 +203,23 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Omezení:** idealizovaná 0/1 logika, zjednodušené funkční značky a provozní podmínky, nikoli výkres elektroinstalace nebo bezpečnostní funkce; fyzické hodnoty integrovaného obvodu vyžadují katalogové údaje.
 - **Stav:** K REVIZI. [Učitelský scénář](VY_3_08_2026_27.md).
 
-## Postup pro témata 09–32
+## Devátý pilot: téma 09 · Kombinační logické obvody
+
+**URL:** `/mechatronika/vyuka/3-rocnik/09/`.
+
+- **Hodina 1 (0–45):** kombinační logika jako funkce současných vstupů; technické zadání P/Q/R, osm řádků tabulky, jediný jedničkový řádek 110, funkce Y=P∧Q∧¬R, schéma z AND a NOT. Pro rychlejší zjednodušení mintermů 100+110 → P∧¬R.
+- **Hodina 2 (45–90):** polosčítačka S=A XOR B a C=A AND B; úplná sčítačka S=A XOR B XOR Cin a Cout=(A∧B)∨(Cin∧(A XOR B)), převody 1+1=10₂, 1+1+1=11₂, dvoubitové 01₂+11₂=100₂.
+- **Hodina 3 (90–135):** dekodér 2→4 s aktivně vysokými výstupy a povolením E; AB=00/01/10/11 vybírá D0–D3, E=0 všechny výstupy deaktivuje. Vlastní návrh a diagnostika chybných vstupních bitů.
+- **Výklad:** tři hodinové oblouky, sedm hlavních kapitol, čtyři rozšiřující oddíly, sedm rozbalovacích bodů, funkční schéma a čtyři interaktivní modely (třídicí logika, polosčítačka, úplná sčítačka, dekodér).
+- **Laboratoř:** šest experimentů A–F, čtyři sdílené modely, nový dvoubitový komparátor a poruchový model dekodéru. Nejprve předpověď, potom simulace, kontrola a vysvětlení.
+- **Studijní materiál:** deset samostatných kapitol, tři rozšířené části a závěrečné úlohy s kontrolou; tisk A4/PDF z prohlížeče.
+- **Pracovní list:** deset úloh za 50 bodů a protokol všech šesti experimentů.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě samostatné konstrukční úlohy.
+- **Vazby na ŠVP:** MER3-U04 / MER3-V012, dílčí kombinatorická část. Sekvenční obvody a paměť zůstávají pro téma 10, úplné splnění V012 není tvrzeno před ověřením práce studenta.
+- **Omezení:** idealizovaná ustálená logika, neznaménkové binární vstupy, aktivně vysoký dekodér, bez elektrického časování nebo zatěžovacích limitů a bez bezpečnostních funkcí. Logický povel neprokazuje mechanický pohyb.
+- **Stav:** K REVIZI. [Učitelský scénář](VY_3_09_2026_27.md).
+
+## Postup pro témata 10–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
