@@ -14,7 +14,8 @@ test("Five planned groups, 32 topics and 96 total hours",()=>{
  assert.equal(course.lessons[1].status,"draft");
  assert.equal(course.lessons[2].status,"draft");
  assert.equal(course.lessons[3].status,"draft");
- assert.ok(course.lessons.slice(4).every(l=>l.status==="outline"));
+ assert.equal(course.lessons[4].status,"draft");
+ assert.ok(course.lessons.slice(5).every(l=>l.status==="outline"));
 });
 test("Visible topic names match agreed practical mechatronics sequence",()=>{
  const titles=course.lessons.map(l=>l.title);
