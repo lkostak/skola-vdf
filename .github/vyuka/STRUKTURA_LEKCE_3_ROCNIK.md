@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–07 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–08 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -187,7 +187,23 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Vazby na ŠVP:** MER3-U04 / MER3-V011, základní pojmy a úvod do zobrazení informace, soustav a Booleovy algebry. Následující obvody patří do témat 08–10.
 - **Stav:** K REVIZI. [Učitelský scénář](VY_3_07_2026_27.md).
 
-## Postup pro témata 08–32
+## Osmý pilot: téma 08 · Logická hradla a obvody
+
+**URL:** `/mechatronika/vyuka/3-rocnik/08/`.
+
+- **Hodina 1 (0–45):** vstupy, funkční značky a výstupy hradel; AND, OR a NOT s pravdivostními tabulkami. Úvodní reálný problém chybné OR místo AND u podavače.
+- **Hodina 2 (45–90):** odvození NAND a NOR, XOR/XNOR a rozdíl mezi nesouladem a shodou; dvoustupňová schémata (A∧B)∨C a A∧(B∨C), mezivýsledky a konkrétní protipříklad; úvod do De Morganových pravidel.
+- **Hodina 3 (90–135):** návrh podavače Y=E∧((A∧P)∨M) a jeho funkční schéma. Ověření kritických kombinací, porovnání chybně uzávorkované varianty a diagnostika nesprávného vstupu snímače.
+- **Výklad:** tři hodinové oblouky, sedm hlavních kapitol, sedm rozbalovacích bodů, zjednodušené přístupné SVG funkčních značek a schémat, čtyři názorné interaktivní modely.
+- **Laboratoř:** šest experimentů A–F, čtyři sdílené modely, nový model F pro poruchu schématu či snímače; vstupní předpovědi a vysvětlení výsledků.
+- **Studijní materiál:** deset samostatných kapitol, tři rozšířené části, pravdivostní tabulky, samostatné technické příklady; tisk A4 / PDF z prohlížeče.
+- **Pracovní list:** deset úloh / 50 bodů a protokol šesti experimentů.
+- **Test:** sedm uzavřených otázek s vysvětlením + dvě samostatné návrhové a diagnostické úlohy.
+- **Výstupy ŠVP:** MER3-U03 / U04, V009 a V011, dílčí kombinatorická část V012. Skutečné zvládnutí se musí ověřit prací studenta; pokročilé kombinační obvody náležejí k tématu 09 a sekvenční k tématu 10.
+- **Omezení:** idealizovaná 0/1 logika, zjednodušené funkční značky a provozní podmínky, nikoli výkres elektroinstalace nebo bezpečnostní funkce; fyzické hodnoty integrovaného obvodu vyžadují katalogové údaje.
+- **Stav:** K REVIZI. [Učitelský scénář](VY_3_08_2026_27.md).
+
+## Postup pro témata 09–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
