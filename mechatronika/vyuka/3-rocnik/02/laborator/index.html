@@ -1,0 +1,73 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Laboratoř tématu 02: rozbor robotu, CNC, ABS a dveří; model zásahu ABS a experimentální úlohy."><title>Laboratoř · Téma 02 · Mechatronika kolem nás</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="2">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 02</a><span class="crumb">/ Laboratoř</span></nav>
+<main class="content mechatronika-02 lesson-standard lesson-subpage"><a href="../" class="course-back">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 02"><a href="../">Výklad</a><a href="./" class="active" aria-current="page">Laboratoř</a><a href="../studijni-material/">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">TÉMA 02 · LABORATOŘ</div><h1>Stejné principy, různé stroje</h1><p>Experimentuj se dvěma interaktivními modely. Nejdřív předpověz, potom nastav situaci, pozoruj výsledek a vysvětli ho.</p></header>
+<section class="resource-section"><div class="resource-callout"><strong>Postup:</strong> Předpověď → změna vstupu → pozorování → vysvětlení. Modely zjednodušují rozhodování, nenahrazují fyzikální simulaci ani bezpečnostní návrh.</div></section>
+<section class="resource-section" id="prvky"><div class="kicker">EXPERIMENT 01</div><h2>Najdi pět funkcí u různých zařízení</h2><p>Porovnej robot, CNC, ABS a automatické dveře. Který akční člen používá elektrickou energii a který hydraulický tlak?</p>
+<div class="mer-lab-presets" role="group" aria-label="Připravené příklady"><button type="button" data-preset-system="robot">Robotické rameno</button><button type="button" data-preset-system="cnc">CNC</button><button type="button" data-preset-system="abs">ABS</button><button type="button" data-preset-system="door">Automatické dveře</button></div>
+<div class="mer-demo" id="system-demo">
+  <h3>Interaktivní rozbor zařízení</h3>
+  <p>Vyber zařízení. Sleduj, co měří, kdo rozhoduje a čím se vykonává práce. Potom zkus najít zpětnou vazbu.</p>
+  <div class="mer-controls" role="group" aria-label="Vyber mechatronický systém">
+    <button type="button" data-system="robot" aria-pressed="true">Průmyslový robot</button>
+    <button type="button" data-system="cnc" aria-pressed="false">CNC stroj</button>
+    <button type="button" data-system="abs" aria-pressed="false">ABS</button>
+    <button type="button" data-system="door" aria-pressed="false">Automatické dveře</button>
+  </div>
+  <div class="mer-device">
+    <div class="mer-device-head"><span class="mini-label">PRÁVĚ VYBRANÝ SYSTÉM</span><strong id="system-title">Průmyslový robot</strong><p id="system-purpose">Přemísťuje díly mezi pracovišti.</p></div>
+    <div class="mer-flow" aria-label="Tok informace a vykonání činnosti">
+      <div><small>Snímač</small><strong id="role-sensor">Snímač polohy os</strong></div><b aria-hidden="true">→</b>
+      <div><small>Řídicí jednotka</small><strong id="role-controller">Řadič robota</strong></div><b aria-hidden="true">→</b>
+      <div><small>Akční člen</small><strong id="role-actuator">Servomotory</strong></div><b aria-hidden="true">→</b>
+      <div><small>Mechanika</small><strong id="role-mechanics">Rameno a chapadlo</strong></div>
+    </div>
+    <p class="mer-energy"><strong>Zdroj energie:</strong> <span id="role-energy">Elektrické napájení</span></p>
+    <p class="mer-feedback"><strong>Zpětná vazba:</strong> <span id="role-feedback">Měření polohy os pomáhá řídit pohyb.</span></p>
+    <p class="mer-caution" id="role-limits" aria-live="polite">Ukázka je funkční schéma, nikoli úplný návrh robotické buňky.</p>
+  </div>
+</div>
+<div class="lab-task"><h3>Úloha A · Srovnávací tabulka</h3><ol><li>Vyber dvě zařízení a zapiš jejich snímače, řídicí jednotku a akční člen.</li><li>U obou pojmenuj mechanickou část a zdroj energie.</li><li>Najdi příklad zpětné vazby. Co by se stalo při chybě snímače?</li></ol><details><summary>Kontrolní body</summary><p>Správná odpověď uvádí konkrétní technické prvky, rozlišuje informaci a energii a nevydává jediný příklad za univerzální konstrukci.</p></details></div></section>
+<section class="resource-section" id="brzdeni"><div class="kicker">EXPERIMENT 02</div><h2>ABS: rozhodnutí při brzdění</h2><p>Proveď čtyři kombinace stavu kola a ABS. Zapiš, kdy systém zasahuje.</p>
+<div class="mer-lab-presets" role="group" aria-label="Připravené scénáře ABS"><button type="button" data-preset-abs="on-risk">ABS · hrozí blokování</button><button type="button" data-preset-abs="off-risk">Bez ABS · hrozí blokování</button><button type="button" data-preset-abs="on-normal">ABS · normální otáčení</button><button type="button" data-preset-abs="off-normal">Bez ABS · normální otáčení</button></div>
+<div class="mer-demo" id="abs-demo">
+  <h3>Interaktivní model: co udělá ABS?</h3>
+  <p>Uvažuj brzdění, při němž elektronika pozná riziko zablokování kola. Vyzkoušej dvě situace se zapnutým a vypnutým ABS.</p>
+  <div class="mer-controls" role="group" aria-label="Stav kola">
+    <button type="button" data-wheel="normal" aria-pressed="true">Kolo se otáčí přiměřeně</button>
+    <button type="button" data-wheel="risk" aria-pressed="false">Hrozí zablokování kola</button>
+  </div>
+  <div class="mer-controls" role="group" aria-label="Stav ABS">
+    <button type="button" data-abs="on" aria-pressed="true">ABS zapnuto</button>
+    <button type="button" data-abs="off" aria-pressed="false">ABS vypnuto</button>
+  </div>
+  <div class="mer-abs-layout">
+    <svg viewBox="0 0 360 200" role="img" aria-labelledby="abs-diagram-title abs-diagram-desc">
+      <title id="abs-diagram-title">Kolo, snímač otáček a hydraulická brzda</title>
+      <desc id="abs-diagram-desc">Schéma zobrazuje kolo, snímač otáček, řídicí jednotku ABS a hydraulický modulátor.</desc>
+      <circle cx="92" cy="106" r="63" fill="#063e4d" stroke="#57d8ef" stroke-width="8"/>
+      <circle cx="92" cy="106" r="34" fill="none" stroke="#9cd6e3" stroke-width="4"/>
+      <circle cx="92" cy="106" r="9" fill="#ffcf50"/>
+      <g stroke="#9cd6e3" stroke-width="3"><path d="M92 73 V139 M59 106 H125 M68 82 L116 130 M116 82 L68 130"/></g>
+      <rect x="162" y="24" width="177" height="57" fill="#07536a" stroke="#55d5ee" stroke-width="2"/>
+      <text x="250" y="48" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Řídicí jednotka</text>
+      <text x="250" y="68" text-anchor="middle" fill="#ffd65d" font-size="13">ABS</text>
+      <rect x="162" y="123" width="177" height="54" fill="#07536a" stroke="#ffcf50" stroke-width="2"/>
+      <text x="250" y="145" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Hydraulický</text>
+      <text x="250" y="163" text-anchor="middle" fill="#fff" font-size="15">modulátor</text>
+      <path d="M135 82 L162 54 M250 81 V123 M162 151 L137 137" stroke="#ffd65d" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+      <circle cx="142" cy="74" r="6" fill="#ffd65d"/>
+    </svg>
+    <div class="mer-abs-state" aria-live="polite">
+      <span class="mini-label">ROZHODNUTÍ MODELU</span>
+      <strong id="abs-result">Bez zásahu ABS</strong>
+      <p id="abs-detail">Snímač nehlásí riziko blokování. ABS nemusí snižovat brzdný tlak.</p>
+      <p id="abs-feedback">V reálném vozidle ABS vyhodnocuje rychlosti kol opakovaně a tlak podle potřeby moduluje.</p>
+    </div>
+  </div>
+  <p class="mer-caution"><strong>Pozor:</strong> Jde o rozhodovací model, nikoli fyzikální simulaci vozidla. Neurčuje brzdnou dráhu ani neslibuje, že ABS vždy zkrátí zastavení. Jeho důležitým přínosem je omezení blokování kol a zachování možnosti řízení v řadě situací.</p>
+</div>
+<div class="lab-task"><h3>Úloha B · Vysvětli rozdíl</h3><ol><li>Kdy ABS v modelu snižuje brzdný tlak?</li><li>Proč nelze z modelu určit brzdnou dráhu?</li><li>Vysvětli, proč je informace o skutečném otáčení kola důležitá.</li></ol><details><summary>Kontrolní body</summary><p>ABS reaguje na rozpoznané riziko blokování a upravuje tlak. Model nemá rychlost vozidla, povrch, pneumatiky ani dynamiku brzdění, proto neurčuje dráhu. Snímače poskytují zpětnou vazbu pro řízení.</p></details></div></section>
+<section class="resource-section"><h2>Úloha C · Nový systém</h2><p>Vyber výtah, automatický kávovar nebo třídicí linku. Bez dalšího přepínání zapiš pět funkcí systému a alespoň jednu zpětnou vazbu. Pokud se v reálném zařízení liší konstrukce, napiš svůj předpoklad.</p><p class="lesson-criterion"><strong>Hotovo máš, když:</strong> u dvou zařízení správně rozlišíš signál a energii, vysvětlíš reakci ABS a nakreslíš vlastní blokové schéma nového systému.</p></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav></main><script src="../lesson.js"></script><script src="lab.js"></script></body></html>
