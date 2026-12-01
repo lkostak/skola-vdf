@@ -24,3 +24,14 @@
 .mer-actuator .actuator-flow article strong {color:#ffdc72;}
 @media(max-width:760px){.mer-actuator .actuator-signal-chain{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-actuator .actuator-flow{grid-template-columns:1fr;}.mer-actuator .mer-hero,.mer-actuator .mer-three,.mer-actuator .mer-hour-grid{grid-template-columns:1fr;}}
 @media print {.mer-actuator .mer-actuator-demo {break-inside:avoid;}.mer-actuator .control-buttons,.mer-actuator .actuator-fault-buttons {display:none;}}
+
+/* Revize 06c: aktivní práce před zveřejněním řešení. */
+.mer-actuator .mer-reveal {margin:1rem 0;padding:1rem;border:1px solid rgba(133,201,220,.45);border-radius:11px;background:rgba(6,54,70,.46);}
+.mer-actuator .mer-reveal summary {cursor:pointer;color:#ffe29d;font-weight:700;line-height:1.55;}
+.mer-actuator .mer-reveal summary:focus-visible {outline:3px solid #ffdc72;outline-offset:3px;}
+.mer-actuator .mer-reveal[open] summary {margin-bottom:1rem;}
+.mer-actuator .mer-guided-activity {border-left:5px solid #ffca60;padding:1.1rem 1.3rem;margin:1.2rem 0;}
+.mer-actuator .control-buttons button[data-start-hold][aria-pressed="true"] {background:#86511d;border-color:#ffc875;}
+.mer-actuator .actuator-signal-chain {grid-template-columns:repeat(4,minmax(0,1fr));}
+@media (max-width:760px){.mer-actuator .actuator-signal-chain {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media print {.mer-actuator .mer-reveal > div{display:block !important;}.mer-actuator .mer-guided-activity{break-inside:avoid;}}

@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–07 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–07 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -17,6 +17,25 @@ Každé téma má **stejnou navigační a pedagogickou osu**, ale přiměřený 
 5. **Test**: uzavřené otázky s vysvětlením a otevřené úlohy s kontrolními body; žádné ukládání ani odesílání výsledků.
 
 Na rozdíl od maturity nepřidáváme samostatnou ústní maturitu nanečisto. Její funkci pro běžnou výuku přebírá přehled **Co musíš umět** a samostatná technická úloha. Počet kapitol a modelů se řídí tématem, nikoli pevnou šablonou.
+
+## Didaktické pořadí od revize tématu 06
+
+Všechna nově vytvářená i významně revidovaná témata mají nejprve **učitelský scénář tří samostatných 45minutových hodin**. Ten určuje, kdy student samostatně přemýšlí, co si ověří v modelu a jak prokáže zvládnutí učiva. Výklad, laboratoř, pracovní list, test a PowerPoint z tohoto scénáře vycházejí, nikoli naopak.
+
+**Pravidlo pořadí:** skutečný technický problém → předpověď / vlastní náčrt → společné odvození → experiment → interpretace → samostatná aplikace a obhajoba. Vzorová odpověď se nesmí na snímku nebo v bezprostředně viditelném obsahu ukázat dříve, než studenti dostanou přiměřený čas na svůj pokus. Pro web je vhodné použít přístupné rozbalení `<details>`; v PPT má mít řešení pozdější snímek nebo přílohu.
+
+**Povinná didaktická kontrola před zveřejněním:**
+- Neobsahuje každý výukový blok jen definice a hotové příklady? Student musí mít vlastní konkrétní činnost, výstup a čas.
+- Připravuje prezentace laboratoř přímo u vysvětlovaného jevu? Část školního času rezervovat na experiment, ne jen na jeho zadání.
+- Zůstává alespoň 12–15 minut pro hlavní návrhovou úlohu, vyžaduje-li schéma, výpočty a argumentaci?
+- Neprozrazuje žádný snímek odpověď na otázku, která se právě pokládá?
+- Jsou pojmenované všechny ovladače modelu (START, STOP, reset, povolení) a lze ověřit i nepříjemné krajní stavy?
+- Dokládají webová laboratoř a PPT stejné předpoklady? Je označeno, kde výukový model zjednodušuje realitu?
+- Končí každá hodina krátkým ověřitelným exit ticketem a lze časovou osu reálně dodržet?
+- Studijní materiál zůstává odborně plnohodnotný i tehdy, když se společný výklad ve třídě zkrátí.
+- U provozních a bezpečnostně významných situací je explicitně řečeno, že model nenahrazuje bezpečnostní funkci.
+
+**Podoba výstupů:** učitelský scénář je řídícím dokumentem; web je zdrojem výkladu i modelů; prezentace je osnovou živého vyučování; pracovní list nese samostatné důkazy práce; studijní materiál je úplnou oporou pro samostudium. Přesná minutáž a funkce tlačítek musí být mezi těmito pohledy shodná.
 
 ## Společná osnova studentské stránky
 

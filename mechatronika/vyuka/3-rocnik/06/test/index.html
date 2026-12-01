@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../course.css">
   <link rel="stylesheet" href="../../01/resource.css">
   <link rel="stylesheet" href="../../05/lesson.css">
-  <link rel="stylesheet" href="../lesson.css?v=rev06b">
+  <link rel="stylesheet" href="../lesson.css?v=rev06c">
 </head>
 <body data-lesson="6">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 06</a><span class="crumb">/ Test</span></nav>
@@ -33,16 +33,16 @@
 <div class="quiz-actions"><button type="submit">Vyhodnotit odpovědi</button><button type="reset">Zkusit znovu</button></div><p class="quiz-result" role="status" data-score></p></form>
 <h2>Otevřené úlohy</h2>
 <fieldset><legend>A · Obvod s povolením</legend>
-<p>Nakresli kontaktní a logickou podobu samodržení se STOP a vnějším povolením. Urči K po ztrátě povolení a po jeho návratu při uvolněném START. Popiš i situaci, kdy START zůstane stisknutý.</p><details><summary>Kontrolní body</summary><p>STOP a povolení jsou v sérii, START a K paralelně. Logika je STOP_OK AND POVOLENÍ AND (START OR K_předchozí). K při ztrátě povolení odpadne. Při uvolněném START se sama nevrátí. Při trvale stisknutém START může základní obvod znovu sepnout.</p></details>
+<p>Nakresli kontaktní a logickou podobu samodržení se STOP a vnějším povolením. Urči K po ztrátě povolení a po jeho návratu při uvolněném START. Popiš i situaci, kdy START zůstane stisknutý. Před porovnáním kontrolních bodů předpověz znovuspuštění po návratu povolení a uveď, proč provozní STOP nestačí jako bezpečnostní funkce.</p><details><summary>Kontrolní body</summary><p>STOP a povolení jsou v sérii, START a K paralelně. Logika je STOP_OK AND POVOLENÍ AND (START OR K_předchozí). K při ztrátě povolení odpadne. Při uvolněném START se sama nevrátí. Při trvale stisknutém START může základní obvod znovu sepnout.</p></details>
 </fieldset>
 <fieldset><legend>B · Cívka je zapnutá, dopravník stojí</legend>
-<p>Motor má 24 V / 72 W, rozběhový proud 8 A a cívka 24 V / 1,92 W. Mez výstupu je 120 mA. Vypočítej oba ustálené proudy a popiš, zda samotné potvrzení kontaktu stačí jako důkaz funkce. Navrhni dva kroky diagnostiky.</p><details><summary>Kontrolní body</summary><p>Motor 3 A, cívka 80 mA. Cívka proudově vyhoví, motor výstup přímo neovládá. Prověř výkonovou větev a stav mechaniky nebo nezávislý snímač otáček. Výběr spínače musí počítat s 8 A při rozběhu a s druhem zátěže.</p></details>
+<p>Motor má 24 V / 72 W, rozběhový proud 8 A a cívka 24 V / 1,92 W. Mez výstupu je 120 mA. Vypočítej oba ustálené proudy a popiš, zda samotné potvrzení kontaktu stačí jako důkaz funkce. Navrhni dva kroky diagnostiky. Uveď také, čím odlišíš povel Q=1 a nepracující cívku K od případu, kdy cívka přitáhne, ale selže pracovní kontakt.</p><details><summary>Kontrolní body</summary><p>Motor 3 A, cívka 80 mA. Cívka proudově vyhoví, motor výstup přímo neovládá. Prověř výkonovou větev a stav mechaniky nebo nezávislý snímač otáček. Výběr spínače musí počítat s 8 A při rozběhu a s druhem zátěže. Q=1 a K=0 vede ke kontrole cívky, kompatibility výstupu a ovládacího obvodu; K=1 při nepracujícím kontaktu vede ke kontrole pracovního kontaktu a jeho skutečného sepnutí.</p></details>
 </fieldset>
 </section>
 
 <section class="resource-section"><h2>Co dál?</h2><p>Vrať se k <a href="../">výkladu</a>, projdi <a href="../studijni-material/">studijní materiál</a> nebo zopakuj scénář v <a href="../laborator/">laboratoři</a>.</p></section>
 <nav class="course-next"><a href="../pracovni-list/">← Pracovní list</a><a href="../../07/">07 · Jak počítač pracuje s informacemi →</a></nav>
 </main>
-<script src="../lesson.js?v=rev06b"></script>
+<script src="../lesson.js?v=rev06c"></script>
 </body>
 </html>

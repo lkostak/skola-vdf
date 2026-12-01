@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../course.css">
   <link rel="stylesheet" href="../../01/resource.css">
   <link rel="stylesheet" href="../../05/lesson.css">
-  <link rel="stylesheet" href="../lesson.css?v=rev06b">
+  <link rel="stylesheet" href="../lesson.css?v=rev06c">
 </head>
 <body data-lesson="6">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 06</a><span class="crumb">/ Laboratoř</span></nav>
@@ -27,12 +27,12 @@
 </fieldset><div class="resource-actions"><button type="submit">Spočítat</button><button type="reset">Obnovit hodnoty</button></div></div><div class="mer-signal-result"><span class="mini-label">VÝSLEDEK MODELU</span><p role="status" data-current>1,2 W ÷ 24 V = 50 mA.</p></div></form><details><summary>Kontrolní hodnoty</summary><p>Při 24 V má modelová cívka 50 mA a motor 1 500 mA. Při 12 V a stejném zadaném příkonu 1,2 W vyjde 100 mA.</p></details></section>
 <section class="resource-section" id="samodrzeni">
 <h2>B · Ověř samodržení</h2>
-<p>Předem odhadni, co se stane s cívkou K. Klikni na <strong>START → STOP → START</strong>. Pak vypni povolení a znovu je zapni. Po každém kroku zapiš stav K a motoru. Každé kliknutí představuje stisk a puštění tlačítka. Vysvětli, proč po puštění START zůstane cívka zapnutá a po puštění STOP vypnutá.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="basic">
+<p>Předem odhadni, co se stane s cívkou K. Klikni na <strong>START → STOP → START</strong>. Pak vypni povolení a znovu je zapni. Ve druhém pokusu zapni „Držet START: ANO“, povolení odeber a znovu vrať. Předem předpověz, zda nastane rozběh. Po každém kroku zapiš stav K a motoru. Každé kliknutí představuje stisk a puštění tlačítka. Vysvětli, proč po puštění START zůstane cívka zapnutá a po puštění STOP vypnutá.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="basic">
   <h3>Model B · START, STOP a samodržení</h3>
-  <p>Tlačítka představují krátký stisk a uvolnění. Zelený START sepne cívku; červený STOP ji vypne. Pak odeber a vrať povolení.</p>
+  <p>START a STOP představují krátký stisk a uvolnění. Tlačítkem „Držet START: ANO“ lze samostatně modelovat trvale přidržený START a opětovný rozběh po návratu povolení.</p>
   <div class="mer-signal-grid"><div class="mer-signal-controls">
     <div class="control-buttons" role="group" aria-label="Ovládání modelu">
-      <button type="button" data-start>START</button>
+      <button type="button" data-start>START</button><button type="button" data-start-hold aria-pressed="false">Držet START: NE</button>
       <button type="button" data-stop>STOP</button>
       <button type="button" data-permit aria-pressed="true">Povolení: ZAPNUTO</button>
       <button type="button" data-reset>Obnovit model</button>
@@ -42,16 +42,16 @@
     <span class="mini-label">STAV ZAŘÍZENÍ</span><strong role="status" aria-live="polite" data-state>Motor stojí. Stiskni START.</strong>
     <p data-explain>V klidu je cívka K vypnutá a její pracovní kontakt otevřený.</p>
     <div class="actuator-signal-chain" aria-label="Řetězec povelu a potvrzení">
-      <div data-stage="permit"><small>1 · Povolení</small><strong data-stage-value="permit">ANO</strong></div>
-      <div data-stage="coil"><small>2 · Cívka K</small><strong data-stage-value="coil">0</strong></div>
-      <div data-stage="contact"><small>3 · Kontakt</small><strong data-stage-value="contact">OTEVŘEN</strong></div>
-      <div data-stage="supply"><small>4 · Napájení</small><strong data-stage-value="supply">ANO</strong></div>
-      <div data-stage="motion"><small>5 · Pohyb</small><strong data-stage-value="motion">NE</strong></div>
-      <div data-stage="sensor"><small>6 · Snímač</small><strong data-stage-value="sensor">0</strong></div>
+      <div data-stage="permit"><small>1 · Povolení</small><strong data-stage-value="permit">ANO</strong></div><div data-stage="command"><small>2 · Povel Q</small><strong data-stage-value="command">0</strong></div>
+      <div data-stage="coil"><small>3 · Cívka K</small><strong data-stage-value="coil">0</strong></div>
+      <div data-stage="contact"><small>4 · Kontakt</small><strong data-stage-value="contact">OTEVŘEN</strong></div>
+      <div data-stage="supply"><small>5 · Napájení</small><strong data-stage-value="supply">ANO</strong></div>
+      <div data-stage="motion"><small>6 · Pohyb</small><strong data-stage-value="motion">NE</strong></div>
+      <div data-stage="sensor"><small>7 · Snímač</small><strong data-stage-value="sensor">0</strong></div>
     </div>
   </div></div>
   <p class="mer-small" data-action-log>Poslední krok: výchozí stav.</p>
-  <p class="mer-caution"><strong>Co model zjednodušuje:</strong> Uvažuje DC motor a ideální okamžité kontakty. Nerozlišuje doběh, zpoždění cívky ani ochrany. Stav snímače je v diagnostické variantě modelový, nikoliv skutečné měření. Provozní STOP zde <strong>není</strong> bezpečnostní zastavení stroje.</p>
+  <p class="mer-caution"><strong>Co model zjednodušuje:</strong> Uvažuje DC motor a ideální okamžité kontakty. Povel Q a odezvu cívky v diagnostickém režimu sledujeme odděleně; při čistě kontaktním samodržení by porucha cívky zrušila i její pomocnou samodržnou cestu. Nerozlišuje doběh, zpoždění cívky ani ochrany. Stav snímače je v diagnostické variantě modelový, nikoliv skutečné měření. Provozní STOP zde <strong>není</strong> bezpečnostní zastavení stroje.</p>
 </div>
 
 </section>
@@ -61,35 +61,37 @@
 </section>
 
 <section class="resource-section" id="diagnostika">
-<h2>D · Najdi závadu na podavači</h2>
+<h2>D · Najdi závadu na podavači</h2><div class="lesson-predict mer-guided-activity"><strong>Pravidlo diagnostiky:</strong> Před každým kliknutím zapiš odlišující kontrolu. Nestačí napsat jen „motor neběží“. Výstup Q, cívka K, kontakt, napájení motoru, pohyb a snímač jsou samostatné údaje.</div>
 <p>Pracuj s jednou závadou najednou. Stiskni START a pak postupně vyber různé situace. Sleduj, který stupeň řetězce přestane fungovat a co ukáže nezávislý snímač. Nejprve stanov hypotézu, potom ji ověř.</p><div class="mer-demo mer-actuator-demo" data-control-model data-mode="diagnostic">
   <h3>Model D · Proč stojí dopravník?</h3>
   <p>Nejprve spusť motor, potom vyber jedinou závadu. Sleduj rozdíl mezi povelem, kontaktem, napájením, pohybem a údajem snímače.</p>
   <div class="mer-signal-grid"><div class="mer-signal-controls">
     <div class="control-buttons" role="group" aria-label="Ovládání modelu">
-      <button type="button" data-start>START</button>
+      <button type="button" data-start>START</button><button type="button" data-start-hold aria-pressed="false">Držet START: NE</button>
       <button type="button" data-stop>STOP</button>
       <button type="button" data-permit aria-pressed="true">Povolení: ZAPNUTO</button>
       <button type="button" data-reset>Obnovit model</button>
     </div>
-    <div class="actuator-fault-panel"><strong>Vyber jednu simulovanou závadu</strong><div class="actuator-fault-buttons" role="group" aria-label="Simulované závady"><button type="button" data-fault="none" aria-pressed="true">Bez závady</button><button type="button" data-fault="contact" aria-pressed="false">Kontakt nespíná</button><button type="button" data-fault="supply" aria-pressed="false">Chybí napájení motoru</button><button type="button" data-fault="jam" aria-pressed="false">Pohon je zablokovaný</button><button type="button" data-fault="sensor" aria-pressed="false">Snímač selhal</button></div></div>
+    <div class="actuator-fault-panel"><strong>Vyber jednu simulovanou závadu</strong><div class="actuator-fault-buttons" role="group" aria-label="Simulované závady"><button type="button" data-fault="none" aria-pressed="true">Bez závady</button><button type="button" data-fault="coil" aria-pressed="false">Cívka nereaguje na povel</button><button type="button" data-fault="contact" aria-pressed="false">Kontakt nespíná</button><button type="button" data-fault="supply" aria-pressed="false">Chybí napájení motoru</button><button type="button" data-fault="jam" aria-pressed="false">Pohon je zablokovaný</button><button type="button" data-fault="sensor" aria-pressed="false">Snímač selhal</button></div></div>
   </div><div class="mer-signal-result">
     <span class="mini-label">STAV ZAŘÍZENÍ</span><strong role="status" aria-live="polite" data-state>Motor stojí. Stiskni START.</strong>
     <p data-explain>V klidu je cívka K vypnutá a její pracovní kontakt otevřený.</p>
     <div class="actuator-signal-chain" aria-label="Řetězec povelu a potvrzení">
-      <div data-stage="permit"><small>1 · Povolení</small><strong data-stage-value="permit">ANO</strong></div>
-      <div data-stage="coil"><small>2 · Cívka K</small><strong data-stage-value="coil">0</strong></div>
-      <div data-stage="contact"><small>3 · Kontakt</small><strong data-stage-value="contact">OTEVŘEN</strong></div>
-      <div data-stage="supply"><small>4 · Napájení</small><strong data-stage-value="supply">ANO</strong></div>
-      <div data-stage="motion"><small>5 · Pohyb</small><strong data-stage-value="motion">NE</strong></div>
-      <div data-stage="sensor"><small>6 · Snímač</small><strong data-stage-value="sensor">0</strong></div>
+      <div data-stage="permit"><small>1 · Povolení</small><strong data-stage-value="permit">ANO</strong></div><div data-stage="command"><small>2 · Povel Q</small><strong data-stage-value="command">0</strong></div>
+      <div data-stage="coil"><small>3 · Cívka K</small><strong data-stage-value="coil">0</strong></div>
+      <div data-stage="contact"><small>4 · Kontakt</small><strong data-stage-value="contact">OTEVŘEN</strong></div>
+      <div data-stage="supply"><small>5 · Napájení</small><strong data-stage-value="supply">ANO</strong></div>
+      <div data-stage="motion"><small>6 · Pohyb</small><strong data-stage-value="motion">NE</strong></div>
+      <div data-stage="sensor"><small>7 · Snímač</small><strong data-stage-value="sensor">0</strong></div>
     </div>
   </div></div>
   <p class="mer-small" data-action-log>Poslední krok: výchozí stav.</p>
-  <p class="mer-caution"><strong>Co model zjednodušuje:</strong> Uvažuje DC motor a ideální okamžité kontakty. Nerozlišuje doběh, zpoždění cívky ani ochrany. Stav snímače je v diagnostické variantě modelový, nikoliv skutečné měření. Provozní STOP zde <strong>není</strong> bezpečnostní zastavení stroje.</p>
+  <p class="mer-caution"><strong>Co model zjednodušuje:</strong> Uvažuje DC motor a ideální okamžité kontakty. Povel Q a odezvu cívky v diagnostickém režimu sledujeme odděleně; při čistě kontaktním samodržení by porucha cívky zrušila i její pomocnou samodržnou cestu. Nerozlišuje doběh, zpoždění cívky ani ochrany. Stav snímače je v diagnostické variantě modelový, nikoliv skutečné měření. Provozní STOP zde <strong>není</strong> bezpečnostní zastavení stroje.</p>
 </div>
 <table class="resource-table"><thead><tr><th scope="col">Scénář</th><th scope="col">Změň</th><th scope="col">Rozhodni</th></tr></thead><tbody>
 <tr><td>Podavač čeká</td><td>Tlačítkem vypni vnější povolení, stiskni START a povolení obnov.</td><td>Proč K zůstane vypnutá? Co ji znovu sepne?</td></tr>
+<tr><td>Povel bez odezvy cívky</td><td>Po START vyber „Cívka nereaguje na povel“.</td><td>Proč Q může být 1, zatímco K = 0? Co ověříš podle dokumentace?</td></tr>
+<tr><td>Držený START</td><td>Zapni „Držet START: ANO“, vypni povolení a znovu je vrať.</td><td>Proč v tomto modelu vzniká opětovný rozběh? Proč provozní START/STOP není bezpečnostní řešení?</td></tr>
 <tr><td>Chybí výkonové napájení</td><td>Stiskni START a vyber „Chybí napájení motoru“.</td><td>Která část funguje a kde začneš hledat?</td></tr>
 <tr><td>Zátěž se nepohne</td><td>Stiskni START a vyber „Pohon je zablokovaný“.</td><td>Navrhni dva odlišné důvody a ke každému ověřování.</td></tr>
 <tr><td>Rozpor</td><td>Vyber „Snímač selhal“ a porovnej skutečný pohyb s jeho signálem.</td><td>Proč snímač hlásí 0, ačkoli se motor skutečně otáčí? Jak bys jeho chybu nezávisle potvrdil?</td></tr>
@@ -99,6 +101,6 @@
 <section class="resource-section"><h2>Vlastní závěr</h2><p>Vysvětli na jednom příkladu rozdíl mezi povelem, stavem spínače a skutečným účinkem. Navrhni, kterým dalším pozorováním bys ověřil svou diagnózu.</p></section>
 <nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
 </main>
-<script src="../lesson.js?v=rev06b"></script>
+<script src="../lesson.js?v=rev06c"></script>
 </body>
 </html>
