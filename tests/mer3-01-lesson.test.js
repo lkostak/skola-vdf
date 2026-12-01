@@ -51,3 +51,17 @@ test("Controls are unique and work without network libraries",()=>{
   assert.equal((html.match(/data-mode="/g)||[]).length,2);
   assert.doesNotMatch(html,/<script[^>]+src="https?:/);
 });
+
+test("Revised first lesson follows the shared learning sequence",()=>{
+  for(const id of ["cile","zaklad","stroje","casti","dopravnik","regulace","automatizace","zavora","overeni"])
+    assert.match(html,new RegExp('id="'+id+'"'),id);
+  for(const phrase of ["Co se v této lekci naučíš?","Nejdřív předpověz","Hotovo máš, když:","Ověř si, že rozumíš"])
+    assert.ok(html.includes(phrase),phrase);
+  assert.equal((html.match(/class="lesson-goals-grid"/g)||[]).length,1);
+  assert.equal((html.match(/<fieldset>/g)||[]).length,4);
+  assert.equal((html.match(/class="lesson-predict"/g)||[]).length,2);
+  assert.match(html,/class="content mechatronika-01 lesson-standard"/);
+  assert.match(js,/quiz\.addEventListener\("reset"/);
+  assert.match(js,/result\.replaceChildren\(\)/);
+  assert.match(html,/Časovač je zde právě v zapnutém desetiminutovém intervalu/);
+});
