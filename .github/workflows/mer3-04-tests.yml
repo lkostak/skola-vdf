@@ -1,0 +1,35 @@
+name: MER3-04 sensors and pulse-count RPM lesson tests
+
+on:
+  push:
+    paths:
+      - 'mechatronika/vyuka/3-rocnik/04/**'
+      - 'mechatronika/vyuka/3-rocnik/01/resource.css'
+      - 'mechatronika/vyuka/3-rocnik/course.css'
+      - 'mechatronika/vyuka/3-rocnik/lessons.js'
+      - 'tests/mer3-04-resources.test.js'
+      - '.github/workflows/mer3-04-tests.yml'
+  pull_request:
+    paths:
+      - 'mechatronika/vyuka/3-rocnik/04/**'
+      - 'mechatronika/vyuka/3-rocnik/01/resource.css'
+      - 'mechatronika/vyuka/3-rocnik/course.css'
+      - 'mechatronika/vyuka/3-rocnik/lessons.js'
+      - 'tests/mer3-04-resources.test.js'
+      - '.github/workflows/mer3-04-tests.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax check
+        run: |
+          node --check mechatronika/vyuka/3-rocnik/04/lesson.js
+          node --check mechatronika/vyuka/3-rocnik/04/laborator/lab.js
+          node --check mechatronika/vyuka/3-rocnik/04/test/test.js
+      - name: Lesson and resource regression tests
+        run: node --test tests/mer3-04-resources.test.js
