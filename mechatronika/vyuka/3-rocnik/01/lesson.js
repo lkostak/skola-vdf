@@ -73,5 +73,42 @@
     reveal.setAttribute("aria-expanded",String(open));
     reveal.textContent=open?"Skrýt možné řešení ↑":"Zobrazit možné řešení ↓";
   });
+
+  // Formativní kontrola: bez ukládání výsledků a bez odesílání dat.
+  const quiz=byId("lesson-check-form");
+  if(quiz){
+    const questions=[
+      {name:"mer3-q1",correct:"b",why:"Snímač poskytuje informaci o dílu; řídicí jednotka ji vyhodnocuje a akční člen vykonává povel."},
+      {name:"mer3-q2",correct:"b",why:"PLC se rozhoduje podle signálů, které dostane. Vadný snímač může způsobit chybné třídění i při správném programu."},
+      {name:"mer3-q3",correct:"a",why:"Regulace používá zpětnou vazbu o skutečném stavu; automatické ovládání se bez ní může obejít."},
+      {name:"mer3-q4",correct:"c",why:"Před nasazením automatizace posuzujeme přínos, bezpečnost, celkové náklady i údržbu."}
+    ];
+    const result=byId("quiz-result");
+    const addLine=(message,cls)=>{
+      const p=document.createElement("p");
+      p.textContent=message;
+      if(cls)p.className=cls;
+      result.appendChild(p);
+    };
+    const check=byId("check-answers");
+    if(check&&result)check.addEventListener("click",()=>{
+      result.replaceChildren();
+      let score=0,unanswered=0;
+      const details=[];
+      questions.forEach((question,i)=>{
+        const chosen=quiz.querySelector('input[name="'+question.name+'"]:checked');
+        if(!chosen){unanswered++;details.push({ok:false,message:"Otázka "+(i+1)+": zatím bez odpovědi. "+question.why});return;}
+        const ok=chosen.value===question.correct;
+        if(ok)score++;
+        details.push({ok,message:"Otázka "+(i+1)+": "+(ok?"správně. ":"zkus ji promyslet znovu. ")+question.why});
+      });
+      const heading=document.createElement("strong");
+      heading.textContent="Správně "+score+" ze 4"+(unanswered?" · nezodpovězeno "+unanswered:"")+".";
+      result.appendChild(heading);
+      details.forEach(item=>addLine(item.message,item.ok?"quiz-correct":"quiz-wrong"));
+      if(score===4)addLine("Výborně. Teď zkus princip vysvětlit na vlastní technické situaci.","quiz-correct");
+    });
+    quiz.addEventListener("reset",()=>{if(result)result.replaceChildren();});
+  }
   renderSort();renderHeat();
 })();
