@@ -59,7 +59,7 @@ test("Laboratory reuses identical interactive model markup and scripts",()=>{
   assert.match(lab,/<script src="\.\.\/lesson\.js"><\/script>/);
   assert.match(lab,/data-preset-detector="inductive-plastic-4"/);
   assert.match(lab,/data-preset-rpm="135-20-1"/);
-  assert.match(lab,/Experiment C/);
+  assert.match(lab,/EXPERIMENT C/);
 });
 test("Detector model distinguishes steel/plastic, range and touch; RPM mathematics is correct",()=>{
   const js=fs.readFileSync(path.join(root,"lesson.js"),"utf8");
