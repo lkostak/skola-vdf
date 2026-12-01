@@ -1,7 +1,7 @@
 (function () {
   'use strict';
-  const M = window.MaturitaModel;
-  if (!M) return;
+  const M = window.MaturitaModel, F = window.PilotFiles;
+  if (!M || !F || !window.SourceLibrary || !window.StudyDetail) return;
   const KEY = 'maturita-2027-pilot-v1';
   const labels = {
     chybi:'Chybí', sbiram:'Shromažďuji', hotovo:'Hotové',
@@ -9,7 +9,7 @@
     todo:'K vyřízení', doing:'Rozpracováno', done:'Hotovo'
   };
   let state;
-  let studyDetail;
+  let studyDetail, sourceLibrary;
   let storageAvailable = true;
   try {
     const saved = localStorage.getItem(KEY);
@@ -25,10 +25,11 @@
   function save() {
     try {localStorage.setItem(KEY, JSON.stringify(state));storageAvailable = true;}
     catch (e) {storageAvailable = false;}
-    $('storage-status').textContent = storageAvailable ? 'Změny jsou uloženy v tomto prohlížeči.' : 'Místní uložení není dostupné. Použij export JSON.';
+    $('storage-status').textContent = storageAvailable ? 'Katalog je uložený místně. Soubory jsou v IndexedDB tohoto prohlížeče.' : 'Místní uložení selhalo. Vytvoř zálohu JSON.';
+    return storageAvailable;
   }
   function show(view) {
-    ['prehled','otazky','detail','ukoly','metodika'].forEach(v => {
+    ['prehled','zdroje','otazky','detail','ukoly','metodika'].forEach(v => {
       $('panel-' + v).hidden = v !== view;
       document.querySelectorAll('.tab[data-view="' + v + '"]').forEach(button => {
         button.classList.toggle('active', v === view);
@@ -38,6 +39,7 @@
     });
     if (view === 'prehled') renderOverview();
     if (view === 'otazky') renderQuestions();
+    if (view === 'zdroje' && sourceLibrary) sourceLibrary.render();
     if (view === 'ukoly') renderTasks();
     if (view === 'detail' && studyDetail) studyDetail.render();
   }
@@ -49,6 +51,7 @@
       {label:'Otázky zvládnuté',num:s.learned + ' / ' + s.total,detail:s.learnedPercent + ' % umím',percent:s.learnedPercent,green:true}
     ];
     $('statistiky').innerHTML = cards.map(c => '<article class="stat"><div class="stat-label">' + esc(c.label) + '</div><strong>' + esc(c.num) + '</strong><small>' + esc(c.detail) + '</small>' + (c.percent == null ? '' : '<div class="track" role="progressbar" aria-label="' + esc(c.label) + '" aria-valuenow="' + c.percent + '" aria-valuemin="0" aria-valuemax="100"><div class="bar ' + (c.green?'green':'') + '" style="width:' + c.percent + '%"></div></div>') + '</article>').join('');
+    $('overview-source-count').textContent = 'Knihovna obsahuje ' + s.sourceCount + ' zdrojů, z toho ' + s.unassigned + ' bez přiřazení k otázce.';
     const next = state.tasks.filter(t => t.status !== 'done').slice(0,4);
     $('next-tasks').innerHTML = next.length ? '<ul class="task-list">' + next.map(t => '<li>' + esc(t.title) + '</li>').join('') + '</ul>' : '<p>Všechny současné úkoly jsou hotové.</p>';
   }
@@ -60,7 +63,7 @@
     filter.value = subjects.includes(previous) ? previous : '';
     const search = $('q-search').value.toLocaleLowerCase('cs').trim();
     const found = state.questions.filter(q => (!filter.value || q.subject === filter.value) && (q.title + ' ' + q.subject).toLocaleLowerCase('cs').includes(search));
-    $('questions-table').innerHTML = found.length ? found.map(q => '<article class="question-row"><div><h3><button type="button" class="question-open" data-open-question="' + esc(q.id) + '">' + esc(q.title) + ' →</button></h3><p class="meta">' + esc(q.subject) + '</p>' + (q.url ? '<a class="source" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">Otevřít podklad ↗</a>' : '<span class="meta">Bez odkazu na zdroj</span>') + '</div><div><label>Materiály <select aria-label="Stav materiálů: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="materials">' + options(M.MATERIALS,q.materials) + '</select></label></div><div><label>Naučení <select aria-label="Stav naučení: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="learning">' + options(M.LEARNING,q.learning) + '</select></label></div><button class="del" type="button" data-remove-question="' + esc(q.id) + '" aria-label="Smazat otázku ' + esc(q.title) + '">Smazat</button></article>').join('') : '<p class="empty">Pro tento filtr nemáme žádné otázky.</p>';
+    $('questions-table').innerHTML = found.length ? found.map(q => '<article class="question-row"><div><h3><button type="button" class="question-open" data-open-question="' + esc(q.id) + '">' + esc(q.title) + ' →</button></h3><p class="meta">' + esc(q.subject) + '</p>' + '<span class="meta">' + state.sources.filter(s => s.questionIds.includes(q.id)).length + ' přiřazených zdrojů</span>' + '</div><div><label>Materiály <select aria-label="Stav materiálů: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="materials">' + options(M.MATERIALS,q.materials) + '</select></label></div><div><label>Naučení <select aria-label="Stav naučení: ' + esc(q.title) + '" data-question="' + esc(q.id) + '" data-field="learning">' + options(M.LEARNING,q.learning) + '</select></label></div><button class="del" type="button" data-remove-question="' + esc(q.id) + '" aria-label="Smazat otázku ' + esc(q.title) + '">Smazat</button></article>').join('') : '<p class="empty">Pro tento filtr nemáme žádné otázky.</p>';
   }
   function renderTasks() {
     const titles = {todo:'K vyřízení',doing:'Rozpracováno',done:'Hotovo'};
@@ -77,17 +80,21 @@
     event.preventDefault();
     const title = $('q-title').value.trim().slice(0,160);
     const subject = $('q-subject').value.trim().slice(0,100);
-    const rawUrl = $('q-url').value.trim();
-    const url = M.safeUrl(rawUrl);
     if (!title || !subject) return;
-    if (rawUrl && !url) {alert('Zadej platnou adresu http:// nebo https://.');return;}
     if (state.questions.length >= 300) {alert('Limit ukázky je 300 otázek.');return;}
-    state.questions.push({id:uid(),title,subject,url,materials:'chybi',learning:'nezacato',outline:'',content:'',notes:'',resources:[]});
+    state.questions.push({id:uid(),title,subject,materials:'chybi',learning:'nezacato',outline:'',content:'',notes:''});
     event.target.reset();save();renderQuestions();
   });
   $('add-example').addEventListener('click',() => {
     if (state.questions.some(q=>q.id==='q7')) return;
-    state.questions.push(M.sampleQuestion());save();renderQuestions();
+    const bundle=M.sampleBundle();
+    state.questions.push(bundle.question);
+    bundle.sources.forEach(source=>{
+      const same=state.sources.find(s=>s.storage==='link' && s.url===source.url);
+      if(same){if(!same.questionIds.includes(bundle.question.id))same.questionIds.push(bundle.question.id);}
+      else{source.id=uid();state.sources.push(source);}
+    });
+    save();renderQuestions();
   });
   $('q-search').addEventListener('input',renderQuestions);
   $('q-filter').addEventListener('change',renderQuestions);
@@ -107,7 +114,9 @@
     if (!button) return;
     const q = state.questions.find(x => x.id === button.dataset.removeQuestion);
     if (q && confirm('Smazat otázku „' + q.title + '“?')) {
-      state.questions = state.questions.filter(x => x.id !== q.id);save();renderQuestions();
+      state.questions = state.questions.filter(x => x.id !== q.id);
+      state.sources.forEach(s=>s.questionIds=s.questionIds.filter(id=>id!==q.id));
+      save();renderQuestions();
     }
   });
   $('form-task').addEventListener('submit',event => {
@@ -134,31 +143,47 @@
       }
     }
   });
-  $('export').addEventListener('click',()=> {
-    const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download='maturita-2027-zaloha.json';document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1500);
+
+  $('export').addEventListener('click',async()=>{
+    const button=$('export');button.disabled=true;
+    try{
+      const payload=await F.packageBackup(state);
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='maturita-2027-uplna-zaloha.json';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),120000);
+      $('storage-status').textContent='Úplná záloha včetně nahraných souborů byla připravena ke stažení.';
+    }catch(e){alert('Export nelze dokončit: '+e.message);}
+    finally{button.disabled=false;}
   });
   $('import-button').addEventListener('click',()=>$('import-file').click());
-  $('import-file').addEventListener('change',async event => {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    try {
-      if (file.size > 400000) throw new Error('Soubor je pro tento pilot příliš velký.');
-      const incoming = M.normalizeState(JSON.parse(await file.text()));
-      if (!confirm('Import nahradí současná data v tomto prohlížeči. Pokračovat?')) return;
-      state=incoming;save();$('q-search').value='';$('q-filter').value='';show('prehled');
-      alert('Data byla obnovena.');
-    } catch (e) {alert('Import se nezdařil: ' + e.message);}
-    finally {event.target.value='';}
+  $('import-file').addEventListener('change',async event=>{
+    const file=event.target.files&&event.target.files[0];if(!file)return;
+    try{
+      if(file.size>150000000)throw new Error('Záloha je pro tento pilot příliš velká (limit 150 MB).');
+      const raw=JSON.parse(await file.text()), incoming=M.normalizeState(raw);
+      if(!confirm('Import nahradí stávající katalog a všechny vazby. Pokračovat?'))return;
+      await F.restoreFiles(raw,incoming);
+      state=incoming;
+      save();$('q-search').value='';$('q-filter').value='';$('source-search').value='';
+      show('prehled');
+      alert('Záloha byla obnovena včetně všech přiložených souborů.');
+    }catch(e){alert('Import se nezdařil: '+e.message);}
+    finally{event.target.value='';}
   });
-  $('reset').addEventListener('click',()=> {
-    if (!confirm('Obnovit ukázková data? Současné změny se v tomto prohlížeči přepíšou.')) return;
-    state=M.newState();save();$('q-search').value='';$('q-filter').value='';show('prehled');
+  $('reset').addEventListener('click',async()=>{
+    if(!confirm('Obnovit ukázku? Přepíšeme veškeré otázky, zdroje, poznámky i nahrané soubory v tomto prohlížeči. Nejdříve vytvoř úplnou zálohu.'))return;
+    const files=state.sources.filter(s=>s.storage==='file').map(s=>s.id);
+    state=M.newState();
+    save();$('q-search').value='';$('q-filter').value='';$('source-search').value='';
+    show('prehled');
+    for(const id of files)try{await F.remove(id);}catch(e){/* smazání může odmítnout prohlížeč */}
   });
-  studyDetail = window.StudyDetail.create({model:M,getState:()=>state,save,
-    show:()=>show('detail'),back:()=>show('otazky')});
+  sourceLibrary=window.SourceLibrary.create({model:M,files:F,getState:()=>state,save,
+    show:()=>show('zdroje'),refresh:()=>{if(!$('panel-detail').hidden)studyDetail.render();}});
+  studyDetail=window.StudyDetail.create({model:M,files:F,getState:()=>state,save,
+    show:()=>show('detail'),back:()=>show('otazky'),
+    addSource:id=>sourceLibrary.openForQuestion(id)});
   save();
   show('prehled');
 })();
