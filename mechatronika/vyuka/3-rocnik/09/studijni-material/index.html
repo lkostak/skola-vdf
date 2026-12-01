@@ -8,7 +8,7 @@
 <nav class="lesson-tabs" aria-label="Části tématu 09"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
 <header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 09</div>
 <h1>Kombinační logické obvody</h1><p>Samostatný studijní text pro tři vyučovací hodiny: od pravdivostní tabulky přes sčítačky k dekodéru a diagnostice.</p></header>
-<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<div class="resource-callout"><strong>Úplná studijní opora:</strong> tato stránka záměrně obsahuje také hotové tabulky, kompletní vzorce a řešené příklady pro domácí studium. Ve třídě se k nim vrať až po samostatné předpovědi a návrhu. V tématu 09 je zvlášť důležité samostatně odvodit dekodér 2→4, na který je vyhrazeno 17 minut.</div><div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
 <nav class="mer-hour-map screen-only" aria-label="Studijní plán"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
 <a href="#kombinacni"><span>1. HODINA</span><strong>Od zadání k logickému výrazu</strong></a>
 <a href="#poloscitacka"><span>2. HODINA</span><strong>Sčítačka a přenos</strong></a>
@@ -69,7 +69,7 @@
 <p>Sečtěme <strong>01₂ + 11₂</strong>, tedy 1+3. Pracujeme od nejnižšího bitu. Ve sloupci s váhou 1: A0=1, B0=1, Cin=0. Dostaneme S0=0 a přenos C1=1. Ve sloupci s váhou 2: A1=0, B1=1, Cin=C1=1, dostaneme S1=0 a C2=1. Celkový výsledek je <strong>C2 S1 S0 = 100₂ = 4₁₀</strong>.</p>
 <p>Sčítačky lze řetězit do vícestupňových obvodů. Skutečné elektronické zapojení má zpoždění přenosu a další fyzikální omezení. Náš model počítá pouze ustálený výsledek.</p></section>
 
-<section class="resource-section" id="dekoder"><h2>6. Dekodér 2→4: dvě vstupní číslice vybírají jednu cestu</h2>
+<div class="mer-model-prompt"><strong>Ve výuce: před hotovou tabulkou nejprve sám odvoď mapu AB→D0–D3, negace A/B a výraz pro každou linku. Zkontroluj až po 17 minutách vlastní práce.</strong></div><section class="resource-section" id="dekoder"><h2>6. Dekodér 2→4: dvě vstupní číslice vybírají jednu cestu</h2>
 <p>Adresa AB se skládá ze dvou bitů: A je vyšší a B nižší. Hodnoty 00,01,10,11 představují čísla 0,1,2,3. Aktivně vysoký dekodér s povolením E vytváří výstupy D0 až D3. Při E=1 je právě jeden aktivní, při E=0 není aktivní žádný.</p>
 <table class="resource-table"><thead><tr><th>E</th><th>A</th><th>B</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th></tr></thead><tbody>
 <tr><td>0</td><td>×</td><td>×</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
