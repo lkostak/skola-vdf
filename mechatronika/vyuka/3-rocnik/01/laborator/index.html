@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Laboratoř tématu 01: dva interaktivní modely třídicího dopravníku a termostatu, experimenty a zpětná vazba.">
+<title>Laboratoř · Téma 01 · Co je mechatronický systém?</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../lesson.css"><link rel="stylesheet" href="../resource.css">
+</head><body data-lesson="1">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 01</a><span class="crumb">/ Laboratoř</span></nav>
+<main class="content mechatronika-01 lesson-standard lesson-subpage">
+<a href="../" class="course-back">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 01">
+<a href="../">Výklad</a><a href="./" class="active" aria-current="page">Laboratoř</a><a href="../studijni-material/">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a>
+</nav>
+<header class="resource-hero"><div class="eyebrow">TÉMA 01 · LABORATOŘ</div><h1>Zkoušej, předpovídej, vysvětluj</h1>
+<p>Stejné dva interaktivní modely jako ve výkladu, ale tentokrát pro samostatné experimentování. Před každou změnou si zkus představit výsledek, potom ho ověř a vysvětli.</p></header>
+<section class="resource-section"><div class="resource-callout"><strong>Postup práce:</strong> Předpověz → změň vstup → sleduj signál a výsledek → vysvětli rozdíl. U modelů nejde o simulaci skutečné fyziky ani o návrh bezpečnostního řízení.</div></section>
+<section class="resource-section" id="trideni" aria-labelledby="trideni-title"><div class="kicker">EXPERIMENT 01</div><h2 id="trideni-title">Třídicí dopravník</h2>
+<p>Jak souvisí správnost výsledku s informací ze snímače? Přepínej materiál výrobku a stav snímače. Sleduj, co PLC „ví“ a jaký vydá povel.</p>
+<div class="lab-scenarios" role="group" aria-label="Připravené pokusy s dopravníkem">
+<button type="button" data-sort-preset="metal-ok">Kov · snímač funguje</button>
+<button type="button" data-sort-preset="metal-fault">Kov · porucha snímače</button>
+<button type="button" data-sort-preset="other-fault">Nekov · porucha snímače</button>
+<button type="button" data-sort-preset="reset">Obnovit výchozí stav</button></div>
+<div class="conveyor-lab" id="conveyor-lab">
+      <div class="lab-header">
+        <div><span class="mini-label">INTERAKTIVNÍ PŘÍKLAD</span><h3>Co se stane, když snímač selže?</h3></div>
+        <p>Vyber materiál výrobku a zkus snímač vypnout. Sleduj signál, rozhodnutí a výsledek.</p>
+      </div>
+      <p class="lesson-predict"><strong>Nejdřív předpověz:</strong> Kam doputuje kovový díl, pokud snímač přestane fungovat? A co se stane s nekovovým dílem?</p>
+      <div class="lab-controls">
+        <div class="control-block"><span class="control-caption">VÝROBEK</span><div class="choice-set" role="group" aria-label="Materiál výrobku"><button type="button" data-material="metal" aria-pressed="true">Kovový díl</button><button type="button" data-material="other" aria-pressed="false">Nekovový díl</button></div></div>
+        <label class="sensor-check"><input id="sensor-working" type="checkbox" checked> Snímač kovu funguje</label>
+      </div>
+      <svg class="conveyor-svg" viewBox="0 0 820 280" role="img" aria-labelledby="conveyor-title conveyor-desc">
+        <title id="conveyor-title">Třídicí dopravník a dva výstupy</title>
+        <desc id="conveyor-desc">Schematická třídicí linka. Kovový díl se při správné detekci odklání do zásobníku KOV, ostatní pokračují rovně.</desc>
+        <rect x="30" y="85" width="480" height="35" fill="#175569" stroke="#5bc9e3" stroke-width="3"/>
+        <g fill="#063b4b" stroke="#5bc9e3"><circle cx="60" cy="123" r="11"/><circle cx="120" cy="123" r="11"/><circle cx="180" cy="123" r="11"/><circle cx="240" cy="123" r="11"/><circle cx="300" cy="123" r="11"/><circle cx="360" cy="123" r="11"/><circle cx="420" cy="123" r="11"/><circle cx="480" cy="123" r="11"/></g>
+        <rect x="186" y="45" width="52" height="30" fill="#003744" stroke="#41d7ff" stroke-width="2"/><circle id="sensor-led" cx="199" cy="60" r="7" fill="#a6ce39"/><text x="251" y="64" font-size="15" fill="#d7eef4">SNÍMAČ</text>
+        <rect id="part-body" x="340" y="54" width="42" height="30" fill="#c4d2d8" stroke="#fff" stroke-width="2"/><text id="part-text" x="361" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#ffd400">KOV</text>
+        <rect x="540" y="35" width="100" height="78" fill="#003744" stroke="#41d7ff" stroke-width="2"/><text x="590" y="65" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">PLC</text><g fill="#ffd400"><circle cx="565" cy="91" r="4"/><circle cx="581" cy="91" r="4"/><circle cx="597" cy="91" r="4"/></g>
+        <path d="M240 62 L539 62" stroke="#ffd400" stroke-width="2" stroke-dasharray="7 6" fill="none" opacity=".9"/>
+        <rect x="535" y="153" width="118" height="42" fill="#003744" stroke="#41d7ff" stroke-width="2"/><text x="594" y="169" text-anchor="middle" font-size="12" fill="#fff">VYŘAZOVACÍ</text><text x="594" y="184" text-anchor="middle" font-size="12" fill="#fff">POHON</text>
+        <path d="M589 115 V151" stroke="#ffd400" stroke-width="2" stroke-dasharray="6 5"/>
+        <path id="metal-route" d="M380 120 L380 206 L254 206" fill="none" stroke="#a6ce39" stroke-width="5" stroke-linecap="round"/>
+        <path id="other-route" d="M380 120 L548 120 L548 206" fill="none" stroke="#41d7ff" stroke-width="5" stroke-linecap="round" opacity=".2"/>
+        <rect id="metal-bin" x="114" y="208" width="238" height="48" fill="#143c35" stroke="#a6ce39" stroke-width="3"/><text x="233" y="237" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">KOV</text>
+        <rect id="other-bin" x="456" y="208" width="238" height="48" fill="#073b4b" stroke="#638ba0" stroke-width="2"/><text x="575" y="237" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">OSTATNÍ</text>
+      </svg>
+      <div class="lab-results" aria-live="polite" aria-atomic="true">
+        <div><span>SIGNÁL SNÍMAČE</span><strong id="sensor-state">Kov rozpoznán</strong></div>
+        <div><span>POVEL ŘÍDICÍ JEDNOTKY</span><strong id="controller-state">Přesměrovat</strong></div>
+        <div><span>VÝSLEDEK</span><strong id="conveyor-result">Správný zásobník KOV</strong></div>
+      </div>
+      <p id="conveyor-feedback" class="lab-feedback" role="status">Snímač rozpoznal kov, řídicí jednotka aktivovala pohon a výrobek skončil ve správném zásobníku.</p>
+    </div>
+<div class="lab-task"><h3>Úloha A · Tři pokusy</h3><ol>
+<li>Kovový díl, funkční snímač. Zapiš signál, povel PLC a zásobník.</li>
+<li>Kovový díl, nefunkční snímač. Co se změnilo? Je chyba v programu PLC?</li>
+<li>Nekovový díl, nefunkční snímač. Je správný výsledek důkazem, že je stroj bez závady?</li>
+</ol><details><summary>Vysvětlení a kontrola</summary><p>1. Kov rozpoznán → PLC aktivuje vyřazovací pohon → KOV. 2. Kov nerozpoznán → pohon se neaktivuje → OSTATNÍ; model předpokládá, že PLC vykonává správně své pravidlo, ale chybí mu pravdivý vstup. 3. Nekov skončí správně v OSTATNÍ, přesto je snímač stále vadný. Výsledek jediného pokusu nestačí pro diagnostiku.</p></details></div>
+<div class="lab-task"><h3>Úloha B · Navrhni reakci na závadu</h3><p>Co by měl skutečný systém udělat, pokud dokáže rozpoznat poruchu snímače? Navrhni vhodné bezpečné chování. Nezaměňuj zjednodušený model chybného třídění s bezpečným návrhem.</p><div class="result-space" aria-label="Místo pro poznámku na papír"></div><details><summary>Možný směr řešení</summary><p>Například zastavit přísun dílů, signalizovat poruchu a vyžádat kontrolu obsluhou. Konkrétní bezpečnostní funkce závisí na analýze rizik, diagnostice a vlastnostech zařízení.</p></details></div>
+</section>
+<section class="resource-section" id="topeni" aria-labelledby="topeni-title"><div class="kicker">EXPERIMENT 02</div><h2 id="topeni-title">Časovač versus termostat</h2>
+<p>Je rozhodující příkaz, nebo skutečně naměřený stav? Změň teplotu místnosti a porovnej oba způsoby řízení.</p>
+<div class="lab-scenarios" role="group" aria-label="Připravené pokusy s topením">
+<button type="button" data-heat-preset="timer-hot">Časovač · 26 °C</button>
+<button type="button" data-heat-preset="thermo-cold">Termostat · 18 °C</button>
+<button type="button" data-heat-preset="thermo-hot">Termostat · 26 °C</button>
+<button type="button" data-heat-preset="reset">Obnovit výchozí stav</button></div>
+<div class="heating-lab">
+      <div class="lab-header"><div><span class="mini-label">VYZKOUŠEJ SI ROZDÍL</span><h3>Časovač × termostat</h3></div><p>Změň teplotu místnosti a sleduj, zda způsob řízení reaguje na výsledek.</p></div>
+      <p class="lesson-predict"><strong>Nejdřív předpověz:</strong> Při teplotě 26 °C bude topení sepnuté s časovačem, nebo s termostatem?</p>
+      <div class="choice-set modes" role="group" aria-label="Způsob řízení topení">
+        <button type="button" data-mode="timer" aria-pressed="true">Časovač · 10 minut</button>
+        <button type="button" data-mode="thermostat" aria-pressed="false">Termostat · 22 °C</button>
+      </div>
+      <div class="temperature-control"><label for="room-temperature">Skutečná teplota místnosti</label><strong id="room-temperature-value">18 °C</strong><input type="range" min="16" max="28" step="1" value="18" id="room-temperature"><div class="scale"><span>16 °C</span><span>28 °C</span></div></div>
+      <div class="heating-diagram">
+        <div><span>ROZHODOVÁNÍ</span><strong id="heating-controller">Časovač</strong><small id="heating-controller-detail">Povel na 10 minut</small></div>
+        <span aria-hidden="true">→</span>
+        <div><span>TOPENÍ</span><strong id="heating-state">Zapnuto</strong><small>Akční člen</small></div>
+        <span aria-hidden="true">→</span>
+        <div><span>MÍSTNOST</span><strong id="heating-temperature">18 °C</strong><small>Skutečný stav</small></div>
+      </div>
+      <p id="feedback-line" class="feedback-line" hidden>↶ ZPĚTNÁ VAZBA: termostat používá naměřenou teplotu</p>
+      <p id="heating-feedback" class="lab-feedback" role="status">Časovač zapíná topení na určenou dobu. Skutečnou teplotu při tom nevyhodnocuje.</p>
+      <p class="quiet">Časovač je zde právě v zapnutém desetiminutovém intervalu. Čas neplyne a model nepočítá, jak rychle se místnost ohřeje. Termostat ukazuje zjednodušené dvoupolohové řízení bez hystereze.</p>
+    </div>
+<div class="lab-task"><h3>Úloha C · Stejná teplota, jiné rozhodnutí</h3><ol>
+<li>Nastav 26 °C a časovač. Je topení zapnuto? Proč?</li>
+<li>Nech 26 °C, přepni na termostat. Co se změní?</li>
+<li>U termostatu nastav 18 °C, potom 22 °C. Kde se změní povel?</li>
+<li>Vysvětli vlastními slovy pojem <strong>zpětná vazba</strong>.</li>
+</ol><details><summary>Vysvětlení a kontrola</summary><p>Časovač je v modelu během sepnutého intervalu a topí nezávisle na teplotě. Termostat při 26 °C netopí, při 18 °C topí a při 22 °C vypne. Rozhodnutí termostatu závisí na skutečné naměřené teplotě. V reálném termostatu bývá hystereze, kterou tento model záměrně nezobrazuje.</p></details></div>
+</section>
+<section class="resource-section"><h2>Dokážeš vysvětlit, co jsi zjistil?</h2>
+<p>Bez dívání do výkladu vysvětli spolužákovi, proč správný program nemusí znamenat správně fungující stroj a proč termostat potřebuje snímač. Když to dokážeš, pokračuj <a href="../test/">závěrečným testem</a> nebo si vytiskni <a href="../pracovni-list/">pracovní list</a>.</p></section>
+<nav class="course-next" aria-label="Další krok"><a href="../">← Výklad</a><a href="../test/">Přejít k testu →</a></nav>
+</main><script src="../lesson.js"></script><script src="lab.js"></script></body></html>

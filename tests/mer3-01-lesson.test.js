@@ -51,3 +51,47 @@ test("Controls are unique and work without network libraries",()=>{
   assert.equal((html.match(/data-mode="/g)||[]).length,2);
   assert.doesNotMatch(html,/<script[^>]+src="https?:/);
 });
+
+test("Revised first lesson follows the shared learning sequence",()=>{
+  for(const id of ["cile","zaklad","stroje","casti","dopravnik","regulace","automatizace","zavora","overeni"])
+    assert.match(html,new RegExp('id="'+id+'"'),id);
+  for(const phrase of ["Co se v této lekci naučíš?","Nejdřív předpověz","Hotovo máš, když:","Ověř si, že rozumíš"])
+    assert.ok(html.includes(phrase),phrase);
+  assert.equal((html.match(/class="lesson-goals-grid"/g)||[]).length,1);
+  assert.equal((html.match(/<fieldset>/g)||[]).length,4);
+  assert.equal((html.match(/class="lesson-predict"/g)||[]).length,2);
+  assert.match(html,/class="content mechatronika-01 lesson-standard"/);
+  assert.match(js,/quiz\.addEventListener\("reset"/);
+  assert.match(js,/result\.replaceChildren\(\)/);
+  assert.match(html,/Časovač je zde právě v zapnutém desetiminutovém intervalu/);
+});
+
+test("Formative self-check evaluates answers and can be reset",()=>{
+  const handlers={};
+  const answers={"mer3-q1":"b","mer3-q2":"b","mer3-q3":"a","mer3-q4":"c"};
+  const result={children:[],replaceChildren(){this.children=[]},appendChild(child){this.children.push(child)}};
+  const quiz={
+    addEventListener(type,fn){handlers["quiz:"+type]=fn},
+    querySelector(selector){
+      const match=selector.match(/name="([^"]+)"/);
+      return match?{value:answers[match[1]]}:null;
+    }
+  };
+  const button={addEventListener(type,fn){handlers["button:"+type]=fn}};
+  const document={
+    querySelectorAll(){return []},
+    getElementById(id){return ({"lesson-check-form":quiz,"check-answers":button,"quiz-result":result})[id]||null},
+    createElement(){return {textContent:"",className:""}}
+  };
+  vm.runInNewContext(js,{window:{},document},{timeout:1000});
+  assert.equal(typeof handlers["button:click"],"function");
+  handlers["button:click"]();
+  assert.match(result.children[0].textContent,/Správně 4 ze 4/);
+  assert.equal(result.children.filter(x=>x.className==="quiz-correct").length,5);
+  answers["mer3-q2"]="a";
+  handlers["button:click"]();
+  assert.match(result.children[0].textContent,/Správně 3 ze 4/);
+  assert.ok(result.children.some(x=>x.className==="quiz-wrong"));
+  handlers["quiz:reset"]();
+  assert.equal(result.children.length,0);
+});
