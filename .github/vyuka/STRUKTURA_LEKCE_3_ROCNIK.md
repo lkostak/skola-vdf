@@ -79,20 +79,22 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Stav:** K REVIZI; odborná a pedagogická pilotáž, kontrola na projektoru/mobilu a ověření skutečné časové náročnosti stále zbývají.
 - Učitelský scénář a kontrolní výpočty: [VY_3_01_2026_27.md](VY_3_01_2026_27.md).
 
-## Druhý pilot: téma 02
+## Druhý pilot: téma 02 · po revizi hloubky (3 × 45 min)
 
 **URL:** `/mechatronika/vyuka/3-rocnik/02/`.
 
-- Úvodní otázka: Co mají společného robot, CNC stroj a ABS?
-- Cíle: rozlišit robot/manipulátor/CNC, najít pět funkcí v různých zařízeních, vysvětlit rozhodování ABS a druhy pohonů.
-- Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (rozbor čtyř systémů a logický model ABS).
-- Laboratoř: stejné modely a vykreslování jako ve výkladu; čtyři scénáře ABS a vlastní srovnání.
-- Studijní materiál: devět oddílů, technické příklady a tisk A4 / uložit jako PDF.
-- Pracovní list: deset úloh / 50 orientačních bodů.
-- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
-- Omezení: model ABS je rozhodovací, **není fyzikální simulací brzdění**; z výsledku nelze odvodit brzdnou dráhu.
-- Vazby na ŠVP: dílčí V004, V005, V015, V039. Robotika je didaktický příklad, ne samostatný povinný blok.
-- Učitelský scénář a stav revize: [VY_3_02_2026_27.md](VY_3_02_2026_27.md).
+- **Hodina 1 · robot a manipulátor:** jednoúčelový podavač versus víceosý robot, osy a pracovní prostor, technický diagram, výpočet 4,5 s/cyklus, 800 teoretických kusů/h a 600 kusů/h při 75% využití, rozhodnutí podle úkolu.
+- **Hodina 2 · CNC:** program a fyzický pohyb, absolutní G90 versus přírůstkové G91, trajektorie (0;0) → (20;0) → (20;15) → (15;25), 46,18 mm a geometrický čas 9,24 s při F300, zpětná vazba a polohová odchylka.
+- **Hodina 3 · ABS a návrh:** princip opakované korekce brzdného tlaku, výukový prokluz λ=(v−rω)/v, příklady 10 % a 70 %, rozdíl mezi elektrickým signálem a hydraulickým výkonem, obhajoba balicí stanice pro 500 kusů/h.
+- **Výklad:** původních sedm kapitol a sedm rozbalovacích bodů zachováno, tři nové přístupné technické diagramy, postupné příklady a kontrolní otázky; původní dva sdílené modely beze změny.
+- **Laboratoř:** původní modely A–C; nové interaktivní modely D (takt manipulátoru), E (G90/G91 v pracovní rovině) a F (prokluz ABS), včetně předpovědí a kontrolních bodů.
+- **Studijní materiál:** devět základních oddílů a čtyři rozsáhlejší samostudijní bloky, řešené příklady a kontrolní otázky; tisk A4 / uložit jako PDF.
+- **Pracovní list:** deset úloh / 50 bodů rozšířených o výpočty a vlastní rozhodování, doplňkový laboratorní protokol.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě náročnější otevřené úlohy (CNC/ABS, takt a návrh).
+- **Omezení:** prokluzový model používá čistě výukovou hranici 20 %, není algoritmem skutečného ABS ani výpočtem brzdné dráhy; CNC je pouze 2D geometrie, nikoli spustitelný obráběcí program; takt je idealizovaný.
+- **Vazby na ŠVP:** dílčí MER3-V004, V005, V015 a V039. Robotika zůstává didaktickým příkladem, nikoli samostatným blokem ŠVP.
+- **Stav:** K REVIZI; odborná a pedagogická pilotáž, kontrola na projektoru/mobilu a ověření skutečné časové náročnosti stále zbývají.
+- Učitelský scénář a kontrolní výpočty: [VY_3_02_2026_27.md](VY_3_02_2026_27.md).
 
 ## Třetí pilot: téma 03
 
