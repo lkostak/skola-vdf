@@ -2,7 +2,7 @@
 
 **Verze:** 0.1 · **Stav:** pracovní standard k ověření na skutečné hodině · **Datum:** 2026-11-22  
 **Určeno pro:** výukové lekce ve 3. a 4. ročníku, nikoli pro samostatné kompletní maturitní otázky.  
-**Související dokumenty:** [Šablona lekce](TEMPLATE.md) · [Kontrola kvality](REVIEW.md) · [Standard maturity](../maturita/README.md) · [Úlohy a projekty](../ulohy/README.md)
+**Související dokumenty:** [Jednotná struktura webových lekcí 3. ročníku](STRUKTURA_LEKCE_3_ROCNIK.md) · [Pilotní příprava tématu 01](VY_3_01_2026_27.md) · [Šablona lekce](TEMPLATE.md) · [Kontrola kvality](REVIEW.md) · [Standard maturity](../maturita/README.md) · [Úlohy a projekty](../ulohy/README.md)
 
 > **Ústřední zásada:** Výuka není kolekce slidů. Je to plánovaná posloupnost problémů, vysvětlení, názorných ukázek a činností, v níž student postupně získává dovednost něco technicky vysvětlit a skutečně použít.
 
