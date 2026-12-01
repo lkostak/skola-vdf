@@ -1,0 +1,89 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratoř · Téma 08 · Logická hradla a obvody</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../../07/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="8">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 08</a><span class="crumb">/ Laboratoř</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 08"><a href="../">Výklad</a><a href="./" class="active" aria-current="page">Laboratoř</a><a href="../studijni-material/">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 08</div>
+<h1>Laboratoř logických hradel</h1><p>Šest experimentů. Nejprve předpověz, potom simuluj, zaznamenej výsledek a obhaj své zapojení.</p></header>
+<section class="resource-section"><div class="resource-callout"><strong>Pravidlo laboratoře:</strong> Než změníš vstup, napiš očekávaný výstup. Pak ho ověř simulací a vysvětli. Svoje pozorování zapisuj do <a href="../pracovni-list/#protokol">laboratorního protokolu</a>. Všechny ukázky jsou výukové logické modely, nikoli schémata skutečného zapojení stroje.</div></section>
+<section class="resource-section"><div class="resource-callout"><strong>Rozvržení:</strong> Hodina 1: A a B. Hodina 2: C a D. Hodina 3: E a F + obhajoba. Kdo postupuje rychleji, doplní kompletní pravdivostní tabulky a diagnostické protipříklady.</div></section>
+<section class="resource-section" id="experiment-a"><div class="kicker">EXPERIMENT A · ZÁKLADY</div><h2>Oprav hradlo, které spustilo podavač příliš brzy</h2>
+<p>Zadání: A = díl přítomen, B = připravena navazující stanice. Povolíme pohyb <strong>pouze při současném splnění A i B</strong>. Konstruktér zvolil OR. Nejprve zapiš tabulku čtyř stavů pro OR a AND. Urči stav, kdy chyba povede k neoprávněnému povelu.</p>
+<div class="mer-prediction-check" data-prediction-check data-expected="0" data-success="Správně! AND(1,0)=0. OR by bylo 1 a dalo by nežádoucí povel.">
+<label for="predict-and">Vstupy A=1, B=0. Jaký má být správný výstup podavače: 0 nebo 1?</label><div class="mer-predict-row"><input id="predict-and" data-prediction-input type="text" inputmode="numeric" pattern="[01]" maxlength="1" aria-describedby="predict-and-result"><button type="button" data-prediction-evaluate>Ověřit vlastní předpověď</button></div><p id="predict-and-result" data-prediction-output role="status">Zapiš vlastní výsledek dříve, než začneš měnit model.</p></div>
+<div class="mer-model" data-gate-model><h3>Model A · Hradlo a jeho pravdivostní tabulka</h3>
+<p>Nejdřív si vyber <strong>hradlo</strong>, potom přepínej dvě vstupní hodnoty. Sleduj výstupní „kontrolku“ i zvýrazněný řádek tabulky. Při NOT se používá pouze A.</p>
+<div class="mer-control-buttons" role="group" aria-label="Vyber logickou funkci">
+<button type="button" data-gate="AND" aria-pressed="true">AND</button><button type="button" data-gate="OR" aria-pressed="false">OR</button><button type="button" data-gate="NOT" aria-pressed="false">NOT</button>
+<button type="button" data-gate="NAND" aria-pressed="false">NAND</button><button type="button" data-gate="NOR" aria-pressed="false">NOR</button><button type="button" data-gate="XOR" aria-pressed="false">XOR</button><button type="button" data-gate="XNOR" aria-pressed="false">XNOR</button></div>
+<div class="mer-control-buttons" role="group" aria-label="Měň logické vstupy">
+<button type="button" data-input-a aria-pressed="true">Vstup A: 1 · ZAPNUTO</button><button type="button" data-input-b aria-pressed="false">Vstup B: 0 · VYPNUTO</button><button type="button" data-gate-reset>Obnovit AND / 1 / 0</button></div>
+<div class="mer-model-row"><div class="mer-binary-result">
+<span class="mini-label">AKTUÁLNÍ VÝSTUP</span><div class="mer-live-status"><span class="mer-lamp" data-gate-lamp data-on="false" aria-hidden="true">Y</span><strong data-gate-result role="status">0</strong><span>logická hodnota</span></div>
+<p data-gate-state>AND(1, 0) = 0</p><p data-gate-explain>AND: výstup 1 jen při současných jedničkách.</p></div>
+<div data-truth-table aria-label="Pravdivostní tabulka vybrané funkce"><table class="resource-table"><thead><tr><th>A</th><th>B</th><th>Y</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table></div></div>
+<p class="mer-caution"><strong>Mez modelu:</strong> pracujeme s ideálními logickými hodnotami. Čas průchodu, skutečná napětí, zatěžovací schopnost výstupu a poruchy nejsou simulovány.</p>
+</div>
+<div class="mer-lab-scenario"><strong>Záznam do protokolu:</strong> Doplň pro AND a OR všechny čtyři kombinace. Napiš jednu konkrétní situaci, kde by OR bylo naopak správně.</div></section>
+<section class="resource-section" id="experiment-b"><div class="kicker">EXPERIMENT B · NEGACE</div><h2>Najdi, kde je jednička u NAND a NOR</h2>
+<p>Vezmi tabulku z experimentu A. U každého řádku otoč výstup AND a výstup OR. Dostaneš pravdivostní tabulky NAND a NOR. Pak se vrať do modelu A, vyber NAND, NOR a NOT a ověř své řádky.</p>
+<div class="mer-lab-scenario"><strong>Samostatný úkol:</strong> Pro A=1 a B=1 urč postupně AND, NAND, OR, NOR. Pak vysvětli, proč NAND(A,A) vyjadřuje NOT A.<details><summary>Kontrolní odpověď</summary><p>AND(1,1)=1, NAND(1,1)=0, OR(1,1)=1, NOR(1,1)=0. NAND(A,A)=¬(A∧A)=¬A, protože A∧A=A.</p></details></div>
+<p><strong>Pozor:</strong> NAND a NOR nejsou typy mechanických relé. Jsou to logické funkce, které mohou být realizované elektronickými obvody.</p></section>
+<section class="resource-section" id="experiment-c"><div class="kicker">EXPERIMENT C · NESOULAD SNÍMAČŮ</div><h2>Rozpozná XOR rozdíl, který OR nepozná?</h2>
+<p>Dvě čidla hlásí tentýž kontrolovaný jev. Připrav tabulku OR, XOR a XNOR pro 00, 01, 10 a 11. Vysvětli, proč OR(1,1)=1, ale XOR(1,1)=0.</p>
+<div class="mer-model" data-mismatch-model><h3>Model C · XOR a neshoda dvou snímačů</h3>
+<p>Dva nezávislé vstupy A a B mají popisovat tentýž kontrolovaný stav. Výstup <strong>XOR = 1</strong>, když se jejich hlášení liší. <strong>XNOR = 1</strong>, když se shodují.</p>
+<div class="mer-control-buttons" role="group" aria-label="Výstupy snímačů"><button type="button" data-sensor-a aria-pressed="true">Snímač A: 1 · ZAPNUTO</button><button type="button" data-sensor-b aria-pressed="true">Snímač B: 1 · ZAPNUTO</button><button type="button" data-mismatch-reset>Obnovit oba na 1</button></div>
+<div class="mer-branches"><article><h4>INDIKACE NESOULADU</h4><strong>A XOR B = <span data-mismatch-result role="status">0</span></strong><em>Jednička znamená rozdílné vstupy.</em></article>
+<article><h4>INDIKACE SHODY</h4><strong>A XNOR B = <span data-match-result>1</span></strong><em>Jednička znamená shodné vstupy.</em></article></div>
+<p data-mismatch-explain>Stejné hodnoty obou snímačů nedokazují, že oba měří správně.</p>
+<p class="mer-caution"><strong>Důležité:</strong> neshoda dvou signálů je pouze diagnostická informace; není to certifikovaný bezpečnostní obvod a sama neurčuje vadný senzor.</p>
+</div>
+<div class="mer-lab-scenario"><strong>Diagnostická otázka:</strong> Při A=B=0 oba snímače hlásí stejný stav. Je tím jejich správnost prokázána? Co kdyby se oba zasekly na nule?<details><summary>Kontrolní body</summary><p>Ne, oba mohou hlásit stejnou chybnou hodnotu. XOR=0 prokazuje pouze shodu logických vstupů, nikoli fyzickou správnost snímání.</p></details></div></section>
+<section class="resource-section" id="experiment-d"><div class="kicker">EXPERIMENT D · DVA STUPNĚ</div><h2>Najdi protipříklad špatně přepsaného schématu</h2>
+<p>Porovnej <strong>Y₁ = (A ∧ B) ∨ C</strong> a <strong>Y₂ = A ∧ (B ∨ C)</strong>. Nejprve vypočti T₁ a T₂ u obou výrazů pro A=0,B=1,C=1. Až pak klikni do modelu.</p>
+<div class="mer-prediction-check" data-prediction-check data-expected="1" data-success="Správně! (0 AND 1) OR 1 = 1. Druhý výraz v tomto stavu dává 0.">
+<label for="predict-circuit">Kolik dává první obvod (A AND B) OR C při A=0, B=1, C=1?</label><div class="mer-predict-row"><input id="predict-circuit" type="text" inputmode="numeric" maxlength="1" pattern="[01]" data-prediction-input aria-describedby="predict-circuit-result"><button type="button" data-prediction-evaluate>Ověřit vlastní výpočet</button></div><p id="predict-circuit-result" data-prediction-output role="status">Výsledek zatím skrytý.</p></div>
+<div class="mer-model" data-circuit-model><h3>Model B · Dva obvody, stejné vstupy, jiné chování</h3>
+<p>Vyhodnocuj vždy od prvního hradla k druhému. Porovnej dva různé výrazy. Při <strong>A=0, B=1, C=1</strong> vzniká rozdílný výstup. Zkus najít další odlišující řádky.</p>
+<div class="mer-control-buttons" role="group" aria-label="Přepínání vstupů obvodů"><button type="button" data-circuit-a aria-pressed="false">A: 0 · VYPNUTO</button><button type="button" data-circuit-b aria-pressed="true">B: 1 · ZAPNUTO</button><button type="button" data-circuit-c aria-pressed="true">C: 1 · ZAPNUTO</button><button type="button" data-circuit-reset>Obnovit 0,1,1</button></div>
+<div class="mer-branches"><article><h4>OBVOD 1</h4><strong>Y₁ = (A ∧ B) ∨ C</strong><em>Nejdřív AND(A,B), potom OR s C.</em><p>Y₁ = <strong data-left-result role="status">1</strong></p></article>
+<article><h4>OBVOD 2</h4><strong>Y₂ = A ∧ (B ∨ C)</strong><em>Nejdřív OR(B,C), potom AND s A.</em><p>Y₂ = <strong data-right-result role="status">0</strong></p></article></div>
+<p data-circuit-status>Rozdílné výstupy dokládají rozdíl obou výrazů.</p><p class="mer-small">Aktuální řádek <strong>A B C | Y₁ Y₂</strong>: <span data-circuit-state>0 1 1 | 1 0</span>.</p>
+<p class="mer-model-prompt"><strong>Otázka:</strong> Jestliže pro jeden konkrétní vstup dávají dvě schémata stejně, znamená to, že jsou to totožné obvody? Ne. Je nutné ověřit všechny kombinace, nebo najít protipříklad.</p>
+</div>
+<div class="mer-lab-scenario"><strong>Pokročilý úkol:</strong> Vyplň všech 8 kombinací vstupů A,B,C. Najdi alespoň dva řádky, kde se výstupy liší, a jeden řádek, kde jsou stejné. Proč jediný shodný řádek nedokazuje stejnou funkci?</div></section>
+<section class="resource-section" id="experiment-e"><div class="kicker">EXPERIMENT E · VLASTNÍ NÁVRH</div><h2>Sestav požadavek podavače se společným povolením</h2>
+<p>Technické zadání: povel k chodu smí vzniknout, když existuje společné provozní povolení E a zároveň automatická větev A ∧ P nebo ruční požadavek M. Předem nakresli <strong>dvě hradla AND a jedno OR</strong>, označ mezivýsledky.</p>
+<div class="mer-model" data-station-model><h3>Model D · Navrhni řízení podavače</h3>
+<p><strong>E</strong> je společné provozní povolení. V automatickém režimu <strong>A</strong> musí současně platit přítomnost dílu <strong>P</strong>. Ruční požadavek <strong>M</strong> může vyvolat povel i bez P, ale <strong>nikdy neobejde E</strong>. Nejde o návrh bezpečnostní funkce.</p>
+<div class="mer-control-buttons" role="group" aria-label="Přepínání podmínek podavače">
+<button type="button" data-enabled aria-pressed="true">Provozní povolení: 1</button>
+<button type="button" data-automatic aria-pressed="true">Automatický režim: 1</button>
+<button type="button" data-present aria-pressed="false">Díl přítomen: 0</button>
+<button type="button" data-manual aria-pressed="false">Ruční požadavek: 0</button>
+<button type="button" data-station-reset>Obnovit vstupy</button></div>
+<div class="mer-stage"><span><strong>1.</strong> Automatická větev A ∧ P = <strong data-auto-branch>0</strong></span><span><strong>2.</strong> Požadavek (A ∧ P) ∨ M = <strong data-request>0</strong></span><span><strong>3.</strong> E ∧ požadavek = <strong data-station-result role="status">0</strong></span></div>
+<div class="mer-binary-result"><p class="mer-big-readout" data-station-word>ZŮSTAT V KLIDU</p><p data-station-explain>Provozní povolení platí, ale nejsou aktivní žádné požadavky.</p></div>
+<p class="mer-model-prompt"><strong>Předpověz a ověř:</strong> Ruční požadavek M=1, ale E=0. Je výsledek 1? Zkus změnit jediné hradlo či závorku a odůvodni, proč by to zhoršilo funkci.</p></div>
+<div class="mer-lab-scenario"><strong>Vlastní verifikace:</strong> Zkontroluj E=0, M=1; E=1, A=1, P=1, M=0; E=1, A=1, P=0, M=0; E=1, A=0, P=0, M=1. Vyplň tabulku, dokaž proč ruční M neobchází E.<details><summary>Kontrolní hodnoty</summary><p>Výstupy v uvedeném pořadí: 0,1,0,1. Společný faktor E je vně závorky: Y=E∧((A∧P)∨M).</p></details></div></section>
+<section class="resource-section" id="experiment-f"><div class="kicker">EXPERIMENT F · HLEDÁNÍ ZÁVADY</div><h2>Jeden nežádoucí výstup, dvě různé příčiny</h2>
+<p>V tomto experimentu může být chyba ve <strong>schématu</strong> (ruční větev obchází E) nebo ve <strong>vstupní informaci</strong> (snímač P zůstane zaseknutý v 1). Nejprve napiš hypotézu, pak změň variantu poruchy a najdi takový stav vstupů, který odhalí rozdíl. To je důkaz s konkrétním protipříkladem.</p>
+<div class="mer-model" data-fault-model><h3>Model F · Vada ve schématu, nebo vadný vstup?</h3>
+<p>Porovnej <strong>správný požadovaný výstup</strong> s výstupem tří variant: bez závady, špatně umístěná závorka nebo zaseknutý snímač P. Začni stavem E=0, A=1, P=0, M=1. Nejprve odhadni, co se stane při změně varianty.</p>
+<div class="mer-control-buttons" role="group" aria-label="Volba příčiny poruchy"><button type="button" data-fault-mode="correct" aria-pressed="true">Správné zapojení</button><button type="button" data-fault-mode="wrong-bracket" aria-pressed="false">Chybná závorka</button><button type="button" data-fault-mode="stuck-sensor" aria-pressed="false">Snímač zaseknutý na 1</button></div>
+<div class="mer-control-buttons" role="group" aria-label="Čtyři vstupní podmínky"><button type="button" data-fault-e aria-pressed="false">Provozní povolení: 0</button><button type="button" data-fault-a aria-pressed="true">Automatický režim: 1</button><button type="button" data-fault-p aria-pressed="false">Díl fyzicky přítomen: 0</button><button type="button" data-fault-m aria-pressed="true">Ruční požadavek: 1</button><button type="button" data-fault-reset>Obnovit počáteční stav</button></div>
+<div class="mer-stage"><span><strong>Skutečný P:</strong> stav tlačítka dílu</span><span><strong>P čtené logikou:</strong> <b data-fault-input>0</b></span></div>
+<div class="mer-branches"><article><h4>SPRÁVNÝ VÝSTUP PODLE ZADÁNÍ</h4><strong>Y = <span data-fault-expected>0</span></strong><em>E ∧ ((A ∧ P) ∨ M), používá skutečný P.</em></article>
+<article><h4>VÝSTUP TESTOVANÉ VARIANTY</h4><strong>Y' = <span data-fault-output role="status">0</span></strong><em>Podle zvolené závady a údajů na vstupu.</em></article></div>
+<p data-fault-explain>Výchozí stav je správný a oba výstupy se shodují.</p><p class="mer-contrast" data-fault-diff>Pro jeden stav nemusí být chyba vidět. Zkus další kombinace.</p>
+<p class="mer-caution"><strong>Mez modelu:</strong> logický výsledek neprokazuje mechanickou činnost stroje. Diagnostika pracuje s hypotézami, ne s měřením skutečného obvodu.</p></div>
+<div class="mer-lab-scenario"><strong>Rozhodni:</strong> E=0, M=1. Kterou chybu tato kombinace spolehlivě odhalí? Pro zaseknutý snímač nastav E=1, A=1, P=0 a M=0. Jak se liší ideální a pozorovaný výstup?
+<details><summary>Kontrola</summary><p>První kombinace odhalí nesprávné závorky: (E∧A∧P)∨M vydá 1, i když E=0. Druhá odhalí zaseknuté P, protože program čte P=1 místo skutečné 0 a při E=A=1 vznikne chybné Y=1.</p></details></div></section>
+<section class="resource-section" id="obhajoba"><h2>Obhaj výsledek bez simulace</h2>
+<p>Ve dvojici si vyměňte schémata. Jeden student je autor, druhý technik, který musí z popsaných vstupů sestavit pravdivostní tabulku a nalézt kritický řádek. Potom role vyměňte. Nejprve se musí shodovat <strong>výklad schématu</strong>, teprve poté výstupy.</p><p><a href="../pracovni-list/">Dokonči pracovní list a protokol →</a></p></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main><script src="../lesson.js"></script></body></html>
