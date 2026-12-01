@@ -36,3 +36,12 @@
 @media(max-width:700px){.mer-sequence .mer-state-grid,.mer-sequence .mer-memory-compare{grid-template-columns:1fr 1fr}.mer-sequence .mer-seq-columns{grid-template-columns:1fr;}}
 @media(max-width:480px){.mer-sequence .mer-state-grid,.mer-sequence .mer-memory-compare{grid-template-columns:1fr}}
 @media print{.mer-sequence .mer-clock,.mer-sequence .mer-stop-button,.mer-sequence .mer-start-button{display:none!important}.mer-sequence .mer-model{break-inside:avoid;}}
+
+/* Didaktická revize 10: viditelné úkoly, skrytá řešení až po předpovědi. */
+.mer-sequence .mer-guided-activity{margin:1rem 0;padding:1.04rem 1.2rem;border-left:5px solid #ffd06a;background:rgba(95,65,21,.18);line-height:1.62;}
+.mer-sequence .mer-reveal{margin:1rem 0;padding:1rem 1.15rem;border:1px solid rgba(133,201,220,.5);border-radius:11px;background:rgba(5,55,72,.48);}
+.mer-sequence .mer-reveal>summary{cursor:pointer;color:#ffe29d;font-weight:750;line-height:1.6;}
+.mer-sequence .mer-reveal>summary:focus-visible{outline:3px solid #ffdc72;outline-offset:3px;}
+.mer-sequence .mer-reveal[open]>summary{margin-bottom:1rem;}
+.mer-sequence button[data-startstop-clear][aria-pressed="true"]{border:2px solid #ffcf74;background:rgba(72,113,62,.8);color:#fff;}
+@media print{.mer-sequence .mer-guided-activity{break-inside:avoid;}.mer-sequence .mer-reveal>div{display:block !important;}}
