@@ -18,6 +18,12 @@
     if(bit(start)===1)return 1;
     return bit(previous);
   }
+  // Srovnání dvou provozních stavových funkcí. Nejde o bezpečnostní řízení.
+  function permitNext(previous,start,stop,permit,clearOnLoss){
+    if(!bits(previous,start,stop,permit)||typeof clearOnLoss!=="boolean")return null;
+    if(bit(permit)===0&&clearOnLoss)return 0;
+    return stopFirst(previous,start,stop);
+  }
   function dNext(previous,d,edge){
     if(!bits(previous,d)||typeof edge!=="boolean")return null;
     return edge?bit(d):bit(previous);
@@ -46,7 +52,7 @@
   }
   const format=(value,width)=>Number.isInteger(value)&&Number.isInteger(width)&&width>0
     &&width<=12&&value>=0&&value<2**width?value.toString(2).padStart(width,"0"):null;
-  window.MER3Lesson10Model={bit,rsNext,stopFirst,dNext,jkNext,registerNext,counterNext,format};
+  window.MER3Lesson10Model={bit,rsNext,stopFirst,permitNext,dNext,jkNext,registerNext,counterNext,format};
 
   const set=(root,selector,value)=>{const el=root.querySelector(selector);if(el)el.textContent=String(value);};
   const paint=(button,label,val)=>{
@@ -183,9 +189,14 @@
     render("Nastav J,K, potom stiskni Hrana CLK. Při J=K=1 se Q překlopí.");
   });
   document.querySelectorAll("[data-startstop-model]").forEach(panel=>{
-    let q=0,permit=1,events=0;
+    let q=0,permit=1,events=0,clearOnLoss=false;
     function render(message){
       paint(panel.querySelector("[data-startstop-permit]"),"Provozní povolení E",permit);
+      const modeButton=panel.querySelector("[data-startstop-clear]");
+      if(modeButton){
+        modeButton.setAttribute("aria-pressed",String(clearOnLoss));
+        modeButton.textContent=clearOnLoss?"Varianta B: při ztrátě E vymazat Q":"Varianta A: při ztrátě E jen vypnout Y";
+      }
       set(panel,"[data-startstop-q]",q);
       set(panel,"[data-startstop-y]",q&&permit?1:0);
       set(panel,"[data-startstop-word]",q&&permit?"POVOLEN PROVOZNÍ POVEL":"PROVOZNÍ POVEL VYPNUT");
@@ -193,24 +204,36 @@
       set(panel,"[data-startstop-events]",events);
     }
     panel.querySelector("[data-startstop-start]").addEventListener("click",()=>{
-      const old=q;q=stopFirst(q,1,0);events++;
+      const old=q;q=permitNext(q,1,0,permit,clearOnLoss);events++;
       render("START: stavová paměť "+old+" → "+q+". Po uvolnění tlačítka se Q udrží.");
     });
     panel.querySelector("[data-startstop-stop]").addEventListener("click",()=>{
-      const old=q;q=stopFirst(q,0,1);events++;
+      const old=q;q=permitNext(q,0,1,permit,clearOnLoss);events++;
       render("STOP má prioritu: stavová paměť "+old+" → 0.");
     });
     panel.querySelector("[data-startstop-both]").addEventListener("click",()=>{
-      q=stopFirst(q,1,1);events++;
+      q=permitNext(q,1,1,permit,clearOnLoss);events++;
       render("Současný START a STOP: model záměrně používá prioritu STOP, takže Q=0.");
     });
     panel.querySelector("[data-startstop-permit]").addEventListener("click",()=>{
-      permit=1-permit;render(permit?
-        "E=1, požadavek Y může kopírovat uložený stav Q.":
-        "E=0 maskuje výstup Y na 0. Uložené Q se tím samo o sobě nevymazalo.");
+      permit=1-permit;
+      q=permitNext(q,0,0,permit,clearOnLoss);
+      render(permit?
+        clearOnLoss?"E obnoveno: uložený požadavek Q je 0, dokud nepřijde nový START.":
+          "E obnoveno: Q zůstalo uložené; pokud je Q=1, Y znovu naběhne.":
+        clearOnLoss?"E odebráno: varianta B vymazala uložený požadavek Q.":
+          "E odebráno: varianta A maskuje jen Y, Q může zůstat 1.");
+    });
+    const modeButton=panel.querySelector("[data-startstop-clear]");
+    if(modeButton)modeButton.addEventListener("click",()=>{
+      clearOnLoss=!clearOnLoss;
+      if(clearOnLoss&&permit===0)q=0;
+      render(clearOnLoss?
+        "Varianta B: při E=0 se Q vynuluje, návrat E vyžaduje nový START.":
+        "Varianta A: E maskuje pouze Y, Q zůstává uloženo. Pozor na návrat povelu.");
     });
     panel.querySelector("[data-startstop-reset]").addEventListener("click",()=>{
-      q=0;permit=1;events=0;render("Restart simulace: Q=0, E=1.");
+      q=0;permit=1;events=0;clearOnLoss=false;render("Restart simulace: Q=0, E=1, varianta A.");
     });
     render("Stiskni START, potom STOP. Sleduj rozdíl mezi uloženým Q a povoleným výstupem Y.");
   });
