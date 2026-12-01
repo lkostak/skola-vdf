@@ -138,6 +138,8 @@ test("Topic 08 is tracked in teacher methodology with partial curriculum mapping
  const teacher=fs.readFileSync(path.join(root,"../../../../.github/vyuka/VY_3_08_2026_27.md"),"utf8");
  for(const mark of ["Hodina 1 (0–45 min)","Hodina 2 (45–90 min)","Hodina 3 (90–135 min)"])
   assert.ok(teacher.includes(mark),mark);
- for(const mark of ["V009","V011","V012","U03","U04","K REVIZI","téma 09","téma 10"])
+ for(const mark of ["V009","V011","V012","U03","U04","K REVIZI"])
   assert.ok(teacher.includes(mark),mark);
+ assert.match(teacher,/témat(?:u|a)? 09/);
+ assert.match(teacher,/témat(?:u|a)? 10/);
 });
