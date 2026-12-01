@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../course.css">
   <link rel="stylesheet" href="../../01/resource.css">
   <link rel="stylesheet" href="../../05/lesson.css">
-  <link rel="stylesheet" href="../lesson.css?v=rev06b">
+  <link rel="stylesheet" href="../lesson.css?v=rev06c">
 </head>
 <body data-lesson="6">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 06</a><span class="crumb">/ Pracovní list</span></nav>
@@ -21,20 +21,20 @@
   <p>Deset úloh · 50 bodů · počítej, kresli a zdůvodňuj.</p>
 </header>
 <div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div><section class="resource-section">
-<p>Jméno: ____________________ &nbsp; Třída: ______ &nbsp; Datum: ______</p><p>35–45 minut. Ke každému výpočtu napiš jednotku, do schématu doplň označení prvků.</p></section><section class="resource-section"><article class="worksheet-task"><h3>1. Povel a účinek (4 b.)</h3><p>Seřaď PLC, relé, motor, pás a snímač otáček. U každého popiš jeho úlohu.</p><div class="answer-lines tall"></div></article>
+<p>Jméno: ____________________ &nbsp; Třída: ______ &nbsp; Datum: ______</p><p>Pracuj postupně ve třech hodinách: 1. hodina úlohy 1–4, 2. hodina 5–6, 3. hodina 7–10. Ke každému výpočtu napiš jednotku, do schématu doplň označení prvků. Samostatný návrh 7–10 má ve 3. hodině 15 minut, pak následuje obhajoba.</p></section><section class="resource-section"><article class="worksheet-task"><h3>1. Povel a účinek (4 b.)</h3><p>Seřaď PLC, relé, motor, pás a snímač otáček. U každého popiš jeho úlohu.</p><div class="answer-lines tall"></div></article>
 <article class="worksheet-task"><h3>2. Volba akčního členu (5 b.)</h3><p>Vyber člen pro souvislý posuv, přímé přestavení vzduchového ventilu a krátké přitažení západky. Ke každému uveď jeden údaj, který potřebuješ znát.</p><div class="answer-lines tall"></div></article>
 <article class="worksheet-task"><h3>3. Dvě větve (5 b.)</h3><p>Cívka má 24 V / 1,68 W a motor 24 V / 60 W. Spočítej oba ustálené proudy. Která větev proudově vyhoví modelové mezi výstupu 100 mA?</p><div class="answer-lines tall"></div></article>
 <article class="worksheet-task"><h3>4. Rozběh (4 b.)</h3><p>Motor z úlohy 3 odebírá při rozběhu 7,5 A. Kolikrát naroste proud? Vysvětli, proč údaj 10 A pro odporovou zátěž k výběru kontaktu nestačí.</p><div class="answer-lines tall"></div></article>
 <article class="worksheet-task"><h3>5. Kontaktní schéma (6 b.)</h3><p>Nakresli START (NO), STOP (NC), cívku K a samodržný kontakt K. Vyznač cestu proudu při START a po jeho uvolnění.</p><div class="answer-box"></div></article>
 <article class="worksheet-task"><h3>6. Integrovaná logika (6 b.)</h3><p>Překresli úlohu 5 jako blokové schéma s hradly AND, OR a předchozím stavem K. Napiš logický výraz.</p><div class="answer-box"></div></article>
 <article class="worksheet-task"><h3>7. Vnější ovládání (5 b.)</h3><p>Přidej povolení z navazujícího stroje do obou schémat. Uveď, jaký stav je potřeba, aby K zůstala sepnutá.</p><div class="answer-box"></div></article>
-<article class="worksheet-task"><h3>8. Průběh K (4 b.)</h3><p>Urči K po stisku START, po uvolnění START, po ztrátě a po návratu povolení. START zůstává uvolněný po prvním pulzu.</p><div class="answer-lines tall"></div></article>
+<article class="worksheet-task"><h3>8. Průběh K (4 b.)</h3><p>Urči K po stisku START, po uvolnění START, po ztrátě a po návratu povolení. START zůstává uvolněný po prvním pulzu. Rozšíření: Jaký rozdíl nastane, když je START trvale držený při výpadku a návratu povolení? Vyzkoušej v laboratoři B.</p><div class="answer-lines tall"></div></article>
 <article class="worksheet-task"><h3>9. Diagnostika (5 b.)</h3><p>Povel Q = 1 a pomocný kontakt K hlásí sepnutí, snímač však pohyb nepotvrzuje. Napiš dvě různé možné příčiny a u každé kontrolu, která ji může odlišit. Vysvětli, proč samotný stav K není důkaz roztočeného motoru.</p><div class="answer-lines tall"></div></article>
 <article class="worksheet-task"><h3>10. Návrh podavače (6 b.)</h3><p>Navrhni podavač s vnějším povolením a potvrzením pohybu. Doplň čtyři kontrolní scénáře a vysvětli, jak řešíš přidržený START při obnově povolení.</p><div class="answer-box"></div></article>
 
 </section>
 <section class="resource-section mer-lab-protocol" id="protokol">
-<h2>Laboratorní protokol</h2>
+<h2>Laboratorní protokol</h2><p><strong>Předpověď před kliknutím:</strong> porovnej běžný START, přidržený START a poruchu cívky. Zapiš samostatně povel Q, stav cívky K, kontakt, napájení, pohyb a snímač. Co dokážeš a co teprve předpokládáš?</p>
 <p>Použij <a href="../laborator/#diagnostika">diagnostický model D</a>. Vyber přesné tlačítko závady a po každém pokusu uveď, co jednotlivé údaje opravdu dokazují. Závadu neodvozuj pouze ze signálu Q.</p><table class="resource-table"><thead><tr><th scope="col">Pokus</th><th scope="col">Předpověď</th><th scope="col">Pozorování</th><th scope="col">Další ověření</th></tr></thead><tbody>
 <tr><td>Ztráta povolení</td><td>________</td><td>________</td><td>________</td></tr>
 <tr><td>Chybí napájení</td><td>________</td><td>________</td><td>________</td></tr>
