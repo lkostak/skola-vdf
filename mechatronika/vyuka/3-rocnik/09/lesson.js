@@ -93,7 +93,7 @@
       paint(panel.querySelector("[data-half-a]"),"Bit A",A);
       paint(panel.querySelector("[data-half-b]"),"Bit B",B);
       set(panel,"[data-half-sum]",d.sum);set(panel,"[data-half-carry]",d.carry);
-      set(panel,"[data-half-eq]",A+" + "+B+" = "+d.carry+d.sum+"₂ ("+d.total+"₁₀)");
+      set(panel,"[data-half-eq]",A+" + "+B+" = "+String(d.carry)+String(d.sum)+"₂ ("+d.total+"₁₀)");
       makeTable(panel,"[data-half-table]",["A","B","S","C"],truthHalf().map(x=>[x.a,x.b,x.sum,x.carry]),2*A+B);
     }
     panel.querySelector("[data-half-a]").addEventListener("click",()=>{A=1-A;render();});
