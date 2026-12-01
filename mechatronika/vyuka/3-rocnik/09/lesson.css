@@ -1,0 +1,40 @@
+/* Téma 09 sdílí stejné výukové komponenty jako témata 07–08. */
+.mer-combi .mer-flow-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:1.1rem 0;}
+.mer-combi .mer-flow-steps span{background:rgba(7,74,95,.65);border:1px solid rgba(123,205,218,.36);border-radius:8px;padding:.9rem .45rem;text-align:center;font-size:.92rem;font-weight:800;color:#ffdf89;}
+.mer-combi .mer-two-col,.mer-combi .mer-model .mer-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0;}
+.mer-combi .mer-two-col article{min-width:0;background:rgba(6,51,70,.7);border:1px solid rgba(130,204,217,.32);padding:1rem;border-radius:8px;}
+.mer-combi .mer-two-col h3,.mer-combi .mer-two-col h4{margin:.1rem 0 .45rem;}
+.mer-combi .mer-schematic{width:100%;height:auto;max-width:970px;display:block;margin:1rem auto;}
+.mer-combi .mer-model{padding:1.25rem;border:1px solid rgba(121,208,223,.36);background:rgba(0,40,55,.69);border-radius:10px;margin:1.1rem 0;}
+.mer-combi .mer-model h3{margin:.2rem 0 1rem;}
+.mer-combi .mer-model-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:.9rem 0;}
+.mer-combi .mer-control-buttons{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0;}
+.mer-combi .mer-control-buttons button,.mer-combi .mer-predict-row button{font:inherit;padding:.67rem .9rem;border:1px solid #70bfd3;border-radius:7px;background:#07556e;color:white;font-weight:700;min-height:44px;cursor:pointer;}
+.mer-combi .mer-control-buttons button[aria-pressed=true],.mer-combi .mer-control-buttons button[data-on=true]{color:#fff3bd;background:#236451;border-color:#95debb;}
+.mer-combi .mer-control-buttons button:focus-visible,.mer-combi .mer-predict-row button:focus-visible{outline:3px solid #ffdc65;outline-offset:3px;}
+.mer-combi .mer-binary-result{padding:1rem;background:rgba(2,29,44,.8);border:1px solid rgba(138,208,225,.3);border-radius:8px;}
+.mer-combi .mer-big-readout{font-size:clamp(1.45rem,3vw,2.4rem);font-weight:800;color:#ffe08a;}
+.mer-combi .mer-stage{display:flex;gap:.7rem;align-items:stretch;flex-wrap:wrap;margin:.9rem 0;}
+.mer-combi .mer-stage span{display:inline-block;padding:.6rem .8rem;background:#105a72;border:1px solid rgba(153,219,230,.38);border-radius:7px;line-height:1.7;}
+.mer-combi .mer-stage strong{color:#ffdc87;}
+.mer-combi .mer-truth-table tr.is-current td{background:#1b6678!important;color:#fff4af;font-weight:800;border-color:#7fded2;}
+.mer-combi .mer-truth-table{font-variant-numeric:tabular-nums;}
+.mer-combi .mer-decoder-outputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.15rem 0;}
+.mer-combi .mer-decoder-outputs span{display:flex;justify-content:center;align-items:center;min-height:70px;text-align:center;padding:.5rem;border-radius:8px;font-size:1.2rem;font-weight:800;color:#c5e1e9;background:#123d4c;border:2px solid #6f9cab;}
+.mer-combi .mer-decoder-outputs span[data-on=true]{background:#246650;color:#ffed9b;border-color:#9ee6bf;box-shadow:0 0 0 1px rgba(139,226,194,.28);}
+.mer-combi .mer-technical-note{padding:1rem;border-left:4px solid #f3cb74;background:rgba(94,71,22,.15);margin:1rem 0;}
+.mer-combi .mer-prediction-check{padding:1rem;border:1px solid rgba(255,215,132,.44);border-radius:9px;background:rgba(68,49,22,.25);margin:1rem 0;}
+.mer-combi .mer-prediction-check label{color:#ffe7b0;font-weight:700;}
+.mer-combi .mer-predict-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:.8rem 0;}
+.mer-combi .mer-predict-row input{width:115px;min-height:43px;background:#082f3e;color:white;border:1px solid #98d7e3;border-radius:7px;padding:.65rem;text-align:center;font:inherit;}
+.mer-combi .mer-prediction-check [role=status]{font-weight:700;color:#fff2c0;}
+.mer-combi .mer-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0;}
+.mer-combi .mer-comparison article{border:1px solid rgba(131,207,225,.35);padding:1rem;border-radius:8px;background:rgba(4,51,71,.6);}
+.mer-combi .mer-comparison article strong{display:block;color:#ffdf82;font-size:clamp(1.15rem,2.8vw,1.8rem);word-break:break-word;}
+.mer-combi .mer-formula{font-size:1.16rem;font-weight:800;color:#ffe19a;margin:1rem 0;letter-spacing:.025em;}
+.mer-combi .mer-schematic .signal{stroke:#94dcdf;stroke-width:3;fill:none;stroke-linecap:round;}
+.mer-combi .mer-schematic .gate{fill:#08495e;stroke:#80dce5;stroke-width:2.5;}
+.mer-combi .mer-schematic text{fill:#effcff;font-family:sans-serif;font-weight:700;}
+@media(max-width:800px){.mer-combi .mer-flow-steps{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:650px){.mer-combi .mer-model-row,.mer-combi .mer-two-col,.mer-combi .mer-model .mer-two-col,.mer-combi .mer-comparison{grid-template-columns:1fr;}.mer-combi .mer-flow-steps{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-combi .mer-decoder-outputs{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media print{.mer-combi .mer-control-buttons{display:none;}.mer-combi .mer-model{break-inside:avoid;}}
