@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Praktický výukový prototyp: Maturita 2027 od informačního chaosu k systému.">
+  <title>Maturita 2027 | Projektový pilot</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <header class="masthead">
+    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.1</span></div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">JEDEN PROJEKT · JEDEN SYSTÉM</p>
+        <h1>Maturita <em>2027</em></h1>
+        <p class="lede">Zdroje, otázky, úkoly a postup přípravy. Všechno přehledně na jednom místě.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">27<span>→</span></div>
+    </div>
+    <nav class="tabs" aria-label="Hlavní navigace">
+      <button type="button" class="tab active" data-view="prehled" aria-current="page">Přehled</button>
+      <button type="button" class="tab" data-view="otazky">Maturitní otázky</button>
+      <button type="button" class="tab" data-view="ukoly">Projektové úkoly</button>
+      <button type="button" class="tab" data-view="metodika">Metodika</button>
+    </nav>
+  </header>
+
+  <main id="obsah" class="page">
+    <div class="notice"><strong>Tohle je experiment.</strong> Používáme fiktivní příklady. Tvoje změny se ukládají jen v tomto prohlížeči, ne na GitHub ani spolužákům. <a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/README.md">Omezení prototypu</a>.</div>
+
+    <section id="panel-prehled" class="panel" aria-labelledby="heading-prehled">
+      <div class="section-title"><div><p class="kicker">01 / Orientace</p><h2 id="heading-prehled">Jak jsme na tom?</h2></div><p>Materiály a znalosti jsou dvě různé věci.</p></div>
+      <div id="statistiky" class="stats" aria-live="polite"></div>
+      <div class="two-col">
+        <article class="surface">
+          <p class="kicker">První konkrétní krok</p>
+          <h3>Vyzkoušej systém na jedné otázce</h3>
+          <p>Najdi otázku, změň stav jejích materiálů a potom samostatně stav naučení. Sleduj, co se stane s přehledem.</p>
+          <button type="button" class="action" data-go="otazky">Otevřít katalog otázek →</button>
+        </article>
+        <article class="surface">
+          <p class="kicker">Projektové řízení</p>
+          <h3>Co je potřeba dokončit?</h3>
+          <div id="next-tasks"></div>
+          <button type="button" class="action ghost" data-go="ukoly">Otevřít úkoly →</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-otazky" class="panel" aria-labelledby="heading-otazky" hidden>
+      <div class="section-title"><div><p class="kicker">02 / Znalostní katalog</p><h2 id="heading-otazky">Maturitní otázky</h2></div><p>Dva nezávislé stavy: podklady a naučení.</p></div>
+      <div class="surface">
+        <form id="form-question" class="form-grid">
+          <div><label for="q-title">Název otázky</label><input id="q-title" name="title" placeholder="Např. Datové struktury" maxlength="160" required></div>
+          <div><label for="q-subject">Předmět</label><input id="q-subject" name="subject" placeholder="Např. Informatika" maxlength="100" required></div>
+          <div><label for="q-url">Odkaz na zdroj (volitelný)</label><input id="q-url" name="url" type="url" placeholder="https://…" maxlength="1200"></div>
+          <button type="submit" class="action">+ Přidat otázku</button>
+        </form>
+        <div class="filters"><label for="q-search">Vyhledat <input id="q-search" type="search" placeholder="Název nebo předmět…"></label><label for="q-filter">Předmět <select id="q-filter"><option value="">Všechny</option></select></label></div>
+      </div>
+      <div id="questions-table" class="question-list" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-ukoly" class="panel" aria-labelledby="heading-ukoly" hidden>
+      <div class="section-title"><div><p class="kicker">03 / Kanban</p><h2 id="heading-ukoly">Projektové úkoly</h2></div><p>Přesouvej úkoly mezi třemi stavy.</p></div>
+      <form id="form-task" class="surface task-form"><div><label for="task-title">Nový projektový úkol</label><input id="task-title" maxlength="200" placeholder="Co konkrétně je potřeba udělat?" required></div><button type="submit" class="action">+ Přidat úkol</button></form>
+      <div id="kanban" class="kanban" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-metodika" class="panel" aria-labelledby="heading-metodika" hidden>
+      <div class="section-title"><div><p class="kicker">04 / Proč to děláme</p><h2 id="heading-metodika">Od problému k výsledku</h2></div><p>Metodika přežije i změnu aplikací.</p></div>
+      <div class="steps">
+        <article class="surface"><span>01</span><h3>Zadání</h3><p>Co je problém, proč ho řešíme a jak poznáme úspěch?</p><a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/docs/01-zadani.md">Dokument →</a></article>
+        <article class="surface"><span>02</span><h3>AS-IS</h3><p>Jak současný systém doopravdy funguje?</p><a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/docs/02-as-is.md">Analýza →</a></article>
+        <article class="surface"><span>03</span><h3>TO-BE</h3><p>Jak má fungovat prostředí po změně?</p><a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/docs/03-to-be.md">Požadavky →</a></article>
+        <article class="surface"><span>04</span><h3>WBS a Gantt</h3><p>Jak rozložit práci a naplánovat návaznosti?</p><a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/docs/04-plan-wbs.md">Plán →</a></article>
+        <article class="surface"><span>05</span><h3>Use Case a procesy</h3><p>Co uživatel potřebuje dělat a jak činnosti probíhají?</p><a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/docs/05-proces-a-use-case.md">Schéma →</a></article>
+        <article class="surface"><span>06</span><h3>Rizika a kontrola</h3><p>Co se může pokazit a jak ověříme výsledky?</p><a href="https://github.com/lkostak/skola-vdf/blob/main/programove-vybaveni/maturita-2027/docs/06-rizika.md">Registr rizik →</a></article>
+      </div>
+      <article class="surface reflection"><h3>Co je univerzální?</h3><p>Vyměň „Maturitu 2027“ za exkurzi, stavbu robota nebo osobní podnikatelský plán. Zadání, analýza, úkoly, milníky a kontrola zůstávají. Mění se obsah projektu.</p></article>
+    </section>
+
+    <section class="footer-tools" aria-labelledby="data-heading">
+      <div><p class="kicker">Moje data</p><h2 id="data-heading">Přenes si svoji práci</h2><p>Ulož zálohu do JSON. Další počítač sám nic nevidí, dokud soubor nenačteš.</p><p id="storage-status" class="small-status" role="status"></p></div>
+      <div class="toolbar"><button type="button" id="export" class="action">Export JSON ↓</button><button type="button" id="import-button" class="action ghost">Import JSON ↑</button><input id="import-file" class="sr-only" type="file" accept=".json,application/json"><button type="button" id="reset" class="action subtle">Obnovit ukázku</button></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>MATURITA 2027 · učitelský pilot</span><span>GitHub uchovává zdrojový kód, nikoli osobní data v tomto demonstrátoru.</span></footer>
+</body>
+</html>
