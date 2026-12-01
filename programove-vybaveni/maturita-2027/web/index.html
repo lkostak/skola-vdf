@@ -16,19 +16,19 @@
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
   <header class="masthead">
-    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.3.1</span></div>
+    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.4</span></div>
     <div class="hero">
       <div>
         <p class="eyebrow">JEDEN PROJEKT · JEDEN SYSTÉM</p>
         <h1>Maturita <em>2027</em></h1>
-        <p class="lede">Nejdřív sbíráme zdroje, pak je přiřazujeme k otázkám. Materiály na jednom místě.</p>
+        <p class="lede">Přehledně od předmětu přes maturitní otázku až ke studijním podkladům.</p>
       </div>
       <div class="hero-mark" aria-hidden="true">27<span>→</span></div>
     </div>
     <nav class="tabs" aria-label="Hlavní navigace">
       <button type="button" class="tab active" data-view="prehled" aria-current="page">Přehled</button>
+      <button type="button" class="tab" data-view="otazky">Předměty a otázky</button>
       <button type="button" class="tab" data-view="zdroje">Knihovna zdrojů</button>
-      <button type="button" class="tab" data-view="otazky">Maturitní otázky</button>
       <button type="button" class="tab" data-view="ukoly">Projektové úkoly</button>
       <button type="button" class="tab" data-view="metodika">Metodika</button>
     </nav>
@@ -44,9 +44,9 @@
       <div class="two-col">
         <article class="surface">
           <p class="kicker">První konkrétní krok</p>
-          <h3>Začni jedním skutečným zdrojem</h3>
-          <p>Nahraj prezentaci, PDF nebo přidej odkaz. Označ typ a původ, připoj ho k jedné či více otázkám. Pak otevři otázku a podívej se na její podklady.</p>
-          <button type="button" class="action" data-go="zdroje">Otevřít knihovnu zdrojů →</button>
+          <h3>Vyber předmět a maturitní otázku</h3>
+          <p>Nejdřív si vyber předmět. V něm najdeš seznam maturitních otázek a u každé otázky zdroje, které k ní patří.</p>
+          <button type="button" class="action" data-go="otazky">Otevřít předměty →</button>
         </article>
         <article class="surface">
           <p class="kicker">Projektové řízení</p>
@@ -95,17 +95,31 @@
     </section>
 
     <section id="panel-otazky" class="panel" aria-labelledby="heading-otazky" hidden>
-      <div class="section-title"><div><p class="kicker">03 / Otázky a jejich zdroje</p><h2 id="heading-otazky">Maturitní otázky</h2></div><p>Dva nezávislé stavy: podklady a naučení.</p></div>
-      <div class="surface">
-        <form id="form-question" class="form-grid">
-          <div><label for="q-title">Název otázky</label><input id="q-title" name="title" placeholder="Např. Datové struktury" maxlength="160" required></div>
-          <div><label for="q-subject">Předmět</label><input id="q-subject" name="subject" placeholder="Např. Informatika" maxlength="100" required></div>
-          <button type="submit" class="action">+ Přidat otázku</button>
+      <div id="subjects-overview">
+        <div class="section-title"><div><p class="kicker">02 / Struktura přípravy</p><h2 id="heading-otazky">Předměty</h2></div><p>Otevři předmět a zobraz jeho maturitní otázky.</p></div>
+        <div id="subjects-grid" class="subjects-grid"></div>
+        <form id="form-subject" class="surface subject-create">
+          <div><h3>+ Nový maturitní předmět</h3><p class="meta">Například Informatika, Angličtina nebo Mechatronika.</p></div>
+          <label for="subject-title">Název předmětu <input id="subject-title" maxlength="100" placeholder="Název předmětu" required></label>
+          <button type="submit" class="action">Přidat předmět</button>
         </form>
-        <div class="example-add"><button type="button" class="action ghost" id="add-example" hidden>+ Přidat ukázkovou otázku Číselné soustavy</button></div>
-        <div class="filters"><label for="q-search">Vyhledat <input id="q-search" type="search" placeholder="Název nebo předmět…"></label><label for="q-filter">Předmět <select id="q-filter"><option value="">Všechny</option></select></label></div>
       </div>
-      <div id="questions-table" class="question-list" aria-live="polite"></div>
+      <div id="subject-questions" hidden>
+        <button id="subject-back" class="back-to-list" type="button">← Všechny předměty</button>
+        <div class="section-title subject-heading">
+          <div><p class="kicker">Předmět / maturitní otázky</p><h2 id="current-subject-title"></h2><p class="meta" id="current-subject-stats"></p></div>
+          <button class="action ghost" id="rename-subject" type="button">Přejmenovat předmět</button>
+        </div>
+        <div class="surface">
+          <form id="form-question" class="subject-question-create">
+            <label for="q-title">Nová maturitní otázka <input id="q-title" name="title" placeholder="Např. Číselné soustavy" maxlength="160" required></label>
+            <button type="submit" class="action">+ Přidat otázku k předmětu</button>
+          </form>
+          <div class="example-add"><button type="button" class="action ghost" id="add-example" hidden>+ Přidat ukázkovou otázku Číselné soustavy</button></div>
+          <label class="subject-question-search" for="q-search">Vyhledat otázku <input id="q-search" type="search" placeholder="Název otázky…"></label>
+        </div>
+        <div id="questions-table" class="question-list" aria-live="polite"></div>
+      </div>
     </section>
 
     <section id="panel-detail" class="panel" aria-label="Detail maturitní otázky" hidden><div id="detail-view"></div></section>

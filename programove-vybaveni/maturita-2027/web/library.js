@@ -13,8 +13,17 @@
     const M=config.model,F=config.files;
     let preselectedId=null, filter='';
     function choices(selected){
-      const ids=new Set(selected||[]);
-      return config.getState().questions.map(q=>'<label class="bind-check"><input type="checkbox" value="'+esc(q.id)+'"'+(ids.has(q.id)?' checked':'')+'><span>'+esc(q.subject)+' · '+esc(q.title)+'</span></label>').join('') || '<p class="meta">Zatím nejsou založeny žádné otázky.</p>';
+      const ids=new Set(selected||[]),state=config.getState();
+      if(!state.subjects.length)return '<p class="meta">Nejdřív založ maturitní předmět a jeho otázky.</p>';
+      return [...state.subjects].sort((a,b)=>a.name.localeCompare(b.name,'cs')).map(subject=>{
+        const questions=state.questions.filter(q=>q.subjectId===subject.id);
+        if(!questions.length)return '';
+        return '<div class="binding-subject" role="group" aria-label="'+esc(subject.name)+'">'+
+          '<div class="binding-subject-name">'+esc(subject.name)+'</div>'+
+          questions.map(q=>'<label class="bind-check"><input type="checkbox" value="'+esc(q.id)+'"'+
+          (ids.has(q.id)?' checked':'')+'><span>'+esc(q.title)+'</span></label>').join('')+
+          '</div>';
+      }).join('')||'<p class="meta">Zatím není založená žádná maturitní otázka.</p>';
     }
     function checkValues(container){
       return Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(x=>x.value);
