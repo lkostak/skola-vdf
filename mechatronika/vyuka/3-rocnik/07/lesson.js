@@ -22,11 +22,13 @@
     return null;
   };
   const decision = (present, quality, ready) => Boolean(present && quality && ready);
+  const masked = (value, mask) => numeric(value, 0, 255) && [1,2,4,8].includes(mask) ? (value & mask)!==0 : null;
+  const sensorInput = (physical, stuckOne) => Boolean(physical || stuckOne);
   const flags = value => numeric(value,0,15) ? {
     present: Boolean(value & 8), quality:Boolean(value & 4),
     ready:Boolean(value & 2), alarm:Boolean(value & 1)
   } : null;
-  window.MER3Lesson07Model = {toBinary,fromBinary,weighted,logic,decision,flags};
+  window.MER3Lesson07Model = {toBinary,fromBinary,weighted,logic,decision,flags,masked,sensorInput};
 
   const setText = (root, selector, text) => {const e=root.querySelector(selector);if(e)e.textContent=String(text);};
   const paintBits = (root, selector, bits) => {
@@ -131,6 +133,53 @@
     panel.querySelector("[data-station-quality]").addEventListener("click",()=>{quality=!quality;render();});
     panel.querySelector("[data-station-ready]").addEventListener("click",()=>{ready=!ready;render();});
     panel.querySelector("[data-station-reset]").addEventListener("click",()=>{present=true;quality=true;ready=false;render();});
+    render();
+  });
+
+  document.querySelectorAll("[data-mask-model]").forEach(panel=>{
+    let value=10,mask=8;
+    const input=panel.querySelector("[data-register-input]");
+    function render(){
+      const bits=toBinary(value,8);
+      input.value=String(value);
+      paintBits(panel,"[data-register-bits]",bits);
+      setText(panel,"[data-register-binary]",bits);
+      const flag=masked(value,mask);
+      const position={8:3,4:2,2:1,1:0}[mask];
+      setText(panel,"[data-mask-result]","Bit "+position+" = "+Number(flag));
+      setText(panel,"[data-mask-formula]",value+" AND "+mask+" = "+(value & mask)+
+        (flag?" (nenulové → bit je 1)":" (nula → bit je 0)"));
+      panel.querySelectorAll("[data-mask]").forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.mask)===mask)));
+    }
+    input.addEventListener("input",()=>{
+      const next=Number(input.value);
+      if(!numeric(next,0,255)){setText(panel,"[data-mask-result]","Zadej celé číslo 0–255.");return;}
+      value=next;render();
+    });
+    panel.querySelectorAll("[data-mask]").forEach(button=>button.addEventListener("click",()=>{mask=Number(button.dataset.mask);render();}));
+    panel.querySelector("[data-mask-reset]").addEventListener("click",()=>{value=10;mask=8;render();});
+    render();
+  });
+  document.querySelectorAll("[data-sensor-fault-model]").forEach(panel=>{
+    let physical=true,stuck=false;
+    const btnPart=panel.querySelector("[data-physical-part]"),btnStuck=panel.querySelector("[data-fault-stuck]");
+    function render(){
+      const measured=sensorInput(physical,stuck);
+      const command=decision(measured,true,true);
+      btnPart.setAttribute("aria-pressed",String(physical));
+      btnStuck.setAttribute("aria-pressed",String(stuck));
+      btnPart.textContent="Skutečný díl: "+(physical?"ANO":"NE");
+      btnStuck.textContent="Porucha snímače: "+(stuck?"ZASEKNUTÝ V 1":"NE");
+      setText(panel,"[data-physical-result]",physical?"ANO":"NE");
+      setText(panel,"[data-sensed-result]",Number(measured));
+      setText(panel,"[data-command-result]",Number(command));
+      setText(panel,"[data-fault-explain]",measured!==physical
+       ?"Rozpor: PLC dostává bit 1, ačkoli díl chybí. Booleova podmínka je vyhodnocena správně z nesprávného vstupu."
+       :"Bit snímače odpovídá fyzické přítomnosti dílu. Povel závisí na pravdivých vstupních údajích.");
+    }
+    btnPart.addEventListener("click",()=>{physical=!physical;render();});
+    btnStuck.addEventListener("click",()=>{stuck=!stuck;render();});
+    panel.querySelector("[data-fault-reset]").addEventListener("click",()=>{physical=true;stuck=false;render();});
     render();
   });
   document.querySelectorAll("[data-quiz]").forEach(form=>{
