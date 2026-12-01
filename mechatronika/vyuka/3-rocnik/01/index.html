@@ -9,11 +9,19 @@
   <link rel="stylesheet" href="../../../../assets/css/site.css">
   <link rel="stylesheet" href="../course.css">
   <link rel="stylesheet" href="lesson.css">
+  <link rel="stylesheet" href="resource.css">
 </head>
 <body data-lesson="1">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span><a href="../">3. ročník</a><span class="crumb">/ Téma 01</span></nav>
 <main class="content mechatronika-01 lesson-standard">
   <a href="../" class="course-back">← Všechna témata 3. ročníku</a>
+  <nav class="lesson-tabs" aria-label="Části tématu 01">
+    <a class="active" aria-current="page" href="./">Výklad</a>
+    <a href="laborator/">Laboratoř</a>
+    <a href="studijni-material/">Studijní materiál</a>
+    <a href="pracovni-list/">Pracovní list</a>
+    <a href="test/">Test</a>
+  </nav>
   <header class="m-hero">
     <div class="hero-copy">
       <div class="eyebrow">MECHATRONIKA A ROBOTIKA · TÉMA 01</div>
@@ -71,9 +79,27 @@
     </div>
   </section>
 
+
+  <section class="lesson-outline" id="kostra" aria-labelledby="kostra-title">
+    <div class="kicker">PŘEHLED K OPAKOVÁNÍ</div>
+    <h2 id="kostra-title">Co musíš umět vysvětlit a předvést</h2>
+    <p>Nejde o seznam definic k naučení nazpaměť. U každého bodu zkus vlastními slovy vysvětlit princip a ukázat ho na skutečném stroji.</p>
+    <div class="lesson-outline-list">
+      <details><summary><span>01</span> Co je mechatronika a proč propojuje více oborů?</summary><div class="outline-answer"><p>Mechatronika spojuje mechanickou konstrukci, elektrické a elektronické části, snímače, řízení a software do jednoho funkčního zařízení. Smyslem není přidat ke stroji počítač, ale navrhnout spolupráci všech částí tak, aby zařízení vykonalo požadovanou činnost.</p><p><strong>Předveď:</strong> Na třídicím dopravníku ukaž, co je mechanika, snímání, řízení a pohon.</p><a href="#zaklad">Přejít k výkladu</a></div></details>
+      <details><summary><span>02</span> V čem se liší ruční a programově řízený stroj?</summary><div class="outline-answer"><p>U ručního soustruhu nastavuje obsluha pohyby přímo. U CNC stroje vykonává řídicí systém program a využívá informace o poloze a stavu stroje. Oba stroje potřebují přesnou mechaniku; rozdíl je ve způsobu řízení.</p><p><strong>Předveď:</strong> Uveď jednu výhodu CNC a jednu situaci, kde je ruční práce vhodná.</p><a href="#stroje">Přejít k výkladu</a></div></details>
+      <details><summary><span>03</span> Jakých pět funkcí hledáme v mechatronickém systému?</summary><div class="outline-answer"><p>Snímač získává informaci, řídicí jednotka rozhoduje podle programu, akční člen mění povel ve fyzickou činnost, mechanika pohyb přenáší a zdroj energie umožňuje provoz. Jedna skutečná součást může plnit více funkcí.</p><p><strong>Nakresli:</strong> Snímač → řídicí jednotka → akční člen → mechanika; doplň zdroj energie.</p><a href="#casti">Přejít k výkladu</a></div></details>
+      <details><summary><span>04</span> Jak projde informace třídicím dopravníkem?</summary><div class="outline-answer"><p>Snímač rozpozná vlastnost dílu a pošle signál řídicí jednotce. PLC podle pravidla aktivuje nebo neaktivuje vyřazovací pohon. Když je signál snímače chybný, může být výsledek špatný i při správném programu.</p><p><strong>Vyzkoušej:</strong> Kovový díl se zapnutým a vypnutým snímačem.</p><a href="#dopravnik">Přejít k výkladu</a></div></details>
+      <details><summary><span>05</span> Jaký je rozdíl mezi ovládáním a regulací?</summary><div class="outline-answer"><p>Automatické ovládání může vykonat předem určený povel bez měření výsledku, například sepnutí topení na čas. Regulace využívá zpětnou vazbu: měří skutečný stav a podle něj mění zásah. V modelu termostat vypne topení po dosažení nastavené teploty.</p><p><strong>Nakresli:</strong> Regulátor → topení → místnost → snímač teploty → regulátor.</p><a href="#regulace">Přejít k výkladu</a></div></details>
+      <details><summary><span>06</span> Proč automatizujeme a kdy to nemusí dávat smysl?</summary><div class="outline-answer"><p>Automatizace může zlepšit opakovatelnost, výkon a bezpečnost. Před nasazením však musíme posoudit náklady, údržbu, spolehlivost a rizika. U tisíců stejných výrobků se investice může vyplatit; u jednorázové opravy nemusí.</p><p><strong>Obhaj:</strong> Dva přínosy a dvě podmínky zavedení automatizace.</p><a href="#automatizace">Přejít k výkladu</a></div></details>
+      <details><summary><span>07</span> Dokážeš rozebrat parkovací závoru?</summary><div class="outline-answer"><p>Urči detekci vozidla, rozhodnutí řídicí jednotky, motor, rameno závory a napájení. Nezapomeň na samostatné bezpečnostní opatření proti zavření do vozidla.</p><p><strong>Předveď:</strong> Blokové schéma, tok signálů a návrh detekce překážky.</p><a href="#zavora">Přejít k příkladu</a></div></details>
+    </div>
+    <p class="outline-footer">Chceš si principy samostatně vyzkoušet? <a href="laborator/">Otevři Laboratoř</a>. K opakování bez simulací slouží <a href="studijni-material/">studijní text</a>.</p>
+  </section>
+
   <nav class="m-contents" aria-label="Obsah tématu">
     <span class="kicker">V TOMTO TÉMATU</span>
     <a href="#cile">Cíle lekce</a>
+    <a href="#kostra">Co musíš umět</a>
     <a href="#zaklad">Co je mechatronika</a>
     <a href="#stroje">Klasický a mechatronický stroj</a>
     <a href="#casti">Pět částí systému</a>
@@ -313,6 +339,7 @@
     <ol><li>Mechatronika propojuje několik technických oborů.</li><li>Snímač poskytuje informaci o okolí nebo stroji.</li><li>Řídicí jednotka rozhoduje podle pravidel.</li><li>Akční člen využívá energii k fyzické činnosti.</li><li>Regulace používá zpětnou vazbu o skutečném stavu.</li></ol>
     <blockquote>Stroj získává informace, rozhoduje a mění skutečný svět.</blockquote>
     <p>Dokážeš-li těchto pět bodů vysvětlit vlastními slovy a ukázat je na konkrétním zařízení, základ mechatroniky chápeš.</p>
+    <div class="lesson-resource-links"><a href="laborator/">Laboratoř</a><a href="studijni-material/">Studijní materiál</a><a href="pracovni-list/">Pracovní list</a><a href="test/">Závěrečný test</a></div>
     <nav class="course-next" aria-label="Pokračování výuky"><a href="../">← Všechna témata</a><a href="../02/">Téma 02: Mechatronika a robotika kolem nás →</a></nav>
   </section>
 </main>
