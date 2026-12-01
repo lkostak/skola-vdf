@@ -1,0 +1,25 @@
+name: Programové vybavení · Maturita 2027 pilot
+on:
+  pull_request:
+    paths:
+      - 'programove-vybaveni/maturita-2027/**'
+      - '.github/workflows/pv-maturita-pilot-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'programove-vybaveni/maturita-2027/**'
+      - '.github/workflows/pv-maturita-pilot-tests.yml'
+jobs:
+  model-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JS syntax
+        run: |
+          node --check programove-vybaveni/maturita-2027/web/model.js
+          node --check programove-vybaveni/maturita-2027/web/app.js
+      - name: Run model tests
+        run: node --test programove-vybaveni/maturita-2027/tests/model.test.cjs
