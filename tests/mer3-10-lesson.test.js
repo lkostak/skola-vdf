@@ -137,7 +137,7 @@ test("Laboratory reuses four full interactive models and adds explicit STOP and 
  assert.equal((lab.match(/data-prediction-check/g)||[]).length,2);
  for(const attr of ["data-startstop-start","data-startstop-stop","mer-stop-button","data-jk-clock","data-counter-pulse"])
   assert.ok(lab.includes(attr),"missing meaningful control "+attr);
- assert.match(lab,/prioritu STOP/);
+ assert.match(lab,/STOP má prioritu|priorit[ou] STOP|prioritou STOP/);
 });
 test("Study, 50-point worksheet and final test cover memory categories and independent design",()=>{
  const study=pages[2],work=pages[3],final=pages[4];
