@@ -62,7 +62,7 @@ test('Laboratory, worksheet, test and study text distinguish stored and output s
  assert.ok(lab.includes('mer-design-reveal'));
  assert.ok(lab.includes('15 minut vlastní práce'));
  assert.ok(lab.includes('Varianta B'));
- assert.ok(lab.includes('POVOLEN'));
+ assert.ok(lab.includes('data-startstop-q'));
  assert.ok(sheet.includes('hlavní samostatný návrh 15 minut'));
  assert.ok(study.includes('Úplná studijní opora'));
  assert.ok(exam.includes('variant(u|y) B')||exam.includes('variantu B')||exam.includes('B (při ztrátě E'));
