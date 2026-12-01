@@ -1,0 +1,44 @@
+/* Mechatronika 4. ročník: tematický plán sdílí školní identitu a katalogovou navigaci 3. ročníku. */
+.mer4-plan .hero{padding-bottom:22px}
+.mer4-plan .hero .lead strong{font-weight:600;color:#f6fafb}
+.mer4-plan .course-facts .pill{background:rgba(0,21,28,.32);border-color:rgba(143,216,232,.4);color:#e3f5f8}
+.mer4-plan .plan-notice{margin:23px 0 0;padding:16px 21px;max-width:980px;border-left:4px solid var(--yellow);background:rgba(0,27,34,.5);font-size:.92rem;line-height:1.75;color:#d4edf3}
+.mer4-plan .plan-notice strong{color:#ffe59b}
+.mer4-plan .course-jump{margin-top:22px}
+.mer4-plan .plan-instruction{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin:9px 0 7px;color:rgba(255,255,255,.82);font-size:.91rem;line-height:1.65}
+.mer4-plan #plan-count{color:#ffe29e;font-weight:700;white-space:nowrap}
+.mer4-plan .course-group{scroll-margin-top:30px}
+.mer4-plan .course-group-heading{max-width:1060px}
+.mer4-plan .course-group-heading p{max-width:900px}
+.mer4-plan .plan-topic-list{display:grid;gap:12px;margin-top:24px}
+.mer4-plan .plan-topic{background:rgba(0,24,33,.52);border:1px solid rgba(147,204,217,.23);border-left:4px solid rgba(64,211,239,.5);transition:border-color .15s,background .15s}
+.mer4-plan .plan-topic:hover{background:rgba(0,25,36,.78);border-left-color:var(--yellow)}
+.mer4-plan .plan-topic[open]{border-color:rgba(255,212,0,.42);border-left-color:var(--yellow);background:rgba(0,27,39,.88)}
+.mer4-plan .plan-topic>summary{display:grid;grid-template-columns:64px minmax(0,1fr) 38px;gap:18px;align-items:center;min-height:110px;padding:22px 26px;cursor:pointer;list-style:none}
+.mer4-plan .plan-topic>summary::-webkit-details-marker{display:none}
+.mer4-plan .plan-topic>summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.mer4-plan .plan-number{font-size:1.65rem;line-height:1;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.mer4-plan .plan-title strong{display:block;color:white;font-size:clamp(1.05rem,2.1vw,1.26rem);line-height:1.45}
+.mer4-plan .plan-title small{display:block;margin-top:7px;color:#b1d3df;font-size:.81rem;font-weight:600;line-height:1.4}
+.mer4-plan .plan-expand{position:relative;display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(255,212,0,.52);border-radius:100%;transition:transform .15s;color:var(--yellow)}
+.mer4-plan .plan-expand:after{content:"+";font:700 1.65rem/1 Raleway,Arial,sans-serif}
+.mer4-plan .plan-topic[open] .plan-expand:after{content:"−";font-size:1.65rem}
+.mer4-plan .plan-body{padding:0 27px 25px 108px;animation:mer4-reveal .18s ease-out}
+@keyframes mer4-reveal{from{opacity:.5;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+.mer4-plan .plan-halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;border-top:1px solid rgba(177,221,233,.19);padding-top:19px}
+.mer4-plan .plan-half{padding:18px 20px;min-width:0;background:rgba(3,60,74,.56);border:1px solid rgba(149,209,221,.23)}
+.mer4-plan .plan-half:nth-child(2){background:rgba(35,51,60,.58);border-color:rgba(242,211,136,.26)}
+.mer4-plan .plan-kicker{display:block;font-size:.72rem;letter-spacing:.1em;color:var(--yellow);font-weight:700}
+.mer4-plan .plan-half p{margin:11px 0 1px;color:#e5f4f7;font-size:.96rem;line-height:1.75}
+.mer4-plan .plan-svp{margin:16px 0 0;color:#a6c9d4;font-size:.79rem;line-height:1.55}
+.mer4-plan .plan-svp span{font-variant-numeric:tabular-nums;color:#dcebef}
+.mer4-plan .plan-status{margin:10px 0 0;color:#b8cbd1;font-size:.78rem;line-height:1.6}
+.mer4-plan .plan-source{margin:58px 0 2px;padding:25px 29px;background:rgba(0,25,34,.69);border-top:3px solid var(--yellow)}
+.mer4-plan .plan-source p{max-width:1000px;color:#e2eef2;line-height:1.75;font-size:.92rem}
+.mer4-plan .plan-links{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:5px}
+.mer4-plan .plan-links a{font-size:.88rem;font-weight:700;line-height:1.6}
+.mer4-plan .plan-links a:hover{text-decoration:underline}
+.mer4-plan .course-empty{margin:22px 0}
+@media (max-width:760px){.mer4-plan .plan-topic>summary{grid-template-columns:46px minmax(0,1fr) 28px;gap:11px;padding:19px 16px;min-height:94px}.mer4-plan .plan-number{font-size:1.35rem}.mer4-plan .plan-body{padding:0 16px 21px}.mer4-plan .plan-halves{grid-template-columns:1fr}.mer4-plan .plan-half{padding:16px}.mer4-plan .plan-status{margin-top:14px}.mer4-plan .plan-source{margin-top:35px;padding:22px 20px}}
+@media (prefers-reduced-motion:reduce){.mer4-plan .plan-body{animation:none}.mer4-plan .plan-topic,.mer4-plan .plan-expand{transition:none}}
+@media print{.mer4-plan .course-jump,.mer4-plan .course-search,.mer4-plan .plan-instruction,.mer4-plan .plan-source{display:none!important}.mer4-plan .plan-topic{break-inside:avoid}.mer4-plan .plan-body{display:block!important}}
