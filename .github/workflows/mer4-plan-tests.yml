@@ -1,15 +1,19 @@
-name: MER4 - tematicky plan 2026 27
+name: MER4 - tematicky plan a web 2026 27
 
 on:
   push:
     paths:
       - '.github/vyuka/TP_4_ROCNIK_2026_27.md'
-      - 'tests/mer4-plan.test.js'
+      - 'tests/mer4-*.test.js'
+      - 'mechatronika/vyuka/4-rocnik/**'
+      - 'mechatronika/index.html'
       - '.github/workflows/mer4-plan-tests.yml'
   pull_request:
     paths:
       - '.github/vyuka/TP_4_ROCNIK_2026_27.md'
-      - 'tests/mer4-plan.test.js'
+      - 'tests/mer4-*.test.js'
+      - 'mechatronika/vyuka/4-rocnik/**'
+      - 'mechatronika/index.html'
       - '.github/workflows/mer4-plan-tests.yml'
   workflow_dispatch:
 
@@ -21,5 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check four-year curriculum coverage and total hours
-        run: node --test tests/mer4-plan.test.js
+      - name: Check curriculum source mapping, hours, and published plan page
+        run: |
+          node --check mechatronika/vyuka/4-rocnik/catalog.js
+          node --test tests/mer4-*.test.js
