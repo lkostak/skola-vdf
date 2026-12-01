@@ -142,7 +142,7 @@ test("Advanced model UI responds to controls and presets without relying on real
   assert.match(elements["pneumatic-retract-force"].textContent,/294 N/);
   pneu[3].handlers.click();assert.match(elements["pneumatic-result"].textContent,/modelově 0 N/);
   hyd[1].handlers.click();assert.match(elements["hydraulic-speed"].textContent,/165,8 mm\/s/);
-  hyd[2].handlers.click();assert.match(elements["hydraulic-force"].textContent,/25\\s736 N/);
+  hyd[2].handlers.click();assert.match(elements["hydraulic-force"].textContent,/25\s736 N/);
 });
 test("Study material, 50-point worksheet, final test and teacher plan match increased depth",()=>{
   for(const id of ["studium-elektrika","studium-pneumatika","studium-hydraulika","studium-navrh"])
