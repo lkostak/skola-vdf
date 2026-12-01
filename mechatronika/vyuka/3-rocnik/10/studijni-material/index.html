@@ -8,7 +8,7 @@
 <nav class="lesson-tabs" aria-label="Části tématu 10"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
 <header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 10</div>
 <h1>Sekvenční obvody a paměť</h1><p>Souvislý studijní výklad: předchozí stav, RS, D a JK, hodiny, registry, čítače a dělení pamětí. Řešené příklady a kontrola porozumění.</p></header>
-<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<div class="resource-callout"><strong>Úplná studijní opora:</strong> zde jsou záměrně i vyřešené příklady a úplné tabulky pro domácí studium. Ve třídě nejprve samostatně předpověz a vypočítej Q⁺; teprve poté porovnej s vysvětlením. V závěrečné hodině máš 15 minut na stavový návrh STOP-priority a dvou způsobů reakce na ztrátu E.</div><div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
 <nav class="mer-hour-map screen-only" aria-label="Studijní cesta"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
 <a href="#stav"><span>1. HODINA</span><strong>Paměťový stav a RS</strong></a>
 <a href="#hodiny"><span>2. HODINA</span><strong>Hodiny, D, JK a registr</strong></a>
@@ -94,12 +94,12 @@
 <p>Skutečný hranově řízený klopný obvod vyžaduje, aby datový vstup byl stabilní v určitém časovém okolí hodinové hrany. <strong>Setup time</strong> udává požadovanou dobu před aktivní hranou, <strong>hold time</strong> dobu po ní. Jejich porušení může vést k neurčitému nebo opožděnému ustálení, označovanému jako <strong>metastabilita</strong>.</p>
 <p>Mechanické tlačítko často při stisku nevyprodukuje jediný ideální elektrický přechod, ale několik zákmitů. Vstup čítače tak může bez filtrace započítat více impulsů. Pro návrh skutečného zařízení je třeba správné přizpůsobení signálu, synchronizace a příslušné ochranné funkce. Klikání v našich modelech zobrazuje <strong>ideální jednotlivé události</strong>, ne fyziku elektrotechnické součástky.</p></section>
 
-<section class="resource-section" id="startstop"><h2>9. Návrhová úloha: START/STOP s prioritou STOP</h2>
+<div class="mer-model-prompt"><strong>Před vzorovým řešením:</strong> nejdřív sám vyplň úlohu 9 z pracovního listu včetně variant A (jen maskování Y) a B (vymazání uloženého Q při E=0). Na konci obě ověř v laboratorním modelu. Ani B nenahrazuje bezpečnostní návrh stroje.</div><section class="resource-section" id="startstop"><h2>9. Návrhová úloha: START/STOP s prioritou STOP</h2>
 <p>Požadujeme, aby tlačítko START nastavilo požadavek Q=1, tlačítko STOP jej vymazalo na 0 a při neaktivních tlačítkách se stav uchoval. Pro současný START=STOP=1 stanovujeme <strong>prioritu STOP</strong>. To je výslovně navržené provozní chování, které se <strong>liší od základního NOR RS při zakázaném S=R=1</strong>.</p>
 <table class="resource-table"><thead><tr><th>START</th><th>STOP</th><th>Q⁺</th><th>Význam</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>Q</td><td>Držení</td></tr><tr><td>1</td><td>0</td><td>1</td><td>START</td></tr>
 <tr><td>0</td><td>1</td><td>0</td><td>STOP</td></tr><tr><td>1</td><td>1</td><td>0</td><td>STOP má přednost</td></tr></tbody></table>
-<p>Přidáme-li společné provozní povolení E a výstup <strong>Y=E∧Q</strong>, může při E=0 výstup zhasnout bez vymazání uloženého Q. Při návratu E=1 by se Y samo znovu aktivovalo, což může být u fyzického zařízení <strong>nebezpečné</strong>. V laboratoři to záměrně ukazujeme jako chybu nedostatečného návrhu, nikoliv jako doporučený způsob bezpečného spouštění strojů.</p></section>
+<p>Přidáme-li společné provozní povolení E a výstup <strong>Y=E∧Q</strong>, může při E=0 výstup zhasnout bez vymazání uloženého Q. Při návratu E=1 by se Y samo znovu aktivovalo, což může být u fyzického zařízení <strong>nebezpečné</strong>. V laboratoři to záměrně ukazujeme jako chybu nedostatečného návrhu, nikoliv jako doporučený způsob bezpečného spouštění strojů.</p><p><strong>Dvě provozní varianty při ztrátě E:</strong> A zachová uložené Q a pouze maskuje Y=E∧Q; návrat E obnoví povel, jestliže Q zůstalo 1. B při přechodu E na 0 vymaže také Q, takže po návratu E musí přijít nový START. Jde o výukové porovnání stavového návrhu, nikoli o realizaci bezpečnostní funkce.</p></section>
 
 <section class="resource-section"><h2>10. Procvičování před závěrečným testem</h2><ol>
 <li>Jaký údaj chybí v tabulce kombinačního obvodu, abys mohl správně vyhodnotit RS?</li>
