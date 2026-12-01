@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–06 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–07 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -152,7 +152,23 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - Výstupy: MER3-V008–V010 / U03, dílčí MER3-V039 / U12.
 - **Stav:** K REVIZI. [Učitelský scénář](VY_3_06_2026_27.md).
 
-## Postup pro témata 07–32
+## Sedmý pilot: téma 07 · Jak počítač pracuje s informacemi
+
+**URL:** `/mechatronika/vyuka/3-rocnik/07/`.
+
+- **Hodina 1 (0–45):** od fyzického signálu snímače k bitu 0/1, význam dle dokumentace, bit a bajt, 2ⁿ kombinací, přehled MSB/LSB/nibble; stejný vzor `0101` jako neznaménkové číslo 5 a jako čtyři nezávislé stavové příznaky.
+- **Hodina 2 (45–90):** poziční dvojková soustava a váhy, převody 1101₂ = 13₁₀, 10110₂ = 22₁₀, 19₁₀ = 10011₂; postup dělením dvěma, hranice 4 a 8 bitů, model A číslo ↔ osmibitový zápis a model B přepínání jednotlivých bitů.
+- **Hodina 3 (90–135):** základy Booleovy algebry, pravdivostní tabulky AND, OR, NOT, význam závorek; model C operace, model D rozhodnutí podavače P∧K∧S, výuková diagnostika nesprávného vstupu snímače.
+- **Výklad:** tři učební oblouky, sedm hlavních kapitol, sedm rozbalovacích bodů, schéma osmibitových vah, postupné řešené příklady a čtyři interaktivní modely uvnitř výkladu.
+- **Laboratoř:** šest experimentů A–F, sdílené modely převodu, bitů a logiky, nová úloha E na čtení příznaku pomocí bitové masky a nová úloha F na chybné snímání při správném algoritmu.
+- **Studijní materiál:** deset samostatných celků a tři rozšíření, vlastní tabulky a příklady, tisk A4 / uložit jako PDF.
+- **Pracovní list:** deset úloh / 50 bodů a laboratorní protokol.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy s převody, přetečením a diagnostikou.
+- **Omezení:** hlavní modely pracují s neznaménkovými čísly; 0/1 bez dokumentace neznamená pevné napětí ani automaticky fyzický účinek; simulace není bezpečnostní řízení.
+- **Vazby na ŠVP:** MER3-U04 / MER3-V011, základní pojmy a úvod do zobrazení informace, soustav a Booleovy algebry. Následující obvody patří do témat 08–10.
+- **Stav:** K REVIZI. [Učitelský scénář](VY_3_07_2026_27.md).
+
+## Postup pro témata 08–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
