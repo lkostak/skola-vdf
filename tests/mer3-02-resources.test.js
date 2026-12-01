@@ -134,5 +134,6 @@ test("Course lists topic 02 as draft and preserves all 32 topics",()=>{
   assert.equal(course.lessons.length,32);
   assert.equal(course.lessons[1].title,"Mechatronika a robotika kolem nás");
   assert.equal(course.lessons[1].status,"draft");
-  assert.equal(course.lessons[2].status,"outline");
+  assert.equal(course.lessons[2].status,"draft");
+  assert.equal(course.lessons[3].status,"outline");
 });
