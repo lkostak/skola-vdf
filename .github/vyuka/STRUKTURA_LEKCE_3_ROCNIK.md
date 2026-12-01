@@ -113,20 +113,22 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Stav:** K REVIZI; nezávislá odborná a pedagogická kontrola, zobrazení na projektoru/mobilu a ověření skutečné časové náročnosti stále zbývají.
 - Učitelský scénář a kontrolní výpočty: [VY_3_03_2026_27.md](VY_3_03_2026_27.md).
 
-## Čtvrtý pilot: téma 04
+## Čtvrtý pilot: téma 04 · po revizi hloubky (3 × 45 min)
 
 **URL:** `/mechatronika/vyuka/3-rocnik/04/`.
 
-- Úvodní problém: Proč indukční snímač na dopravníku rozpozná ocelový díl, ale přehlédne plastový?
-- Cíle: rozlišit veličinu a signál; vybrat snímače teploty, tlaku, vlhkosti, průtoku, pH, polohy, úhlu a otáček; vypočítat otáčky z impulzů; posoudit spolehlivost.
-- Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (detekce materiálu a vzdálenosti, měření otáček z impulzů).
-- Laboratoř: stejné modely a vykreslování jako ve výkladu; tři experimenty včetně volby snímačů pro další veličiny.
-- Studijní materiál: devět oddílů, přehled principů a tabulka snímačů, řešený příklad n = 60N/(Pt), tisk A4 / uložit jako PDF.
-- Pracovní list: deset úloh / 50 orientačních bodů.
-- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
-- Omezení: model detekce používá **výukové, nikoli katalogové dosahy**; model otáček zjednodušuje celočíselné počítání impulzů a ignoruje šum i zrychlování.
-- Vazby na ŠVP: U02 / V006. Zesilovače a zpracování signálů V007 následují v tématu 05.
-- Učitelský scénář a stav revize: [VY_3_04_2026_27.md](VY_3_04_2026_27.md).
+- **Hodina 1 · fyzikální veličiny a Pt100:** snímač versus elektrický signál, teplota (Pt100, NTC, termočlánek), tlak, relativní vlhkost, průtok a pH. Technický diagram dvou- a čtyřvodičového měření Pt100; při 60 °C R≈123,10 Ω, s přívody 2 Ω na každý vodič R≈127,10 Ω a indikovaná T≈70,39 °C (chyba +10,39 °C). Tlak F/A = 300 kPa = 3 bar, průtok 12 l/30 s = 24 l/min.
+- **Hodina 2 · detekce a pohyb:** indukční, kapacitní, optický, Hallův a mechanický princip; třívodičový PNP výstup a kompatibilní vstup PLC; výuková hystereze ON ≤8 mm a OFF ≥10 mm; enkodér n=60N/(Pt), při n=150, P=20 a t=0,2 s N=10, krok 15 ot/min, při t=2 s N=100, krok 1,5 ot/min.
+- **Hodina 3 · spolehlivost a návrh:** systematické chyby, rozlišení versus přesnost, servisní případy LED ON/PLC OFF, špatný princip, nevhodná vzdálenost, chyba vedení a impulzů; samostatný návrh třídicí linky (ocel/plast, 25 mm, 150 ot/min, Pt100/2 Ω) včetně diagnostiky a bezpečnosti.
+- **Výklad:** původních sedm kapitol a sedm rozbalovacích bodů zachováno, tři nové přístupné technické diagramy, řešené příklady a otázky; původní dva sdílené modely beze změny.
+- **Laboratoř:** původní experimenty A–C; nové interaktivní modely D (Pt100/odpor přívodů), E (stavová hystereze), F (fáze, ztracené a falešné impulzy).
+- **Studijní materiál:** devět základních oddílů + pět rozšířených samostudijních bloků, příklady a kontrolní otázky; tisk A4 / uložit jako PDF.
+- **Pracovní list:** deset úloh / 50 bodů rozšířených o výpočty a vlastní rozhodování, doplňkový laboratorní protokol D–F.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě náročnější otevřené úlohy (PNP/enkodér, Pt100/stanice).
+- **Omezení:** Pt100 lineární aproximace 0–100 °C; čtyřvodičové měření ideálně kompenzuje vedení, ne všechny chyby; prahy hystereze 8/10 mm jsou výukové; model impulzů nepředstavuje reálný elektrický šum. PNP schéma není montážní návod ani bezpečnostní zapojení.
+- **Vazby na ŠVP:** MER3-U02 / MER3-V006. Digitální simulace sama neprokazuje plné splnění V006; skutečné bezpečné měření doplnit podle vybavení. Zesílení slabých signálů V007 následuje v tématu 05.
+- **Stav:** K REVIZI; nezávislá odborná a pedagogická kontrola, zobrazení na projektoru/mobilu a ověření skutečné časové náročnosti stále zbývají.
+- Učitelský scénář a kontrolní výpočty: [VY_3_04_2026_27.md](VY_3_04_2026_27.md).
 
 ## Pátý pilot: téma 05
 
