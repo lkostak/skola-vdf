@@ -1,0 +1,43 @@
+/* 4. ročník / téma 10: sdílený výukový design třetího ročníku s oddělenými grafickými reprezentacemi PLC. */
+.mer-plc .mer-plc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.1rem 0;}
+.mer-plc .mer-plc-grid>article{background:rgba(3,53,70,.7);border:1px solid rgba(126,218,222,.35);padding:1.1rem;border-radius:9px;min-width:0;}
+.mer-plc .mer-plc-grid h3{margin:.1rem 0 .7rem;}
+.mer-plc .mer-plc-grid h4{margin:.3rem 0 .6rem;}
+.mer-plc .mer-plc-diagram{display:block;width:100%;height:auto;max-width:970px;margin:1rem auto;background:rgba(1,34,47,.56);border:1px solid rgba(142,209,225,.42);border-radius:8px;}
+.mer-plc .mer-plc-diagram text{fill:#e2f5fb;font-family:Arial,sans-serif;font-weight:700}
+.mer-plc .mer-plc-diagram .wire{stroke:#90dfdf;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.mer-plc .mer-plc-diagram .contact{stroke:#ffdf8c;stroke-width:4;fill:none;}
+.mer-plc .mer-plc-diagram .block{stroke:#7be0e6;stroke-width:2.5;fill:#0a4b60;}
+.mer-plc .mer-plc-diagram [data-signal][data-on="true"]{stroke:#ffe498;fill:#ffe498;}
+.mer-plc .mer-plc-legend{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0;}
+.mer-plc .mer-plc-legend span{border:1px solid rgba(134,219,229,.5);padding:.5rem .85rem;color:#ffe4a0;border-radius:7px;}
+.mer-plc .mer-plc-formula{font-size:clamp(1.13rem,2.4vw,1.48rem);font-weight:800;color:#ffe3a2;letter-spacing:.03em;margin:1.1rem 0;}
+.mer-plc .mer-plc-state{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:900;color:#ffe0a2;font-variant-numeric:tabular-nums;}
+.mer-plc .mer-plc-sim-note{background:rgba(3,38,53,.85);border-left:4px solid #ffdc8a;padding:1rem;margin:1rem 0;color:#e3f6f7;line-height:1.65}
+.mer-plc .mer-plc-table tr.is-wrong td{background:rgba(149,64,42,.35)!important;color:#ffdfcc;font-weight:700;}
+.mer-plc .mer-plc-table tr.is-current td{background:#1b6678!important;color:#fff4af;font-weight:800;}
+.mer-plc .mer-plc-table td{font-variant-numeric:tabular-nums;}
+.mer-plc .mer-plc-select{min-height:44px;background:#082f3e;color:white;border:1px solid #97cbd6;padding:.7rem;border-radius:6px;max-width:100%;width:min(100%,560px);font:inherit;}
+.mer-plc .mer-plc-select:focus-visible{outline:3px solid #ffdc72;outline-offset:3px;}
+.mer-plc .mer-plc-trace{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:1rem 0;}
+.mer-plc .mer-plc-trace>span{border:1px solid #69b6c4;background:rgba(3,52,70,.76);border-radius:7px;text-align:center;padding:.7rem .25rem;color:#d9f4f6;font-weight:700;word-break:break-word;}
+.mer-plc .mer-plc-trace strong{display:block;font-size:1.35rem;color:#ffdb91;}
+.mer-plc .mer-plc-code{border:1px solid #719daa;border-radius:8px;padding:1rem;color:#eef8fc;background:rgba(2,27,42,.9);font:600 .94rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;}
+.mer-plc .mer-plc-code .comment{color:#b4d2db;}
+.mer-plc .mer-plc-code [data-mnemo-step]{color:#ffdc92;}
+.mer-plc .mer-plc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1rem 0;}
+.mer-plc .mer-plc-steps span{border:1px solid rgba(140,224,233,.5);padding:.8rem;background:rgba(7,70,89,.7);color:#eaf8fb;font-weight:750;text-align:center;}
+.mer-plc .mer-plc-steps b{display:block;color:#ffdc93;font-size:1.3rem}
+.mer-plc .mer-plc-warning{padding:1.05rem 1.15rem;border-left:4px solid #ffcf7e;background:rgba(98,66,23,.22);color:#ebf8f8;line-height:1.7;margin:1rem 0}
+.mer-plc .mer-plc-warning strong{color:#ffebb4}
+.mer-plc .mer-plc-control{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0;}
+.mer-plc .mer-plc-control button,.mer-plc .mer-plc-control select{font:inherit;}
+.mer-plc .mer-plc-control button{padding:.75rem 1rem;cursor:pointer;min-height:44px;background:#0b526a;color:white;border:1px solid #92dbe2;border-radius:7px;font-weight:750;}
+.mer-plc .mer-plc-control button[aria-pressed="true"]{background:#2b654f;color:#fff0aa;border-color:#94ddbb;}
+.mer-plc .mer-plc-control button:focus-visible{outline:3px solid #ffdb74;outline-offset:3px;}
+.mer-plc .mer-plc-trace-list{padding:.65rem 1rem;border:1px solid #537d8d;background:rgba(6,43,61,.64);font-variant-numeric:tabular-nums;}
+.mer-plc .mer-plc-intro{font-size:1.12rem;line-height:1.8;}
+.mer-plc .mer-plc-sources{font-size:.87rem;line-height:1.8;}
+@media(max-width:770px){.mer-plc .mer-plc-grid{grid-template-columns:1fr;}.mer-plc .mer-plc-trace{grid-template-columns:repeat(3,minmax(0,1fr));}.mer-plc .mer-plc-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:450px){.mer-plc .mer-plc-trace{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-plc .mer-plc-control button{flex-grow:1}}
+@media print{.mer-plc .mer-plc-control{display:none!important}.mer-plc .mer-model{break-inside:avoid}.mer-plc .mer-plc-grid{grid-template-columns:1fr}}
