@@ -111,7 +111,7 @@ window.MER3_COURSE={
       "svpOutcomes": [
         6
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 5,
