@@ -37,7 +37,18 @@
     return gate("AND",E,gate("OR",gate("AND",A,P),M));
   }
   function mismatch(a,b){return gate("XOR",a,b);}
-  window.MER3Lesson08Model={bit,gate,truth,circuit,station,mismatch};
+  function diagnose(E,A,P,M,mode="correct"){
+    const values=[E,A,P,M].map(bit);
+    if(values.some(x=>x===null)||!["correct","wrong-bracket","stuck-sensor"].includes(mode))return null;
+    const [e,a,p,m]=values;
+    const readP=mode==="stuck-sensor"?1:p;
+    const expected=station(e,a,p,m);
+    const output=mode==="wrong-bracket"
+      ?gate("OR",gate("AND",gate("AND",e,a),p),m)
+      :station(e,a,readP,m);
+    return {readP,expected,output,diff:expected!==output,mode};
+  }
+  window.MER3Lesson08Model={bit,gate,truth,circuit,station,mismatch,diagnose};
 
   const setText=(root,sel,value)=>{const n=root.querySelector(sel);if(n)n.textContent=String(value);};
   const paint=(btn,on,label)=>{
@@ -155,6 +166,33 @@
     ba.addEventListener("click",()=>{a=1-a;render();});
     bb.addEventListener("click",()=>{b=1-b;render();});
     panel.querySelector("[data-mismatch-reset]").addEventListener("click",()=>{a=1;b=1;render();});
+    render();
+  });
+  document.querySelectorAll("[data-fault-model]").forEach(panel=>{
+    let E=0,A=1,P=0,M=1,mode="correct";
+    const inputs=[["e","E","Provozní povolení"],["a","A","Automatický režim"],
+      ["p","P","Díl fyzicky přítomen"],["m","M","Ruční požadavek"]];
+    const controls=inputs.map(([key,label])=>[panel.querySelector("[data-fault-"+key+"]"),key,label]);
+    function render(){
+      const result=diagnose(E,A,P,M,mode);
+      controls.forEach(([btn,key,label])=>paint(btn,key==="e"?E:key==="a"?A:key==="p"?P:M,label));
+      panel.querySelectorAll("[data-fault-mode]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.faultMode===mode)));
+      setText(panel,"[data-fault-input]",result.readP);
+      setText(panel,"[data-fault-expected]",result.expected);
+      setText(panel,"[data-fault-output]",result.output);
+      const explain=mode==="correct"?"Funkce odpovídá zadání. Kontrola všech kombinací je přesto potřebná."
+        :mode==="wrong-bracket"?"Chybná závorka umožní, aby ruční požadavek M obejít společné E. Srovnej případ E=0,M=1."
+        :"Snímač dílu je zaseknutý na 1. Program může být bez chyby, ale počítá s nepravdivým P.";
+      setText(panel,"[data-fault-explain]",explain);
+      setText(panel,"[data-fault-diff]",result.diff?
+        "POZOR: výstup se liší od požadovaného chování! Tento stav závadu odhalil.":
+        "Pro tento stav je výstup stejný jako správný návrh. To samo neprokazuje, že je zapojení bez závady.");
+    }
+    controls.forEach(([btn,key])=>btn.addEventListener("click",()=>{
+      if(key==="e")E=1-E;if(key==="a")A=1-A;if(key==="p")P=1-P;if(key==="m")M=1-M;render();
+    }));
+    panel.querySelectorAll("[data-fault-mode]").forEach(btn=>btn.addEventListener("click",()=>{mode=btn.dataset.faultMode;render();}));
+    panel.querySelector("[data-fault-reset]").addEventListener("click",()=>{E=0;A=1;P=0;M=1;mode="correct";render();});
     render();
   });
   document.querySelectorAll("[data-prediction-check]").forEach(panel=>{
