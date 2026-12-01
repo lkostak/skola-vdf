@@ -33,40 +33,43 @@
 <nav class="mer-contents" aria-label="Obsah výkladu"><a href="#kombinacni">01 · Obvod bez paměti</a><a href="#postup">02 · Tabulka</a><a href="#rovnice">03 · Výraz</a><a href="#poloscitacka">04 · Polosčítačka</a><a href="#uplna">05 · Úplná sčítačka</a><a href="#dekoder">06 · Dekodér 2→4</a><a href="#navrh">07 · Vlastní návrh</a></nav>
 
 <section class="mer-hour-banner" id="hodina-1"><span>HODINA 1 · 45 MINUT</span><h2>Jak z technické věty udělat obvod?</h2><p><strong>Na konci:</strong> navrhneš třívstupovou provozní funkci, sestavíš osm řádků tabulky a vysvětlíš mezivýsledky.</p><p><strong>Úvodní otázka:</strong> Proč nestačí pouze zapojit tři snímače „nějak přes AND“?</p></section>
+<div class="lesson-predict mer-guided-activity"><strong>Nejdřív vlastní úvaha (4 minuty):</strong> Výrobky mají čtyři zásobníky, ale adresa má jen dva bity A a B. Přiřaď adresy 00, 01, 10, 11 jednotlivým zásobníkům. Co se stane, když dekodér nedostane povolení E?</div>
 <section class="mer-section" id="kombinacni"><div class="kicker">01 · VÝSTUP ZÁVISÍ NA AKTUÁLNÍCH VSTUPECH</div><h2>Kombinační obvod si nepamatuje, co bylo před chvílí</h2>
 <p>U <strong>kombinačního logického obvodu</strong> určuje aktuální kombinace vstupů výstupní hodnotu. Pokud se vstupy nezmění, ideální funkce má stále stejný výstup. Například dekodér podle dvou adresních bitů vybírá jeden výstup. Sčítačka zase vypočítá součet bitů. Naproti tomu <strong>sekvenční obvod</strong> závisí také na uloženém stavu; to nás čeká v tématu 10.</p>
 <div class="mer-two-col"><article><h3>Kombinační obvod</h3><p>Výstup Y=f(A,B,C,…). U stejných vstupů vždy stejná logická funkce. Příklady: sčítačka, komparátor, dekodér.</p></article>
 <article><h3>Sekvenční obvod</h3><p>Výstup může záviset na dřívějším stavu. Příklady: klopný obvod, registr a čítač. Nejde pouze o více hradel.</p></article></div>
 <p class="mer-caution"><strong>Omezení modelu:</strong> reálná kombinační logika má nenulové zpoždění a při přechodu vstupů se mohou objevit krátké přechodové stavy. Tyto modely ukazují ustálené logické hodnoty, nikoli průběhy v nanosekundách.</p></section>
+<div class="lesson-predict mer-guided-activity"><strong>14 minut samostatné práce:</strong> P=díl přítomen, Q=kvalita OK, R=porucha. Sám vypiš osm kombinací vstupů a u každé rozhodni, zda smí stroj předat díl. Navrhni vlastní výraz Y. Dokud nemáš tabulku hotovou, neotvírej kontrolní řešení.</div>
 <section class="mer-section" id="postup"><div class="kicker">02 · TECHNICKÝ NÁVRH KROK ZA KROKEM</div><h2>Nejdřív zadání, potom tabulka a teprve nakonec hradla</h2>
 <div class="mer-flow-steps"><span>1 · ZADÁNÍ</span><span>2 · VSTUPY</span><span>3 · TABULKA</span><span>4 · VÝRAZ</span><span>5 · OBVOD</span></div>
-<p>Stroj má předat díl jen tehdy, když ho snímač <strong>P</strong> vidí, kontrola kvality <strong>Q</strong> vyhovuje a současně není hlášena porucha <strong>R</strong>. Jednička u R však znamená <em>poruchu</em>, takže ji v podmínce potřebujeme <strong>negovat</strong>. Zadání tedy vede k funkci <strong>Y=P∧Q∧¬R</strong>.</p>
-<div class="mer-solved"><h3>První úloha: jak postupovat bez kreslení?</h3><ol>
+<p>Stroj má předat díl jen tehdy, když ho snímač <strong>P</strong> vidí, kontrola kvality <strong>Q</strong> vyhovuje a současně není hlášena porucha <strong>R</strong>. Jednička u R však znamená <em>poruchu</em>, takže ji v podmínce potřebujeme <strong>negovat</strong>. Výsledný výraz Y se nejprve pokus odvodit z úplné pravdivostní tabulky. <strong>Nezaměňuj R=1 („porucha“) za R=1 („povoleno“).</strong></p>
+<details class="mer-reveal mer-solved"><summary>Po vlastní tabulce: odkrýt vzorový postup a výsledný výraz</summary><div><h3>První úloha: jak postupovat bez kreslení?</h3><ol>
 <li>Stanov význam 0 a 1 pro P, Q, R i Y.</li>
 <li>Vypiš všechny kombinace: 000, 001, 010, 011, 100, 101, 110, 111.</li>
 <li>U každého řádku rozhodni, zda <strong>předat díl</strong> (Y=1), nebo <strong>nepředat</strong> (Y=0).</li>
 <li>Jen u <strong>P=1,Q=1,R=0</strong> je Y=1. Ostatní řádky musí dát 0.</li>
-<li>Teprve potom vytvoř výraz i schéma.</li></ol></div>
+<li>Teprve potom vytvoř výraz i schéma.</li><li>Kontrolní výraz: <strong>Y=P∧Q∧¬R</strong>.</li></ol></div>
 <table class="resource-table"><thead><tr><th>P</th><th>Q</th><th>R</th><th>¬R</th><th>Y=P∧Q∧¬R</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
 <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
 <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
 <tr><td>1</td><td>1</td><td>0</td><td>1</td><td><strong>1</strong></td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table>
-<div class="mer-stop"><strong>Předpověz:</strong> Pokud je P=1,Q=1,R=1, proč musí být Y=0, přestože první dvě podmínky platí?</div></section>
+</details><div class="mer-stop"><strong>Předpověz:</strong> Pokud je P=1,Q=1,R=1, proč musí být Y=0, přestože první dvě podmínky platí?</div></section>
 <section class="mer-deep" id="minterm"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD A · OD TABULKY K FUNKCI</div><h2>Proč jedničkový řádek určuje jeden součin?</h2>
 <p>V tabulce tří vstupů je osm řádků. Pro jediný jedničkový řádek 110 je výraz <strong>P∧Q∧¬R</strong>: P=1 se zapíše jako P, Q=1 jako Q a R=0 jako ¬R. Takový součin s konkrétní kombinací hodnot se nazývá <strong>minterm</strong>. Při více jedničkových řádcích lze jejich mintermy propojit pomocí OR a funkci následně zjednodušit.</p>
 <div class="mer-solved"><h3>Miniúloha: jedničkové řádky 100 a 110</h3><p>Tabulka požaduje Y=1 pro P=1, R=0 a na Q nezáleží. Mintermy jsou <strong>P∧¬Q∧¬R</strong> a <strong>P∧Q∧¬R</strong>. Sečtením přes OR a vytknutím společného členu získáme <strong>P∧¬R</strong>. Q v konečné funkci vůbec není potřeba.</p></div>
 <p><strong>Na co pozor:</strong> každý minterm musí odpovídat konkrétnímu řádku. Zjednodušování není volná úprava, musí zachovat stejné výstupy pro všechny kombinace. Podrobnější Karnaughovy mapy jsou rozšiřující látka, ne podmínka zvládnutí této lekce.</p></section>
+<div class="lesson-predict mer-guided-activity"><strong>Od tabulky ke schématu (9 min):</strong> Vlastními slovy urč, co musí udělat s R hradlo NOT, a jak dvěma stupni AND spojíš vstupy. Nejprve zakresli vlastní funkční cestu, potom porovnej se vzorem.</div>
 <section class="mer-section" id="rovnice"><div class="kicker">03 · OD VÝRAZU K HRADLŮM</div><h2>Negace poruchy je stejně důležitá jako oba kladné vstupy</h2>
 <p>Výraz Y=P∧Q∧¬R realizujeme po krocích: nejprve NOT pro R, pak AND pro P a Q, potom AND pro oba mezivýsledky. Ve skutečné kombinatorice existuje i hradlo AND s více vstupy; pro názornost používáme dvouvstupové bloky. U každého spojení si zapiš skutečný význam signálu.</p>
-<figure class="mer-figure"><svg class="mer-schematic" viewBox="0 0 920 255" role="img" aria-labelledby="comb09-title comb09-desc">
+<details class="mer-reveal"><summary>Otevřít kontrolní schéma s hradly NOT a AND</summary><figure class="mer-figure"><svg class="mer-schematic" viewBox="0 0 920 255" role="img" aria-labelledby="comb09-title comb09-desc">
 <title id="comb09-title">Logická cesta od podmínky ke kombinaci tří hradel</title><desc id="comb09-desc">Vstupy P a Q jdou do AND. Porucha R jde do NOT. AND z obou větví dává výstup Y = P AND Q AND NOT R.</desc>
 <g class="signal"><path d="M75 64H175V90 M75 132H175V151 M75 211H175 M273 211H414V161 M335 120H414V90 M534 125H780"/></g>
 <g class="gate"><rect x="175" y="58" width="160" height="130" rx="8"/><rect x="175" y="187" width="98" height="52" rx="8"/><rect x="414" y="58" width="120" height="130" rx="8"/></g>
 <g font-size="24"><text x="35" y="58">P</text><text x="35" y="124">Q</text><text x="35" y="204">R</text>
 <text x="256" y="132" text-anchor="middle" font-size="39">&amp;</text><text x="256" y="221" text-anchor="middle" font-size="18">NOT</text><text x="475" y="132" text-anchor="middle" font-size="39">&amp;</text>
 <text x="800" y="132" fill="#ffdb83">Y</text></g></svg>
-<figcaption>Funkční schéma zamýšlené logiky Y=P∧Q∧¬R. Schematické propojení slouží pro výklad funkce; není to elektrický zapojovací výkres.</figcaption></figure>
+<figcaption>Funkční schéma zamýšlené logiky Y=P∧Q∧¬R. Schematické propojení slouží pro výklad funkce; není to elektrický zapojovací výkres.</figcaption></figure></details>
 <div class="mer-prediction-check" data-prediction-check data-expected="0" data-success="Správně: ¬R=0, P∧Q=1 a Y=1∧0=0.">
 <label for="predict09-sort">P=1,Q=1,R=1. Zapiš výstup Y bez použití simulátoru.</label><div class="mer-predict-row"><input id="predict09-sort" type="text" inputmode="numeric" pattern="[01]" maxlength="1" data-prediction-input aria-describedby="predict09-sort-result"><button type="button" data-prediction-evaluate>Ověřit vlastní předpověď</button></div><p id="predict09-sort-result" data-prediction-output role="status">Zapiš 0 nebo 1 a pak spusť model.</p></div>
 <div class="mer-model" data-sorter-model><h3>Model A · Tři vstupy, jeden povel třídicí stanice</h3>
@@ -78,26 +81,28 @@
 </section>
 
 <section class="mer-hour-banner" id="hodina-2"><span>HODINA 2 · 45 MINUT</span><h2>Jak hradla spočítají 1 + 1?</h2><p><strong>Na konci:</strong> vysvětlíš S a C u polosčítačky a S, Cin a Cout u úplné sčítačky.</p><p><strong>Otázka na úvod:</strong> Kam se ztratí „dvojka“, když máme pro bit součtu jen hodnoty 0 a 1?</p></section>
+<div class="lesson-predict mer-guided-activity"><strong>Nejdřív bez vzorce:</strong> Napiš 0+0, 0+1, 1+0 a 1+1. U každého výsledku odděl bit součtu S od přenosu C. Které známé hradlo vypočítá S a které přenos?</div>
 <section class="mer-section" id="poloscitacka"><div class="kicker">04 · POLOSČÍTAČKA</div><h2>Dvě jedničky dávají bit součtu 0 a přenos 1</h2>
 <p>Polosčítačka (<em>half adder</em>) přijímá dva jednobitové vstupy A a B. Výsledek má dvě části: <strong>S</strong> je nižší bit součtu a <strong>C</strong> je přenos do vyššího řádu. Hodnota 1+1 je totiž 2₁₀=10₂. Polosčítačka používá dvě funkce, které známe: <strong>S=A XOR B</strong> a <strong>C=A AND B</strong>.</p>
-<table class="resource-table"><thead><tr><th>A</th><th>B</th><th>Desítkový součet</th><th>S (XOR)</th><th>C (AND)</th><th>Výsledek CS</th></tr></thead><tbody>
+<details class="mer-reveal"><summary>Ověřit tabulku polosčítačky A, B → S, C</summary><table class="resource-table"><thead><tr><th>A</th><th>B</th><th>Desítkový součet</th><th>S (XOR)</th><th>C (AND)</th><th>Výsledek CS</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>00₂</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>01₂</td></tr>
 <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>01₂</td></tr><tr><td>1</td><td>1</td><td>2</td><td>0</td><td>1</td><td>10₂</td></tr></tbody></table>
-<div class="mer-solved"><h3>Řešený příklad: A=1,B=1</h3><ol><li>XOR(1,1)=0, tedy <strong>S=0</strong>.</li><li>AND(1,1)=1, tedy <strong>C=1</strong>.</li><li>Výstup ve tvaru C,S je <strong>10₂=2₁₀</strong>.</li><li>Přenos pokračuje do vyššího bitového řádu dalšího stupně.</li></ol></div>
+</details><div class="mer-solved"><h3>Řešený příklad: A=1,B=1</h3><ol><li>XOR(1,1)=0, tedy <strong>S=0</strong>.</li><li>AND(1,1)=1, tedy <strong>C=1</strong>.</li><li>Výstup ve tvaru C,S je <strong>10₂=2₁₀</strong>.</li><li>Přenos pokračuje do vyššího bitového řádu dalšího stupně.</li></ol></div>
 <div class="mer-model" data-half-model><h3>Model B · Polosčítačka, dva bity na vstupu</h3><p>Vstupní bity A a B se sčítají. Výsledkem jsou dvě samostatné hodnoty: <strong>S</strong> (bit součtu) a <strong>C</strong> (přenos do vyššího řádu). Pro 1+1 je S=0 a C=1, tedy 10₂.</p>
 <div class="mer-control-buttons" role="group" aria-label="Bitové vstupy polosčítačky"><button type="button" data-half-a aria-pressed="true">Bit A: 1</button><button type="button" data-half-b aria-pressed="true">Bit B: 1</button><button type="button" data-half-reset>Obnovit 1+1</button></div>
 <div class="mer-stage"><span><strong>S = A XOR B:</strong> <b data-half-sum role="status">0</b></span><span><strong>C = A AND B:</strong> <b data-half-carry>1</b></span></div>
 <div class="mer-binary-result"><p class="mer-big-readout" data-half-eq>1 + 1 = 10₂ (2₁₀)</p></div><div data-half-table aria-label="Pravdivostní tabulka polosčítačky"></div>
 <p class="mer-caution"><strong>Poznámka:</strong> Značka C znamená carry/přenos, není to další vstup. Polosčítačka neumí přijmout přenos z předchozího nižšího řádu.</p></div>
 </section>
+<div class="lesson-predict mer-guided-activity"><strong>Úplná sčítačka:</strong> U každého zvoleného řádku napiš A, B, Cin a sčítej jako tři bity. Co vyjde pro 1+1+1 a pro 1+0+1? Odvoď S a Cout před odhalením tabulky.</div>
 <section class="mer-section" id="uplna"><div class="kicker">05 · ÚPLNÁ JEDNOBITOVÁ SČÍTAČKA</div><h2>Co když přenos přichází už z předchozího řádu?</h2>
 <p>Úplná sčítačka (<em>full adder</em>) zpracuje tři jednobitové hodnoty: A, B a vstupní přenos <strong>Cin</strong>. Výstupy jsou <strong>S</strong> a <strong>Cout</strong>. Platí <strong>S=A XOR B XOR Cin</strong> a <strong>Cout=(A∧B)∨(Cin∧(A XOR B))</strong>. Obvod lze složit ze dvou polosčítaček a jednoho OR pro přenosy.</p>
-<table class="resource-table"><thead><tr><th>A</th><th>B</th><th>Cin</th><th>Součet</th><th>S</th><th>Cout</th></tr></thead><tbody>
+<details class="mer-reveal"><summary>Po vlastním výpočtu: tabulka osmi kombinací úplné sčítačky</summary><table class="resource-table"><thead><tr><th>A</th><th>B</th><th>Cin</th><th>Součet</th><th>S</th><th>Cout</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
 <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>2</td><td>0</td><td>1</td></tr>
 <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>2</td><td>0</td><td>1</td></tr>
 <tr><td>1</td><td>1</td><td>0</td><td>2</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td></tr></tbody></table>
-<div class="mer-solved"><h3>Krok za krokem: A=B=Cin=1</h3><ol><li>První polosčítačka: S₁=1 XOR 1=0, C₁=1 AND 1=1.</li><li>Druhá: S=0 XOR 1=1, C₂=0 AND 1=0.</li><li>Výstupní přenos: Cout=C₁ OR C₂=1.</li><li>Dostaneme <strong>Cout S=11₂=3₁₀</strong>.</li></ol></div>
+</details><div class="mer-solved"><h3>Krok za krokem: A=B=Cin=1</h3><ol><li>První polosčítačka: S₁=1 XOR 1=0, C₁=1 AND 1=1.</li><li>Druhá: S=0 XOR 1=1, C₂=0 AND 1=0.</li><li>Výstupní přenos: Cout=C₁ OR C₂=1.</li><li>Dostaneme <strong>Cout S=11₂=3₁₀</strong>.</li></ol></div>
 <div class="mer-prediction-check" data-prediction-check data-expected="10" data-success="Správně: 1 + 0 + 1 = 2₁₀ = 10₂; Cout=1, S=0.">
 <label for="predict09-add">A=1,B=0,Cin=1. Zapiš dvoubitový výsledek <strong>Cout S</strong> bez mezer.</label>
 <div class="mer-predict-row"><input id="predict09-add" type="text" inputmode="numeric" pattern="[01]{2}" maxlength="2" data-prediction-input aria-describedby="predict09-add-result"><button type="button" data-prediction-evaluate>Ověřit vlastní výpočet</button></div><p id="predict09-add-result" data-prediction-output role="status">Napiš dvě binární číslice.</p></div>
@@ -114,28 +119,29 @@
 <p>Více úplných sčítaček lze spojit do vícestupňové sčítačky, kde se přenos šíří. V reálném obvodu to znamená také zpoždění. V této lekci počítáme správné ustálené výsledky, ne časové diagramy.</p></section>
 
 <section class="mer-hour-banner" id="hodina-3"><span>HODINA 3 · 45 MINUT</span><h2>Jak dva bity vyberou jednu ze čtyř cest?</h2><p><strong>Na konci:</strong> nakreslíš funkční schéma dekodéru 2→4, odvodíš výstupní funkce a ověříš povolení E.</p><p><strong>Otázka na úvod:</strong> Můžeme číslo 10₂ použít k výběru třetího zásobníku?</p></section>
+<div class="lesson-predict mer-guided-activity"><strong>Nejdřív vlastní návrh (17 minut):</strong> Zakresli čtyři adresní řádky 00, 01, 10, 11, všechny linky D0–D3 a povolení E. Odvoď výrazy D0–D3 pomocí AND/NOT a nakresli alespoň D2 a D3. Kontrolní tabulka i model se otevřou až po dokončení návrhu.</div>
 <section class="mer-section" id="dekoder"><div class="kicker">06 · DEKODÉR 2→4</div><h2>Binární adresa vybírá právě jeden výstup</h2>
 <p><strong>Dekodér</strong> převádí adresní binární kód na jeden aktivní výstup. Dvojbitová adresa AB má čtyři kombinace 00,01,10,11, a proto může vybrat D0,D1,D2,D3. U našeho modelu jsou výstupy <strong>aktivně vysoké</strong>, tedy vybraný výstup je 1. Vstup <strong>E</strong> vše povoluje: pokud E=0, všechny D0 až D3 mají 0.</p>
-<table class="resource-table"><thead><tr><th>E</th><th>A</th><th>B</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th><th>Význam</th></tr></thead><tbody>
+<details class="mer-reveal"><summary>Až po vlastním návrhu: odkrýt tabulku a čtyři funkce dekodéru</summary><table class="resource-table"><thead><tr><th>E</th><th>A</th><th>B</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th><th>Význam</th></tr></thead><tbody>
 <tr><td>0</td><td>×</td><td>×</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Zakázáno, na adrese nezáleží</td></tr>
 <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>Volí první cestu D0</td></tr>
 <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>Volí druhou cestu D1</td></tr>
 <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>Volí třetí cestu D2</td></tr>
 <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>Volí čtvrtou cestu D3</td></tr></tbody></table>
 <div class="mer-solved"><h3>Odvoď všechny čtyři funkce</h3><p><strong>D0=E∧¬A∧¬B</strong>; <strong>D1=E∧¬A∧B</strong>; <strong>D2=E∧A∧¬B</strong>; <strong>D3=E∧A∧B</strong>. Když E=1 a AB=10, je aktivní právě D2. Pokud E=0, všechny výrazy obsahují společnou nulu, a proto mají všechny výstupy hodnotu 0.</p></div>
-<div class="mer-model" data-decoder-model><h3>Model D · Dekodér 2→4 s povolením E</h3>
+</details><details class="mer-reveal mer-design-reveal"><summary>Mám hotový návrh: otevřít model D a ověřit pět stavů</summary><div class="mer-model" data-decoder-model><h3>Model D · Dekodér 2→4 s povolením E</h3>
 <p>Dva adresní bity A, B tvoří neznaménkovou hodnotu <strong>0–3</strong>. Pokud E=1, právě jedna výstupní linka D0–D3 se aktivuje. Pokud E=0, všechny linky jsou neaktivní. Tento model používá <strong>aktivně vysoké výstupy</strong>.</p>
 <div class="mer-control-buttons" role="group" aria-label="Vstupní bity dekodéru"><button type="button" data-dec-e aria-pressed="true">Povolení E: 1</button><button type="button" data-dec-a aria-pressed="false">Adresní bit A: 0</button><button type="button" data-dec-b aria-pressed="true">Adresní bit B: 1</button><button type="button" data-dec-reset>Obnovit E=1,A=0,B=1</button></div>
 <div class="mer-decoder-outputs" aria-label="Výstupní linky dekodéru"><span data-dec-out-0 data-on="false">D0 = 0</span><span data-dec-out-1 data-on="true">D1 = 1</span><span data-dec-out-2 data-on="false">D2 = 0</span><span data-dec-out-3 data-on="false">D3 = 0</span></div>
 <div class="mer-binary-result"><strong data-dec-word role="status">Vybraná cesta: 1</strong><p data-dec-explain>Právě jeden ze čtyř výstupů je aktivní.</p></div><div data-dec-table aria-label="Pravdivostní tabulka dekodéru s povolením"></div>
-<p class="mer-caution"><strong>Pozor na skutečné katalogové součástky:</strong> některé dekodéry mají aktivně nízké výstupy nebo jiné vstupy povolení. Vždy čti jejich dokumentaci. Náš model je záměrně aktivně vysoký.</p></div>
+<p class="mer-caution"><strong>Pozor na skutečné katalogové součástky:</strong> některé dekodéry mají aktivně nízké výstupy nebo jiné vstupy povolení. Vždy čti jejich dokumentaci. Náš model je záměrně aktivně vysoký.</p></div></details>
 </section>
 <section class="mer-deep" id="aktivni"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD C · VARIANTY DEKODÉRŮ</div><h2>Aktivní vysoká a aktivní nízká logika nejsou zaměnitelné</h2>
 <p>V učebním modelu používáme <strong>aktivně vysoký výstup</strong>: vybraná cesta má 1, ostatní mají 0. Konkrétní průmyslová součástka může mít <strong>aktivně nízké výstupy</strong>: vybraný výstup je 0, ostatní 1. Některé dekodéry mají také odlišné nebo více vstupů povolení. Ze samotného nápisu „dekodér“ proto nelze bezpečně určit konkrétní zapojení.</p>
 <div class="mer-solved"><h3>Případ adresy 10</h3><p>Aktivně vysoký model dává D0D1D2D3 = <strong>0010</strong>. Aktivně nízký model by při odpovídajícím povolení a stejné adrese mohl mít zvolenou linku D2=0 a ostatní 1, tedy <strong>1101</strong>. Nikdy však nezaměňuj tyto varianty bez datasheetu.</p></div>
 </section>
-<section class="mer-section" id="navrh"><div class="kicker">07 · NÁVRH A OBHAJOBA</div><h2>Navrhni třídicí rozbočovač se čtyřmi cíli</h2>
-<p>Zadání: zařízení má čtyři cílové cesty. Dva bity <strong>A,B</strong> určují číslo cíle od 0 do 3. Provozní povolení <strong>E</strong> rozhoduje, zda smí být kterákoliv cesta vůbec vybrána. Jde o výukové <strong>logické rozhodnutí</strong>, nikoli o schéma fyzického řízení pohonů.</p>
+<section class="mer-section" id="navrh"><div class="kicker">07 · NÁVRH A OBHAJOBA · 17 MINUT</div><h2>Navrhni třídicí rozbočovač se čtyřmi cíli</h2>
+<p>Zadání: zařízení má čtyři cílové cesty. Dva bity <strong>A,B</strong> určují číslo cíle od 0 do 3. Provozní povolení <strong>E</strong> rozhoduje, zda smí být kterákoliv cesta vůbec vybrána. Jde o výukové <strong>logické rozhodnutí</strong>, nikoli o schéma fyzického řízení pohonů. <strong>Po dobu vlastního návrhu neotvírej výše kontrolní tabulku ani model.</strong></p>
 <ol><li>Pojmenuj vstupy E,A,B a výstupy D0 až D3.</li>
 <li>Sepiš pravdivostní tabulku pro E=1 se čtyřmi adresami. Přidej stav E=0.</li>
 <li>Odvoď výrazy D0 až D3 pomocí AND a NOT.</li>
