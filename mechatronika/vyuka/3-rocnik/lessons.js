@@ -1,4 +1,4 @@
-/* 5 oblastí, 32 × 3 hodiny; lekce 01–06 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
+/* 5 oblastí, 32 × 3 hodiny; lekce 01–07 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
 window.MER3_COURSE={
   "version": "2026-11-25-mechatronika-svp-practice",
   "hours": 96,
@@ -157,7 +157,7 @@ window.MER3_COURSE={
       "group": "C",
       "title": "Jak počítač pracuje s informacemi",
       "description": "Bity, dvojková soustava, logické hodnoty a základy Booleovy algebry.",
-      "practice": "Přečíst a vytvořit jednoduchý binární zápis a logickou podmínku.",
+      "practice": "Převést číslo do dvojkové soustavy, rozlišit stavové příznaky a navrhnout logiku podavače.",
       "hours": 3,
       "slug": "07",
       "svpUnits": [
@@ -166,7 +166,7 @@ window.MER3_COURSE={
       "svpOutcomes": [
         11
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 8,
