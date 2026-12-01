@@ -39,7 +39,7 @@ test("All 18 ŠVP U blocks and 42 ŠVP V outputs have at least one proposed topi
  assert.deepEqual([...V].sort((a,b)=>a-b),Array.from({length:42},(_,i)=>i+1));
 });
 test("High-stakes specialized content is not absent from the syllabus design",()=>{
- for(const must of ["zákmit","AD/DA","Fourier","Laplace","PID","snímače","spínací","PLC","robotika","autonomního","LAD","FBD","I²C","SPI","UART","RS-485"])
+ for(const must of ["zákmit","A/D a D/A","Fourier","Laplace","PID","snímače","spínací","PLC","robotika","autonomního","LAD","FBD","I²C","SPI","UART","RS-485"])
   assert.ok(document.toLowerCase().includes(must.toLowerCase()),"Missing term: "+must);
  assert.match(document,/sestavit jednoduchý autonomní systém|sestavení a základní oživení jednoduchého autonomního systému/i);
  assert.match(document,/U16, V038/);
