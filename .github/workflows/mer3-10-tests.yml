@@ -1,0 +1,33 @@
+name: MER3-10 sequential circuits and memory lesson tests
+
+on:
+  push:
+    paths:
+      - 'mechatronika/vyuka/3-rocnik/10/**'
+      - 'mechatronika/vyuka/3-rocnik/lessons.js'
+      - 'tests/mer3-*.test.js'
+      - '.github/vyuka/VY_3_10_2026_27.md'
+      - '.github/workflows/mer3-10-tests.yml'
+  pull_request:
+    paths:
+      - 'mechatronika/vyuka/3-rocnik/10/**'
+      - 'mechatronika/vyuka/3-rocnik/lessons.js'
+      - 'tests/mer3-*.test.js'
+      - '.github/vyuka/VY_3_10_2026_27.md'
+      - '.github/workflows/mer3-10-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax check
+        run: |
+          node --check mechatronika/vyuka/3-rocnik/10/lesson.js
+          node --check mechatronika/vyuka/3-rocnik/lessons.js
+      - name: All third-year regression tests
+        run: node --test tests/mer3-*.test.js
