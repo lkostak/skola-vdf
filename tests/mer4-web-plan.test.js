@@ -1,71 +1,92 @@
 "use strict";
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const fs=require("node:fs");
-const path=require("node:path");
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const root=path.join(__dirname,"../mechatronika/vyuka/4-rocnik");
-const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
-const css=fs.readFileSync(path.join(root,"course.css"),"utf8");
-const js=fs.readFileSync(path.join(root,"catalog.js"),"utf8");
+const sibling=path.join(__dirname,"../mechatronika/vyuka/3-rocnik");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const index=read("index.html"),css=read("course.css"),catalog=read("catalog.js"),
+      pageJS=read("lesson-page.js"),source=read("lessons.js");
+const hub=fs.readFileSync(path.join(__dirname,"../mechatronika/index.html"),"utf8");
 const plan=fs.readFileSync(path.join(__dirname,"../.github/vyuka/TP_4_ROCNIK_2026_27.md"),"utf8");
-const mechatronika=fs.readFileSync(path.join(__dirname,"../mechatronika/index.html"),"utf8");
-const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const rows=plan.split("\n").filter(x=>/^\|\s*\d{2}\s*\|\s*[A-E]\s*\|/.test(x)).map(line=>line.split("|").slice(1,-1).map(s=>s.trim())).map(c=>{
  const m=c[3].match(/^\*\*1\. dvojhodina:\*\*\s*(.*?)\s+\*\*2\. dvojhodina:\*\*\s*(.*)$/);
- assert.ok(m,"Missing halves for topic "+c[0]);
- return {n:Number(c[0]),group:c[1],title:c[2].replace(/^\*\*|\*\*$/g,""),first:m[1].trim(),second:m[2].trim(),svp:c[4]};
+ assert.ok(m,"Missing halves for "+c[0]);
+ return {n:Number(c[0]),area:c[1],title:c[2].replace(/^\*\*|\*\*$/g,""),first:m[1],second:m[2],
+   U:[...c[4].matchAll(/\bU(\d{2})\b/g)].map(x=>Number(x[1])),
+   V:[...c[4].matchAll(/\bV(\d{3})\b/g)].map(x=>Number(x[1]))};
 });
-test("Four-year web renders all 32 topics and 64 half-day sections, not fictitious lessons",()=>{
+const ctx={window:{}};vm.runInNewContext(source,ctx,{timeout:2000});
+const course=ctx.window.MER4_COURSE;
+const plain=v=>JSON.parse(JSON.stringify(v));
+test("4th year has exactly the same course-catalog structural contract as year three",()=>{
+ assert.match(index,/<h1>Výuková témata<\/h1>/);
+ assert.doesNotMatch(index,/<h1>Tematický plán<\/h1>/);
+ assert.match(index,/4\. ROČNÍK/);
+ assert.match(index,/128 vyučovacích hodin/);
+ for(const cl of ["course-content","hero","course-facts","course-jump","course-search","course-groups","course-empty"])assert.ok(index.includes(cl),cl);
+ for(const id of "abcde")assert.ok(index.includes('href="#skupina-'+id+'"'));
+ assert.match(index,/<script src="lessons\.js"><\/script>/);
+ assert.match(index,/<script src="catalog\.js"><\/script>/);
+ assert.match(catalog,/window\.MER4_COURSE/);
+ assert.match(catalog,/class="question active"/);
+ assert.match(catalog,/href="\$\{escapeText\(lesson\.slug\)\}\/"/);
+ assert.equal(css.replace("/* VY-4","/* VY-3"),fs.readFileSync(path.join(sibling,"course.css"),"utf8"));
+ assert.doesNotMatch(index,/<details class="plan-topic"/);
+ assert.doesNotMatch(index,/Návrh k revizi · školní rok/);
+});
+test("All topics preserve exactly what source ŠVP plan promises, 128 hours and all 42 outcomes",()=>{
  assert.equal(rows.length,32);
- assert.equal((html.match(/<details class="plan-topic" data-card/g)||[]).length,32);
- assert.equal((html.match(/<summary>/g)||[]).length,32);
- assert.equal((html.match(/class="plan-half"/g)||[]).length,64);
- assert.equal((html.match(/class="course-group"/g)||[]).length,5);
- assert.equal((html.match(/class="plan-svp"/g)||[]).length,32);
- assert.match(html,/2 × 2 hodiny týdně/);
- assert.match(html,/128 vyučovacích hodin/);
- assert.match(html,/Návrh k revizi/);
- assert.match(html,/nikoli o hotové výukové lekce/);
- assert.doesNotMatch(html,/href="(?:\.\/)?0[1-9]\//);
- assert.doesNotMatch(html,/href="(?:\.\/)?[12][0-9]\//);
- assert.doesNotMatch(html,/href="(?:\.\/)?3[012]\//);
-});
-test("Every displayed title, half-day and SVP mapping exactly agrees with canonical Markdown plan",()=>{
- for(const r of rows){
-  const n=String(r.n).padStart(2,"0");
-  assert.ok(html.includes('id="tema-'+n+'"'),"Missing id "+n);
-  assert.ok(html.includes("<strong>"+esc(r.title)+"</strong>"),"Title mismatch "+n);
-  assert.ok(html.includes("<p>"+esc(r.first)+"</p>"),"First double lesson mismatch "+n);
-  assert.ok(html.includes("<p>"+esc(r.second)+"</p>"),"Second double lesson mismatch "+n);
-  assert.ok(html.includes("<span>"+esc(r.svp)+"</span>"),"SVP mismatch "+n);
+ assert.equal(course.lessons.length,32);
+ assert.equal(course.groups.length,5);
+ assert.equal(course.hours,128);
+ assert.equal(course.lessons.reduce((s,l)=>s+l.hours,0),128);
+ assert.deepEqual(plain(course.groups.map(g=>course.lessons.filter(t=>t.group===g.id).length)),[6,12,4,5,5]);
+ const u=new Set(),v=new Set();
+ for(let i=0;i<32;i++){
+   const r=rows[i],l=course.lessons[i];
+   assert.equal(l.number,i+1);assert.equal(r.n,i+1);
+   assert.equal(l.slug,String(i+1).padStart(2,"0"));
+   assert.equal(l.title,r.title);assert.equal(l.group,r.area);
+   assert.equal(l.description,r.first);assert.equal(l.practice,r.second);
+   assert.equal(l.first,r.first);assert.equal(l.second,r.second);
+   assert.equal(l.status,"outline");
+   assert.deepEqual(plain(l.svpUnits),r.U);assert.deepEqual(plain(l.svpOutcomes),r.V);
+   l.svpUnits.forEach(x=>u.add(x));l.svpOutcomes.forEach(x=>v.add(x));
  }
- assert.equal((html.match(/class="plan-topic"/g)||[]).length,32);
- for(const id of "abcde")assert.ok(html.includes('id="skupina-'+id+'"'));
+ assert.deepEqual([...u].sort((a,b)=>a-b),Array.from({length:18},(_,i)=>i+1));
+ assert.deepEqual([...v].sort((a,b)=>a-b),Array.from({length:42},(_,i)=>i+1));
 });
-test("Internal links point to existing file or directory; page IDs are unique",()=>{
- const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
- assert.equal(new Set(ids).size,ids.length);
- const skip=url=>url.startsWith("#")||url.startsWith("http")||url.startsWith("mailto:");
- for(const [,url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)){
-  if(skip(url))continue;
-  const name=url.split("#")[0].split("?")[0];
-  const target=path.resolve(root,name);
-  assert.ok(fs.existsSync(target),"Broken link: "+url);
+test("Every listed topic has real accessible standalone page, and links resolve",()=>{
+ for(const t of course.lessons){
+  const filename=t.slug+"/index.html";
+  const page=read(filename);
+  assert.match(page,new RegExp('data-lesson="'+t.number+'"'));
+  assert.match(page,/id="detail"/);
+  assert.match(page,/href="\.\.\/"/);
+  assert.match(page,/src="\.\.\/lessons\.js"/);
+  assert.match(page,/src="\.\.\/lesson-page\.js"/);
+  for(const [,url] of page.matchAll(/\b(?:src|href)="([^"]+)"/g)){
+   if(url.startsWith("http")||url.startsWith("#"))continue;
+   const dest=path.resolve(root,t.slug,url);
+   assert.ok(fs.existsSync(dest),"Broken link "+filename+": "+url);
+  }
  }
- assert.match(mechatronika,/href="vyuka\/4-rocnik\/"/);
- assert.ok(fs.existsSync(path.resolve(__dirname,"../mechatronika/vyuka/4-rocnik/index.html")));
+ for(const [,url] of index.matchAll(/\b(?:src|href)="([^"]+)"/g)){
+   if(url.startsWith("http")||url.startsWith("#"))continue;
+   assert.ok(fs.existsSync(path.resolve(root,url)),"Broken course link: "+url);
+ }
+ assert.match(pageJS,/window\.MER4_COURSE/);
+ assert.match(pageJS,/PRVNÍ DVOJHODINA/);
+ assert.match(pageJS,/DRUHÁ DVOJHODINA/);
+ assert.match(pageJS,/Podrobný výklad, interaktivní laboratoř/);
+ assert.match(pageJS,/next\.slug/);
 });
-test("Text is available without JS; search hides unmatched sections and preserves accessible details",()=>{
- assert.match(html,/<details class="plan-topic" data-card/);
- assert.match(html,/<summary>/);
- assert.match(html,/data-course-search/);
- assert.match(html,/role="status" aria-live="polite"/);
- assert.match(js,/addEventListener\("input",filter\)/);
- assert.match(js,/row\.card\.hidden=!show/);
- assert.match(js,/group\.section\.hidden=visible===0/);
- assert.match(js,/normalize\("NFD"\)/);
- assert.doesNotMatch(js,/innerHTML|insertAdjacentHTML/);
- assert.match(css,/\.plan-halves\{display:grid/);
- assert.match(css,/@media \(max-width:760px\)/);
- assert.match(css, /:focus-visible/);
+test("Main school subject menu shows Výuka for both year groups, and maturity separately",()=>{
+ assert.equal((hub.match(/<h2>Výuka →<\/h2>/g)||[]).length,2);
+ assert.match(hub,/href="vyuka\/3-rocnik\/"/);
+ assert.match(hub,/href="vyuka\/4-rocnik\/"/);
+ assert.doesNotMatch(hub,/<h2>Tematický plán →<\/h2>/);
+ assert.match(hub,/href="maturita\/"/);
+ assert.match(hub,/Maturitní příprava/);
 });
