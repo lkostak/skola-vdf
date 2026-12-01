@@ -96,20 +96,22 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Stav:** K REVIZI; odborná a pedagogická pilotáž, kontrola na projektoru/mobilu a ověření skutečné časové náročnosti stále zbývají.
 - Učitelský scénář a kontrolní výpočty: [VY_3_02_2026_27.md](VY_3_02_2026_27.md).
 
-## Třetí pilot: téma 03
+## Třetí pilot: téma 03 · po revizi hloubky (3 × 45 min)
 
 **URL:** `/mechatronika/vyuka/3-rocnik/03/`.
 
-- Úvodní problém: Jak může slabý elektrický signál z PLC rozhýbat těžké břemeno?
-- Cíle: rozlišit informaci a energii, popsat elektrický/pneumatický/hydraulický pohon, poznat základní schematické značky, spočítat ideální sílu válce.
-- Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (povel a cesta výkonu, tlak–průměr–síla).
-- Laboratoř: stejné modely a vykreslování jako ve výkladu; tři experimenty včetně čtení pěti výukových značek.
-- Studijní materiál: devět oddílů, dva řešené příklady F = p × A, tisk A4 / uložit jako PDF.
-- Pracovní list: deset úloh / 50 orientačních bodů.
-- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
-- Omezení: model síly je **ideální vysouvací síla**, ne nosnost; značky jsou zjednodušené, ne úplná normová dokumentace; bezpečnost je řešena odděleně.
-- Vazby na ŠVP: U02 / V005. Snímače V006 a další akční členy následují v tématech 04–06.
-- Učitelský scénář a stav revize: [VY_3_03_2026_27.md](VY_3_03_2026_27.md).
+- **Hodina 1 · elektrika:** dvě větve řídicí informace a výkonu, funkční diagram PLC–stykač–motor, stejnosměrný příklad P=UI: cívka 2,4 W, motor 48 W, modelový mechanický výkon 36 W při účinnosti 75 %, rozdíl mezi běžným STOP a bezpečným zastavením.
+- **Hodina 2 · pneumatika:** kompresor, úprava vzduchu, 3/2 a 5/2 rozváděč, přepínání P/A/B/odfuk, dvojčinný válec, pístnice a účinná plocha; při 6 bar, d32 mm a pístnici 12 mm F_ven ≈ 483 N a F_zpět ≈ 415 N.
+- **Hodina 3 · hydraulika:** čerpadlo dodává průtok, tlak závisí na zatížení a odporu; F=pA, v=Q/A, P=pQ. Při 80 bar, 4 l/min a d32 mm: F ≈ 6 434 N, v ≈ 82,9 mm/s, čas zdvihu 200 mm ≈ 2,41 s a výkon ≈ 533 W. Výběr pohonu podle úkolu.
+- **Výklad:** původních sedm kapitol a sedm rozbalovacích bodů zachováno, tři nové přístupné technické diagramy, postupné příklady, předpovědi a kontrolní otázky; původní dva sdílené modely beze změny.
+- **Laboratoř:** původní experimenty A–C; nové interaktivní modely D (elektrický příkon a provozní logika), E (5/2 a síly obou směrů) a F (hydraulický tlak, průtok, síla, rychlost, čas zdvihu a výkon).
+- **Studijní materiál:** devět základních oddílů a čtyři rozsáhlejší samostudijní bloky s řešenými příklady a kontrolou porozumění; tisk A4 / uložit jako PDF.
+- **Pracovní list:** deset úloh / 50 bodů rozšířených o výpočty a vlastní rozhodování, doplňkový laboratorní protokol D–F.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě náročnější otevřené úlohy s výpočty všech tří médií a technickou volbou.
+- **Omezení:** výpočty jsou idealizované; elektrický příklad je DC, pneumatický model nezaručuje bezpečné odtlakování, hydraulický model není skutečný návrh čerpadla a bezpečné nosnosti. Značky a diagramy jsou výukové, nikoli normové výkresy.
+- **Vazby na ŠVP:** MER3-U02 / MER3-V005. Podrobnější snímače, zesilovače a akční členy následují v tématech 04–06.
+- **Stav:** K REVIZI; nezávislá odborná a pedagogická kontrola, zobrazení na projektoru/mobilu a ověření skutečné časové náročnosti stále zbývají.
+- Učitelský scénář a kontrolní výpočty: [VY_3_03_2026_27.md](VY_3_03_2026_27.md).
 
 ## Čtvrtý pilot: téma 04
 
