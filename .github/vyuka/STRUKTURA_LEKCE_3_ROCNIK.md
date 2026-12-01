@@ -64,21 +64,20 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - Úloha nesmí pouze opakovat text: student musí skutečně vysvětlit, vybrat, nakreslit, naprogramovat, změřit nebo obhájit postup.
 - U modelů explicitně označit idealizace a meze platnosti. U hardwaru uvést bezpečnost a podmínky práce.
 
-## Pilot: téma 01
+## Pilot: téma 01 · po revizi hloubky (3 × 45 min)
 
 **URL:** `/mechatronika/vyuka/3-rocnik/01/`.
 
-- Úvodní problém: třídění kovového dílu na dopravníku.
-- Cíle: pět funkcí systému; tok informace a energie; ovládání versus regulace; přínosy a podmínky automatizace.
-- Výklad: sedm stávajících kapitol, schémata a dva interaktivní modely zachovány; doplněna rozbalovací sedmibodová kostra tématu.
-- Laboratoř: dva sdílené modely, připravené scénáře a experimentální úlohy.
-- Studijní materiál: souvislý tisknutelný text, dvě řešené případové studie a kontrolní otázky.
-- Pracovní list: 10 úloh / 50 orientačních bodů, připravený pro tisk a export do PDF.
-- Test: 7 uzavřených otázek s vysvětlením a 2 otevřené úlohy.
-- Předpovědi: porucha snímače a volba časovač/termostat.
-- Samostatná aplikace: parkovací závora, pět částí + bezpečnostní opatření.
-- Průběžné ověření: čtyři otázky s vysvětlením přímo ve výkladu; závěrečný test má vlastní stránku. Bez ukládání výsledků.
-- Učitelský scénář a stav revize: [VY_3_01_2026_27.md](VY_3_01_2026_27.md).
+- **Hodina 1 · pochopit:** pět funkcí systému, samostatné technické schéma informační a energetické cesty, výpočet příkonu motoru 24 V × 2 A = 48 W, otázka proč výstup PLC s limitem 0,2 A nemůže přímo napájet motor 2 A.
+- **Hodina 2 · ověřit:** původní model třídicího dopravníku a časovače/termostatu zachován; nový časový rozpočet 0,8 m při 0,4 m/s, zpoždění 0,32 s, porucha snímače, schéma zpětné vazby a vysvětlení hystereze.
+- **Hodina 3 · navrhnout:** modelový ekonomický příklad 40 týdnů návratnosti, stavová tabulka parkovací závory, bezpečnostní podmínky, samostatná technická obhajoba.
+- **Laboratoř:** původní sdílené modely A–C beze změny; nový nezávislý časový model D a interaktivní stavový model závory E s překážkou a poruchou. Výukové modely nejsou skutečným bezpečnostním řízením.
+- **Studijní materiál:** osm základních oddílů a čtyři rozsáhlejší doplňky (energie/výkon, časování/poruchy, regulace/hystereze, automatizace/bezpečnost), řešené příklady a kontrolní otázky; tisk A4 / uložit jako PDF.
+- **Pracovní list:** 10 úloh / 50 bodů rozšířených o výpočty a stavové rozhodování; navíc laboratorní protokol.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě náročnější otevřené úlohy (časování a stavový návrh).
+- **Výstupy ŠVP:** MER3-U01 a dílčí MER3-U04; MER3-V001–V004 a částečně V015. Výstupy nelze označit za zvládnuté bez práce studentů.
+- **Stav:** K REVIZI; odborná a pedagogická pilotáž, kontrola na projektoru/mobilu a ověření skutečné časové náročnosti stále zbývají.
+- Učitelský scénář a kontrolní výpočty: [VY_3_01_2026_27.md](VY_3_01_2026_27.md).
 
 ## Druhý pilot: téma 02
 
