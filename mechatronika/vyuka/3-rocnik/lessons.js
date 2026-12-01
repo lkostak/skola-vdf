@@ -1,4 +1,4 @@
-/* 5 oblastí, 32 × 3 hodiny; lekce 01–08 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
+/* 5 oblastí, 32 × 3 hodiny; lekce 01–09 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
 window.MER3_COURSE={
   "version": "2026-11-25-mechatronika-svp-practice",
   "hours": 96,
@@ -194,7 +194,7 @@ window.MER3_COURSE={
       "group": "C",
       "title": "Kombinační logické obvody",
       "description": "Jak z více vstupů vzniká rozhodnutí. Sčítačka, dekodér a praktické příklady.",
-      "practice": "Navrhnout jednoduchý kombinační obvod podle zadání.",
+      "practice": "Z tabulky navrhnout třídicí logiku, ověřit sčítačku a sestavit dekodér 2→4.",
       "hours": 3,
       "slug": "09",
       "svpUnits": [
@@ -203,7 +203,7 @@ window.MER3_COURSE={
       "svpOutcomes": [
         12
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 10,
