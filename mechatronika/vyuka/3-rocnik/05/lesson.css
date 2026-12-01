@@ -1,0 +1,101 @@
+.mechatronika-05{--m-bg:rgba(0,30,42,.75);--m-line:rgba(129,205,222,.23);max-width:1180px}
+.mechatronika-05 .course-back{display:inline-block;margin:20px 0 8px;color:var(--yellow);font-size:.9rem;font-weight:700}
+.mechatronika-05 h1,.mechatronika-05 h2,.mechatronika-05 h3{color:#fff}
+.mechatronika-05 .eyebrow,.mechatronika-05 .kicker,.mechatronika-05 .mini-label{color:var(--yellow);font-size:.78rem;letter-spacing:.1em;font-weight:700}
+.mechatronika-05 p,.mechatronika-05 li{line-height:1.75;color:#d9ecf0}
+.mechatronika-05 a{scroll-margin-top:15px}
+.mer-hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:15px;padding:46px 0 39px;border-bottom:1px solid var(--m-line)}
+.mer-hero h1{font-size:clamp(3rem,5.1vw,5.4rem);line-height:1.08;letter-spacing:-.03em;margin:28px 0 21px}
+.mer-hero .mer-lead{font-size:1.24rem;line-height:1.7;color:#d5e7ee;max-width:600px}
+.mer-hero .mer-lead strong{color:#fff}
+.mer-hero-svg{display:block;width:100%;height:auto}
+.mer-opening{padding:28px 36px;margin:37px 0 16px;border-left:4px solid var(--yellow);background:var(--m-bg)}
+.mer-opening h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:14px 0}
+.mer-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.mer-three p{background:rgba(0,80,105,.55);padding:17px;margin:0;font-weight:700}
+.mer-three span{color:var(--yellow);display:block;font-size:.81rem;margin-bottom:8px}
+.mer-contents{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0;padding:16px 0;border-bottom:1px solid var(--m-line)}
+.mer-contents a{font-size:.84rem;font-weight:700;color:var(--yellow);padding:8px 11px;background:var(--m-bg);border:1px solid rgba(95,180,201,.33);text-decoration:none}
+.mer-section{padding:45px 0 48px;border-bottom:1px solid var(--m-line);scroll-margin-top:25px}
+.mer-section>h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.18;margin:15px 0 22px}
+.mer-section>p{font-size:1.04rem;max-width:1000px}
+.mer-section a{color:var(--yellow)}
+.mer-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+.mer-cards article,.mer-compare article{padding:24px 27px;background:var(--m-bg);border-left:3px solid #50d5ed}
+.mer-cards h3,.mer-compare h3{font-size:1.24rem;margin:10px 0}
+.mer-cards p,.mer-compare p{font-size:.95rem;margin:8px 0}
+.mer-card-icon{color:var(--yellow);font-weight:700}
+.mer-three-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mer-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:26px 0}
+.mer-compare article:last-child{border-color:var(--yellow)}
+.mer-point{padding:17px 22px;border-left:4px solid #61d5e9;background:rgba(0,49,66,.66);margin:24px 0}
+.mer-steps{display:grid;gap:10px;margin:25px 0;padding-left:28px}
+.mer-steps li{padding:12px 16px;background:var(--m-bg)}
+.mer-flow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:stretch;gap:7px;margin:20px 0}
+.mer-flow>div{padding:16px 12px;background:#075169;border:1px solid #4ec7e2;min-height:105px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.mer-flow small{color:#ffdc66;font-size:.79rem;font-weight:700}
+.mer-flow strong{color:#fff;font-size:.91rem;line-height:1.4}
+.mer-flow b{color:var(--yellow);font-size:1.5rem;align-self:center;text-align:center}
+.mer-demo{background:rgba(0,26,37,.79);border:1px solid rgba(103,201,223,.36);padding:25px 28px;margin:25px 0}
+.mer-demo h3{font-size:1.4rem;margin:0 0 8px}
+.mer-demo>p{font-size:.96rem;margin:10px 0}
+.mer-controls,.mer-lab-presets{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+.mer-controls button,.mer-lab-presets button{min-height:44px;padding:10px 14px;font:inherit;font-weight:700;font-size:.88rem;color:#e5f7fb;background:#034358;border:1px solid #5b9eb1;cursor:pointer}
+.mer-controls button[aria-pressed=true]{background:var(--yellow);color:#082e3a;border-color:var(--yellow)}
+.mer-controls button:hover,.mer-lab-presets button:hover{border-color:var(--yellow)}
+.mer-device{background:rgba(0,61,81,.57);padding:19px 22px;margin-top:22px}
+.mer-device-head strong{display:block;font-size:1.35rem;margin:9px 0;color:#fff}
+.mer-device-head p{margin:5px 0 14px}
+.mer-energy,.mer-feedback{margin:12px 0!important;font-size:.92rem!important}
+.mer-caution{padding:12px 17px;border-left:3px solid var(--yellow);background:rgba(255,214,89,.06);font-size:.88rem!important}
+.mer-abs-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;padding:15px 0}
+.mer-abs-layout svg{display:block;width:100%;height:auto}
+.mer-abs-state{padding:20px 22px;background:#075169;min-height:195px;border-left:4px solid var(--yellow)}
+.mer-abs-state strong{display:block;color:#fff;font-size:1.32rem;margin:10px 0}
+.mer-abs-state p{font-size:.93rem;margin:9px 0}
+.mer-task{padding:21px 25px;background:var(--m-bg);border-left:4px solid var(--yellow)}
+.mer-task h3{margin:0 0 12px}
+.mer-task li{margin:7px 0}
+.mer-solution{margin:23px 0;padding:15px 20px;background:var(--m-bg);border:1px solid rgba(104,197,221,.4)}
+.mer-solution summary{color:var(--yellow);font-weight:700;cursor:pointer}
+.mer-summary{padding:40px 30px;background:rgba(0,27,34,.65);border-top:5px solid var(--yellow);margin:40px 0}
+.mer-summary h2{font-size:2rem;margin:12px 0}
+.mer-summary li{padding:8px 0}
+.mer-summary blockquote{font-size:clamp(1.35rem,2.6vw,2rem);font-weight:700;border-bottom:3px solid var(--yellow);padding:15px 0 25px;margin:22px 0}
+.mer-summary .course-next,.lesson-subpage .course-next{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--m-line);padding:24px 0;margin-top:28px}
+.mer-summary .course-next a,.lesson-subpage .course-next a{color:var(--yellow);font-weight:700;font-size:.92rem}
+.lesson-subpage .lab-task{background:var(--m-bg)}
+.lesson-subpage .lab-task details summary{color:var(--yellow)}
+@media(max-width:850px){.mer-hero{grid-template-columns:1fr 0.8fr}.mer-flow{grid-template-columns:1fr}.mer-flow b{transform:rotate(90deg)}.mer-flow>div{min-height:auto}}
+@media(max-width:700px){.mer-hero{grid-template-columns:1fr}.mer-hero-svg{max-width:440px;margin:auto}.mer-hero h1{font-size:clamp(2.8rem,10vw,4.2rem)}.mer-three,.mer-cards,.mer-three-cards,.mer-compare,.mer-abs-layout{grid-template-columns:1fr}.mer-opening,.mer-demo{padding:20px}.mer-section{padding:31px 0}.mer-summary{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){.mechatronika-05 *{scroll-behavior:auto!important}}
+
+
+
+
+/* Téma 05: cesta signálu, zesílení slabého napětí, smyčka 4–20 mA. */
+.mechatronika-05 .mer-signal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.mechatronika-05 .mer-signal-controls,.mechatronika-05 .mer-signal-result{background:rgba(0,60,78,.75);border:1px solid rgba(104,197,221,.38);padding:22px 24px;min-width:0}
+.mechatronika-05 .mer-signal-controls label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.95rem;font-weight:700;color:#fff;margin:3px 0 11px}
+.mechatronika-05 .mer-signal-controls output{color:#ffdc65;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mechatronika-05 .mer-signal-controls input[type=range]{display:block;width:100%;accent-color:#ffce55;margin:5px 0 26px;min-height:28px}
+.mechatronika-05 .mer-signal-controls button{min-height:44px;padding:11px 15px;background:transparent;color:#ffda67;border:1px solid #ffda67;font:inherit;font-weight:700;cursor:pointer}
+.mechatronika-05 .mer-signal-controls button:hover{background:rgba(255,215,90,.12)}
+.mechatronika-05 .mer-signal-result>strong{display:block;color:#fff;font-size:clamp(2.5rem,5vw,3.8rem);line-height:1.15;font-variant-numeric:tabular-nums;margin:13px 0 6px}
+.mechatronika-05 .mer-signal-result p{font-size:.91rem;margin:10px 0;overflow-wrap:anywhere}
+.mechatronika-05 .mer-signal-result .mer-small{font-size:.84rem;color:#c5dfe6}
+.mechatronika-05 .mer-meter{height:20px;border:1px solid #6ab3c5;background:#063343;margin:18px 0}
+.mechatronika-05 .mer-meter>div{height:100%;background:#ffcf59;transition:width .15s ease}
+.mechatronika-05 .mer-meter[data-saturated=true]>div{background:#ff9979}
+.mechatronika-05 .mer-signal-chain{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:23px 0 0}
+.mechatronika-05 .mer-signal-chain span{background:#004d62;border:1px solid #58cbe1;padding:9px 10px;color:#fff;font-size:.78rem;font-weight:700}
+.mechatronika-05 .mer-signal-chain b{color:#ffdc65}
+.mechatronika-05 .mer-readouts{display:grid;gap:10px;margin-top:18px}
+.mechatronika-05 .mer-readouts>div{display:flex;align-items:baseline;justify-content:space-between;gap:15px;border-top:1px solid rgba(122,195,211,.32);padding-top:10px}
+.mechatronika-05 .mer-readouts span{font-size:.85rem;color:#d9ecf0}
+.mechatronika-05 .mer-readouts strong{font-size:1.15rem;color:#ffdc65;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mechatronika-05 .mer-solved{padding:22px 26px;background:rgba(0,49,65,.72);border-left:4px solid #54d1ea;margin:24px 0}
+.mechatronika-05 .mer-solved h3{margin:0 0 10px}
+.mechatronika-05 .mer-solved p{margin:9px 0}
+@media(max-width:700px){.mechatronika-05 .mer-signal-grid{grid-template-columns:1fr}.mechatronika-05 .mer-signal-controls,.mechatronika-05 .mer-signal-result{padding:19px}}
+@media(prefers-reduced-motion:reduce){.mechatronika-05 .mer-meter>div{transition:none}}

@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–04 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–05 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -104,7 +104,22 @@ Nejde o sedm povinných velkých kapitol. Bod 4 je součástí bodu 3. Jednotná
 - Vazby na ŠVP: U02 / V006. Zesilovače a zpracování signálů V007 následují v tématu 05.
 - Učitelský scénář a stav revize: [VY_3_04_2026_27.md](VY_3_04_2026_27.md).
 
-## Postup pro témata 05–32
+## Pátý pilot: téma 05
+
+**URL:** `/mechatronika/vyuka/3-rocnik/05/`.
+
+- Úvodní problém: Tenzometrický můstek vytváří milivolty, ale PLC očekává signál 0–10 V. Jak zajistit správnou cestu informace?
+- Cíle: rozlišit typy signálů; vypočítat zesílení G; poznat saturaci; přepočítat 4–20 mA na napětí a A/D kód; vybrat zesilovač a napájení.
+- Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (zesílení slabého napětí s omezením 0–10 V, proudová smyčka 4–20 mA pro tlak 0–10 bar).
+- Laboratoř: stejné modely a vykreslování jako ve výkladu; tři experimenty včetně volby zesilovače pro různé typy signálů.
+- Studijní materiál: devět oddílů, výpočty G, I, U a 12bitového A/D, tisk A4 / uložit jako PDF.
+- Pracovní list: deset úloh / 50 orientačních bodů.
+- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
+- Omezení: model zesilovače je idealizovaný a má umělé omezení 0–10 V; model 4–20 mA má ideální lineární charakteristiku, odpor 250 Ω a 12bitový A/D jsou příklad, ne univerzální zapojení PLC.
+- Vazby na ŠVP: U02 / V007. Akční členy a ovládací obvody následují v tématu 06.
+- Učitelský scénář a stav revize: [VY_3_05_2026_27.md](VY_3_05_2026_27.md).
+
+## Postup pro témata 06–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
