@@ -27,11 +27,35 @@
       container.innerHTML=choices(preselectedId?[preselectedId]:[]);
     }
     function typeView(){
-      const type=$('source-storage').value;
-      $('source-link-field').hidden=type!=='link';
-      $('source-file-field').hidden=type!=='file';
-      $('source-url').required=type==='link';
-      $('source-file').required=type==='file';
+      const type=$('source-storage').value, isFile=type==='file';
+      $('source-file-field').hidden=!isFile;
+      $('source-link-field').hidden=isFile;
+      // Pole v neaktivním režimu úplně deaktivujeme, aby skrytý
+      // povinný URL input nikdy neblokoval odeslání souboru.
+      $('source-file').disabled=!isFile;
+      $('source-file').required=isFile;
+      $('source-url').disabled=isFile;
+      $('source-url').required=!isFile;
+      $('source-submit').textContent=isFile?'+ Uložit soubor do knihovny':'+ Přidat odkaz do knihovny';
+    }
+    function inferKind(name){
+      const ext=String(name||'').split('.').pop().toLowerCase();
+      if(ext==='pdf')return 'pdf';
+      if(['ppt','pptx','odp'].includes(ext))return 'slides';
+      if(['png','jpg','jpeg','webp'].includes(ext))return 'image';
+      if(['txt','md','doc','docx','odt','csv','xls','xlsx'].includes(ext))return 'text';
+      return 'other';
+    }
+    function fileChanged(){
+      const input=$('source-file'), file=input.files&&input.files[0], msg=$('source-file-status');
+      if(!file){msg.textContent='Není vybrán žádný soubor.';msg.classList.remove('invalid');return;}
+      try{
+        F.validate(file);
+        if(!$('source-title').value.trim())$('source-title').value=file.name.replace(/\.[^.]+$/,'').slice(0,180);
+        $('source-kind').value=inferKind(file.name);
+        msg.textContent='Vybráno: '+file.name+' ('+(file.size/1024/1024).toFixed(2)+' MB). Soubor je připravený k uložení.';
+        msg.classList.remove('invalid');
+      }catch(e){msg.textContent=e.message;msg.classList.add('invalid');}
     }
     function sourceCard(s){
       const qmap=new Map(config.getState().questions.map(q=>[q.id,q]));
@@ -84,29 +108,51 @@
       const origin=$('source-origin').value.trim().slice(0,180);
       const description=$('source-description').value.trim().slice(0,2000);
       const questionIds=checkValues($('source-questions'));
-      const id=uid();
+      const id=uid(), notice=$('source-notice'), submit=$('source-submit');
       const item={id,title,kind,storage,origin,description,questionIds,url:'',fileName:'',fileSize:0,mime:''};
-      if(!title)return;
-      if(storage==='link'){
-        item.url=M.safeUrl($('source-url').value);
-        if(!item.url){alert('Zadej platný odkaz začínající http:// nebo https://.');return;}
-      }else{
-        const file=$('source-file').files[0];
-        try{
+      notice.textContent='';
+      notice.classList.remove('invalid');
+      if(!title){notice.textContent='Nejdřív vyplň název zdroje.';return;}
+      submit.disabled=true;
+      try{
+        if(storage==='link'){
+          item.url=M.safeUrl($('source-url').value);
+          if(!item.url)throw new Error('Zadej platný odkaz začínající https:// nebo http://.');
+        }else{
+          const file=$('source-file').files&&$('source-file').files[0];
           F.validate(file);
-          item.fileName=file.name.slice(0,200);item.fileSize=file.size;item.mime=file.type||'application/octet-stream';
+          item.fileName=file.name.slice(0,200);
+          item.fileSize=file.size;
+          item.mime=file.type||'application/octet-stream';
           await F.put(item.id,file);
-        }catch(e){alert('Soubor se nepodařilo uložit: '+e.message);return;}
+          const verify=await F.get(item.id);
+          if(!verify||verify.size!==file.size)throw new Error('Nepodařilo se ověřit soubor v místním úložišti.');
+        }
+        state.sources.push(item);
+        if(config.save()===false){
+          state.sources.pop();
+          if(storage==='file')await F.remove(item.id);
+          throw new Error('Prohlížeč nepovolil uložení katalogu. Zkontroluj volné místo a režim anonymního prohlížení.');
+        }
+        preselectedId=null;
+        $('source-form').reset();
+        render();
+        config.refresh();
+        notice.textContent='Uloženo: „'+item.title+'“. '+(storage==='file'?'Soubor lze stáhnout z knihovny.':'Odkaz se zobrazí u vybraných otázek.');
+        $('source-file-status').textContent='Klikni na „Vybrat soubor“ pro další materiál.';
+      }catch(e){
+        notice.textContent='Soubor nebo odkaz se nepodařilo uložit: '+e.message;
+        notice.classList.add('invalid');
+      }finally{
+        submit.disabled=false;
       }
-      state.sources.push(item);
-      config.save();
-      preselectedId=null;
-      $('source-form').reset();
-      render();
-      config.refresh();
-      $('source-notice').textContent='Zdroj „'+item.title+'“ byl přidán do knihovny.';
     }
-    $('source-storage').addEventListener('change',typeView);
+    $('source-storage').addEventListener('change',()=>{
+      typeView();
+      $('source-notice').textContent='';
+    });
+    $('source-file').addEventListener('change',fileChanged);
+    typeView();
     $('source-form').addEventListener('submit',addSource);
     $('source-search').addEventListener('input',render);
     $('source-list').addEventListener('submit',event=>{

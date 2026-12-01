@@ -113,3 +113,20 @@ test('validace uploadu dovolí dokumenty a zablokuje HTML/exe a velký soubor',(
   assert.throws(()=>F.validate({name:'program.exe',size:12}),/Podporujeme/);
   assert.throws(()=>F.validate({name:'velky.pdf',size:11*1024*1024}),/10 MB/);
 });
+
+test('formulář pro nahrání souboru je výchozí a viditelný bez přepínání',()=>{
+  const fs=require('node:fs');
+  const html=fs.readFileSync(require('node:path').join(__dirname,'../web/index.html'),'utf8');
+  assert.match(html,/<option value="file" selected>/);
+  assert.match(html,/<div id="source-file-field" class="upload-picker">/);
+  assert.match(html,/id="source-file" type="file"/);
+  assert.match(html,/id="source-file-status"/);
+});
+test('knihovna po výběru souboru doplňuje název a typ a kontroluje uložení',()=>{
+  const fs=require('node:fs');
+  const js=fs.readFileSync(require('node:path').join(__dirname,'../web/library.js'),'utf8');
+  assert.match(js,/function fileChanged\(\)/);
+  assert.match(js,/source-file'\)\.addEventListener\('change',fileChanged\)/);
+  assert.match(js,/await F\.put\(item\.id,file\)/);
+  assert.match(js,/const verify=await F\.get\(item\.id\)/);
+});
