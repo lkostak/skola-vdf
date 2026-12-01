@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace tématu 01 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01 a 02 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -10,7 +10,7 @@ Každé téma má **stejnou navigační a pedagogickou osu**, ale přiměřený 
 
 ## Pět propojených pohledů, stejně jako u maturity
 
-1. **Výklad**: souvislé vysvětlení, sedm obsahových kapitol, průběžné ukázky a rozbalovací **Co musíš umět vysvětlit a předvést** (analogie maturitní Kostry otázky).
+1. **Výklad**: souvislé vysvětlení, přiměřený počet obsahových kapitol, průběžné ukázky a rozbalovací **Co musíš umět vysvětlit a předvést** (analogie maturitní Kostry otázky).
 2. **Laboratoř**: tytéž interaktivní modely jako ve výkladu; předpovědi, scénáře, vysvětlení a reset. Vlastní implementace modelu a interakce se neduplikuje.
 3. **Studijní materiál**: samostatně čitelný text, příklady, tabulky, časté chyby a opakování; tisková úprava A4 a možnost **Uložit jako PDF** z prohlížeče.
 4. **Pracovní list**: tisknutelné úlohy s místem pro odpověď, schémata a hodnoticí kritéria. Učitelské podklady neoznačovat za utajené, pokud jsou ve veřejném repozitáři.
@@ -59,7 +59,22 @@ Nejde o sedm povinných velkých kapitol. Bod 4 je součástí bodu 3. Jednotná
 - Průběžné ověření: čtyři otázky s vysvětlením přímo ve výkladu; závěrečný test má vlastní stránku. Bez ukládání výsledků.
 - Učitelský scénář a stav revize: [VY_3_01_2026_27.md](VY_3_01_2026_27.md).
 
-## Postup pro témata 02–32
+## Druhý pilot: téma 02
+
+**URL:** `/mechatronika/vyuka/3-rocnik/02/`.
+
+- Úvodní otázka: Co mají společného robot, CNC stroj a ABS?
+- Cíle: rozlišit robot/manipulátor/CNC, najít pět funkcí v různých zařízeních, vysvětlit rozhodování ABS a druhy pohonů.
+- Výklad: sedm kapitol a sedm rozbalovacích bodů; dvě interaktivní ukázky (rozbor čtyř systémů a logický model ABS).
+- Laboratoř: stejné modely a vykreslování jako ve výkladu; čtyři scénáře ABS a vlastní srovnání.
+- Studijní materiál: devět oddílů, technické příklady a tisk A4 / uložit jako PDF.
+- Pracovní list: deset úloh / 50 orientačních bodů.
+- Test: sedm uzavřených otázek s vysvětlením a dvě otevřené úlohy.
+- Omezení: model ABS je rozhodovací, **není fyzikální simulací brzdění**; z výsledku nelze odvodit brzdnou dráhu.
+- Vazby na ŠVP: dílčí V004, V005, V015, V039. Robotika je didaktický příklad, ne samostatný povinný blok.
+- Učitelský scénář a stav revize: [VY_3_02_2026_27.md](VY_3_02_2026_27.md).
+
+## Postup pro témata 03–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
