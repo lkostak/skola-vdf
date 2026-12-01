@@ -45,7 +45,7 @@ test("Topic 03 explanation has seven outline points, both models and formative c
   assert.equal((html.match(/<details><summary><span>0[1-7]<\/span>/g)||[]).length,7);
   for(const id of ["cile","kostra","princip","elektrika","pneumatika","hydraulika","znacky","sila","navrh","overeni","media-demo","force-demo"])
     assert.match(html,new RegExp('id="'+id+'"'));
-  assert.equal((html.match(/class="lesson-predict"/g)||[]).length,4);
+  assert.ok((html.match(/class="lesson-predict"/g)||[]).length>=7,"original four predictions and three new engineering predictions");
   assert.equal((html.match(/class="lesson-criterion"/g)||[]).length,1);
   assert.equal((html.match(/name="mer3-03-q[1-4]"/g)||[]).length,12);
   assert.match(html,/Schematická značka/);
