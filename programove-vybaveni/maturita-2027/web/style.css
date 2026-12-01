@@ -100,3 +100,14 @@ a{color:var(--cyan);text-underline-offset:3px}button,input,select{font:inherit}b
 .study-extra .editor{margin-top:22px}
 @media(max-width:850px){.source-card,.question-source-card,.source-first-top{flex-direction:column;align-items:stretch}.source-actions{min-width:0}.question-source-actions{justify-content:flex-start}.source-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:630px){.source-grid,.binding-options{grid-template-columns:1fr}.source-library-header{flex-direction:column;align-items:stretch}.source-library-header label{max-width:none}}
+
+/* Přímý výběr lokálního souboru a informace o stavu uploadu (v0.3.1). */
+.upload-first{background:#082733;border:1px solid #5b7a89;padding:20px;border-radius:12px;display:grid;gap:12px}
+.upload-first>label{font-weight:800;color:#fff}
+.upload-picker{border:2px dashed #6593a3;border-radius:10px;padding:20px;background:#0d3442}
+.upload-label{display:block;color:#fff;margin-bottom:8px;font-weight:750}
+.upload-picker input[type=file]{display:block;width:100%;min-height:54px;padding:9px;border:1px solid #638898;cursor:pointer;background:#092530}
+.upload-picker input[type=file]::file-selector-button{border:0;border-radius:7px;background:var(--yellow);padding:10px 15px;color:#082330;font-weight:800;cursor:pointer;margin-right:14px}
+.file-status{margin:10px 0 0!important;font-size:.88rem;color:#c1d9e2}
+.file-status.invalid,.small-status.invalid{color:#ffb6b6!important;font-weight:700}
+.upload-first [hidden]{display:none!important}

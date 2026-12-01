@@ -16,7 +16,7 @@
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
   <header class="masthead">
-    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.3</span></div>
+    <div class="topline"><a href="../../" class="back">← Programové vybavení</a><span class="mode">VÝUKOVÝ PROTOTYP · v0.3.1</span></div>
     <div class="hero">
       <div>
         <p class="eyebrow">JEDEN PROJEKT · JEDEN SYSTÉM</p>
@@ -63,17 +63,30 @@
         <h3>Přidej studijní materiál</h3>
         <p>Nejdřív ulož podklad, popiš ho a vyber, ke kterým otázkám patří. Osnova ani studijní text nejsou povinné.</p>
         <form id="source-form" class="source-input-form">
-          <div class="source-grid">
-            <label>Název zdroje <input id="source-title" maxlength="180" required placeholder="Např. Číselné soustavy · prezentace"></label>
-            <label>Typ materiálu <select id="source-kind"><option value="pdf">PDF</option><option value="slides">Prezentace</option><option value="text">Dokument</option><option value="image">Obrázek</option><option value="web">Web</option><option value="video">Video</option><option value="other">Jiné</option></select></label>
-            <label>Jak zdroj přidáváš? <select id="source-storage"><option value="link">Odkaz na web či soubor</option><option value="file">Nahrát soubor z počítače</option></select></label>
-            <label>Původ / autor <input id="source-origin" maxlength="180" placeholder="Např. Učitel, vlastní zápisky, web"></label>
+          <div class="upload-first">
+            <label for="source-storage">1. Odkud přidáš materiál?</label>
+            <select id="source-storage">
+              <option value="file" selected>Nahrát soubor z disku</option>
+              <option value="link">Přidat webový odkaz</option>
+            </select>
+            <div id="source-file-field" class="upload-picker">
+              <label for="source-file" class="upload-label">Vybrat zdrojový soubor z počítače</label>
+              <input id="source-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,.csv,.xls,.xlsx,.odt,.odp" required aria-describedby="source-file-status">
+              <p id="source-file-status" class="file-status" role="status">Klikni na „Vybrat soubor“. Podporujeme PDF, PPTX, Word a obrázky do 10 MB.</p>
+            </div>
+            <div id="source-link-field" hidden>
+              <label for="source-url">Webová adresa materiálu</label>
+              <input id="source-url" type="url" maxlength="1200" placeholder="https://…" disabled>
+            </div>
           </div>
-          <div id="source-link-field"><label>Odkaz na materiál <input id="source-url" type="url" maxlength="1200" placeholder="https://…" required></label></div>
-          <div id="source-file-field" hidden><label>Vyber soubor (max. 10 MB) <input id="source-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,.csv,.xls,.xlsx,.odt,.odp"></label><p class="meta">Uloží se pouze v tomto prohlížeči. Pro přenos na jiné zařízení vytvoř úplnou zálohu JSON.</p></div>
-          <label>Stručný popis obsahu <textarea id="source-description" maxlength="2000" rows="3" placeholder="Co obsahuje a proč se bude hodit?"></textarea></label>
-          <fieldset class="source-bindings"><legend>Přiřadit k otázkám <span class="meta">(můžeš vybrat více nebo zatím žádnou)</span></legend><div class="binding-options" id="source-questions"></div></fieldset>
-          <button type="submit" class="action">+ Přidat do knihovny</button>
+          <div class="source-grid">
+            <label for="source-title">2. Název zdroje <input id="source-title" maxlength="180" required placeholder="Doplní se automaticky z názvu souboru"></label>
+            <label for="source-kind">Typ materiálu <select id="source-kind"><option value="pdf">PDF</option><option value="slides">Prezentace</option><option value="text">Dokument</option><option value="image">Obrázek</option><option value="web">Web</option><option value="video">Video</option><option value="other">Jiné</option></select></label>
+            <label for="source-origin">Původ / autor <input id="source-origin" maxlength="180" placeholder="Např. učitel, vlastní zápisky, web"></label>
+          </div>
+          <label for="source-description">Stručný popis obsahu <textarea id="source-description" maxlength="2000" rows="3" placeholder="Co obsahuje a proč se bude hodit?"></textarea></label>
+          <fieldset class="source-bindings"><legend>3. Přiřadit k otázkám <span class="meta">(můžeš vybrat více nebo zatím žádnou)</span></legend><div class="binding-options" id="source-questions"></div></fieldset>
+          <button type="submit" class="action" id="source-submit">+ Uložit materiál do knihovny</button>
         </form>
         <p id="source-notice" class="small-status" role="status"></p>
       </div>

@@ -9,7 +9,7 @@ Maturitní otázka má být **rozcestníkem souvisejících zdrojů**, ne povinn
 
 ## Jak používat
 1. Otevři [webový prototyp](web/) a záložku **Knihovna zdrojů**.
-2. Vyber **odkaz** nebo **nahrát soubor** (PDF/PPT/PPTX/DOC/DOCX/obrázky a další povolené formáty, max. 10 MB na soubor).
+2. **Nahrát soubor z disku** je nově výchozí volba. Klikni přímo na **Vybrat zdrojový soubor z počítače**. Název a typ zdroje se doplní automaticky. Alternativně přepni na **Přidat webový odkaz**. Podporujeme PDF/PPT/PPTX/DOC/DOCX/obrázky a další povolené formáty do 10 MB.
 3. Vyplň název, typ, původ a stručný popis.
 4. Přiřaď materiál k jedné nebo více otázkám. Přiřazení lze později upravit v kartě zdroje.
 5. Otevři **Maturitní otázky** → klikni na otázku a uvidíš především seznam jejích zdrojů.
@@ -53,4 +53,4 @@ Ukázková otázka **Číselné soustavy** obsahuje odkazy na existující matur
 3. Volitelná extrakce textu ze zdrojů, anotace, duplicity a až poté AI osnova/souhrn.
 4. Oddělit univerzální projektovou šablonu od specifického obsahu Maturita 2027.
 
-**Stav:** pilot v0.3 · testovací použití · prosinec 2026.
+**Stav:** pilot v0.3.1 · přímé nahrání souboru · prosinec 2026.
