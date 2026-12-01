@@ -1,0 +1,41 @@
+/* Téma 07 rozšiřuje společnou grafickou šablonu 05; ovládací prvky jsou jasně čitelné. */
+.mer-digital .mer-binary-display{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.15rem 0;}
+.mer-digital .mer-bit{display:inline-flex;justify-content:center;align-items:center;width:clamp(30px,5vw,57px);height:clamp(43px,6vw,65px);font-size:clamp(1.25rem,3vw,2rem);font-weight:800;border:2px solid rgba(146,205,224,.4);border-radius:8px;color:#93cad8;background:#063343;font-variant-numeric:tabular-nums;}
+.mer-digital .mer-bit[data-on="true"]{color:#fff3ac;border-color:#ffc862;background:#0b6879;box-shadow:0 0 0 1px rgba(255,205,104,.2);}
+.mer-digital .mer-bit[data-on="false"]{color:#bad6df;}
+.mer-digital .mer-model{margin:1.2rem 0;padding:1.25rem;border:1px solid rgba(108,192,218,.36);background:rgba(0,39,54,.63);border-radius:10px;}
+.mer-digital .mer-model h3{margin:.1rem 0 .65rem;font-size:1.33rem;}
+.mer-digital .mer-model-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start;}
+.mer-digital .mer-model label{display:block;color:#e3f7fa;font-weight:700;margin-bottom:.6rem;}
+.mer-digital .mer-model input[type=number]{display:block;width:100%;min-height:44px;background:#082f3e;color:white;font:inherit;border:1px solid #9ed5e4;border-radius:6px;padding:.65rem;}
+.mer-digital .mer-control-buttons,.mer-digital .mer-bit-buttons{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0;}
+.mer-digital .mer-control-buttons button,.mer-digital .mer-bit-buttons button{font:inherit;font-weight:700;padding:.65rem .85rem;border:1px solid #64b1c6;border-radius:7px;background:#07536b;color:white;cursor:pointer;min-height:43px;line-height:1.3;}
+.mer-digital .mer-control-buttons button[aria-pressed=true],.mer-digital .mer-bit-buttons button[aria-pressed=true]{background:#246449;color:#fff4af;border-color:#a6e8c1;}
+.mer-digital .mer-control-buttons button:focus-visible,.mer-digital .mer-bit-buttons button:focus-visible{outline:3px solid #ffdc65;outline-offset:3px;}
+.mer-digital .mer-bit-buttons button{display:flex;flex-direction:column;align-items:center;min-width:76px;gap:.35rem;}
+.mer-digital .mer-bit-buttons button strong{font-size:1.3rem;}
+.mer-digital .mer-binary-result{padding:1rem;border:1px solid rgba(137,206,228,.32);border-radius:7px;background:rgba(0,22,32,.6);}
+.mer-digital .mer-binary-result .mer-big-readout{font-size:clamp(1.35rem,3.8vw,2.1rem);letter-spacing:.025em;color:#ffdd75;font-weight:800;word-break:break-word;}
+.mer-digital .mer-binary-result [role=status]{color:#fff0a8;font-weight:800;}
+.mer-digital .mer-model-prompt{border-left:3px solid #ffdc65;padding:.7rem 1rem;margin:1.1rem 0;background:rgba(110,79,20,.14);}
+.mer-digital .mer-compact-formula{display:block;font-size:1.12rem;font-weight:800;color:#fff0aa;margin:.65rem 0;}
+.mer-digital .mer-binary-weights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.9rem 0;}
+.mer-digital .mer-binary-weights>div{background:rgba(5,66,79,.78);border:1px solid rgba(128,198,219,.28);text-align:center;padding:1rem .5rem;border-radius:7px;}
+.mer-digital .mer-binary-weights strong{font-size:clamp(1.35rem,3vw,2rem);color:#ffe28d;display:block;}
+.mer-digital .mer-binary-weights span{display:block;font-size:.81rem;color:#d2e6e9;}
+.mer-digital .mer-diagnostic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem 0;}
+.mer-digital .mer-diagnostic-grid article{border:1px solid rgba(115,201,217,.32);border-radius:8px;background:rgba(2,38,53,.62);padding:1rem;}
+.mer-digital .mer-diagnostic-grid article h3{margin:0 0 .55rem;}
+.mer-digital .mer-kv{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;margin:1.2rem 0;}
+.mer-digital .mer-kv span{display:inline-block;padding:.55rem .85rem;background:#105d76;border-radius:7px;font-size:1.15rem;font-weight:800;color:#ffdf8a;}
+.mer-digital .mer-keyboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.9rem 0;}
+.mer-digital .mer-keyboard span{padding:1rem;border:1px solid rgba(145,207,230,.38);border-radius:9px;text-align:center;background:rgba(0,46,63,.48);}
+.mer-digital .mer-keyboard span strong{display:block;font-size:1.4rem;color:#ffdf87;margin:.35rem;}
+.mer-digital .mer-flag-note{font-size:.9rem;line-height:1.6;border-top:1px solid rgba(133,200,215,.3);padding-top:.7rem;}
+.mer-digital .mer-lab-scenario{background:rgba(9,53,70,.6);border:1px solid rgba(146,216,229,.24);padding:1rem;margin:.9rem 0;border-radius:8px;}
+.mer-digital .mer-lab-scenario strong{color:#ffe087;}
+.mer-digital .mer-figure svg{width:100%;height:auto;}
+.mer-digital .mer-model [data-station-output]{display:block;font-size:1.45rem;font-weight:800;color:#ffe08b;margin:.55rem 0;}
+.mer-digital .mer-model [data-switch-flags]{line-height:1.8;font-size:.91rem;}
+@media(max-width:740px){.mer-digital .mer-model-row,.mer-digital .mer-diagnostic-grid{grid-template-columns:1fr;}.mer-digital .mer-binary-weights{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media print{.mer-digital .mer-model{break-inside:avoid;}.mer-digital .mer-control-buttons,.mer-digital .mer-bit-buttons{display:none;}}
