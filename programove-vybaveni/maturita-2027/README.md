@@ -13,6 +13,12 @@ Zda dokážeme na jednom skutečném úkolu propojit analýzu procesů, projekto
 3. **Aplikace:** GitHub pro verze a dokumentaci; webový demonstrátor pro každodenní orientaci; diagrams.net pro procesy; GanttProject pro harmonogram.
 
 ## Co dnes funguje
+- **Studijní karta každé otázky:** osnova, dlouhý studijní text, vlastní poznámky, více odkazů na studijní materiály (web, PDF, prezentace, video), změna názvu otázky i předmětu.
+- Ukázka **Číselné soustavy** s odkazem na již existující školní maturitní výklad a dvě interaktivní lekce; text v kartě slouží pouze jako orientační souhrn, ne jako plná náhrada výkladu.
+- Kartu lze otevřít kliknutím na název otázky. Při starších uložených datech lze ukázku přidat tlačítkem, bez mazání práce.
+- Studijní text používá jednoduché formátování (nadpisy # / ##, odrážky -, tučně **). HTML se nespouští.
+- Starší exporty JSON verze 1 se načtou bez ztráty původních údajů; nové zálohy obsahují i osnovu, texty a zdroje.
+
 - Přehled otázek s **odděleným stavem materiálů a stavem naučení**.
 - Zakládání a úpravy otázek, odkazy na zdroje; filtrované zobrazení.
 - Projektové úkoly v jednoduché tabuli Kanban s posouváním stavů.
@@ -20,6 +26,9 @@ Zda dokážeme na jednom skutečném úkolu propojit analýzu procesů, projekto
 - Export a import JSON, uložení změn jen v prohlížeči přes localStorage.
 
 ## Co ještě nefunguje (záměrně)
+- **Samotné soubory PDF/PPT se do aplikace přímo nenahrávají**. Zatím se ukládají jen URL a text. Pro rozsáhlé soubory je potřeba úložiště nebo integrace s GitHubem/Drive.
+- Studijní obsah uložený v prohlížeči není automaticky společný materiál třídy. GitHub obsahuje pouze výchozí ukázku a zdrojové soubory; uživatelská data jsou lokální.
+
 - Není přihlášení, serverová databáze, synchronizace zařízení, sdílený týmový stav ani propojení s GitHub Issues / Projects.
 - Údaje zůstávají **jen v daném prohlížeči**; pro přenos je nutné exportovat JSON.
 - Ukázkové otázky a termíny jsou **fiktivní**, nikoli převzaté z oficiálního maturitního zadání.
@@ -44,4 +53,4 @@ Zda dokážeme na jednom skutečném úkolu propojit analýzu procesů, projekto
 - Vyzkoušet GitHub Issues, Projects, milníky a Pull Request jako týmový proces.
 - Ověřit přenositelnost šablony na jiný projekt (např. školní exkurzi).
 
-**Stav:** pilot v0.1 · učitelský test · prosinec 2026.
+**Stav:** pilot v0.2 · studijní karta otázky · prosinec 2026.
