@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studijní materiál · Téma 06 · Akční členy a ovládací obvody</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../course.css">
+  <link rel="stylesheet" href="../../01/resource.css">
+  <link rel="stylesheet" href="../lesson.css">
+</head>
+<body data-lesson="6">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/ Téma 06</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator">
+<nav class="lesson-tabs" aria-label="Části tématu 06"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="../studijni-material/" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero">
+  <div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 06</div>
+  <h1>Studijní materiál 06</h1>
+  <p>Samostudium · akční členy, kontaktní schémata, logika a diagnostika.</p>
+</header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div><section class="resource-section">
+<h2>1 · Povel, energie a skutečný účinek</h2>
+<p>Akční člen působí na proces. Motor pohání pás, elektromagnet přestavuje západku a ventil přesměruje proudění. U pneumatického podavače často pracují dva akční prvky za sebou: cívka ovládá rozváděč a stlačený vzduch pohání válec.</p><table class="resource-table"><thead><tr><th scope="col">Část</th><th scope="col">Příklad u dopravníku</th><th scope="col">Co se děje</th></tr></thead><tbody>
+<tr><td>Řízení</td><td>Výstup PLC Q</td><td>Vydá povel ke spuštění.</td></tr>
+<tr><td>Spínání</td><td>Cívka a kontakt relé K</td><td>Cívka přestaví kontakt, který ovládá větev zátěže.</td></tr>
+<tr><td>Akční člen</td><td>Motor M</td><td>Přeměňuje elektrickou energii na otáčivý pohyb.</td></tr>
+<tr><td>Přenos</td><td>Převod a pás</td><td>Přenese pohyb na výrobek.</td></tr>
+<tr><td>Potvrzení</td><td>Snímač otáček</td><td>Ukáže, zda se dopravník skutečně pohybuje.</td></tr>
+</tbody></table><table class="resource-table"><thead><tr><th scope="col">Potřebný účinek</th><th scope="col">Akční člen</th><th scope="col">Co ověřit</th></tr></thead><tbody>
+<tr><td>Souvisle posouvat pás</td><td>Motor s převodem</td><td>Otáčky po převodu, moment, rozběh a způsob řízení.</td></tr>
+<tr><td>Otevřít cestu stlačenému vzduchu</td><td>Elektromagnetický rozváděč</td><td>Napětí cívky a polohu ventilu po odpojení; sílu na díl vytváří válec.</td></tr>
+<tr><td>Přitáhnout západku krátkým zdvihem</td><td>Solenoid</td><td>Sílu v požadovaném zdvihu a povolenou dobu sepnutí.</td></tr>
+</tbody></table>
+</section>
+<section class="resource-section">
+<h2>2 · Relé, stykač a polovodičový spínač</h2>
+<p>Relé dovoluje malým ovládacím proudem přepnout kontakty v další větvi. Stykač je určen pro časté spínání výkonových zátěží podle konkrétní kategorie. Polovodičový spínač nemá pohyblivý kontakt, jeho ztráty, únikový proud a další parametry je třeba posoudit podle typu. U indukční zátěže se při vypnutí může projevit napěťová špička. Ochrana se volí podle typu zátěže, výstupu a požadované doby odpadnutí.</p><p>V modelu má cívka relé příkon 1,2 W při 24 V. Ustálený proud je <strong>1,2 W / 24 V = 0,05 A = 50 mA</strong>. Motor má při stejném napětí za ustáleného chodu 36 W elektrického příkonu, tedy <strong>1,5 A</strong>. Při modelovém rozběhu je proud 4,5 A, tedy trojnásobek. Jmenovitý proud proto sám nestačí k výběru výkonového spínacího prvku.</p>
+<p>Pokud má výstup v zadání mez 100 mA, cívka 50 mA proudově vyhoví za uvedených podmínek. Při skutečném výběru je třeba ověřit ještě typ výstupu, souhrnné zatížení skupiny, rozběhové či přechodové jevy a kompatibilitu ochrany. U kontaktu záleží i na tom, zda je výrobcem určen ke spínání dané stejnosměrné zátěže.</p>
+</section>
+<section class="resource-section">
+<h2>3 · Kontakty a paměť</h2>
+<p>Ze schématu čteme průchodnou cestu k cívce. V klidu sepnutý STOP může rozpojením přerušit ovládací větev. Když je cívka vypnutá, pomocný kontakt K je rozepnutý. Stisk START vytvoří cestu k cívce. Sevřený pomocný kontakt ji drží i po uvolnění START. Jakmile se přeruší společná sériová větev, cívka odpadne.</p><figure>
+<svg viewBox="0 0 640 130" role="img" aria-label="Kontakt STOP a povolení v sérii, kontakty START a K paralelně, na konci cívka K">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M25 51H83 M111 51H183 M211 51H295 V100 H360 M390 100H455V51 M295 51H360 M390 51H500 M530 51H600"/>
+    <path d="M83 51H111 M183 51l28 -17 M360 51l30 -17 M360 100l30 -17"/>
+    <circle cx="515" cy="51" r="15"/>
+    <circle cx="295" cy="51" r="3" fill="currentColor"/>
+    <circle cx="455" cy="51" r="3" fill="currentColor"/>
+  </g>
+  <g fill="currentColor" font-size="16" text-anchor="middle">
+    <text x="29" y="28">+24 V</text><text x="97" y="28">STOP NC</text>
+    <text x="197" y="28">Povolení NO</text><text x="375" y="28">START NO</text>
+    <text x="375" y="124">K NO</text><text x="515" y="57">K</text><text x="600" y="28">0 V</text>
+  </g>
+</svg>
+<figcaption>Funkční liniové schéma ovládací větve. Kontakt K patří k cívce K. Výkonová větev zátěže zde není zakreslena.</figcaption>
+</figure><p><code>K_nové = STOP_OK ∧ POVOLENÍ ∧ (START ∨ K_předchozí)</code></p>
+<p>Sériové kontakty odpovídají AND, paralelní větev OR. Zpětná vazba přes kontakt K udrží stav. V blokovém schématu s integrovanými hradly se výstup OR spojí s průchodností STOP a povolením přes AND; stav K se vrací do OR. V časovém modelu reprezentuje předchozí stav paměťový prvek. Při ztrátě povolení K spadne i při požadavku START.</p><table class="resource-table"><thead><tr><th scope="col">Krok</th><th scope="col">START</th><th scope="col">STOP_OK</th><th scope="col">Povolení</th><th scope="col">Výsledek K</th></tr></thead><tbody>
+<tr><td>Klid</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Stisk START</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Uvolnění START</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Ztráta povolení</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Návrat povolení</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+</tbody></table>
+</section>
+<section class="resource-section">
+<h2>4 · Vnější ovládání a potvrzení</h2>
+<p>Stroj A může běžet jen tehdy, když mu stroj B dává povolení. Povolení se zpracuje jako další podmínka v sérii nebo vstup AND. Chceme-li po obnovení povolení výslovně nový stisk, musí návrh počítat i s přidrženým nebo vadným tlačítkem START.</p><table class="resource-table"><thead><tr><th scope="col">Pozorování</th><th scope="col">Další krok</th></tr></thead><tbody>
+<tr><td>Povel chybí</td><td>Zkontrolovat podmínky programu a stav vnějšího povolení.</td></tr>
+<tr><td>Povel je aktivní, pomocný kontakt nepotvrzuje</td><td>Prověřit napájení a řízení cívky nebo samotnou zpětnou vazbu.</td></tr>
+<tr><td>Kontakt potvrzuje, pohyb nepotvrzen</td><td>Prověřit větev zátěže, mechaniku i snímač pohybu.</td></tr>
+<tr><td>Pohyb potvrzen při vypnutém povelu</td><td>Posoudit doběh, chybu snímače nebo poruchu spínání; samotný údaj příčinu neurčí.</td></tr>
+</tbody></table>
+</section>
+<section class="resource-section">
+<h2>5 · Časté chyby a opakování</h2>
+<ul><li>NC popisuje výchozí fyzickou polohu kontaktu. STOP_OK je logický stav průchodnosti.</li><li>Příkon cívky a příkon motoru patří do různých větví.</li><li>Údaj o proudu pro odporovou zátěž nelze bez podkladů použít jako údaj pro motor.</li><li>Z potvrzení pomocného kontaktu nelze vyvodit, že se výrobek posunul.</li></ul><details><summary>Co lze vyčíst z 24V cívky s příkonem 1,8 W?</summary><p>Ustálený proud je 75 mA. Z těchto dvou údajů nevyčteš způsob ochrany výstupu ani ostatní parametry.</p></details><details><summary>Jak NO kontakt K zakreslíš v logice?</summary><p>Jeho stav K z předchozího kroku spojíš s požadavkem START funkcí OR.</p></details>
+</section>
+
+<nav class="course-next"><a href="../">← Výklad</a><a href="../../07/">07 · Jak počítač pracuje s informacemi →</a></nav>
+</main>
+
+</body>
+</html>

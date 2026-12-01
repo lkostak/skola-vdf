@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–05 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–06 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -145,7 +145,14 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - Vazby na ŠVP: U02 / V007. Akční členy a ovládací obvody následují v tématu 06.
 - Učitelský scénář a stav revize: [VY_3_05_2026_27.md](VY_3_05_2026_27.md).
 
-## Postup pro témata 06–32
+## Šestý pilot: téma 06
+
+- Tři hodiny: výběr akčního členu a výpočet proudu, liniové schéma a samodržení, diagnostika podavače s vnějším povolením.
+- Pět pohledů zahrnuje sdílený model START/STOP, rozšířený diagnostický model a samostatný návrh.
+- Výstupy: MER3-V008–V010 / U03, dílčí MER3-V039 / U12.
+- **Stav:** K REVIZI. [Učitelský scénář](VY_3_06_2026_27.md).
+
+## Postup pro témata 07–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
