@@ -181,7 +181,7 @@
       setText(panel,"[data-fault-expected]",result.expected);
       setText(panel,"[data-fault-output]",result.output);
       const explain=mode==="correct"?"Funkce odpovídá zadání. Kontrola všech kombinací je přesto potřebná."
-        :mode==="wrong-bracket"?"Chybná závorka umožní, aby ruční požadavek M obejít společné E. Srovnej případ E=0,M=1."
+        :mode==="wrong-bracket"?"Chybná závorka umožní, aby ruční požadavek M mohl obejít společné E. Srovnej případ E=0,M=1."
         :"Snímač dílu je zaseknutý na 1. Program může být bez chyby, ale počítá s nepravdivým P.";
       setText(panel,"[data-fault-explain]",explain);
       setText(panel,"[data-fault-diff]",result.diff?
