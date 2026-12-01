@@ -112,6 +112,8 @@
               '</form></details></article>' +
           '</aside>' +
         '</div>';
+      // Dlouhý studijní text je pohodlnější editovat v hlavním širokém sloupci.
+      mount.querySelector('.detail-main').appendChild(mount.querySelector('.edit-box'));
     }
     mount.addEventListener('click', event => {
       if (event.target.closest('[data-detail-back]')) {config.back(); return;}
