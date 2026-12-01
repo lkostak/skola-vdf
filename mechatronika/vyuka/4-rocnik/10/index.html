@@ -1,22 +1,164 @@
-<!doctype html>
-<html lang="cs">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Mechatronika a robotika, 4. ročník, téma 10: LAD, FBD a MNEMO: různé zápisy stejné logiky.">
-  <title>Téma 10 | Mechatronika a robotika</title>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../../../assets/css/site.css">
-  <link rel="stylesheet" href="../course.css">
-</head>
-<body data-lesson="10">
-  <nav class="topbar" aria-label="Drobečková navigace">
-    <a href="../../../../">Výukový portál</a><span class="crumb">/</span>
-    <a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span>
-    <a href="../">4. ročník</a><span class="crumb">/ 10</span>
-  </nav>
-  <main class="content course-detail" id="detail"></main>
-  <script src="../lessons.js"></script>
-  <script src="../lesson-page.js"></script>
-</body>
-</html>
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mechatronika 4. ročník, téma 10: LAD, FBD a MNEMO. Dvě dvojhodiny, 16 kombinací, přepis logiky a interaktivní laboratoř.">
+<title>Téma 10 · LAD, FBD a MNEMO · Mechatronika 4. ročník</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/site.css"><link rel="stylesheet" href="../course.css">
+<link rel="stylesheet" href="../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="./lesson.css"></head><body data-lesson="10">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span><a href="../">4. ročník</a><span class="crumb">/ Téma 10</span></nav>
+<main class="content lesson-standard mer-actuator mer-digital mer-gates mer-combi mer-plc"><a class="course-back" href="../">← Všechna témata 4. ročníku</a><nav class="lesson-tabs" aria-label="Části tématu 10"><a href="./" class="active" aria-current="page">Výklad</a><a href="laborator/">Laboratoř</a><a href="studijni-material/">Studijní materiál</a><a href="pracovni-list/">Pracovní list</a><a href="test/">Test</a></nav>
+<header class="mer-hero"><div class="mer-hero-copy"><div class="eyebrow">4. ROČNÍK · MECHATRONIKA A ROBOTIKA · TÉMA 10</div>
+<h1>LAD, FBD<br>a MNEMO</h1><p class="mer-lead">Tři způsoby zápisu stejné řídicí logiky. <strong>Jak poznáme, že žebříček, blokové schéma a instrukční zápis opravdu dělají totéž?</strong></p>
+<div class="lesson-meta"><span>2 × 2 vyučovací hodiny · 180 minut</span><span>Oblast B · PLC a programování</span></div></div>
+<svg class="mer-hero-svg" viewBox="0 0 540 310" role="img" aria-labelledby="mer4t10h1 mer4t10h2">
+<title id="mer4t10h1">Tři ekvivalentní reprezentace LAD, FBD a MNEMO</title><desc id="mer4t10h2">Tři výukové zápisy logiky se slučují v jeden stejný výstup Y.</desc>
+<g fill="none" stroke="#79d7e5" stroke-width="3"><path d="M120 85H244M120 156H244M120 227H244M244 85V227M244 156H335"/></g>
+<g fill="#09536b" stroke="#7ee0ea" stroke-width="2.5"><rect x="17" y="48" width="117" height="71" rx="8"/><rect x="17" y="122" width="117" height="71" rx="8"/><rect x="17" y="196" width="117" height="71" rx="8"/><rect x="335" y="108" width="180" height="97" rx="10"/></g>
+<g fill="#fff4c2" font-family="sans-serif" font-size="25" font-weight="800" text-anchor="middle"><text x="76" y="91">LAD</text><text x="76" y="165">FBD</text><text x="76" y="239">MNEMO</text><text x="425" y="150">STEJNÉ</text><text x="425" y="181">Y</text></g>
+<text x="271" y="283" fill="#e1f4f6" text-anchor="middle" font-size="16" font-family="sans-serif">TŘI ZÁPISY → JEDNA PRAVDIVOSTNÍ TABULKA</text></svg></header>
+<section class="mer-opening"><div class="kicker">ÚVODNÍ TECHNICKÝ PROBLÉM</div><h2>Jeden dopravník, tři programátoři, tři různá schémata</h2>
+<p>Výrobek se má vysunout pouze tehdy, když máme <strong>provozní povolení E</strong>, není hlášena porucha F a přišel alespoň jeden z požadavků: <strong>automatický A</strong> nebo <strong>ruční M</strong>. První technik navrhne LAD, druhý FBD, třetí zapíše instrukce. Jak dokážeme, že všichni vytvořili <strong>stejnou logickou funkci</strong>?</p>
+<div class="mer-three"><p><span>01</span> Vstupy a tabulka.</p><p><span>02</span> Žebříček a bloky.</p><p><span>03</span> Instrukce a důkaz shody.</p></div></section>
+<section class="lesson-goals" id="cile"><div class="kicker">CO SE NAUČÍŠ</div><h2>Nejen číst značky, ale přenést funkci mezi zápisy</h2>
+<div class="lesson-goals-grid">
+<article><span class="mini-label">01 · PŘELOŽÍM</span><h3>Zadání na tabulku</h3><p>Definuji E, A, M, F, výstup Y a všech 16 stavů.</p></article>
+<article><span class="mini-label">02 · NAKRESLÍM</span><h3>LAD a FBD</h3><p>Správně rozliším sérii, paralelu, negaci a výstup.</p></article>
+<article><span class="mini-label">03 · VYSVĚTLÍM</span><h3>MNEMO a akumulátor</h3><p>Provedu jednoduchý ilustrační sled instrukcí krok za krokem.</p></article>
+<article><span class="mini-label">04 · OVĚŘÍM</span><h3>Ekvivalenci a poruchu</h3><p>Porovnám výstupy na celé tabulce a najdu protipříklad špatného návrhu.</p></article></div>
+<div class="lesson-before"><strong>Co už znáš?</strong><p>Ze 3. ročníku logické funkce AND, OR, NOT a pravdivostní tabulky. Z témat 07–09 čtvrtého ročníku znáš vstupy a výstupy PLC, pracovní cyklus, proměnné a logické instrukce. Nyní je spojíme do tří zápisů jediné aplikace.</p></div></section>
+<nav class="mer-hour-map" aria-label="Dvě dvojhodiny"><p class="kicker">VÝUKOVÁ CESTA · 2 × 90 MINUT</p><div class="mer-hour-grid">
+<a href="#dvojhodina-1"><span>1. DVOJHODINA · 90 MIN</span><strong>Od zadání k LAD a FBD</strong><small>Pravdivostní tabulka, logický výraz, série, paralela a blokové schéma.</small></a>
+<a href="#dvojhodina-2"><span>2. DVOJHODINA · 90 MIN</span><strong>MNEMO, shoda a diagnostika</strong><small>Instrukční zápis, test všech kombinací, chyby a cyklus PLC.</small></a>
+</div></nav>
+<section class="lesson-outline" id="kostra"><div class="kicker">KOSTRA TÉMATU</div><h2>Co musíš umět sám vysvětlit a nakreslit</h2><p>U každé otázky si nejdřív rozmysli vlastní odpověď. Potom rozbal vysvětlení a ověř ji v modelu.</p><div class="lesson-outline-list"><details><summary><span>01</span> Jak se z technického zadání stane pravdivostní tabulka?</summary><div class="outline-answer"><p>Pojmenuj všechny vstupy a výstup, přesně urči, co znamená jednička. V našem zadání jsou E, A, M, F čtyři binární signály, tedy 2⁴ = 16 kombinací. Každý řádek musí rozhodnout o Y.</p><p><strong>Předveď:</strong> Pro E=1,A=0,M=1,F=0 předpověz Y.</p><a href="#zadani">Přejít k výkladu</a></div></details><details><summary><span>02</span> Co v LAD znamená sériový a paralelní kontakt?</summary><div class="outline-answer"><p>Sériové logické testy znamenají AND, paralelní větve OR. Kontakt [ E ] testuje E=1, značka [/ F ] je logická negace F=0. Na konci je výstupní cívka Y.</p><p><strong>Předveď:</strong> Přepiš E ∧ (A ∨ M) ∧ ¬F na žebříček.</p><a href="#lad">Přejít k výkladu</a></div></details><details><summary><span>03</span> Jak stejný výraz zapíše FBD?</summary><div class="outline-answer"><p>FBD skládá grafické funkční bloky. Nejdřív OR(A,M), potom NOT(F), nakonec AND těchto výsledků a E. Výstup musí souhlasit s LAD u každé kombinace.</p><p><strong>Předveď:</strong> Ukaž tři mezisignály OR, NOT a AND.</p><a href="#fbd">Přejít k výkladu</a></div></details><details><summary><span>04</span> Jak se čte mnemotechnický zápis?</summary><div class="outline-answer"><p>MNEMO (instrukční zápis) krokově mění akumulátor. Didaktické instrukce LD A, OR M, AND E, ANDN F, ST Y odpovídají výrazu; nejsou automaticky přenosným programem pro libovolné PLC.</p><p><strong>Předveď:</strong> Vypočti akumulátor po každé instrukci pro E=1,A=0,M=1,F=0.</p><a href="#mnemo">Přejít k výkladu</a></div></details><details><summary><span>05</span> Jak prokážeme, že LAD, FBD a MNEMO jsou ekvivalentní?</summary><div class="outline-answer"><p>Nestačí jeden správný vstup. Obědy dvě? Správnost ověří porovnání jejich Y pro všech 16 vstupních kombinací; pro větší funkce lze použít i algebraické důkazy a automatizované testy.</p><p><strong>Předveď:</strong> Proveď úplný test 16 řádků a najdi protipříklad chybné verze.</p><a href="#rovnocennost">Přejít k výkladu</a></div></details><details><summary><span>06</span> Jak rozeznáme chybně zapojenou větev a zapomenutou negaci?</summary><div class="outline-answer"><p>Chybějící negace F a záměna paralelního OR za sériové AND mění tabulku různým způsobem. Diagnostika porovnává očekávaný výstup se skutečným pro pečlivě vybrané kombinace.</p><p><strong>Předveď:</strong> Najdi kombinaci, která odhalí chybějící větev M.</p><a href="#diagnostika">Přejít k výkladu</a></div></details><details><summary><span>07</span> Kdy se výstup PLC skutečně aktualizuje?</summary><div class="outline-answer"><p>U tradičního cyklického modelu PLC proběhne načtení vstupního obrazu, vyhodnocení programu a zápis výstupního obrazu. Logické Y podle výrazu a skutečný fyzický pohyb jsou různé věci.</p><p><strong>Předveď:</strong> Vysvětli rozdíl mezi změnou A a dokončeným cyklem PLC.</p><a href="#cyklus">Přejít k výkladu</a></div></details></div></section>
+<nav class="mer-contents" aria-label="Obsah výkladu"><a href="#zadani">01 · Zadání</a><a href="#lad">02 · LAD</a><a href="#fbd">03 · FBD</a><a href="#mnemo">04 · MNEMO</a><a href="#rovnocennost">05 · Shoda</a><a href="#diagnostika">06 · Diagnostika</a><a href="#cyklus">07 · Cyklus PLC</a></nav>
+<section class="mer-hour-banner" id="dvojhodina-1"><span>1. DVOJHODINA · 90 MINUT</span><h2>Jak stejnou logiku nakreslíme dvěma způsoby?</h2><p>Postup: technické zadání → 16 řádků → výraz → LAD → FBD. Ve druhé části hodiny studenti vlastní návrh obhájí.</p></section>
+<section class="mer-section" id="zadani"><div class="kicker">01 · TECHNICKÉ ZADÁNÍ</div><h2>Nejdřív si ujasni význam všech jedniček a nul</h2>
+<p>Označíme <strong>E</strong> jako provozní povolení, <strong>A</strong> jako automatický požadavek, <strong>M</strong> jako ruční požadavek a <strong>F</strong> jako aktivní hlášení poruchy. Výstup <strong>Y=1</strong> znamená logický provozní požadavek. Podle zadání smí Y=1 nastat právě při <strong>E=1</strong>, <strong>F=0</strong> a <strong>A=1 nebo M=1</strong>.</p>
+<div class="mer-plc-formula">Y = E ∧ (A ∨ M) ∧ ¬F</div>
+<div class="mer-plc-steps"><span><b>1</b> Pojmenuj vstupy</span><span><b>2</b> Sestav 16 řádků</span><span><b>3</b> Odvoď výraz</span><span><b>4</b> Zkontroluj mezistavy</span></div>
+<div class="mer-solved"><h3>Řešený příklad: ruční požadavek</h3><ol><li>E=1, A=0, M=1, F=0.</li><li>A∨M = 0∨1 = <strong>1</strong>.</li><li>¬F=¬0=<strong>1</strong>.</li><li>Y=1∧1∧1=<strong>1</strong>. Logický požadavek je aktivní.</li></ol></div>
+<p>Se čtyřmi vstupy existuje <strong>2⁴=16 kombinací</strong>. Pokud otestuješ jen tři, nezjistíš, zda návrh selže při jiné kombinaci. V této lekci pracujeme s ustálenými booleovskými hodnotami, ne s napěťovými průběhy fyzických vstupů.</p></section>
+<section class="mer-section" id="lad"><div class="kicker">02 · LAD / LADDER DIAGRAM</div><h2>Žebříček se čte podle toku logické podmínky zleva doprava</h2>
+<p><strong>LAD (LD, Ladder Diagram)</strong> používá dvě svislé lišty, kontaktní symboly a cívku výstupu. <strong>Sériové</strong> podmínky představují AND, <strong>paralelní</strong> cesty OR. Spínací logický kontakt [ E ] je splněn při E=1; logicky negovaný kontakt [/ F ] je splněn, když F=0. Značka nemusí přímo odpovídat fyzickému zapojení tlačítka ve stroji.</p>
+<svg class="mer-plc-diagram" viewBox="0 0 960 245" role="img" aria-labelledby="lad10title lad10desc">
+<title id="lad10title">LAD žebříček se sériovým kontaktem E, dvěma paralelními požadavky A a M, negovaným kontaktem F a výstupní cívkou Y</title>
+<desc id="lad10desc">Z levé napájecí lišty procházíme spínacím kontaktem E, poté dvojicí paralelních spínacích kontaktů A a M, potom rozpínacím kontaktem logické podmínky F a na konci výstupní cívkou Y.</desc>
+<path class="wire" d="M47 24V216M909 24V216M47 116H155M184 116H287M287 116V74H355M287 116V166H355M383 74H530V116M383 166H530V116M530 116H663M693 116H811M851 116H909"/>
+<g class="contact"><path d="M155 93V139M184 93V139M355 52V96M383 52V96M355 143V189M383 143V189M663 93V139M693 93V139M663 139L694 93"/></g>
+<circle cx="831" cy="116" r="20" fill="none" stroke="#ffe0a2" stroke-width="3"/><path d="M820 101Q835 116 820 132M841 101Q827 116 841 132" fill="none" stroke="#ffe0a2" stroke-width="2.5"/>
+<g font-size="21" text-anchor="middle"><text x="169" y="82" data-signal="E">E</text><text x="368" y="43" data-signal="A">A</text><text x="368" y="212" data-signal="M">M</text><text x="677" y="82" data-signal="F">F</text><text x="829" y="76" data-signal="Y">Y</text></g>
+<text x="484" y="236" text-anchor="middle" font-size="15">[ ] = test 1 · [/]= test 0 · ( ) = výstup · větve A/M jsou paralelní</text>
+</svg>
+<div class="mer-solved"><h3>Postup návrhu žebříčku</h3><ol><li>Nejdřív zakresli sériový kontakt <strong>E</strong>.</li><li>Za něj vytvoř dvojici paralelních větví <strong>A</strong> a <strong>M</strong>.</li><li>Po jejich sloučení zařaď test <strong>¬F</strong>, který blokuje výstup při poruše.</li><li>Na pravém konci zakresli cívku <strong>Y</strong>.</li><li>Zkontroluj, že každá cesta k Y musí projít E i ¬F, ale přes A nebo M stačí jedna větev.</li></ol></div>
+<p><strong>Zkus bez simulace:</strong> co se stane, když má A=0 a M=1? A co když F=1, přestože oba požadavky jsou aktivní?</p></section>
+<section class="mer-deep" id="kontakty"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD A · KONTAKT V PROGRAMU NENÍ FYZICKÝ SPÍNAČ</div><h2>Spínací a rozpínací symbol je test logické hodnoty</h2><p>Symbol LAD pro NO znamená, že je logická podmínka průchozí při hodnotě 1. Symbol NC znamená průchod při hodnotě 0. Zápis <strong>[/ F ]</strong> u hlášení poruchy tedy reprezentuje <strong>NOT F</strong>, a nikoliv automatické pravidlo, jak je zapojený fyzický nouzový STOP. Stav 0 nebo 1 může být výsledkem převodníku, konfigurace I/O nebo jiného programu.</p>
+<p class="mer-plc-warning"><strong>Bezpečnost:</strong> výuková kombinatorika není bezpečnostní řízení. Programový příznak F nebo povolení E neprokazují bezpečné zastavení a samotný výstup Y nepotvrzuje mechanický pohyb.</p></section>
+<section class="mer-section" id="fbd"><div class="kicker">03 · FBD / FUNCTION BLOCK DIAGRAM</div><h2>Ve FBD skládáme z operací samostatné funkční bloky</h2>
+<p>Grafický zápis <strong>FBD</strong> popisuje stejnou logickou funkci propojením bloků OR, NOT a AND. Spočítáme mezi výsledky: <strong>T₁=A∨M</strong>, <strong>T₂=¬F</strong> a <strong>Y=E∧T₁∧T₂</strong>. Pořadí bloků je v diagramu zřejmé ze signálových propojení, nikoliv z toho, kde je nakreslený první řádek.</p>
+<svg class="mer-plc-diagram" viewBox="0 0 960 270" role="img" aria-labelledby="fbd10title fbd10desc">
+<title id="fbd10title">FBD grafické funkční bloky OR, NOT a AND</title>
+<desc id="fbd10desc">Vstupy A a M vstupují do bloku OR. F vstupuje do bloku NOT. Výsledky OR a NOT se spolu s E přivedou do bloku AND, jehož výstupem je Y.</desc>
+<g class="wire"><path d="M40 43H160M40 99H160M280 71H625V100H680M40 206H355M475 206H625V160H680M40 246H596V130H680M803 130H918"/></g>
+<g class="block"><rect x="160" y="27" width="120" height="90" rx="8"/><rect x="355" y="165" width="120" height="83" rx="8"/><rect x="680" y="77" width="123" height="110" rx="8"/></g>
+<g font-size="23" text-anchor="middle"><text x="219" y="77">≥1 / OR</text><text x="415" y="215">NOT</text><text x="741" y="136">&amp;</text></g>
+<g font-size="22" text-anchor="start"><text x="25" y="35" data-signal="A">A</text><text x="25" y="91" data-signal="M">M</text><text x="23" y="199" data-signal="F">F</text><text x="25" y="240" data-signal="E">E</text><text x="920" y="135" data-signal="Y">Y</text></g></svg>
+<div class="mer-solved"><h3>Jak se FBD liší od LAD?</h3><p>U LAD studenti sledují cestu přes sérii a paralelu. U FBD sledují mezivýsledky konkrétních funkčních bloků. Pokud oba zápisy odpovídají výrazu Y=E∧(A∨M)∧¬F, musejí se jejich booleovské výsledky shodovat u všech 16 kombinací.</p></div>
+<div class="mer-model" data-plc-model><h3>Model A · Stejné čtyři vstupy, tři zápisy, jeden výstup</h3>
+<p>Výstupní požadavek Y povolíme jen tehdy, když je <strong>E=1 (provozní povolení)</strong>, současně přišel <strong>automatický A nebo ruční M požadavek</strong> a <strong>není hlášena porucha F</strong>. Nastav vstupy tlačítky; model přepočítá všechny tři reprezentace a zvýrazní aktuální řádek pravdivostní tabulky.</p>
+<div class="mer-plc-control" role="group" aria-label="Čtyři vstupy virtuální PLC logiky"><button type="button" data-bit="e" aria-pressed="true">E: 1</button><button type="button" data-bit="a" aria-pressed="true">A: 1</button><button type="button" data-bit="m" aria-pressed="false">M: 0</button><button type="button" data-bit="f" aria-pressed="false">F: 0</button><button type="button" data-plc-reset>Obnovit výchozí hodnoty</button></div>
+<div class="mer-plc-formula">Y = E ∧ (A ∨ M) ∧ ¬F</div>
+<div class="mer-plc-grid"><article><h4>Požadavek A ∨ M</h4><div class="mer-plc-state" data-stage-request>1</div></article><article><h4>Provozní povolení a požadavek</h4><div class="mer-plc-state" data-stage-ready>1</div></article><article><h4>Bez poruchy ¬F</h4><div class="mer-plc-state" data-stage-not-f>1</div></article><article><h4>Konečný provozní výstup Y</h4><div class="mer-plc-state" data-result-y role="status">1</div></article></div>
+<p class="mer-plc-sim-note" data-plc-status>Y=1: provozní požadavek je aktivní. Není to potvrzení skutečného pohybu.</p>
+<h4>1. LAD · Žebříčkové schéma</h4><svg class="mer-plc-diagram" viewBox="0 0 960 245" role="img" aria-labelledby="lad10title lad10desc">
+<title id="lad10title">LAD žebříček se sériovým kontaktem E, dvěma paralelními požadavky A a M, negovaným kontaktem F a výstupní cívkou Y</title>
+<desc id="lad10desc">Z levé napájecí lišty procházíme spínacím kontaktem E, poté dvojicí paralelních spínacích kontaktů A a M, potom rozpínacím kontaktem logické podmínky F a na konci výstupní cívkou Y.</desc>
+<path class="wire" d="M47 24V216M909 24V216M47 116H155M184 116H287M287 116V74H355M287 116V166H355M383 74H530V116M383 166H530V116M530 116H663M693 116H811M851 116H909"/>
+<g class="contact"><path d="M155 93V139M184 93V139M355 52V96M383 52V96M355 143V189M383 143V189M663 93V139M693 93V139M663 139L694 93"/></g>
+<circle cx="831" cy="116" r="20" fill="none" stroke="#ffe0a2" stroke-width="3"/><path d="M820 101Q835 116 820 132M841 101Q827 116 841 132" fill="none" stroke="#ffe0a2" stroke-width="2.5"/>
+<g font-size="21" text-anchor="middle"><text x="169" y="82" data-signal="E">E</text><text x="368" y="43" data-signal="A">A</text><text x="368" y="212" data-signal="M">M</text><text x="677" y="82" data-signal="F">F</text><text x="829" y="76" data-signal="Y">Y</text></g>
+<text x="484" y="236" text-anchor="middle" font-size="15">[ ] = test 1 · [/]= test 0 · ( ) = výstup · větve A/M jsou paralelní</text>
+</svg>
+<p><strong>Čti zleva doprava:</strong> E v sérii, paralelní větev A nebo M, negovaný F a výstupní cívka Y. Zde „rozpínací“ značka [/ F ] znamená logický test <strong>F=0</strong>, nikoli jistotu o fyzické konstrukci tlačítka. Výstup LAD: <strong data-lad-y>1</strong>.</p>
+<h4>2. FBD · Funkční bloky</h4><svg class="mer-plc-diagram" viewBox="0 0 960 270" role="img" aria-labelledby="fbd10title fbd10desc">
+<title id="fbd10title">FBD grafické funkční bloky OR, NOT a AND</title>
+<desc id="fbd10desc">Vstupy A a M vstupují do bloku OR. F vstupuje do bloku NOT. Výsledky OR a NOT se spolu s E přivedou do bloku AND, jehož výstupem je Y.</desc>
+<g class="wire"><path d="M40 43H160M40 99H160M280 71H625V100H680M40 206H355M475 206H625V160H680M40 246H596V130H680M803 130H918"/></g>
+<g class="block"><rect x="160" y="27" width="120" height="90" rx="8"/><rect x="355" y="165" width="120" height="83" rx="8"/><rect x="680" y="77" width="123" height="110" rx="8"/></g>
+<g font-size="23" text-anchor="middle"><text x="219" y="77">≥1 / OR</text><text x="415" y="215">NOT</text><text x="741" y="136">&amp;</text></g>
+<g font-size="22" text-anchor="start"><text x="25" y="35" data-signal="A">A</text><text x="25" y="91" data-signal="M">M</text><text x="23" y="199" data-signal="F">F</text><text x="25" y="240" data-signal="E">E</text><text x="920" y="135" data-signal="Y">Y</text></g></svg>
+<p>Nejdřív OR(A,M), potom NOT(F), nakonec AND(E, OR, NOT). Výstup FBD: <strong data-fbd-y>1</strong>.</p>
+<h4>3. MNEMO · Krokový instrukční zápis (výuková notace)</h4>
+<div class="mer-plc-code" aria-label="Mnemotechnické instrukce">
+LD A     <span class="comment">→ akumulátor</span> <b data-mnemo-step>1</b>
+OR M     <span class="comment">→ akumulátor</span> <b data-mnemo-step>1</b>
+AND E    <span class="comment">→ akumulátor</span> <b data-mnemo-step>1</b>
+ANDN F   <span class="comment">→ akumulátor</span> <b data-mnemo-step>1</b>
+ST Y     <span class="comment">→ výstup</span> <b data-mnemo-step>1</b>
+</div>
+<p>Instrukce čteme postupně; po každém kroku sleduj hodnotu akumulátoru. Výstup MNEMO: <strong data-mnemo-y>1</strong>. Jde o výukovou ukázku, syntaxe v konkrétním PLC se může lišit.</p>
+<h4>Pravdivostní tabulka · všech 16 stavů</h4><div data-truth-table role="region" aria-label="Pravdivostní tabulka 16 kombinací"><p>Tabulku vytvoří interaktivní model.</p></div>
+</div>
+</section>
+<section class="mer-hour-banner" id="dvojhodina-2"><span>2. DVOJHODINA · 90 MINUT</span><h2>Jak ověřit také textový zápis a najít chybu?</h2><p>Postup: rozebrat instrukce MNEMO → přepsat shodnou funkci → otestovat 16 kombinací → diagnostikovat chybu → rozlišit logiku a pracovní cyklus PLC.</p></section>
+<section class="mer-section" id="mnemo"><div class="kicker">04 · MNEMOTECHNICKÝ INSTRUKČNÍ ZÁPIS</div><h2>Akumulátor se mění instrukci za instrukcí</h2>
+<p>ŠVP uvádí <strong>MNEMO kód</strong>. Jde o mnemotechnický zápis instrukcí, často označovaný IL či STL v různých historických prostředích. V našem výukovém příkladu začneme hodnotou A, připojíme OR M, dále AND E, potom ANDN F a nakonec ST Y. Pořadí je vybrané tak, aby odpovídalo stejnému výrazu jako LAD a FBD.</p>
+<div class="mer-plc-code">LD A       ; akumulátor = A
+OR M       ; akumulátor = A OR M
+AND E      ; akumulátor = (A OR M) AND E
+ANDN F     ; akumulátor = předchozí AND NOT F
+ST Y       ; Y = akumulátor</div>
+<div class="mer-solved"><h3>Řešený průchod: E=1,A=0,M=1,F=0</h3><ol><li>LD A: akumulátor 0.</li><li>OR M: 0 OR 1 = 1.</li><li>AND E: 1 AND 1 = 1.</li><li>ANDN F: 1 AND NOT 0 = 1.</li><li>ST Y: zapiš Y=1.</li></ol></div>
+<p>Nezaměňuj <strong>ST</strong> jako zkratku pro strukturovaný text se zde použitou ukázkovou instrukcí <code>ST Y</code> (store). Konkrétní instrukční sada závisí na výrobci a modelu PLC; tento zápis je didaktický, neslibuje okamžitou spustitelnost.</p></section>
+<section class="mer-deep" id="norma"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD B · NOVÁ NORMA A STARŠÍ PROGRAMY</div><h2>MNEMO se učíme kvůli porozumění, ne jako univerzální budoucí jazyk</h2>
+<p>Vydání <strong>IEC 61131-3:2013</strong> uvádělo textový <strong>Instruction List (IL)</strong>. Nové vydání <strong>IEC 61131-3:2025</strong> uvádí jako jazyky ST, LD a FBD, nikoli IL. Některé starší nebo konkrétní systémy mnemotechnické instrukce stále používají. <strong>Podpora IL/STL závisí na konkrétní řadě PLC a vývojovém prostředí</strong>, proto se bez ověření manuálu nepokoušej převzít ukázkový kód jako hotový program. <a href="https://webstore.iec.ch/en/publication/68533">IEC 61131-3:2025</a>; <a href="https://docs.tia.siemens.cloud/r/en-us/v21/program-editor/changing-the-programming-language/rules-for-changing-the-programming-language">Siemens TIA Portal, jazykové převody</a>.</p></section>
+<section class="mer-section" id="rovnocennost"><div class="kicker">05 · EKVIVALENCE NEZNAMENÁ „ZHRUBA STEJNÉ“</div><h2>Stejný výstup musí vyjít pro všechny vstupní stavy</h2>
+<p>Když LAD, FBD a MNEMO reprezentují jednu funkci, očekáváme <strong>stejný Y pro všech 16 kombinací</strong>. Porovnej nejdřív mezivýsledky T₁ a T₂. Potom sestav <strong>úplnou pravdivostní tabulku</strong>. U jediné odlišné kombinace nejde o ekvivalentní návrh, i když 15 dalších pracuje správně.</p>
+<div class="mer-solved"><h3>Řešená kontrola</h3><ol><li>E=1, A=0, M=1, F=0 → Y=1.</li><li>E=1, A=1, M=0, F=1 → Y=0 kvůli F.</li><li>E=0, A=1, M=1, F=0 → Y=0 kvůli E.</li><li>E=1, A=0, M=0, F=0 → Y=0, protože není požadavek.</li></ol><p>Toto jsou dobré diagnostické případy, ale pořád jen čtyři řádky z celkových šestnácti. Úplná zkouška musí pokrýt i zbytek.</p></div>
+<div class="mer-model" data-design-model><h3>Model C · Vyber vlastní návrh a obhaj jej</h3>
+<p>Provozní zadání: povel Y se smí aktivovat jen při E=1, F=0 a alespoň jednom požadavku A nebo M. Vyber logický výraz. Teprve po volbě spusť ověření proti všem řádkům zadání.</p>
+<div class="mer-plc-control"><label for="plc-design-choice">Můj návrh:</label><select class="mer-plc-select" id="plc-design-choice" data-design-variant>
+<option value="series-branches">Y=E ∧ A ∧ M ∧ ¬F</option>
+<option value="no-negation">Y=E ∧ (A ∨ M) ∧ F</option>
+<option value="correct">Y=E ∧ (A ∨ M) ∧ ¬F</option>
+<option value="missing-enable">Y=(A ∨ M) ∧ ¬F</option></select>
+<button type="button" data-design-check>Ověřit všech 16 kombinací</button></div>
+<p class="mer-plc-sim-note" data-design-result role="status">Vyber návrh a potom ho ověř.</p></div></section>
+<section class="mer-deep" id="de-morgan"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD C · DE MORGANOVY ZÁKONY</div><h2>Stejná logika může mít více správných tvarů</h2>
+<p>Negaci lze přesouvat mezi součinem a součtem podle pravidel <strong>¬(A∨M)=¬A∧¬M</strong> a <strong>¬(A∧M)=¬A∨¬M</strong>. To ale neznamená, že <strong>¬(A∨M)</strong> lze nahradit <strong>¬A∨¬M</strong>: to jsou různé funkce. Pro správný převod musíš vždy zachovat pravdivostní tabulku.</p>
+<p>Řízení zadané výrazem E∧(A∨M)∧¬F lze přepsat do jiné ekvivalentní struktury, ale před přenosem mezi editory PLC je důležitá skutečná podporovaná instrukční sada a chování signálů.</p></section>
+<section class="mer-section" id="diagnostika"><div class="kicker">06 · HLEDÁNÍ CHYBY PODLE PROTIPŘÍKLADU</div><h2>Zapomenutá negace a záměna série s paralelou se projeví jinak</h2><p>Když v LAD nahradíš paralelní větve A a M sérií, vznikne <strong>A∧M</strong> místo <strong>A∨M</strong>. Obvod pak neaktivuje Y při samostatném ručním nebo automatickém požadavku. Když zapomeneš negaci F, může být výstup aktivní při poruše a neaktivní bez ní. Když vynecháš E, může vzniknout požadavek i při nepovoleném provozu.</p>
+<div class="mer-model" data-fault-model><h3>Model B · Najdi chybu porovnáním všech kombinací</h3>
+<p>Vyber jednu chybně navrženou variantu. Model srovná <strong>požadovanou funkci</strong> a <strong>chybnou funkci</strong> pro všech 16 kombinací vstupů a označí, kde se liší.</p>
+<div class="mer-plc-control"><label for="plc-fault-select">Druh chyby:</label><select class="mer-plc-select" id="plc-fault-select" data-fault-variant>
+<option value="no-negation">Zapomenutá negace F</option>
+<option value="series-branches">A a M zapojeny sériově místo paralelně</option>
+<option value="missing-enable">Chybí podmínka E</option>
+<option value="missing-manual">Chybí ruční větev M</option></select></div>
+<p><strong>Rozdílných řádků:</strong> <span class="mer-plc-state" data-fault-count>0</span>.</p>
+<p class="mer-plc-sim-note" data-fault-first>Vyber variantu a ověř všechny kombinace.</p>
+<div data-fault-table role="region" aria-label="Srovnání správného a chybného návrhu pro všech 16 stavů"></div>
+<p>Student musí vysvětlit příčinu chybného výstupu, nestačí najít červený řádek.</p></div>
+<p>Úkolem technika není pouze upravit kresbu. Musí dokázat, že nová funkce odpovídá požadovanému chování, a určit signály, které vysvětlují chybu.</p></section>
+<section class="mer-section" id="cyklus"><div class="kicker">07 · Z PROGRAMU DO PRACOVNÍHO CYKLU PLC</div><h2>Booleovská funkce je stále jen jedna část řízení stroje</h2><p>V jednoduchém cyklickém PLC si představíme postup <strong>načíst vstupy → vyhodnotit program → zapsat výstupy</strong>. Tabulka určuje Y ze vstupů; reálný PLC ale pracuje s I/O v čase, má cyklus, zpoždění a případně aktualizace mimo běžný cyklus. Proto logické Y=1 ještě nedokazuje, že akční člen se fyzicky pohnul.</p>
+<div class="mer-model" data-scan-model><h3>Model D · Jeden idealizovaný pracovní cyklus PLC</h3>
+<p>Vstupy se mohou změnit, ale uložený <strong>výstupní obraz Y</strong> v tomto výukovém modelu aktualizujeme až stiskem tlačítka <strong>Provést cyklus</strong>. To pomůže rozlišit kombinatorickou funkci od jejího postupného vyhodnocení v PLC.</p>
+<div class="mer-plc-control" role="group" aria-label="Vstupní signály před dalším cyklem"><button type="button" data-scan-bit="e">E: 1</button><button type="button" data-scan-bit="a">A: 0</button><button type="button" data-scan-bit="m">M: 0</button><button type="button" data-scan-bit="f">F: 0</button></div>
+<div class="mer-plc-control"><button type="button" data-scan-cycle>▶ Provést cyklus PLC</button><button type="button" data-scan-reset>Restart modelu</button></div>
+<div class="mer-plc-grid"><article><h4>Nový výpočet ze vstupů</h4><div class="mer-plc-state" data-scan-next>0</div></article><article><h4>Poslední zapsaný obraz výstupu Y</h4><div class="mer-plc-state" data-scan-q role="status">0</div></article></div>
+<p>Počet provedených cyklů: <strong data-scan-cycles>0</strong>.</p><p class="mer-plc-sim-note" data-scan-status>Změň vstup a potom proveď jeden cyklus.</p>
+<div data-scan-history role="region" aria-label="Historie pracovních cyklů">Historie cyklů je prázdná.</div>
+<p class="mer-plc-warning"><strong>Mez simulace:</strong> ukazujeme jeden zjednodušený model cyklu „načíst → vyhodnotit → zapsat“. Skutečná PLC mají různou organizaci procesu, rychlosti I/O, okamžité instrukce a asynchronní komunikaci. Není to přesný časový model konkrétního výrobce.</p>
+</div>
+</section>
+<section class="mer-deep" id="bozp"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD D · PROFESIONÁLNÍ NÁVRH</div><h2>Správná logika ještě není bezpečný ani spolehlivý stroj</h2>
+<p>Výstup Y je <strong>provozní požadavek</strong>, nikoliv přímo silový výstup pro motor. Návrh skutečného stroje musí řešit vstupy, výkonové oddělení, jištění, bezpečnostní funkce, diagnostiku, blokování nebezpečných stavů a pravidla opětovného startu. V LAD test [ / F ] nezaručuje správnou fyzickou polaritu čidla. V testu musí být uvedeno také požadované chování při výpadku napájení nebo komunikace, nikoliv jen při změnách booleovských vstupů.</p>
+<div class="mer-plc-warning"><strong>Tyto modely nikdy nepřipojuj přímo k fyzickému stroji:</strong> jde o zjednodušené simulace logické funkce bez bezpečnostního projektu, bez validace hardware a bez skutečných časových charakteristik PLC.</div></section>
+<section class="lesson-check" id="kontrola"><div class="kicker">PRŮBĚŽNÉ OVĚŘENÍ</div><h2>Rozumíš všem třem způsobům zápisu?</h2><form class="lesson-quiz" data-quiz><fieldset data-answer="1"><legend>1. Proč je při čtyřech binárních vstupech potřeba ověřit 16 kombinací?</legend><div class="quiz-options"><label><input type="radio" name="mer4-10-check-1" value="0"> Protože máme čtyři výstupy</label><label><input type="radio" name="mer4-10-check-1" value="1"> Protože 2⁴=16</label><label><input type="radio" name="mer4-10-check-1" value="2"> Protože každá větev je zdvojená</label></div><p data-feedback hidden>Každý vstup má dvě hodnoty, takže 2×2×2×2 = 16.</p></fieldset><fieldset data-answer="2"><legend>2. Co v našem LAD znamenají paralelní větve A a M?</legend><div class="quiz-options"><label><input type="radio" name="mer4-10-check-2" value="0"> AND</label><label><input type="radio" name="mer4-10-check-2" value="1"> NOT</label><label><input type="radio" name="mer4-10-check-2" value="2"> OR</label></div><p data-feedback hidden>Paralelní cesty znamenají splnění A nebo M.</p></fieldset><fieldset data-answer="0"><legend>3. Je správný výstup pro E=1,A=0,M=1,F=0?</legend><div class="quiz-options"><label><input type="radio" name="mer4-10-check-3" value="0"> Y=1</label><label><input type="radio" name="mer4-10-check-3" value="1"> Y=0</label><label><input type="radio" name="mer4-10-check-3" value="2"> Nelze určit bez časovače</label></div><p data-feedback hidden>Provoz je povolen, ruční požadavek je 1 a není porucha.</p></fieldset><fieldset data-answer="0"><legend>4. Která MNEMO instrukce v modelu realizuje ¬F?</legend><div class="quiz-options"><label><input type="radio" name="mer4-10-check-4" value="0"> ANDN F</label><label><input type="radio" name="mer4-10-check-4" value="1"> OR M</label><label><input type="radio" name="mer4-10-check-4" value="2"> ST Y</label></div><p data-feedback hidden>ANDN F kombinuje akumulátor s negací F; syntaxe je pouze výuková.</p></fieldset><fieldset data-answer="1"><legend>5. Co znamená, když LAD a FBD dávají stejný Y u jednoho stavu?</legend><div class="quiz-options"><label><input type="radio" name="mer4-10-check-5" value="0"> Jsou vždy ekvivalentní</label><label><input type="radio" name="mer4-10-check-5" value="1"> Je ověřena jediná kombinace</label><label><input type="radio" name="mer4-10-check-5" value="2"> Nevíme nic o výstupu</label></div><p data-feedback hidden>Jeden pokus není důkaz pro všechny stavy.</p></fieldset><fieldset data-answer="1"><legend>6. Co se stane při F=1 bez ohledu na A a M?</legend><div class="quiz-options"><label><input type="radio" name="mer4-10-check-6" value="0"> Y=1</label><label><input type="radio" name="mer4-10-check-6" value="1"> Y=0</label><label><input type="radio" name="mer4-10-check-6" value="2"> Y se přepne</label></div><p data-feedback hidden>Negace F je 0, provozní požadavek je blokován.</p></fieldset><fieldset data-answer="0"><legend>7. Který přístup odhalí chybu, kdy se vynechá E?</legend><div class="quiz-options"><label><input type="radio" name="mer4-10-check-7" value="0"> Srovnání všech 16 stavů s očekáváním</label><label><input type="radio" name="mer4-10-check-7" value="1"> Pouze vizuální pohled na cívku</label><label><input type="radio" name="mer4-10-check-7" value="2"> Zkouška E=1 a žádná další</label></div><p data-feedback hidden>Protipříklad musí zahrnout mimo jiné E=0.</p></fieldset><div class="quiz-actions"><button type="submit">Vyhodnotit odpovědi</button><button type="reset">Zkusit znovu</button></div><p class="quiz-result" role="status" data-score></p></form><p><a href="test/">Přejít k závěrečnému testu →</a></p></section>
+<section class="mer-summary"><div class="kicker">SHRNUTÍ</div><h2>Co si odnést do praktického programování PLC</h2>
+<ol><li>Začni zadáním, významem I/O a úplnou tabulkou.</li><li>V LAD je série AND, paralela OR a negovaný kontakt testuje nulu.</li><li>Ve FBD jsou stejné funkce rozdělené do bloků; mezivýsledky musí souhlasit.</li><li>MNEMO je instrukční reprezentace, ale dostupnost a syntaxe závisí na platformě; v IEC 61131-3:2025 už IL není mezi aktuálními jazyky.</li><li>Ekvivalence znamená shodu všech 16 řádků, nestačí jeden pokus.</li><li>Funkční program a fyzicky bezpečný stroj jsou různé úrovně návrhu.</li></ol>
+<div class="lesson-resource-links"><a href="laborator/">Laboratoř</a><a href="studijni-material/">Studijní materiál</a><a href="pracovni-list/">Pracovní list</a><a href="test/">Test</a></div>
+<nav class="course-next"><a href="../09/">← 09 · Logické instrukce PLC</a><a href="../11/">11 · START/STOP a blokování →</a></nav>
+</section>
+</main><script src="./lesson.js"></script></body></html>
