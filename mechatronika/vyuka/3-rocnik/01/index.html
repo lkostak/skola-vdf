@@ -12,13 +12,14 @@
 </head>
 <body data-lesson="1">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span><a href="../">3. ročník</a><span class="crumb">/ Téma 01</span></nav>
-<main class="content mechatronika-01">
+<main class="content mechatronika-01 lesson-standard">
   <a href="../" class="course-back">← Všechna témata 3. ročníku</a>
   <header class="m-hero">
     <div class="hero-copy">
       <div class="eyebrow">MECHATRONIKA A ROBOTIKA · TÉMA 01</div>
       <h1>Co je<br>mechatronický<br>systém?</h1>
       <p class="m-lead">Mechanika, elektronika, informace a řízení. <strong>Jeden stroj, který dokáže reagovat.</strong></p>
+      <div class="lesson-meta"><span>3 × 45 minut</span><span>Oblast A · Mechatronika v praxi</span></div>
     </div>
     <svg class="hero-drawing" viewBox="0 0 500 340" role="img" aria-labelledby="hero-title hero-desc">
       <title id="hero-title">Robotické rameno u dopravníku</title>
@@ -52,8 +53,27 @@
     <p class="quiet">Na tyto tři otázky se během výkladu vrátíme.</p>
   </section>
 
+
+  <section class="lesson-goals" id="cile" aria-labelledby="cile-title">
+    <div class="kicker">NEŽ ZAČNEME</div>
+    <h2 id="cile-title">Co se v této lekci naučíš?</h2>
+    <p>Na konci nebude stačit pojmy vyjmenovat. Dokážeš je <strong>vysvětlit na skutečném zařízení</strong>.</p>
+    <div class="lesson-goals-grid">
+      <article><span class="mini-label">01 · ROZPOZNÁM</span><h3>Pět částí systému</h3><p>Na příkladu najdu snímač, řídicí jednotku, akční člen, mechaniku a zdroj energie.</p></article>
+      <article><span class="mini-label">02 · VYSVĚTLÍM</span><h3>Tok informace a energie</h3><p>Popíšu, jak stroj získá informaci, rozhodne a vykoná pohyb.</p></article>
+      <article><span class="mini-label">03 · POROVNÁM</span><h3>Ovládání a regulaci</h3><p>Na příkladu poznám, kdy systém používá zpětnou vazbu o skutečném stavu.</p></article>
+      <article><span class="mini-label">04 · POSOUDÍM</span><h3>Smysl automatizace</h3><p>Uvedu alespoň dva přínosy a dvě podmínky, za kterých má automatizace smysl.</p></article>
+    </div>
+    <div class="lesson-before">
+      <strong>Co už potřebuješ znát?</strong>
+      <p>Stačí základní představa o elektrickém obvodu a pohybu stroje. Programování PLC ani regulátory zatím znát nemusíš.</p>
+      <p><strong>Úvodní otázka:</strong> Musí každý automaticky pracující stroj také měřit výsledek své činnosti? Zkus odpovědět dříve, než se dostaneš ke kapitole o regulaci.</p>
+    </div>
+  </section>
+
   <nav class="m-contents" aria-label="Obsah tématu">
     <span class="kicker">V TOMTO TÉMATU</span>
+    <a href="#cile">Cíle lekce</a>
     <a href="#zaklad">Co je mechatronika</a>
     <a href="#stroje">Klasický a mechatronický stroj</a>
     <a href="#casti">Pět částí systému</a>
@@ -61,6 +81,7 @@
     <a href="#regulace">Ovládání a regulace</a>
     <a href="#automatizace">Smysl automatizace</a>
     <a href="#zavora">Samostatný příklad</a>
+    <a href="#overeni">Ověření znalostí</a>
   </nav>
 
   <section class="m-chapter" id="zaklad">
@@ -132,6 +153,7 @@
         <div><span class="mini-label">INTERAKTIVNÍ PŘÍKLAD</span><h3>Co se stane, když snímač selže?</h3></div>
         <p>Vyber materiál výrobku a zkus snímač vypnout. Sleduj signál, rozhodnutí a výsledek.</p>
       </div>
+      <p class="lesson-predict"><strong>Nejdřív předpověz:</strong> Kam doputuje kovový díl, pokud snímač přestane fungovat? A co se stane s nekovovým dílem?</p>
       <div class="lab-controls">
         <div class="control-block"><span class="control-caption">VÝROBEK</span><div class="choice-set" role="group" aria-label="Materiál výrobku"><button type="button" data-material="metal" aria-pressed="true">Kovový díl</button><button type="button" data-material="other" aria-pressed="false">Nekovový díl</button></div></div>
         <label class="sensor-check"><input id="sensor-working" type="checkbox" checked> Snímač kovu funguje</label>
@@ -177,6 +199,7 @@
     <p><strong>Regulace</strong> používá zpětnou vazbu: termostat porovnává skutečnou teplotu s požadovanou a podle rozdílu zapíná nebo vypíná topení.</p>
     <div class="heating-lab">
       <div class="lab-header"><div><span class="mini-label">VYZKOUŠEJ SI ROZDÍL</span><h3>Časovač × termostat</h3></div><p>Změň teplotu místnosti a sleduj, zda způsob řízení reaguje na výsledek.</p></div>
+      <p class="lesson-predict"><strong>Nejdřív předpověz:</strong> Při teplotě 26 °C bude topení sepnuté s časovačem, nebo s termostatem?</p>
       <div class="choice-set modes" role="group" aria-label="Způsob řízení topení">
         <button type="button" data-mode="timer" aria-pressed="true">Časovač · 10 minut</button>
         <button type="button" data-mode="thermostat" aria-pressed="false">Termostat · 22 °C</button>
@@ -191,7 +214,7 @@
       </div>
       <p id="feedback-line" class="feedback-line" hidden>↶ ZPĚTNÁ VAZBA: termostat používá naměřenou teplotu</p>
       <p id="heating-feedback" class="lab-feedback" role="status">Časovač zapíná topení na určenou dobu. Skutečnou teplotu při tom nevyhodnocuje.</p>
-      <p class="quiet">Jde o zjednodušený model rozhodnutí, nikoli o výpočet toho, jak rychle se místnost ohřeje.</p>
+      <p class="quiet">Časovač je zde právě v zapnutém desetiminutovém intervalu. Čas neplyne a model nepočítá, jak rychle se místnost ohřeje. Termostat ukazuje zjednodušené dvoupolohové řízení bez hystereze.</p>
     </div>
     <p class="takeaway"><strong>Zapamatuj si:</strong> Regulace měří skutečný stav a využívá jej pro další rozhodování. Automatické ovládání se bez této zpětné vazby může obejít.</p>
   </section>
@@ -230,11 +253,59 @@
       <path d="M170 117 H110 M110 117 V165" stroke="#41d7ff" stroke-dasharray="5 5" stroke-width="3" fill="none"/>
     </svg>
     <p class="exercise"><strong>Tvůj úkol:</strong> Urči snímač, řídicí jednotku, akční člen, mechanickou část a zdroj energie. Nakresli jejich jednoduché propojení. Zamysli se také nad tím, jak zabránit zavření závory do vozidla.</p>
+    <p class="lesson-criterion"><strong>Hotovo máš, když:</strong> pojmenuješ všech pět funkcí, zakreslíš tok informace a energie a navrhneš alespoň jedno opatření proti nebezpečnému zavření závory.</p>
     <button id="barrier-reveal" type="button" class="reveal-button" aria-expanded="false" aria-controls="barrier-solution">Zobrazit možné řešení ↓</button>
     <div id="barrier-solution" hidden>
       <p class="quiet">Jde o jednu možnou konstrukci; skutečné závory mohou používat jiné snímače a bezpečnostní prvky.</p>
-      <dl class="solution-list"><div><dt>Snímač</dt><dd>Detektor vozidla nebo čtečka oprávnění.</dd></div><div><dt>Řídicí jednotka</dt><dd>Vyhodnotí povolení a bezpečnostní podmínky.</dd></div><div><dt>Akční člen</dt><dd>Elektromotor a jeho spínací obvod.</dd></div><div><dt>Mechanika</dt><dd>Rameno závory, převod a uložení.</dd></div><div><dt>Energie</dt><dd>Elektrické napájení, případně záložní zdroj.</dd></div></dl>
+      <dl class="solution-list"><div><dt>Snímač</dt><dd>Detektor vozidla nebo čtečka oprávnění.</dd></div><div><dt>Řídicí jednotka</dt><dd>Vyhodnotí povolení a bezpečnostní podmínky.</dd></div><div><dt>Akční člen</dt><dd>Elektromotor a jeho spínací obvod.</dd></div><div><dt>Mechanika</dt><dd>Rameno závory, převod a uložení.</dd></div><div><dt>Energie</dt><dd>Elektrické napájení, případně záložní zdroj.</dd></div><div><dt>Bezpečnost</dt><dd>Například světelná závora nebo bezpečnostní detektor překážky, který zabrání zavření při přítomnosti vozidla.</dd></div></dl>
     </div>
+  </section>
+
+
+  <section class="lesson-check" id="overeni" aria-labelledby="overeni-title">
+    <div class="kicker">ZÁVĚREČNÁ KONTROLA</div>
+    <h2 id="overeni-title">Ověř si, že rozumíš</h2>
+    <p>Čtyři krátké otázky ověřují, zda dokážeš principy použít. Odpovědi se nikam neodesílají ani neukládají.</p>
+    <form id="lesson-check-form" class="lesson-quiz">
+      <fieldset>
+        <legend><span>01</span> Která část stroje zjišťuje, že přijel kovový díl?</legend>
+        <div class="quiz-options">
+          <label><input type="radio" name="mer3-q1" value="a"> Řídicí jednotka</label>
+          <label><input type="radio" name="mer3-q1" value="b"> Snímač</label>
+          <label><input type="radio" name="mer3-q1" value="c"> Akční člen</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>02</span> Co se může stát, když snímač kovu přestane fungovat, ale program PLC je správný?</legend>
+        <div class="quiz-options">
+          <label><input type="radio" name="mer3-q2" value="a"> Program automaticky pozná kov i bez snímače</label>
+          <label><input type="radio" name="mer3-q2" value="b"> Kovový díl může skončit ve špatném zásobníku</label>
+          <label><input type="radio" name="mer3-q2" value="c"> Dopravník se vždy bezpečně zastaví</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>03</span> Co odlišuje regulaci od pouhého ovládání?</legend>
+        <div class="quiz-options">
+          <label><input type="radio" name="mer3-q3" value="a"> Regulace využívá informaci o skutečném stavu</label>
+          <label><input type="radio" name="mer3-q3" value="b"> Regulace nepotřebuje žádný akční člen</label>
+          <label><input type="radio" name="mer3-q3" value="c"> Ovládání musí vždy provádět člověk ručně</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>04</span> Co musíme zvážit před zavedením automatizace?</legend>
+        <div class="quiz-options">
+          <label><input type="radio" name="mer3-q4" value="a"> Pouze nejvyšší možnou rychlost výroby</label>
+          <label><input type="radio" name="mer3-q4" value="b"> Pouze cenu samotného snímače</label>
+          <label><input type="radio" name="mer3-q4" value="c"> Bezpečnost, náklady, údržbu a přínos</label>
+        </div>
+      </fieldset>
+      <div class="quiz-actions">
+        <button type="button" id="check-answers">Vyhodnotit odpovědi</button>
+        <button type="reset" id="reset-answers">Zkusit znovu</button>
+      </div>
+      <div id="quiz-result" class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></div>
+    </form>
+    <p class="lesson-criterion"><strong>Ještě důležitější než skóre:</strong> dokážeš bez nápovědy vysvětlit vlastními slovy, proč třídicí dopravník potřebuje snímač, program a pohon?</p>
   </section>
 
   <section class="m-summary" aria-labelledby="summary-title">
