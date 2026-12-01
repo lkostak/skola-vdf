@@ -13,8 +13,8 @@ test('pilotní data mají nezávislé stavy materiálů a učení', () => {
 
 test('statistika počítá materiály, naučení a úkoly zvlášť', () => {
   const s = M.stats(M.newState());
-  assert.equal(s.total, 6);
-  assert.equal(s.completed, 3);
+  assert.equal(s.total, 7);
+  assert.equal(s.completed, 4);
   assert.equal(s.learned, 1);
   assert.equal(s.done, 1);
 });
@@ -24,7 +24,7 @@ test('importované záznamy se validují a nebezpečné URL zahazují', () => {
   d.questions[0].url = 'javascript:alert(1)';
   const result = M.normalizeState(d);
   assert.equal(result.questions[0].url, '');
-  assert.equal(result.questions.length, 6);
+  assert.equal(result.questions.length, 7);
   assert.throws(() => M.normalizeState({questions:[],tasks:[]}), /formát/);
 });
 
