@@ -32,3 +32,11 @@
 @media(max-width:800px){.mer-clocking .mer-clock-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-clocking .mer-register-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:560px){.mer-clocking .mer-clock-tiles,.mer-clocking .mer-double{grid-template-columns:1fr;}.mer-clocking .mer-chip-path{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media print{.mer-clocking .mer-model{break-inside:avoid;}.mer-clocking .mer-control-buttons{display:none!important;}}
+
+/* Povinný samostatný návrh před odhalením řešení. */
+.mer-clocking .mer-design-review{padding:1.35rem;margin:2.1rem 0;border:2px solid rgba(146,219,227,.8);border-radius:11px;background:rgba(4,51,66,.85);}
+.mer-clocking .mer-design-review h2{margin:.5rem 0 1rem;}
+.mer-clocking .mer-design-review p{max-width:76ch;}
+.mer-clocking .mer-design-review .mer-design-reveal{margin:1rem 0;border:1px solid #91dfe4;border-radius:8px;padding:.7rem 1rem;}
+.mer-clocking .mer-design-review .mer-design-reveal summary{font-weight:800;cursor:pointer;color:#ffe1a3;}
+@media print{.mer-clocking .mer-design-review{break-inside:avoid;}}
