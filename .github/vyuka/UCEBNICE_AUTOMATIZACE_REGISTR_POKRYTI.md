@@ -1,11 +1,11 @@
 # Registr pokrytí učebnice · Automatizace a automatizační technika
 
 **První záznam:** 2. prosince 2026  
-**Stav:** PRŮBĚŽNÝ · zpracovány **vyfotografované strany 11–23 a 25–30 plus návazná poslední fotografie, pravděpodobně str. 31 (číslo stránky mimo záběr)**. Str. 24 **nebyla dodána**. Jde o první kapitolu a začátek druhé, **nikoli audit celé knihy**, ani potvrzení, že studenti látku absolvovali nebo ovládají.  
+**Stav:** PRŮBĚŽNÝ · zpracovány dodané fotografie **str. 11–23 a 25–41 (u některých fotografií číslo stránky mimo záběr, přiřazení podle sousedních stran a oddílů je odvozeno)**. Str. 24 **nebyla dodána**. Kapitola 1 je v poskytnutém rozsahu ukončena, kapitola 2 **pokračuje**. Nejde o audit celé knihy ani o potvrzení, že studenti látku absolvovali nebo ovládají.  
 **Zaměření:** Mechatronika a robotika · **3. ročník** · výukový portál `lkostak/skola-vdf`  
 **Výchozí kapitola:** 1 · *Minulost a současnost automatizace*, kapitola je na fotografii připsána **doc. Ing. Branislavu Lackovi, CSc.**  
 **Bibliografické mezery:** úplný titulní list, nakladatelství, rok, vydání a obsah celé knihy ještě nebyly dodány. Nedoplňovat odhadem.  
-**Důkaz pramene:** dávka 01 = deset fotografií, strany 11–20; dávka 02 = dalších deset fotografií, strany 21–23, 25–30 a poslední navazující fotografie s nezachyceným číslem stránky (zřejmě 31). **Strana 24 není mezi fotografiemi.** Obrazy a delší pasáže z knihy **nepřepisujeme a nepublikujeme** v GitHubu, registr uchovává jen věcnou mapu a vlastní stručné parafráze.
+**Důkaz pramene:** dávka 01 = 10 fotografií, str. 11–20; dávka 02 = 10 fotografií, str. 21–23, 25–30 a poslední navazující bez viditelného čísla (~31); dávka 03 = dalších 10 fotografií, navazující str. ~32–41, s viditelnými čísly mj. 33, 36, 37. **Strana 24 nebyla dodána; čísla na částečně oříznutých stránkách jsou kvalifikované odhady.** Obrazy a delší pasáže z knihy **nepřepisujeme a nepublikujeme** v GitHubu, registr uchovává věcnou mapu a stručné vlastní parafráze.
 
 ## 1. Účel, stavové kódy a pravidla
 
@@ -102,6 +102,48 @@ V našich tématech se dnes tyto dílčí kroky vyskytují, ale **ne jako jeden 
 - Historické údaje a dobové příklady jsou zaznamenány **jako informace z knihy**, nikoli nezávisle ověřené vědeckohistorické závěry.
 
 
+
+## 2C. Pokrytí, dávka 03 · *Logické systémy*, přibližně strany 32–41
+
+**Podklad:** deset dalších fotografií v pořadí dodaném uživatelem. První snímek navazuje na konec oddílu 2.3 ze str. ~31, druhý je čitelně označen **str. 33**, pátý **str. 36**, šestý **str. 37**. Na dalších fotografiích následují oddíly 2.4.2, 2.4.3, 2.4.4 a 2.5. Pro souvislou posloupnost používáme **~32–41**, avšak čísla neviditelná na jednotlivých fotografiích jsou odvozená, nikoli nezávisle doložená. Str. 24 zůstává nedodána.
+
+**Kontrola oproti výuce:** [08 · Logická hradla a obvody](../../mechatronika/vyuka/3-rocnik/08/) má AND/OR/NOT/NAND/NOR/XOR/XNOR a pravdivostní tabulky; De Morganovy zákony ve výkladu i učitelské přípravě označuje jako doplněk, ačkoli pracovní list je boduje. [09 · Kombinační logické obvody](../../mechatronika/vyuka/3-rocnik/09/) učí mintermy a jeden jednoduchý redukční krok, ale **Karnaughovy mapy výslovně odkládá jako rozšíření**; nemá postupný výcvik skupin, přetečení hran nebo don't-care. Související [06 · Akční členy a ovládací obvody](../../mechatronika/vyuka/3-rocnik/06/) učí kontaktní obvody, ovšem nikoli celou ekvivalentní převodovou řadu ze stejného logického výrazu do více realizací. To jsou **doložené mezery materiálu**, ne naměřený neúspěch studentů.
+
+| ID | Str. | Co ukazují fotografie učebnice (stručná parafráze) | Stav na webu | Pokrytí | Vazba | Doporučený didaktický krok |
+|---|---:|---|---|:---:|---|---|
+| **K2-10** | ~32–33; 2.3.1–2.3.3 | **NOT, AND, OR**: jazykové názvy, logické rovnice, tabulky, K-mapy a čtyři odlišné realizace pomocí kontaktů, hradel, PLC a pneumatického prvku. | 08 základní hradla a tabulky vykládá; 06 kontaktní řešení; jednotné porovnání technologií chybí. | **P pro logiku; Č pro převod** | U03/V008–V009; U04/V011–V012 | Zachovat základ; jedna samostatná úloha má převést stejnou funkci AND nebo OR do tabulky, výrazu, kontaktního a hradlového schématu. |
+| **K2-11** | ~34–35; 2.3.4–2.3.5 | **NAND a NOR**, tabulky, symboly a ekvivalentní kontaktní realizace prostřednictvím **De Morganových zákonů**. | 08 plně probírá funkční princip a hradla; De Morgan je ve výkladu doplněk, zatímco pracovní list jej boduje. | **P/Č** | U04/V011–V012; U03/V008 | Sjednotit povinnost výkladu, pracovního listu a testu; cílené cvičení převodu NAND/NOR na NC/NO kontakty. |
+| **K2-12** | ~35–36; 2.3.6–2.3.7 | **XOR** jako neshoda dvou vstupů a **XNOR** jako jejich shoda; pravdivostní tabulky, výraz a tři druhy schémat. | 08 výslovně učí XOR/XNOR; 09 používá XOR v polosčítačce. | **P** | U04/V012; U03/V009 | Zachovat; ověřovat rozdíl mezi „alespoň jeden“ (OR) a „právě jeden ze dvou“ (XOR). |
+| **K2-13** | 36–37; 2.3.8 | Přehled **všech 16 dvouvstupových logických funkcí**, včetně konstant a implikací, plus slovníček značek. | 08 cíleně vybírá základních sedm funkcí, nemá úplný katalog 16. | **D** | KNIHA; U04 základní logika | Přehled 16 jako referenční tabulku či úlohu pro rychlejší, **ne jako dalších 16 funkcí k povinnému memorování**. |
+| **K2-14** | 37; 2.3.9 | Přehled schematických značek hradel **ANSI a obdélníkových evropských značek**, vyznačení negace kroužkem. | 08 pracuje s logickými bloky a schématy; neprověřena soustavná práce se dvěma soustavami značek. | **Č** | U03/V009; U04/V011 | Přidat čtení dvou grafických zápisů jediné funkce a negaci na výstupu. **Přesné normové značky nepřebírat bez ověření aktuální normy**. |
+| **K2-15** | 37; 2.4–2.4.1 | Důvody minimalizace: rozsah obvodu, náklady, zpoždění; upozornění na přechodové nežádoucí impulzy (**hazardy**). Metody: algebraické zákony, Karnaughova mapa, software. | 09 jen jeden zjednodušený výraz a poznámka o ekvivalenci; o zpožděních/hazardech není souvislý výklad. | **Č; hazardy D** | U04/V012; KNIHA | Základ: student porovná logickou ekvivalenci a přibližnou početnost realizace. Vysvětlit, proč **nejmenší výraz ≠ zaručeně nejrychlejší nebo bezhazardový obvod**. |
+| **K2-16** | 38; 2.4.2, tab. 2.6–2.7 | Zákony Booleovy algebry: komutativita, asociativita, distributivita, dvojí negace, neutrální a absorpční prvky, komplementarita, De Morgan a dualita. | V 07 základní operace, v 08 De Morgan jako doplněk. **Chybí soustavná výuka zákonů a kontrola úprav.** | **Č, podstatná mezera** | **U04 výslovně Booleova algebra**; V011–V012 | Zařadit přehled zákonů a úlohy s jedním důvodem pro každý krok úpravy. Rozlišit školní terminologii: kniha nazývá **A+A=A a A·A=A „absorpce“**, přitom obvyklé algebraické označení je **idempotence**; vlastní absorpce např. A+A·B=A. |
+| **K2-17** | 38; př. 2.4–2.5 | Konkrétní víceřádkové algebraické úpravy s distributivitou, nulovým členem, komplementaritou a negacemi. | V 09 pouze izolované zjednodušení; delší kontrolované úpravy nejsou standardním žákovským výkonem. | **Č** | U04/V012 | Nejdřív jeden vzorový krok s pojmenovaným zákonem, pak **jiný výraz student řeší sám** a ekvivalenci ověří pravdivostní tabulkou. |
+| **K2-18** | 39; 2.4.3 | K-mapová minimalizace: sousedé se liší v jedné proměnné; skupiny **1, 2, 4, 8** (obecně mocniny 2); překrytí skupin a **sousednost protilehlých okrajů**; cílem vhodné pokrytí všech 1. | 09 mapy nepoužívá k praktickému zjednodušování. | **N v jádru** | U04/V012; KNIHA | Minimálně jeden případ 2 proměnné a jeden případ 3 proměnné na samostatné skupiny. U 4 proměnných ukázat Grayovo pořadí a okrajové sousedství. Pozor: **diagonální sousednost neplatí**. |
+| **K2-19** | 39–40; př. 2.6–2.7 | Dva kompletní příklady **dvouproměnné K-mapy**, seskupení jedniček a zjednodušení na jedinou proměnnou nebo jednoduchý součet. | 09 zůstává u tabulky/mintermů, takovou mapu studenti cíleně nevyplňují. | **N v jádru** | U04/V012 | Kontrolní praxe: výrazy A·B+¬A·B ⇒ B a A·B+¬A·B+A·¬B ⇒ A+B. Studenti musí doložit ekvivalenci a označit, který člen je nepotřebný. |
+| **K2-20** | 40; 2.4.4, př. 2.8–2.12 | Negování dvakrát a De Morganovy transformace pro **realizaci jen hradly NAND nebo jen NOR**, případně pomocí rozpínacích kontaktů. | 08 ví, že NAND je univerzální, ale nerozvíjí celý společný návrh NAND-only/NOR-only a ověření schémat. | **Č** | U04/V012, U03/V008–V009 | Praktický převod jednoduché OR pomocí NAND a AND pomocí NOR; objasnit, že negace obou vstupů musí být realizována správně, nikoli jen symbolicky přesunuta. |
+| **K2-21** | 41; trik 2, př. 2.13 | **Minimalizace komplementu funkce**, je-li jednodušší vycházet z nulových řádků, a následná negace výsledku. | 09 ukazuje jedničkové mintermy; obrácený postup pro příznivější počet nul nepoužívá. | **Č** | U04/V012 | Na dvouvstupovém příkladu tří jedniček a jedné nuly ukázat \`Y=¬(A·B)\`; propojit s NAND a POS. |
+| **K2-22** | 41; trik 3, př. 2.14 | **Don't-care stavy** u čtyřbitového dekadického čítače: stavy 10–15 v uvedeném příkladu nemohou nastat, lze je pro zjednodušení označit X; K-mapa pak umožní větší skupinu. | 09 neučí X; 10 má čítače, ale bez minimálního návrhu se zaručeně nedosažitelnými stavy. | **N; náročnější aplikace** | U04/V012–V013 + KNIHA | Po základech map krátký 4proměnný příklad. **X smíme použít jen u stavů, jejichž nemožnost je skutečně zajištěna**; při poruše/startu se stavy mohou objevit. Nepřenášet volbu X na všechny „neobvyklé“ vstupy. |
+| **K2-23** | 41; začátek 2.5, př. 2.15 | Převod slovního zadání různých logických vztahů (shoda, neshoda, alespoň jeden, alespoň jedna nula) na **úplnou tabulku → logický výraz → schéma hradel**. | 08/09 mají dílčí úlohy, ale ne celý systematický přenos různých zadání do těchto tří navazujících reprezentací v jedné ověřované úloze. | **Č** | U04/V012, U03/V009 | Jedna sjednocující návrhová úloha: student samostatně sestaví tabulku, úsporný výraz, obvod a kontrolní test jiné kombinace. **Na fotografii není celé řešení příkladu 2.15; pokračování očekáváme v další dávce.** |
+
+### Shrnutí významu dávky 03 pro 3. ročník
+
+1. **Není nutné přepisovat učivo hradel od nuly.** Funkce NOT/AND/OR/NAND/NOR/XOR/XNOR a pravdivostní tabulky jsou v tématu 08 didakticky přítomny. Doplňovat potřebujeme *převody reprezentací* a algebraické zákony.
+2. **Booleova algebra je povinná součást ŠVP U04, kterou nemáme v potřebné hloubce.** Ze str. 38 vyplývá konkrétní jádro: distributivita, komplementarita, idempotence, dvojitá negace, De Morgan, krátké postupné důkazy. Napojení na kreslení obvodů zvyšuje smysluplnost výuky.
+3. **Karnaughovy mapy potřebují systematickou časovou dotaci, nikoliv další jeden informativní odstavec.** Základ: 2 proměnné → 3 proměnné → orientace v mapě 4 proměnných, sousedství přes hrany, skupiny 2/4/8, vlastní zjednodušení a kontrola.
+4. **Technické realizace a časování zůstanou propojené.** Zjednodušení logické funkce nezaručuje hazard-free přechodové chování a minimální počet prvků nemusí optimalizovat rychlost.
+5. **Katalog všech 16 dvouvstupových funkcí, hazardy, don't-care a plné čtyřproměnné mapy** jsou různé úrovně doplňku/rozšíření. Požadovanou hloubku stanoví samostatný časový audit témat 07–09; ŠVP U04 neukládá doslova memorovat všech 16 funkcí.
+6. **Kniha je průvodce, ne nové závazné rozvržení.** Doporučení jsou pouze plán revize. Studentské lekce na webu se tímto záznamem nemění.
+
+### Ediční/odborné poznámky dávky 03
+
+- Učebnice v tab. 2.7 používá pro idempotentní identity \(A+A=A\) a \(A·A=A\) pojmenování „absorpce“. Při přípravě školní verze **výslovně odlišit** idempotenci od absorpce \(A+A·B=A\); souvislost je matematicky skutečná, avšak názvosloví by studenty mohlo zmást.
+- Všechny revidované konkrétní identity před publikací samostatně ověřit úplnou tabulkou, nikoliv nekriticky opisovat z fotografií. Zvlášť pozor na pořadí operátorů, délku čar nad výrazy a negované proměnné. Některé složité vzorce na fotografiích mají pro kontrolu příliš drobnou sazbu.
+- V knihovních či oborových zdrojích prověřit přesné moderní označení grafických hradlových značek (norma IEC 60617 versus ANSI/IEEE), místo nekritického používání historických popisků.
+- Automatické zjednodušení počtu součinových členů není důkaz optimálního fyzického výkonu. Hazard-free návrh, zpoždění, zatížení a bezpečnostní vlastnosti obvodu jsou samostatné nároky.
+- Úloha s don't-care na str. 41 předpokládá, že kód 10–15 **nenastává** v uvažovaném funkčním režimu dekadického čítače. Reálný hardware musí mít definované chování i po resetu, poruše či chybném přechodu, pokud tyto stavy mohou nastat.
+
+
 ## 3. Mapa návrhových zásahů do našich témat
 
 | Cíl | Návrh zásahu | Priorita | Proč zde | Stav |
@@ -110,20 +152,20 @@ V našich tématech se dnes tyto dílčí kroky vyskytují, ale **ne jako jeden 
 | **Téma 02** | Krátká chronologie automatizace (mlýn → odstředivý regulátor → robot) a kontext R.U.R.; srovnání rigidní/pružné linky na balicí stanici | STŘEDNÍ | Představuje motivaci a reálné aplikace bez přetížení 01 | **NAVRŽENO, NEPROVEDENO** |
 | **Témata 03–06** | Ověřit návaznost detailů snímačů, zdrojů signálu/energie, driverů a PLC na obecnou dvojici toků z tématu 01. U 05 vysvětlit tři typy signálu a odlišit analogovou veličinu od modulované nosné; u 06 propojit kontaktní/pneumatické schéma s abstraktní funkcí. | STŘEDNÍ | Zachovat posloupnost od systému ke komponentám a dát smysl fyzikálnímu signálu | **K OVĚŘENÍ** |
 | **Téma 07** | Posílit samotný základ Booleovy algebry: logická proměnná, výraz, algebraické zákony a ověřování rovnosti funkcí. | **VYSOKÁ** | ŠVP U04 výslovně obsahuje Booleovu algebru; dnes hlavně 0/1 a AND/OR/NOT | **NAVRŽENO, NEPROVEDENO** |
-| **Téma 08** | Vysvětlit algebraické zákony a De Morganovy transformace jako funkční nástroje; ukázat jeden převod stejné AND/OR funkce na hradla, kontakty a podle možností pneumatiku. | **VYSOKÁ** | Spojuje symbolický popis s obvodem; sjednotit stav De Morganových zákonů mezi výkladem a pracovním listem | **NAVRŽENO, NEPROVEDENO** |
-| **Téma 09** | Navázat na tabulku **oběma** kanonickými formami SOP/POS, poté systematickými K-mapami pro 2–4 proměnné a kontrolou ekvivalence; nepřijít o sčítačku a dekodér. | **KRITICKÁ, VYŽADUJE NOVÝ ČASOVÝ NÁVRH 07–09** | Dnes jsou mintermy pouze dílčí a Karnaughovy mapy volitelné | **NAVRŽENO, NEPROVEDENO** |
+| **Téma 08** | Zachovat výklad sedmi základních hradlových funkcí; přidat De Morgan jako plnohodnotnou dovednost a převod jednoduchých schémat do NAND-only/NOR-only a kontaktů. Katalog všech 16 funkcí pouze referenčně. | **VYSOKÁ** | Nezatěžovat znovu výkladem již zvládnutých hradel, soustředit se na důkazy ekvivalence a praktické schéma | **NAVRŽENO, NEPROVEDENO** |
+| **Téma 09** | Navázat na tabulku oběma kanonickými formami SOP/POS, K-mapami s opravdovým seskupováním (2→3→4 proměnné), překryvy a sousedstvím přes okraje, důkazy ekvivalence a jeden transfer. Don't-care přidat až po základní dovednosti; zachovat sčítačku a dekodér. | **KRITICKÁ, VYŽADUJE SPOLEČNÝ NOVÝ ČASOVÝ NÁVRH 07–09** | Učebnice str. 38–41 přináší systematickou minimalizaci, kterou současný web nenabízí; nelze ji vměstnat jako pouhé 2–3 slidy navíc | **NAVRŽENO, NEPROVEDENO** |
 | **Téma 10** | Zachovat již přítomné rozlišení kombinačního a sekvenčního chování, ověřit přenos na stavový příklad. | NÍZKÁ | Základní koncept již učíme | **BEZ NAVRŽENÉ ZMĚNY** |
 | **Témata 24–25** | Žádaná/skutečná hodnota, regulovaná a řídicí veličina, regulační odchylka, akční a poruchová veličina, přesná bloková smyčka | **VYSOKÁ při zpracování** | Patří do U13, nejde o další rozsáhlou odbočku úvodu | **NAPLÁNOVÁNO, LEKCE JEN OSNOVA** |
 | **Témata 29–30** | Důsledné vysvětlení stabilizační zpětné vazby a hranic modelů, včetně překmitu, kmitání a poruch | **VYSOKÁ při zpracování** | Dynamická regulace a stabilita | **NAPLÁNOVÁNO, LEKCE JEN OSNOVA** |
 
-**Doporučené pořadí prací:** (1) uzavřít audit kap. 1 (strany 11–23), zkontrolovat případnou chybějící str. 24; (2) pokračovat v kap. 2 a zaznamenat **celý** oddíl zjednodušování a sekvenční obvody; (3) sestavit seznam povinných mezer vůči ŠVP; (4) revidovat lekce 01/02 a **celý logický blok 07–09** společně bez překročení stávající časové dotace; (5) pokročilou regulaci dopracovat v 24–30. Jiná povinná témata nepřesouvat bez nové kontroly kurikulární návaznosti.
+**Doporučené pořadí prací po dávce 03:** (1) dokončit audit celé kap. 2 za str. 41, včetně sekvenčních systémů, a pokud možno doplnit chybějící str. 24; (2) vyhodnotit povinné mezery podle ŠVP; (3) sestavit a **časově přepočítat všech 9 hodin bloku 07–09** s pravidlem aktivního učení a samostatného výstupu, zachovat sčítačku a dekodér; (4) teprve poté provést společnou revizi lekcí, pracovních listů, testů a PPT; (5) dopracovat regulační terminologii při zpracování 24–30. Žádná úprava schválených 96 hodin bez samostatného kurikulárního rozhodnutí.
 
 ## 4. Průběžný příjem dalších fotografií
 
 **Postup při další dávce:**
 
 1. Zjistit skutečné číslo stránky a nadpis kapitoly/oddílu. Pokud něco chybí nebo je nečitelné, označit `NEJISTÉ`, nedoplňovat z paměti.
-2. Extrahovat **věcná tvrzení, pojmy, schémata a typické příklady** do nových identifikátorů podle kapitoly. Po této dávce pokračovat `K2-10`, `K2-11` atd.; při nové kapitole vytvořit řadu `K3-01`. Nesbírat dlouhé citace ani fotokopie do veřejného repozitáře.
+2. Extrahovat **věcná tvrzení, pojmy, schémata a typické příklady** do nových identifikátorů podle kapitoly. Po dávce 03 pokračovat **K2-24**, **K2-25** atd.; při nové kapitole vytvořit řadu **K3-01**. Nesbírat dlouhé citace ani fotokopie do veřejného repozitáře.
 3. Připojit přesné stránky, skutečně vytvořenou výukovou část, stav pokrytí a vazbu k ŠVP. U neexistující lekce napsat **VÝHLED**, ne „pokryto“.
 4. Výslovně odlišit **učebnicový doplněk** od povinného výstupu ŠVP, poté navrhnout cílové téma a potřebnou studentskou činnost.
 5. U nových tvrzení nebo kreslených schémat ověřit, že neodporují předešlým zápisům. Zachovat historii změn, nepřepisovat stav `P` podle pocitu.
@@ -134,14 +176,17 @@ V našich tématech se dnes tyto dílčí kroky vyskytují, ale **ne jako jeden 
 
 **Kontrola dávky 02:** fotografie 1–3 = strany 21–23; fotografie 4–9 = strany 25–30; fotografie 10 navazuje oddílem 2.2.5 a 2.3, pravděpodobně strana 31, ale číslo je mimo záběr. **Strana 24 nebyla dodána.** Kapitola 1 končí na str. 23 kontrolními otázkami, kapitola 2 začíná na str. 25. Dávka 02 neobsahuje všechny části kapitoly 2.
 
+**Kontrola dávky 03:** fotografie 1–10 navazují na oddíl 2.3.1, viditelně označené stránky zahrnují 33, 36, 37; podle pořadí a pokračujících oddílů odpovídají **~32–41**. Některá čísla stránky chybějí mimo záběr, označujeme je proto v tabulce aproximací. Dávka končí začátkem příkladu 2.15 v oddílu 2.5 a nepokrývá celé jeho řešení.
+
 ## 5. Přehled přijatých dávek a neověřených rozsahů
 
 | Dávka | Podklad | Rozsah | Pokrytí | Stav |
 |---|---|---|---|---|
 | **01 / 2026-12-02** | 10 fotografií od uživatele | Kapitola 1, str. 11–20 | K1-01 až K1-18, vazby na 01/02 a výhled na 24–30 | **ZAPSÁNO** |
 | **02 / 2026-12-02** | 10 dalších fotografií od uživatele | Kapitola 1, str. 21–23; kapitola 2, str. 25–30 a ~31 | K1-19 až K1-24; K2-01 až K2-09; vazby 01/02, 05–10 a budoucí regulace | **ZAPSÁNO** |
-| Chybějící stránka | V dávce není | **Str. 24** | Bez domněnky o jejím obsahu | **NEHODNOCENO** |
-| Další | Dosud nedodáno | Pokračování kapitoly 2 za poslední fotografií | Pokračovat K2-10 | **ČEKÁ NA PODKLAD** |
+| **03 / 2026-12-02** | 10 dalších fotografií od uživatele | Kapitola 2, pokračování oddílů 2.3–2.5, přibližně str. 32–41 | K2-10 až K2-23; obvodové realizace, Booleovy zákony, K-map minimalizace a don't-care | **ZAPSÁNO** |
+| Chybějící stránka | V dávkách není | **Str. 24** | Bez domněnky o jejím obsahu | **NEHODNOCENO** |
+| Další | Dosud nedodáno | Pokračování kapitoly 2 za příkladem 2.15 | Pokračovat K2-24 | **ČEKÁ NA PODKLAD** |
 | Ostatní kapitoly knihy | Dosud nedodáno | Neznámé | Bez posouzení | **NEHODNOCENO** |
 
-**Průběžný závěr po dávkách 01–02:** Strany 11–23 ukázaly dobré pokrytí praktického řetězce snímač → řízení → pohon, informačního a energetického toku a základního rozdílu ovládání/regulace. Mezery: instrumentace/mechanizace/automatizace, struktura a chování systému, černá skříňka, historický kontext a úplnější klasifikace signálů. Začátek kapitoly 2 od str. 25 potvrzuje **významnou didaktickou mezeru v Booleově algebře, duálním převodu pravdivostní tabulky na SOP/POS a Karnaughových mapách 2–4 proměnných**. Podle ŠVP je Booleova algebra povinnou látkou bloku U04; Karnaughovy mapy jsou důležitou metodou, ale jejich přesnou požadovanou hloubku vymezit společným časovým a kurikulárním auditem. **Žádná studentská webová lekce nebyla tímto zápisem změněna.**
+**Průběžný závěr po dávkách 01–03:** První kapitola ukazuje dobrou praktickou základnu informací, řízení a akčních členů, ale vyžaduje dopracování základní terminologie a metodiky modelování. Kapitola 2 nyní přináší **kompletní sadu základních hradel, zákony Booleovy algebry, algebraické zjednodušování, skutečný postup mapové minimalizace včetně skupin přes okraje a dont-care případu**. Největší obsahová mezera je v současných webových tématech **07–09**, přestože hradla v tématu 08 jsou již kvalitně vysvětlena. Při pozdější revizi sestavit z učiva **samostatně prováděný postup od zadání po schéma**, přerozdělit čas bez překročení 96 hodin. **Žádná studentská webová lekce nebyla tímto zápisem změněna.**
