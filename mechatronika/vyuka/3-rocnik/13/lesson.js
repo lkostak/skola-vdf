@@ -47,13 +47,13 @@
     if([pressed,pullup,ledLatch,ledOutput].some(x=>typeof x!=="boolean"))return null;
     const ddr=ledOutput?2:0,port=(pullup?1:0)|(ledLatch?2:0);
     const pin0=pressed?0:(pullup?1:null);
-    const pin1=ledOutput?Number(ledLatch):null;
+    const pin1=ledOutput?Number(ledLatch):(ledLatch?1:null);
     const read=String(pin1===null?"?":pin1)+String(pin0===null?"?":pin0);
     return {ddr,port,ddrBinary:bin(ddr,2),portBinary:bin(port,2),pinBinary:read,
       pin0,pin1,pressed,ledOn:ledOutput&&ledLatch,
       isFloating:!pressed&&!pullup,
       warning:!ledOutput&&ledLatch?
-        "PORT1=1 je jen zápis latche vstupu P1; výstupní driver je odpojen, LED nesvítí.":
+        "PORT1=1 při DDR1=0 povoluje slabý pull-up na vstupu P1; není to silový výstup pro LED, takže LED nesvítí.":
         !pressed&&!pullup?"P0 je nepřipojený vstup bez pull-up; PIN0 nemá v tomto modelu definovanou hodnotu.":
         "P0 je aktivně nízký vstup: stisk dává 0, uvolnění s pull-up dává 1. P1 je samostatný výstup LED."};
   }
