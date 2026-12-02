@@ -88,6 +88,30 @@ Pokud vzniká nová úloha, zpracovat ji podle [standardu úloh](../ulohy/README
 - Odborná/technická chyba k opravě: [...]
 - Příští hodina naváže na: [...]
 
+## 6A. Komplexní didaktický audit (před zveřejněním)
+
+**Výchozí expertní hodnocení před úpravami / po úpravách (0–3):**
+
+| Oblast | Před | Po | Konkrétní důkaz (soubor/úloha) |
+|---|---:|---:|---|
+| ŠVP a návaznost | | | |
+| Odborná přesnost a přenos | | | |
+| Kognitivní zátěž | | | |
+| Miskoncepce a náprava | | | |
+| Výklad a více reprezentací | | | |
+| Aktivita a transfer | | | |
+| Formativní ověření | | | |
+| Časová realizovatelnost a diferenciace | | | |
+
+**Diagnostika typických chyb (nejméně tři):** [omylná odpověď → otázka → vysvětlení → nápravný pokus]  
+**Minimální výsledek po 1./2./3. hodině:** [...]  
+**Samostatný transferový výkon:** [...]  
+**Opora bez prozrazení výsledku:** [...]  
+**Provozní rezervy a co vynechat při zdržení:** [...]  
+**Před hodinou ověřeno:** odborně [...] / technicky [...] / projektor [...] / automatické testy [...]  
+**Po pilotáži:** skutečná minutáž [...] / anonymizované chyby [...] / výsledky exit ticketů [...] / úpravy [...]  
+*Neoznačovat materiálový audit za empirický důkaz účinnosti.*
+
 ## 7. Publikace a schválení
 
 - [ ] Každý výsledek má ověření
