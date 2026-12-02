@@ -34,3 +34,12 @@
 @media(max-width:820px){.mer-architecture .mer-register-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.mer-architecture .mer-architecture-layout{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:550px){.mer-architecture .mer-register-grid,.mer-architecture .mer-architecture-layout,.mer-architecture .mer-bus-two,.mer-architecture .mer-twin-examples{grid-template-columns:1fr;}.mer-architecture .mer-phase-strip{grid-template-columns:1fr 1fr;}}
 @media print{.mer-architecture .mer-model{break-inside:avoid;}.mer-architecture .mer-machine-memory{overflow:visible;max-height:none;}.mer-architecture .mer-control-buttons{display:none!important;}}
+
+/* Komplexní didaktická revize tématu 12 · předpověď, kontrola a transfer. */
+.mer-architecture .mer-guided-activity{margin:1rem 0;padding:1.04rem 1.2rem;border-left:5px solid #ffd06a;background:rgba(95,65,21,.18);line-height:1.62;}
+.mer-architecture .mer-reveal{margin:1rem 0;padding:1rem 1.15rem;border:1px solid rgba(133,201,220,.5);border-radius:11px;background:rgba(5,55,72,.48);}
+.mer-architecture .mer-reveal>summary{cursor:pointer;color:#ffe29d;font-weight:750;line-height:1.6;}
+.mer-architecture .mer-reveal>summary:focus-visible{outline:3px solid #ffdc72;outline-offset:3px;}
+.mer-architecture .mer-reveal[open]>summary{margin-bottom:1rem;}
+.mer-architecture .mer-reveal .mer-model{margin-top:1rem;}
+@media print{.mer-architecture .mer-guided-activity{break-inside:avoid;}.mer-architecture .mer-reveal>div{display:block !important;}}

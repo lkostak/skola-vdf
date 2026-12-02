@@ -8,7 +8,7 @@
 <nav class="lesson-tabs" aria-label="Části tématu 12"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
 <header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 12</div><h1>Jak funguje mikropočítač</h1>
 <p>Samostatný text pro 3 × 45 minut: architektury, procesor, paměti a sběrnice, registrové role, cyklus instrukce, ALU, stack, adresní mapa a technická diagnostika.</p></header>
-<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<div class="resource-callout"><strong>Úplná studijní opora a postup učení:</strong> kapitoly obsahují záměrně i řešené příklady. Ve výuce nejdřív samostatně rozliš, co znamená adresa a co datová hodnota; registry poznávej v pořadí PC/IR → MAR/MDR → ACC/FLAGS → SP. Ve třetí hodině máš 16 minut na vlastní diagnostický případ RAM[7]/RAM[8] a až poté porovnej s příklady v materiálu.</div><div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
 <nav class="mer-hour-map screen-only" aria-label="Studijní plán"><p class="kicker">STUDIJNÍ CESTA · 135 MINUT</p><div class="mer-hour-grid">
 <a href="#bloky"><span>1. HODINA</span><strong>Mapa mikropočítače</strong></a>
 <a href="#registry"><span>2. HODINA</span><strong>Registry a instrukce</strong></a>
@@ -115,14 +115,14 @@
 <tr><td>Aktuální obsah PC/ACC</td><td>Vnitřní registry CPU</td><td>Role se liší od libovolné adresované RAM buňky</td></tr></tbody></table>
 <p>Při porovnávání AVR a Cortex-M je proto nutné odlišit <strong>architekturu instrukcí</strong>, <strong>adresní prostor dat</strong> a <strong>periferní mapu</strong>. V tomto tématu stačí rozpoznat princip; přesné nastavení I/O registrů, hodin a synchronizace bude v tématu 13.</p></section>
 
-<section class="resource-section" id="navrh"><h2>9. Návrhový problém: kdo pracoval se špatnou hodnotou?</h2>
+<div class="mer-model-prompt"><strong>Nejdřív vlastní nezávislý případ (16 minut):</strong> očekáváme RAM[7]=19; v RAM[8] leží 77. Program chce READ 7. Při chybné adrese +1 vypočítej skutečně čtenou hodnotu. Při chybě jediného bitu 0 vypočítej hodnotu při správně vybrané adrese 7. Než otevřeš vzor, navrhni potřebná kontrolní měření MAR a MDR.</div><section class="resource-section" id="navrh"><h2>9. Návrhový problém: kdo pracoval se špatnou hodnotou?</h2>
 <p>Program požádá o čtení RAM[5], kde je hodnota 42. Požadovaná adresa je tedy 5 (0101₂), očekávaná data 42 (00101010₂). Co se stane, pokud chybně vybereme sousední adresu 6, kde leží 99? A co pokud se pouze překlopí nejnižší bit přečtených dat 42?</p>
 <div class="mer-solved"><h3>Diagnostika krok za krokem</h3><ol>
 <li><strong>Správně:</strong> požadovaná adresa 5, skutečná adresa 5, data 42.</li>
 <li><strong>Chyba adresy:</strong> požadovaná adresa 5, skutečná adresa 6, data 99. Data mohou být platné číslo, přesto je to chyba.</li>
 <li><strong>Chyba datového bitu 0:</strong> požadovaná adresa 5, skutečná adresa 5, data 42 XOR 1 = 43.</li>
 <li>Nejdřív se proto ověřuje adresa, potom směr přenosu, potom očekávaný a pozorovaný obsah.</li></ol></div>
-<p>Jde jen o didaktické příčiny poruchy. Reálný procesor může mít ochranné mechanismy, paměťové řadiče, parity nebo ECC. Tyto funkce naše prohlížečové modely neimplementují.</p></section>
+<p>Jde jen o didaktické příčiny poruchy. Reálný procesor může mít ochranné mechanismy, paměťové řadiče, parity nebo ECC. Tyto funkce naše prohlížečové modely neimplementují.</p><p><strong>Nový transferový výsledek po vlastní práci:</strong> RAM[7]=19 (00010011₂). Chyba adresy +1 čte RAM[8]=77; převrácení bitu 0 dává na správné adrese hodnotu 18 (00010010₂). Obojí je číslo v rozsahu osmibitových dat, ale je nesprávné vzhledem k požadovanému čtení.</p><div class="resource-callout"><strong>Čtyři běžná nedorozumění:</strong> PC není datový operand; MAR není MDR; FETCH instrukce není ještě EXECUTE načítání dat; platná datová hodnota neprokazuje správnou adresu. Pro každý výrok se zkus sám zeptat „jaký konkrétní údaj bych musel zkontrolovat?“</div></section>
 
 <section class="resource-section mer-study-extension" id="instrukce-v-pameti"><h2>Doplňující výklad C · Proč pseudoinstrukce nejsou skutečný binární program</h2>
 <p>Text <strong>LOAD 12</strong> v našem simulátoru pomáhá číst program člověku, ale reálný mikroprocesor ukládá a zpracovává strojové kódy dané instrukční sadou (<strong>ISA</strong>). Ty mohou mít různé šířky a formáty. To, že náš symbolický program zabírá čtyři adresové pozice, neznamená, že stejné instrukce v každém skutečném CPU zabírají čtyři byte.</p>
