@@ -1,0 +1,78 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 05 · Elektrické pohony: reverzace, otáčky a signalizace</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="../../02/lesson.css"><link rel="stylesheet" href="../../04/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="5">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 05</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sensor mer-smart mer-switch mer-drive"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 05"><a href="../">Výklad</a><a href="../laborator/" >Laboratoř</a><a href="../studijni-material/" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/" >Pracovní list</a><a href="../test/" >Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · MECHATRONIKA · TÉMA 05</div>
+<h1>Elektrické pohony: reverzace, otáčky a signalizace</h1>
+<p>Podrobný samostudijní text pro 2 × 90 minut, s řešenými příklady PWM, STEP/DIR, synchronních otáček a s logikou signalizace CHOD, STOP a PORUCHA.</p></header>
+<div class="resource-callout"><strong>Pro samostudium:</strong> vždy rozliš <strong>příkaz</strong>, <strong>výkonové řízení</strong>, <strong>skutečný pohyb</strong> a <strong>zpětnou vazbu</strong>. Rovnice jsou výukové idealizace a neslouží jako konstrukční dokumentace reálného motorového zařízení.</div>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only"><p class="kicker">STUDIJNÍ CESTA · 2 × 90 MINUT</p><div class="mer-hour-grid"><a href="#uvod"><span>1. DVOJHODINA</span><strong>Motory, výkonové řízení a výpočty</strong></a><a href="#vfd"><span>2. DVOJHODINA</span><strong>Reverzace, automat, signalizace a ověření</strong></a></div></nav>
+<section class="resource-section" id="uvod"><h2>1. Elektrický motor jako akční člen řízeného systému</h2>
+<p>Motor mění elektrickou energii v mechanický pohyb. Řídicí procesor může požadovat start, směr, rychlost nebo polohu, ale výkon přenáší odpovídající driver či měnič. Pro kontrolu skutečného výsledku potřebujeme vhodnou zpětnou vazbu, například enkodér otáček, snímač polohy nebo ověřené stavové údaje driveru. Samotný logický výstup PLC není důkaz rozběhu hřídele.</p>
+<p>Na rozdíl od elektrického spínače z tématu 04 musíme u motoru posoudit i rozběhové proudy, setrvačnost, mechanický doběh, blokování reverzace a způsob signalizace poruch. Existují různá řešení pro DC, krokové, BLDC a asynchronní motory.</p></section>
+<section class="resource-section" id="dcmotor"><h2>2. Kartáčový DC motor a H-můstek</h2>
+<p>Kartáčový DC motor má mechanický komutátor. Výkonový H-můstek může s vhodným řízením přikládat napětí v jednom nebo opačném směru. Tím vytváří možnost provozní reverzace. Pro volbu driveru potřebujeme napájecí napětí, pracovní a rozběhový/zablokovaný proud, způsob PWM, režimy coast/brake a ochrany proti zkratu a indukčním špičkám.</p>
+<p>Řízení směru se nesmí zaměnit se změnou polarity napájení celého PLC ani s prohozením výkonových vodičů pod zátěží. H-můstek musí řídit tranzistory tak, aby nevznikl zkrat napájení (shoot-through).</p></section>
+<section class="resource-section" id="pwm"><h2>3. PWM: střída, frekvence a otáčky</h2>
+<p>PWM je pulzně šířková modulace. Její střída D určuje, jakou část periody je přikázáno určité napěťové buzení. V jednom ideálním výukovém modelu mají napěťové pulzy amplitudu 24 V a během off fáze idealizovaný nulový příkaz, takže vychází <strong>časový průměr přikázaných pulzů U<sub>model</sub>=U·D</strong>. Pro reverzaci se mění znaménko. Tento průměr není obecný výsledek měření motorových svorek ani skutečná rychlost hřídele.</p>
+<div class="mer-solved"><h3>Řešený příklad: 24 V a PWM</h3><p>Pro D=30 % vychází v modelu +7,2 V; pro D=60 % +14,4 V a pro D=80 % +19,2 V. Při povelu VZAD jsou hodnoty záporné jako znaménko požadovaného směru. Na motoru mohou být skutečné otáčky značně jiné kvůli momentu, zátěži, protielektromotorickému napětí, odporu a řízení proudu.</p></div>
+<p>Další studium: <a href="https://www.ti.com/product/DRV8871">Texas Instruments: ovládání kartáčového DC motoru PWM</a>.</p></section>
+<section class="resource-section" id="coast"><h2>4. Volný doběh, elektrické brzdění a změna směru</h2>
+<p><strong>Coast</strong> znamená modelový režim bez aktivního buzení, v němž může motor setrvačností dobíhat. <strong>Brake</strong> označuje elektrickou brzdicí cestu konkrétního motorového driveru. Není to univerzální garantovaný způsob okamžitého zastavení. Správné chování coast/brake a jejich proudových cest definuje dokumentace driveru.</p>
+<p>Přímé otočení znaménka požadované rychlosti během chodu může být nevhodné kvůli mechanickým rázům, proudům a samotnému driveru. V našem pedagogickém automatu nejdřív vydáváme STOP, čekáme na potvrzení nuly a teprve nový samostatný START opačným směrem.</p></section>
+<section class="resource-section mer-study-extension" id="skutecne-otacky"><h2>Doplňující výklad A · Proč PWM není otáčkoměr</h2>
+<p>Motor při zvýšené mechanické zátěži může zpomalit i při stejné střídě PWM. Rychlost dále ovlivňuje baterie či napájecí zdroj, teplota vinutí, tření, protielektromotorické napětí a algoritmus driveru. Snímač otáček nebo jiná odpovídající zpětná vazba umožní vyhodnotit skutečnou rychlost a případně realizovat regulaci. Parametry regulátoru ale nejsou předmětem tohoto tématu.</p></section>
+<section class="resource-section" id="stepdir"><h2>5. Krokový motor: povely STEP a DIR</h2>
+<p>Krokový motor může mít například 200 celých kroků na otáčku. Proudově řízený driver přepíná proudy vinutí, často podle vstupů DIR (směr) a STEP (jednotlivý krokový impulz). Při mikrokrokovém dělení m obsahuje jedna ideální otáčka N·m pulzů. Změna úhlu α vyžaduje N<sub>p</sub>=N·m·α/360° pulzů. Požadovaná rychlost n=60·f/(N·m) ot/min pro frekvenci STEP f v pulzech za sekundu.</p>
+<div class="mer-solved"><h3>Řešený příklad: 200 kroků, 1/16 mikrostepu a 90°</h3><ol><li>Impulzy na otáčku: 200×16 = <strong>3200</strong>.</li><li>Na 90°: 3200×90/360 = <strong>800 impulzů</strong>.</li><li>Při f=1600 pulzů/s: n=60×1600/3200 = <strong>30 ot/min</strong>.</li><li>Ideální čas bez rampy: 800/1600 = <strong>0,5 s</strong>.</li></ol></div>
+<p>Úhel vypočtený z pulzů je <strong>přikázaný</strong>, nikoli zaručený skutečný. Krokový motor může ztratit kroky a mikrostep sám nezaručuje stejný nárůst polohové přesnosti. Potřebuje vhodné omezení proudu, správnou posloupnost a rampu.</p></section>
+<section class="resource-section" id="zrychleni"><h2>6. Rampa zrychlení, ztracené kroky a zpětná vazba</h2>
+<p>Požadovaná frekvence STEP určuje ideální rychlost krokování. Motor s mechanickou zátěží ale nemusí dokázat přejít z klidu rovnou na vysokou frekvenci. Zrychlovací a zpomalovací profil pomáhá udržet synchronní krokování. Bez snímače skutečné polohy nevíme automaticky, zda motor nepřeskočil krok. Při přesném polohování je vhodné zvážit referenci, koncové polohy či další zpětnou vazbu.</p>
+<p>Odborné reference: <a href="https://www.pololu.com/docs/0j71/4.3">Pololu: nastavení krokového motoru a mikrostepů</a>, <a href="https://docs.arduino.cc/libraries/stepper/">Arduino: krokové řízení</a>.</p></section>
+<section class="resource-section" id="bldc"><h2>7. BLDC motor a elektronická komutace</h2>
+<p>U BLDC motoru se proudy ve vinutích přepínají elektronicky pomocí výkonového driveru/ESC. Povel může mít různý formát podle konkrétního regulátoru. Při návrhu se zohledňuje měření nebo odhad polohy rotoru, počet pólů, proud, napětí a maximální otáčky. Změna směru je funkcí příslušného ESC a řídicího programu, nikoli automaticky výměnou polarity DC napájení.</p>
+<p>Pro skutečné použití je třeba vědět, zda je ESC určen pro obousměrný chod, jak řeší brzdu, start, ztrátu komunikace a změnu rychlosti. Tyto detaily nelze bez manuálu univerzálně předepsat.</p></section>
+<section class="resource-section mer-study-extension" id="komutace"><h2>Doplňující výklad B · Komutace a zpětná vazba rotoru</h2>
+<p>Kartáčový DC motor komutuje proud mechanickým komutátorem, BLDC používá komutaci elektronickou. Řídicí algoritmus obvykle potřebuje informaci o poloze rotoru nebo vhodný bezsenzorový odhad. Elektronické řízení tak není jen „lepší PWM“, ale úplně jiné uspořádání výkonových fází a jejich časování.</p></section>
+<section class="resource-section" id="vfd"><h2>8. Třífázový asynchronní motor a frekvenční měnič</h2>
+<p>Třífázový asynchronní motor běžně řídíme měničem VFD, který vytváří výstupní napětí a frekvenci určenou pro daný motor. Žádaná rychlost není totožná s skutečným mechanickým otáčením kvůli skluzu a zatížení. Měnič může poskytnout režimy chodu, směru, rampy, omezení proudu a stavové údaje, vždy podle konkrétního zařízení a jeho parametrizace.</p>
+<div class="mer-solved"><h3>Řešené srovnání: synchronní otáčky</h3><p>Pro motor se <strong>4 póly</strong> platí n<sub>s</sub>=120×f/P. Při f=50 Hz je n<sub>s</sub>=1500 ot/min; při f=30 Hz je n<sub>s</sub>=900 ot/min. <strong>Skutečné otáčky</strong> asynchronního motoru se liší od n<sub>s</sub> kvůli skluzu. Motor se nepřipojuje přímo na GPIO a skutečný měnič potřebuje kvalifikovaný návrh silové části.</p></div>
+<p>Odborný zdroj: <a href="https://www.se.com/uk/en/faqs/FA28080/">Schneider Electric: reverzace měniče a směr otáčení</a>.</p></section>
+<section class="resource-section" id="fsm"><h2>9. Programový stavový automat pro směr VPŘED, VZAD a STOP</h2>
+<p>Program řízení motoru nesmí pouze kopírovat fyzické tlačítko do výkonového výstupu. Vhodně navržený provozní automat může rozlišovat stavy STOP, CHOD VPŘED, CHOD VZAD, DOBĚH a PORUCHA. Z CHOD nesmí bez mezistavů přejít na opačný směr. Nejprve přikáže STOP, čeká na zpětnou vazbu potvrzených nulových otáček, poté umožní nový START požadovaným směrem.</p>
+<table class="resource-table"><thead><tr><th>Aktuální stav</th><th>Povel či podmínka</th><th>Další stav</th><th>Výkonový povel</th></tr></thead><tbody>
+<tr><td>STOP, potvrzená nula</td><td>START VPŘED</td><td>CHOD VPŘED</td><td>VPŘED</td></tr>
+<tr><td>CHOD VPŘED</td><td>START VZAD</td><td>CHOD VPŘED, požadavek zamítnut</td><td>VPŘED</td></tr>
+<tr><td>CHOD VPŘED</td><td>STOP</td><td>DOBĚH</td><td>OFF</td></tr>
+<tr><td>DOBĚH</td><td>Potvrzená nula</td><td>STOP</td><td>OFF</td></tr>
+<tr><td>Libovolný běh</td><td>PORUCHA</td><td>PORUCHA</td><td>OFF (povel)</td></tr>
+<tr><td>PORUCHA</td><td>Příčina odstraněna, nula, RESET</td><td>STOP</td><td>OFF, bez autorestartu</td></tr></tbody></table>
+<p>To je <strong>provozní řízení</strong>. Nepředstírá nouzové zastavení ani garantované odpojení energie.</p></section>
+<section class="resource-section" id="signalizace"><h2>10. Signalizace CHOD, STOP, PORUCHA</h2>
+<p>Výstup ŠVP MER4-V006 požaduje signalizovat provozní stavy technologických procesů. Proto má každá kontrolka konkrétní význam. <strong>CHOD</strong> v našem modelu svítí až po potvrzení pohybu. <strong>STOP</strong> až po potvrzení nuly bez výkonového povelu. <strong>PORUCHA</strong> se uzamkne do odstranění příčiny a kontrolovaného resetu.</p>
+<p>Při povelu CHOD bez odezvy nesmíme tvrdit „motor běží“, při povelu STOP s doběhem nesmíme tvrdit „hřídel stojí“. U skutečných měničů a pohonů záleží na dostupných zpětných vazbách a diagnostice; některé stavy mohou být bez samostatného snímače nejednoznačné.</p></section>
+<section class="resource-section mer-study-extension" id="reset"><h2>Doplňující výklad C · Proč RESET není automatický START</h2>
+<p>Porucha se po vymizení hlášení sama nemaže. Pro návrat do provozu je třeba zjistit příčinu, ověřit bezpečné podmínky a pod dohledem provést reset. V našem automatu je podmínkou nulová rychlost a samostatný RESET, který vede pouze do STOP. Nový START se musí zadat zvlášť. Ve skutečné bezpečnostní architektuře by byla nutná další opatření podle rizik a parametrů zařízení.</p></section>
+<section class="resource-section" id="testovani"><h2>11. Diagnostika a ověřovací scénáře programu</h2>
+<p>Než zapojíme skutečnou sestavu, otestujeme logiku na modelu. Typické případy: start vpřed a potvrzení chodu; požadavek opačného směru během běhu; provozní STOP s nenulovými otáčkami; potvrzení nuly; chybějící potvrzení pohybu; vyvolaná a zablokovaná porucha; reset po odstranění příčiny a ověření nuly; žádný automatický restart.</p>
+<p>Každý test má předpověď, provedení, výsledný stav, indikaci a vysvětlení. Pokud model neobsahuje skutečný měřicí vstup, neoznačujeme simulované potvrzení za fyzickou zkoušku.</p></section>
+<section class="resource-section" id="navrh"><h2>12. Vlastní návrh motorového řízení a bezpečnostní omezení</h2>
+<p>Navrhneme výstupy směru, povelu chodu a rychlosti, vstupy STOP a poruchy, zpětnou vazbu pohybu a signalizaci. Ověříme přesně definovaný typ pohonu a driveru, správné napájení a výstupní rozhraní z předchozího tématu 04. Praktické splnění MER4-V003 „řídí procesorem různé druhy elektrických pohonů“ vyžaduje pod dohledem skutečnou práci s vhodným zařízením. <strong>Webová simulace je příprava, nikoli sama praktické ověření.</strong></p>
+<p>Provozní logika START/STOP není bezpečnostní funkce. Skutečné bezpečné zastavení, ochrana před neočekávaným rozběhem a správná reakce na poruchu vyžadují odborný bezpečnostní návrh a validaci. V tématu 05 si osvojujeme jeho věcný základ, neprovádíme certifikaci stroje.</p></section>
+<section class="resource-section"><h2>Kontrolní otázky s řešením</h2><ol>
+<li>Jak se liší H-můstek od STEP/DIR driveru?</li>
+<li>Jaký idealizovaný průměr PWM pulzů vyjde při 24 V a 60 %?</li>
+<li>Kolik impulsů vyžaduje 90° pro 200 kroků a mikrostep 1/16?</li>
+<li>Jaká synchronní rychlost vychází pro 4 póly na 50 Hz?</li>
+<li>Proč nelze přímo z PWM střídy určit skutečné otáčky?</li>
+<li>Co se stane, když při CHOD VPŘED stiskneme START VZAD?</li>
+<li>Kdy svítí CHOD a kdy STOP v našem modelu?</li>
+<li>Jaký je postup pro reset PORUCHY bez autorestartu?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) H-můstek spíná napájení kartáčového DC motoru, STEP/DIR dává příkazy proudově řízenému krokovému driveru. 2) Ideálně +14,4 V pulzního příkazu, ne nutně skutečné svorkové napětí. 3) 800. 4) 1500 ot/min synchronně, skutečné asynchronní otáčky jsou nižší o skluz. 5) Otáčky závisí na zatížení a motoru. 6) Zamítne se, je nutný STOP a potvrzení nuly. 7) CHOD po potvrzení pohybu, STOP při potvrzené nulové rychlosti a nulovém příkazu. 8) Odstranit příčinu, potvrdit nulu, zvlášť RESET → STOP, nový START samostatně.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav></main></body></html>
