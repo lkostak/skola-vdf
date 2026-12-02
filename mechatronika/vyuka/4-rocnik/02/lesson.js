@@ -17,7 +17,7 @@
     if(!s||v===null||v<s.min||v>s.max)return null;
     let out,extra;
     if(id==="voltage"){out=v*0.1;extra="Dělič 1:10, teoretická hodnota na měřicím vstupu.";}
-    if(id==="current"){out=v*0.01*1000;extra="Bočník 0,01 Ω; ztrátový výkon "+round(v*v*0.01,3)+" W. Pro měření je třeba vhodný měřicí obvod.";}
+    if(id==="current"){out=v*0.01*1000;extra="Bočník 0,01 Ω; ztrátový výkon "+round(v*v*0.01,3).toLocaleString("cs-CZ")+" W. Pro měření je třeba vhodný měřicí obvod.";}
     if(id==="temperature"){out=10*Math.exp(3950*(1/(v+273.15)-1/298.15));extra="NTC: vzrůst teploty vede k poklesu odporu, vztah je nelineární.";}
     if(id==="pressure"){out=4+16*v/10;extra="Výstup modelovaného kondicionéru 4–20 mA; skutečný element a převodník jsou dvě funkčně odlišné části.";}
     if(id==="position"){out=5*v/100;extra="Ideální potenciometrická charakteristika 0–5 V.";}
