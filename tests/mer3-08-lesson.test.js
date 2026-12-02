@@ -129,7 +129,7 @@ test("Study, worksheet and final test use independent application, not only defi
  assert.equal((work.match(/class="worksheet-task"/g)||[]).length,10);
  assert.match(work,/50 bodů/);
  assert.match(work,/id="protokol"/);
- assert.equal((final.match(/data-answer=/g)||[]).length,7);
+ assert.equal((final.match(/data-answer=/g)||[]).length,9);
  assert.equal((final.match(/<fieldset><legend>/g)||[]).length,2);
  assert.match(final,/XOR/);
  assert.match(final,/E=0/);
