@@ -1,0 +1,75 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 01 · Řídicí systém a provozní stavy</title><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/09/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="1">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 01</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-system"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 01"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · MECHATRONIKA A ROBOTIKA · TÉMA 01</div><h1>Řídicí systém jako celek a provozní stavy</h1>
+<p>Samostatný studijní text na dvě dvojhodiny: systémové hranice, informační a výkonová cesta, akční členy, I/O mapa, provozní stavy, signalizace a první rozbor rizik.</p></header>
+<div class="resource-callout"><strong>Úplný studijní materiál:</strong> obsahuje řešená schémata, přechodové tabulky a kontrolní odpovědi pro domácí studium. Při výuce nejdříve přemýšlej o příkladu sám; potom ověř své řešení.</div>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only"><p class="kicker">DVĚ DVOJHODINY · 180 MINUT</p><div class="mer-hour-grid"><a href="#system"><span>1. DVOJHODINA</span><strong>Bloky, toky, rozhraní</strong></a><a href="#stavy"><span>2. DVOJHODINA</span><strong>Stavy, signalizace, poruchy</strong></a></div></nav>
+<section class="resource-section" id="system"><h2>1. Stroj jako systém, ne jako seznam součástek</h2>
+<p>Třídicí dopravník tvoří mechanická část (pás, převod, výsuvný člen), snímače, řídicí jednotka, výkonové rozhraní a zdroje energie. Zařízení má vnější vstupy (napájení, výrobky, požadavky obsluhy) a výstupy (pohyb, vytříděné výrobky, stavové informace). Hranici systému stanovíme ještě před návrhem, jinak nevíme, co máme testovat.</p>
+<div class="mer-solved"><h3>Řešený příklad: třídění dílu</h3><ol><li>Díl přijede do detekčního místa.</li><li>Snímač dílu vrátí signál DI_PART do PLC.</li><li>PLC vyhodnotí podmínky a vytvoří požadavek DO_PUSH.</li><li>Výstupní rozhraní spíná energii pro pohon výsuvu.</li><li>Samostatné čidlo polohy potvrdí skutečné vysunutí. Bez potvrzení nelze jen z DO_PUSH prokázat vykonaný pohyb.</li></ol></div></section>
+<section class="resource-section" id="toky"><h2>2. Informační, energetická a mechanická cesta</h2>
+<p><strong>Informace:</strong> čidlo → PLC, PLC → ovládací vstup driveru, měření pohybu → PLC. <strong>Elektrická energie:</strong> výkonový zdroj → driver → motor. <strong>Mechanická energie:</strong> motor a převod → dopravníkový pás. Jeden výstup PLC může mít hodnotu 1, i když výkonové napájení chybí.</p>
+<div class="resource-grid"><article><h3>Informace</h3><p>Měřená veličina, stavový signál, požadavek, programové rozhodnutí nebo diagnostické hlášení.</p></article><article><h3>Energie</h3><p>Elektrický výkon dodaný akčnímu členu nebo mechanický výkon přenášený pohybem.</p></article></div>
+<p>U každé vazby v projektu musí být jasné rozhraní: úroveň logického signálu, zdroj energie, vhodný výkonový stupeň a požadovaná zpětná vazba.</p></section>
+<section class="resource-section" id="akcnicl"><h2>3. Akční člen, výkonové rozhraní a samotný účinek</h2>
+<p>Akční člen může měnit elektrickou energii v mechanický pohyb (motor), polohu (pohon výsuvného členu) nebo jiné fyzikální působení. Výstup PLC bývá jen <strong>řídicím signálem</strong> a potřebný výkon poskytuje odpovídající spínač nebo driver. Návrh musí brát v úvahu druh zátěže, napájení, elektromagnetické rušení a ochrany, ale podrobné dimenzování je až v následujících tématech.</p>
+<div class="mer-solved"><h3>Povel ≠ napětí ≠ pohyb ≠ potvrzení pohybu</h3><p>Pro motor sleduj čtyři stupně: PLC vydalo Y=1; výkonový driver skutečně dodal elektrickou energii; motor se fyzicky otočil; snímač zaznamenal pohyb. To jsou čtyři různá tvrzení a jejich ověření není totožné.</p></div></section>
+<section class="resource-section mer-study-extension" id="hloubka-energie"><h2>Doplňující výklad A · Chybějící napájení</h2><p>Máme logický povel Y=1, ale napájení driveru je 0. V našem zjednodušeném modelu pak není napájený motor. Logická indikace CHOD může v programu zůstat aktivní, ale nemůže sloužit jako důkaz skutečného pohybu. Diagnostické rozhraní musí rozlišit stav PLC, napájení výkonové cesty a měření účinku.</p></section>
+<section class="resource-section" id="io"><h2>4. I/O mapa a její smysl</h2>
+<p>Každý vstup potřebuje název, polaritu, typ, zdroj a způsob kontroly. Výstupy potřebují dokumentované místo určení a očekávaný účinek. Nesmí se zaměňovat programový stav s fyzickým stavem procesu.</p>
+<table class="resource-table"><thead><tr><th>Označení</th><th>Směr</th><th>Význam hodnoty 1</th><th>Poznámka</th></tr></thead><tbody>
+<tr><td>DI_PART</td><td>DI</td><td>Výrobek v místě snímače</td><td>Kontrola umístění a činnosti čidla</td></tr>
+<tr><td>DI_MOTION</td><td>DI</td><td>Detekován pohyb pásu</td><td>Nezávislé potvrzení</td></tr>
+<tr><td>DI_PERMIT</td><td>DI</td><td>Provozní povolení</td><td>Nenahrazuje bezpečnostní okruh</td></tr>
+<tr><td>DO_MOTOR</td><td>DO</td><td>Žádost o provoz motoru</td><td>Nemusí znamenat pohyb</td></tr>
+<tr><td>DO_PUSH</td><td>DO</td><td>Požadavek výsuvu</td><td>Vhodné koncové potvrzení</td></tr>
+<tr><td>DO_FAULT</td><td>DO</td><td>Provozní indikace poruchy</td><td>Zobrazení pro obsluhu</td></tr></tbody></table>
+<p>Pro školní PLC doplň podle skutečného zapojení fyzické adresy. Bez přístroje a jeho manuálu nelze obecné označení DI přepsat na konkrétní svorku.</p></section>
+<section class="resource-section" id="stavy"><h2>5. Provozní stavy a události</h2>
+<p>Stavový automat přidává řídicímu systému paměť. Pro jednoduchý příklad máme <strong>STOP</strong> (není povoleno), <strong>READY</strong> (povoleno, čeká na START), <strong>RUN</strong> (povel chodu) a <strong>FAULT</strong> (zaznamenaná porucha). Toto jsou logické provozní stavy, nikoli definice bezpečnosti stroje.</p>
+<table class="resource-table"><thead><tr><th>Starý stav</th><th>Událost</th><th>Podmínka</th><th>Nový stav</th></tr></thead><tbody>
+<tr><td>STOP</td><td>E se změní na 1</td><td>J=0</td><td>READY</td></tr>
+<tr><td>READY</td><td>START</td><td>E=1,J=0</td><td>RUN</td></tr>
+<tr><td>RUN</td><td>provozní STOP</td><td>E=1,J=0</td><td>READY</td></tr>
+<tr><td>RUN/READY</td><td>ztráta E</td><td>J=0</td><td>STOP</td></tr>
+<tr><td>Libovolný</td><td>porucha J=1</td><td>vždy</td><td>FAULT</td></tr>
+<tr><td>FAULT</td><td>RESET</td><td>J=0</td><td>READY při E=1, jinak STOP</td></tr></tbody></table>
+<div class="mer-solved"><h3>Proč po RESET nesmíme rovnou do RUN?</h3><p>RESET potvrzuje zaznamenanou poruchu po odstranění její příčiny. Nevydává nový povel k chodu. V tomto výukovém modelu se zařízení vrací pouze do READY nebo STOP a pro nový RUN je nutný samostatný START.</p></div></section>
+<section class="resource-section" id="signalizace"><h2>6. Signalizace a provozní panel</h2>
+<p>V našem didaktickém panelu je zelená indikace ve stavu RUN, žlutá ve stavu READY nebo STOP a červená ve stavu FAULT. Barvy v této lekci mají jen domluvený význam. U profesionálního panelu musí být popis jednoznačný a návrh musí řešit, zda ukazuje povel, měření nebo chybový stav.</p>
+<table class="resource-table"><thead><tr><th>Stav</th><th>DO_MOTOR</th><th>Zelená</th><th>Žlutá</th><th>Červená</th></tr></thead><tbody>
+<tr><td>STOP</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>READY</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>RUN</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>FAULT</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>
+<p><strong>Pozor:</strong> zelená kontrolka v tomto modelu signalizuje stav řídicí logiky RUN, ne fyzicky ověřené otáčení motoru.</p></section>
+<section class="resource-section mer-study-extension" id="hloubka-reset"><h2>Doplňující výklad B · Zajištěná porucha a návrat do provozu</h2><p>Porucha se často zaznamenává, aby ji krátký výpadek signálu nezamaskoval. V tomto modelu se tedy stav FAULT nevymaže při samotném návratu J z 1 na 0. Je potřeba RESET. To je provozní logika pro výuku, nikoliv postačující definice bezpečného restartu konkrétního stroje.</p></section>
+<section class="resource-section" id="diagnostika"><h2>7. Diagnostika: logický povel a naměřený pohyb</h2>
+<p>Jestliže je Y=1 a zpětná vazba o pohybu 0, existuje neshoda. Ještě nevíme, zda chybí výkonové napájení, je vadný motor, driver nebo senzor. Rozumná diagnostika postupuje od výstupu PLC přes výkonovou větev, mechanický účinek až po čidlo. Výukový model zjednodušuje fyziku na 0/1; ve skutečnosti se musí měřit v souladu s pracovními a bezpečnostními postupy.</p>
+<div class="mer-solved"><h3>Dva různé scénáře se stejnou indikací</h3><ol><li>Požadavek=1, E=1, výkonové napájení=0 → motor se podle modelu netočí, čidlo hlásí 0.</li><li>Požadavek=1, E=1, napájení=1, motor je funkční, ale čidlo pohybu je vadné → motor se v modelu točí, čidlo opět hlásí 0.</li></ol><p>Samotný výstup čidla 0 není dostatečný pro určení příčiny.</p></div></section>
+<section class="resource-section" id="rozbor"><h2>8. První rozbor rizik</h2>
+<p>Rozbor rizik začíná otázkami: Kdo a za jakých okolností může vstoupit do nebezpečné oblasti? Může se stroj nečekaně rozběhnout? Jaké následky může mít chybné snímání? Co se stane při výpadku napájení, ztrátě komunikace nebo mechanickém zaseknutí?</p>
+<table class="resource-table"><thead><tr><th>Situace</th><th>Možné nebezpečí nebo problém</th><th>Co prověřit</th></tr></thead><tbody>
+<tr><td>Zaseknutý výrobek</td><td>Kontakt ruky s pohybujícími částmi</td><td>Postup odstranění, ochrany, bezpečnostní řešení</td></tr>
+<tr><td>Výpadek a návrat energie</td><td>Neočekávaný pohyb</td><td>Podmínky opětovného startu</td></tr>
+<tr><td>Povel bez pohybu</td><td>Skryté selhání nebo chybné měření</td><td>Zdroj energie, pohon, čidlo, diagnostiku</td></tr>
+<tr><td>Otevřený kryt</td><td>Přístup do nebezpečné oblasti</td><td>Ochranné prostředky a jejich nezávislé ověření</td></tr></tbody></table>
+<p><strong>Nejde o konečný návrh ochranných opatření.</strong> Ten je samostatnou odbornou činností podle vlastností skutečného stroje.</p></section>
+<section class="resource-section mer-study-extension" id="hloubka-bezpecnost"><h2>Doplňující výklad C · Provozní STOP není nouzové zastavení</h2>
+<p>Výukové tlačítko STOP pouze vydává příkaz do stavového modelu. Není zaručena bezpečná reakce fyzického zařízení při poruše software, přerušeném vodiči, poruše spínacího členu ani návratu napájení. Normativní principy funkce nouzového zastavení popisuje například <a href="https://www.iso.org/standard/59970.html">ISO 13850</a>. Skutečná realizace musí vycházet z analýzy rizik a příslušného návrhu ochranných funkcí.</p></section>
+<section class="resource-section" id="integrace"><h2>9. Od blokového schématu k návrhu a ověření</h2>
+<p>Odborný návrh potřebuje cílovou funkci, blokové schéma, vstupně-výstupní mapu, pravidla řízení, seznam poruchových situací a testovací scénáře. Student musí umět vysvětlit, co je předpokladem, co je ověřený signál a co ještě není potvrzené fyzicky.</p>
+<p>U školních zařízení je vhodné začít nízkonapěťovým modelem nebo simulačním prostředím a teprve podle dostupnosti a provozních postupů pracovat s konkrétním PLC a jeho I/O.</p></section>
+<section class="resource-section" id="svp"><h2>10. Vazba na ŠVP a další učivo</h2>
+<p>Téma 01 navazuje na <strong>MER4-U01 a U03</strong> a připravuje praktické dovednosti k výstupům <strong>MER4-V001</strong> (akční členy), <strong>MER4-V006</strong> (signalizace provozních stavů) a <strong>MER4-V010</strong> (SW/HW návrh s ohledem na bezpečnost práce). Samotná webová simulace není důkazem, že student umí bezpečně pracovat s reálným hardwarem. V dalších tématech navážeme na konkrétní snímače, pohony a programovatelné automaty.</p>
+<p><a href="https://docs.tia.siemens.cloud/r/en-us/v20/functional-description-of-s7-1200-cpus-s7-1200/memory-areas-s7-1200/system-memory-s7-1200/process-image-input/output-s7-1200/basic-principles-of-process-images-s7-1200?contentId=blkUjNLE8ekmbz5tceoP~g">Siemens: obraz vstupů a výstupů S7-1200</a> poskytuje příklad, proč je důležitá skutečná konfigurace PLC.</p></section>
+<section class="resource-section"><h2>Kontrolní otázky s řešením</h2>
+<ol><li>Které části stroje se účastní rozhodnutí a která část dodává výkon?</li><li>Proč Y=1 nedokazuje pohyb motoru?</li>
+<li>Uveď alespoň tři digitální vstupy a dva výstupy.</li><li>Co odlišuje READY od RUN?</li><li>Proč po FAULT a odstranění příčiny nestačí samotné zmizení J?</li>
+<li>Co může znamenat neshoda Y=1 a měření pohybu 0?</li><li>Proč nelze modelový provozní STOP považovat za nouzové zastavení?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) Snímače poskytují informaci, PLC rozhodne, výkonový driver a motor realizují fyzický účinek. 2) Může chybět výkonové napájení nebo být porucha. 3) Např. DI_PART, DI_MOTION, DI_PERMIT a DO_MOTOR, DO_FAULT. 4) READY je připravenost, RUN vydává povel chodu. 5) Porucha je v modelu zajištěna do RESET a poté je třeba nový START. 6) Neshoda může mít více příčin. 7) Model neřeší fyzické ochrany ani bezpečnostní funkce.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav></main></body></html>
