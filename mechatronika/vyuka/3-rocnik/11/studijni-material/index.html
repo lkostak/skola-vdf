@@ -1,0 +1,135 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 11 · Mikroprocesory a mikrořadiče</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../../07/lesson.css"><link rel="stylesheet" href="../../08/lesson.css"><link rel="stylesheet" href="../../09/lesson.css"><link rel="stylesheet" href="../../10/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="11">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 11</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sequence mer-processor"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 11"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 11</div><h1>Mikroprocesory a mikrořadiče</h1>
+<p>Samostatný studijní text pro tři vyučovací hodiny: od CPU, typů a historie přes vykonávání instrukcí až po I/O, časování, výběr platformy a technickou diagnostiku.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only" aria-label="Studijní plán"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
+<a href="#cpu"><span>1. HODINA</span><strong>CPU a typy řídicích systémů</strong></a>
+<a href="#program"><span>2. HODINA</span><strong>Program a jeho prostředky</strong></a>
+<a href="#adc"><span>3. HODINA</span><strong>Čas a propojení se skutečným světem</strong></a></div></nav>
+<section class="resource-section" id="cpu"><h2>1. Co tvoří mikroprocesor?</h2>
+<p><strong>Mikroprocesor</strong> provádí instrukce programu. Jeho výpočetní základ, <strong>CPU</strong>, obsahuje například <strong>ALU</strong> (aritmeticko-logickou jednotku), <strong>řídicí jednotku</strong> a různé <strong>registry</strong>. ALU realizuje operace včetně sčítání, logických funkcí a porovnání. Řídicí jednotka organizuje pořadí vykonávání instrukcí. Registry uchovávají malé hodnoty uvnitř CPU.</p>
+<p><strong>PC</strong> (program counter) obsahuje adresu následující instrukce nebo k ní příslušnou referenci. Procesor pracuje s instrukcemi a daty z paměti. Chceme-li ovládat snímače a výstupy, potřebujeme také vhodné periferie, napájení, hodiny a reset. V moderních systémech mohou být mnohé z těchto částí na stejném čipu.</p>
+<div class="mer-solved"><h3>Řešený příklad: díl na dopravníku</h3><ol><li>Snímač změní svůj výstup na logickou 1.</li><li>Vstupní periferie připraví údaj pro CPU.</li><li>Program přečte hodnotu do pracovního registru.</li><li>CPU vyhodnotí podmínku „díl přítomen“ a nastaví logický povel.</li><li>Pro fyzickou akci je třeba samostatný vhodný výstupní obvod či driver.</li></ol></div>
+<p><strong>Návaznost:</strong> ALU využívá principy logiky tématu 09, registry a uložený stav navazují na téma 10. Podrobná architektura a konkrétní instrukční sada patří do tématu 12.</p></section>
+
+<section class="resource-section" id="druhy"><h2>2. Co je mikrořadič, vývojová deska a SBC?</h2>
+<p><strong>Mikrořadič (MCU)</strong> typicky integruje CPU, pracovní paměť a potřebné digitální či analogové periferie do jednoho čipu pro vestavěné řízení. Programová paměť může být v čipu i mimo něj. <strong>Vývojová deska</strong> přidává napájecí obvody, konektory, případně USB převodník a přístup k pinům. <strong>SBC</strong> (single-board computer, jednodeskový mikropočítač) je celý počítač s procesorovým SoC, pamětí a systémovými rozhraními, často s operačním systémem.</p>
+<table class="resource-table"><thead><tr><th>Systém</th><th>Co obsahuje</th><th>Typické použití</th></tr></thead><tbody>
+<tr><td>Samostatný CPU/mikroprocesor</td><td>Výpočetní část, která vyžaduje podpůrný systém</td><td>Výkonný řídicí či počítačový systém</td></tr>
+<tr><td>Mikrořadič</td><td>CPU + paměť + řídicí periferie (podle konkrétního typu)</td><td>Vestavěná automatika, senzory, regulátor</td></tr>
+<tr><td>Vývojová deska s MCU</td><td>Mikrořadič + napájení + konektory a podpůrné prvky</td><td>Výuka, testy, prototypování</td></tr>
+<tr><td>SBC s Linuxem</td><td>Procesorový SoC + RAM a systémové periferie</td><td>Kamera, síťové služby, uživatelský software</td></tr></tbody></table>
+<p>Ne každá deska Raspberry Pi je stejný produkt. <strong>Raspberry Pi Pico</strong> je vývojová deska s mikrořadičem RP2040. <strong>Raspberry Pi 4</strong> je SBC. Naopak <strong>Arduino Uno Rev3</strong> je vývojová deska s mikrořadičem ATmega328P. Samotné „Arduino“ nebo „Raspberry Pi“ neříká, jaké procesorové zařízení skutečně držíme.</p></section>
+
+<section class="resource-section mer-study-extension" id="historie"><h2>Doplňující výklad A · Jak se vyvíjely mikroprocesorové systémy?</h2>
+<p>Od prvních integrovaných mikroprocesorů v 70. letech se hardware posunul od jednoduchých výpočetních čipů k integrovaným řídicím systémům s pamětí, časovači a periferiemi. V 80. a 90. letech se rozšířily osmibitové MCU pro malé přístroje. Následovaly rychlejší a energeticky úsporné 32bitové architektury. Dnes se vedle sebe používají 8bitové i 32bitové mikrořadiče a procesorové SoC.</p>
+<p><strong>Starší neznamená nepoužitelný.</strong> Jednoduchá řídicí úloha může být splnitelná i malým osmibitovým MCU s nízkými náklady. Náročný síťový nebo obrazový systém může vyžadovat mnohem více RAM, specializované periferie nebo operační systém. K výběru zařízení potřebujeme porovnat konkrétní vlastnosti, ne jen chronologický rok či takt.</p></section>
+
+<section class="resource-section" id="srovnani"><h2>3. Konkrétní příklady: Uno Rev3 a Pico (RP2040)</h2>
+<p>Pro školní srovnání použijeme dvě přesně identifikované desky. <strong>Arduino Uno Rev3</strong> využívá 8bitový AVR ATmega328P, běží na 16 MHz, má 32 KB Flash pro program a 2 KB SRAM; jeho digitální logika používá 5 V. <strong>Raspberry Pi Pico s RP2040</strong> má dvě jádra Arm Cortex-M0+, až 133 MHz, 264 KB interní SRAM a na desce 2 MB externí Flash; GPIO pracují s 3,3 V. V obou případech jsou to desky s mikrořadiči, nikoli počítače s běžným Linuxem.</p>
+<table class="resource-table"><thead><tr><th>Vlastnost</th><th>Arduino Uno Rev3</th><th>Raspberry Pi Pico (RP2040)</th></tr></thead><tbody>
+<tr><td>CPU</td><td>ATmega328P, 8bit AVR</td><td>2× Arm Cortex-M0+</td></tr>
+<tr><td>Takt</td><td>16 MHz</td><td>Až 133 MHz</td></tr>
+<tr><td>SRAM</td><td>2 KB (2 048 B)</td><td>264 KB (270 336 B)</td></tr>
+<tr><td>Programová Flash</td><td>32 KB uvnitř ATmega328P</td><td>2 MB na desce, mimo čip RP2040</td></tr>
+<tr><td>Úrovně GPIO</td><td>5 V</td><td>3,3 V, nikoli 5V tolerantní</td></tr>
+<tr><td>Výuková silná stránka</td><td>Jednoduché čtení I/O a 8bitové řízení</td><td>Více SRAM, pokročilé periferie a PIO</td></tr></tbody></table>
+<p><strong>Pozor:</strong> dva různé procesory nelze spravedlivě porovnat jen taktovací frekvencí. Liší se instrukční sadou, periferiemi, paměťovou architekturou i softwarovými nástroji. 5V signál z Uno Rev3 nesmí být bez vhodného elektrického přizpůsobení připojen na vstup 3,3V Pico.</p>
+<p><strong>Ověřitelné zdroje:</strong> <a href="https://store.arduino.cc/products/arduino-uno-rev3" target="_blank" rel="noopener noreferrer">Arduino Uno Rev3 (výrobce)</a>, <a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html" target="_blank" rel="noopener noreferrer">Raspberry Pi Pico (dokumentace)</a>, <a href="https://www.raspberrypi.com/products/rp2040/specifications/" target="_blank" rel="noopener noreferrer">RP2040 (specifikace čipu)</a>.</p></section>
+
+<section class="resource-section" id="program"><h2>4. Jak procesor vykonává uložený program?</h2>
+<p>V nejjednodušším výukovém pojetí CPU postupně <strong>načítá instrukci, dekóduje ji a vykonává</strong>. PC ukazuje na další instrukci. Některé instrukce čtou paměť nebo periferii, jiné počítají s hodnotami v registrech nebo mění pořadí programu. Skutečné procesory používají odlišné instrukční sady a mohou mít další fáze a souběžné zpracování.</p>
+<p>Pro vysvětlení používáme čtyři <strong>vymyšlené pseudoinstrukce</strong>, nikoliv skutečný assembler konkrétního mikrořadiče:</p>
+<table class="resource-table"><thead><tr><th>PC</th><th>Pseudoinstrukce</th><th>Účinek</th></tr></thead><tbody>
+<tr><td>0</td><td>READ</td><td>ACC ← digitální senzor</td></tr>
+<tr><td>1</td><td>TEST</td><td>FLAG ← 1, pokud ACC=1, jinak 0</td></tr>
+<tr><td>2</td><td>WRITE</td><td>OUT ← FLAG</td></tr>
+<tr><td>3</td><td>JUMP 0</td><td>PC ← 0 pro další průchod</td></tr></tbody></table>
+<div class="mer-solved"><h3>Řešený příklad: vzorkování vstupu</h3><ol>
+<li>Program právě vykonal READ, když senzor byl 0; ACC=0.</li>
+<li>Senzor se potom změní na 1, ale program ještě nezačal nové READ; ACC zůstává 0.</li>
+<li>TEST vyhodnotí ACC=0, takže FLAG=0.</li><li>WRITE dá OUT=0.</li>
+<li>Po JUMP 0 nové READ převezme senzor=1, TEST vytvoří FLAG=1 a WRITE teprve přepíše OUT na 1.</li></ol></div>
+<p>Vstupy a výstupy programu se nemusejí měnit ve stejném okamžiku. Časová odezva závisí na rychlosti programu, periferiích a způsobu zpracování událostí. V tomto malém modelu nepočítáme skutečné hodinové takty ani instrukční latenci AVR nebo Arm.</p></section>
+
+<section class="resource-section" id="podpora"><h2>5. Podpůrné obvody a periferie mikrořadiče</h2>
+<p>Čip potřebuje <strong>vhodné napájení</strong>, hodiny či oscilátor, resetovací obvody, paměť a rozhraní. <strong>GPIO</strong> označuje obecné digitální piny; <strong>ADC</strong> převádí analogovou veličinu do digitálního čísla; <strong>timer</strong> vytváří časové události a měří intervaly; <strong>PWM</strong> využívá proměnný pracovní cyklus. <strong>UART, I²C a SPI</strong> jsou běžná komunikační rozhraní, a <strong>watchdog</strong> může reagovat na některé poruchové stavy softwaru.</p>
+<table class="resource-table"><thead><tr><th>Blok</th><th>Co dělá</th><th>Příklad v mechatronice</th></tr></thead><tbody>
+<tr><td>GPIO</td><td>Digitální vstup/výstup 0/1</td><td>Tlačítko, koncový spínač, signalizátor</td></tr>
+<tr><td>ADC</td><td>Převede napětí na digitální hodnotu v definovaném rozsahu</td><td>Analogové čidlo polohy či tlaku</td></tr>
+<tr><td>Timer/counter</td><td>Měří čas, generuje události nebo počítá hrany</td><td>Doba mezi impulsy, otáčky</td></tr>
+<tr><td>PWM</td><td>Vytváří rychlé digitální spínání s daným pracovním cyklem</td><td>Signál pro správně navržený driver</td></tr>
+<tr><td>UART/I²C/SPI</td><td>Komunikace mezi procesorem a dalšími zařízeními</td><td>Snímače, displej, modul</td></tr>
+<tr><td>Watchdog</td><td>Hlídá některé závady běhu programu a podle konfigurace resetuje systém</td><td>Obnova po zaseknutí programu, ne bezpečnostní funkce sama o sobě</td></tr></tbody></table>
+<p>Samotný pin je elektricky omezený a obvykle není vhodným zdrojem proudu pro motor. V reálném systému je nutný správný driver, ochrana vstupů a napájecí řešení.</p></section>
+
+<section class="resource-section mer-study-extension" id="pamet"><h2>Doplňující výklad B · Flash a SRAM nejsou jeden společný prostor</h2>
+<p>Programový kód bývá uložen v netěkavé paměti Flash. Běžné proměnné a pracovní buffery jsou ve volatilní SRAM. U Uno Rev3 je v ATmega328P 32 KB Flash a 2 KB SRAM. U Pico s RP2040 je 264 KB interní SRAM a 2 MB Flash na desce externě vůči čipu. Chceš-li uložit <strong>600 vzorků po 2 B</strong>, potřebuje buffer <strong>1200 B SRAM</strong> a přitom zůstává nutná rezerva pro zásobník a další data.</p>
+<p>Pokud požaduješ <strong>1200 vzorků po 2 B</strong>, potřebuje buffer <strong>2400 B</strong>, tedy více než celková SRAM Uno Rev3. To nelze vyřešit pouhým tvrzením, že má programová Flash kapacitu 32 KB. Přesná implementace může ukládat data jinak, ale pak je nutné navrhnout a ověřit konkrétní řešení.</p>
+<p><a href="../laborator/#experiment-e">Experiment E počítá buffer interaktivně →</a></p></section>
+
+<section class="resource-section" id="adc"><h2>6. Digitální a analogové vstupy, ADC a PWM</h2>
+<p><strong>Digitální GPIO</strong> pracuje s logickými hladinami, jejich fyzické napěťové prahy jsou určeny dokumentací. Analogový senzor může poskytovat plynule se měnící napětí. <strong>ADC</strong> jej převede na číslo. Pro idealizovaný příklad Uno Rev3 použijeme desetibitové hodnoty 0–1023 a 5V referenci; přibližně <strong>U ≈ 5·ADC/1023 V</strong>.</p>
+<p>V programu máme podmínku <strong>ADC ≥ 600</strong>. Při čísle 599 je výsledek nepravdivý, při 600 pravdivý. Při splnění podmínky vydává model výstup PWM 75 %, jinak PWM 0 %. Pracovní cyklus 75 % znamená, že digitální signál je během každé celé periody přibližně 75 % času v aktivní úrovni a 25 % v neaktivní. Není to stabilní analogové napětí nebo přímo výkonový výstup pro motor.</p>
+<div class="mer-solved"><h3>Řešený výpočet pro ADC=600</h3><ol>
+<li>Porovnej digitální číslo: 600 ≥ 600 je pravda.</li>
+<li>Program zvolí pracovní cyklus 75 %.</li><li>Při rozdělení periody na 20 stejně dlouhých dílů to je 15 aktivních a 5 neaktivních dílů.</li>
+<li>Pokud by se mělo skutečně ovládat mechanické zařízení, musí být odděleně vyřešeny driver, napájení, zpětná vazba a ochrany.</li></ol></div>
+<p>U jiné desky, například Pico, může být jiné rozlišení ADC i jeho referenční napětí. Hodnoty z našeho Uno příkladu nelze bez úprav přenášet mezi různými hardware systémy.</p></section>
+
+<section class="resource-section" id="cas"><h2>7. Polling, timer, přerušení a zachycení krátkého impulsu</h2>
+<p>Při <strong>pollingu</strong> program opakovaně čte vstup. Předpokládejme, že jej čte jen v diskrétních okamžicích t=0,3,6. Krátký impulz trvající pouze v t=2 se mezi kontrolami ztratí. Impuls v t=3 program právě zachytí. <strong>Přerušení IRQ</strong> může s vhodným hardwarovým detektorem hrany událost zachytit a upozornit CPU i mimo pravidelné kontroly. <strong>Timer/capture</strong> může poskytovat přesnější hardwarové zachycení času nebo počtu hran.</p>
+<table class="resource-table"><thead><tr><th>Impuls v čase</th><th>Polling v t=0,3,6</th><th>Ideální hardwarové zachycení</th></tr></thead><tbody>
+<tr><td>t=2</td><td>Nezachytí</td><td>Zachytí, pokud jsou splněna omezení</td></tr>
+<tr><td>t=3</td><td>Zachytí</td><td>Zachytí, pokud jsou splněna omezení</td></tr>
+<tr><td>t=5</td><td>Nezachytí</td><td>Zachytí, pokud jsou splněna omezení</td></tr>
+<tr><td>t=6</td><td>Zachytí</td><td>Zachytí, pokud jsou splněna omezení</td></tr></tbody></table>
+<p><strong>Technické limity:</strong> reálná detekce závisí na minimální délce impulsu, elektrickém signálu, synchronizaci, maskování přerušení, prioritách, době obsluhy a kapacitě událostí. IRQ neznamená magickou garanci „neztratím nikdy nic“.</p></section>
+
+<section class="resource-section" id="vyber"><h2>8. Výběr staršího a moderního systému podle úlohy</h2>
+<p>Pro jednoduché školní I/O, několik čidel a malý program může dobře posloužit starší 8bitový MCU, například Uno Rev3. Pro větší pracovní buffer, další čítače nebo programovatelné I/O může být výhodnější Pico s RP2040. Pokud projekt potřebuje kameru, síťovou infrastrukturu nebo grafické uživatelské prostředí, může být vhodný SBC s Linuxem a případným samostatným mikrořadičem pro časově kritické fyzické řízení.</p>
+<div class="mer-solved"><h3>Postup volby bez odhadu podle reklamy</h3><ol>
+<li>Sepiš funkční požadavky: typy senzorů, počet vstupů, výstupů, doba reakce, prostředí.</li>
+<li>Ověř typ signálů, požadované napětí GPIO a ADC a potřebu výkonového oddělení.</li>
+<li>Stanov nároky na RAM/Flash, komunikaci a možnost aktualizace programu.</li>
+<li>Zvaž cenu, dostupnost, knihovny, servisní dokumentaci a zkušenosti týmu.</li>
+<li>Ověř konkrétní číslo čipu, revizi desky a odpovídající katalogové údaje.</li>
+<li>Vyber kandidáta a otestuj kritické chování prototypem.</li></ol></div>
+<p>Výkonnější procesor může být dražší, náročnější na napájení nebo nevhodný pro požadované časování. Naopak velmi malý MCU nemusí zvládnout kamerový obraz. Technicky dobré řešení splní požadavky s rozumnou rezervou, není pouze „nejnovější“.</p></section>
+
+<section class="resource-section mer-study-extension" id="rizika"><h2>Doplňující výklad C · Napěťové úrovně, driver, watchdog a diagnostika</h2>
+<p>U Uno Rev3 běžně pracují digitální piny s 5V logikou, u Pico RP2040 jsou GPIO 3,3V a nejsou 5V tolerantní. Bez vhodného přizpůsobení se nesmějí bezprostředně propojit výstupy 5V zařízení se vstupy Pico. Pro analogové vstupy platí další katalogová omezení referencí, napájení a rušení.</p>
+<p><strong>Výstupní driver</strong> odděluje nízkoproudý řídicí signál od výkonového zařízení. Pokud logický povel CPU=1, ale motor nepracuje, ještě to neprokazuje chybu programu. Musíme ověřit čtený vstup, rozhodnutí CPU, výstupní pin, driver, napájení a mechaniku. <strong>Watchdog</strong> může restartovat neodpovídající program, ale nemůže automaticky zaručit bezpečný fyzický stav.</p>
+<p class="mer-architecture-warning"><strong>Bezpečnost:</strong> všechny zdejší příklady představují výukové logické řetězce. Neobsahují elektrické dimenzování, ochrany proti přepětí, řízení nouzového zastavení, bezpečné restartování ani fyzické potvrzení pohybu.</p></section>
+
+<section class="resource-section" id="navrh"><h2>9. Návrhová úloha: jednoduchá řídicí stanice</h2>
+<p>Navrhni funkční schéma stanice s analogovým snímačem, impulsním snímačem a signalizačním výstupem. Výuková podmínka je ADC≥600 → logický požadavek PWM 75 %, jinak PWM 0 %. Impulzy mají být spolehlivě čítány v rámci reálné specifikace zvoleného vstupu.</p>
+<ol><li>Rozliš vstupní měřicí funkci, výpočetní část a výkonový výstup.</li>
+<li>Rozhodni, zda potřebuješ ADC, GPIO, timer/capture, IRQ či PWM.</li>
+<li>Zvaž Uno Rev3, Pico a případný SBC; napiš zdůvodnění volby.</li>
+<li>Uveď přibližnou velikost bufferu pro 600 dvoubytových vzorků.</li>
+<li>Stanov, jak ověříš napěťové limity vstupů a co bude měřit servisní technik.</li>
+<li>Vysvětli rozdíl mezi správným logickým povelem a skutečně provedeným pohybem.</li></ol>
+<p><strong>Hodnocení:</strong> správné názvy bloků, zdůvodněný výběr, explicitní technické meze a postup ověření. Bez popisu fyzického driveru a napětí nelze schéma považovat za úplný skutečný elektroprojekt.</p></section>
+
+<section class="resource-section"><h2>10. Procvičování před závěrečným testem</h2>
+<ol><li>Popiš úlohu CPU, ALU, řídicí jednotky, registru a PC.</li>
+<li>Rozliš mikrořadič, mikroprocesor, vývojovou desku a SBC s Linuxem.</li>
+<li>Proč se u našeho programu READ → TEST → WRITE → JUMP nemusí hned projevit změna snímače?</li>
+<li>Která deska má 2 KB SRAM: Uno Rev3 nebo Pico RP2040? Která používá 3,3V GPIO?</li>
+<li>Který blok převádí analogové napětí na číslo a který generuje digitální pracovní cyklus?</li>
+<li>Co bude při ADC=599 a při ADC=600, jestliže je práh 600?</li>
+<li>Kdy polling v t=0,3,6 přehlédne krátký impuls v t=2?</li>
+<li>Kolik SRAM tvoří buffer 1200 dvoubytových vzorků? Vejde se do Uno Rev3?</li>
+<li>Proč je nebezpečné propojovat 5V GPIO Uno přímo s GPIO Pico RP2040?</li>
+<li>Jak může CPU vydávat správný povel, když se přesto akční člen nepohybuje?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) CPU vykonává instrukce, ALU počítá, řízení organizuje jejich provedení, registry drží malé hodnoty, PC ukazuje na další instrukci. 2) MCU integruje CPU a periferie; procesor je výpočetní část; vývojová deska přidává podpůrný hardware; SBC je celý počítač s OS. 3) Registr se obnovuje až při READ a OUT až při WRITE. 4) Uno má 2 KB SRAM, Pico GPIO 3,3 V. 5) ADC a PWM. 6) PWM 0 %, resp. 75 %. 7) Krátký pulz je mezi čteními. 8) 2400 B, nevejde. 9) Pico GPIO nejsou 5V tolerantní, hrozí poškození. 10) Porucha driveru, napájení nebo mechaniky, případně špatné vstupní údaje.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main></body></html>

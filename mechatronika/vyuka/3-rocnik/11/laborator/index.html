@@ -1,0 +1,103 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratoř · Téma 11 · Mikroprocesory a mikrořadiče</title><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../../07/lesson.css"><link rel="stylesheet" href="../../08/lesson.css"><link rel="stylesheet" href="../../09/lesson.css"><link rel="stylesheet" href="../../10/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="11">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 11</a><span class="crumb">/ Laboratoř</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sequence mer-processor"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 11"><a href="../">Výklad</a><a href="./" class="active" aria-current="page">Laboratoř</a><a href="../studijni-material/">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 11</div><h1>Laboratoř: od čipu k řídicímu systému</h1>
+<p>Šest úloh A–F. Porovnej skutečné desky, projdi program instrukci po instrukci, analyzuj ADC/PWM, časové události a diagnostiku. Každý experiment začíná samostatnou předpovědí.</p></header>
+<section class="resource-section"><div class="resource-callout"><strong>Pravidlo laboratoře:</strong> nejdřív napiš, co čekáš a proč. Pak zapni model, zaznamenej pozorování do <a href="../pracovni-list/#protokol">protokolu</a> a vysvětli případnou odchylku. Výukové simulace nejsou elektronické měření ani bezpečnostní řízení.</div></section>
+<section class="resource-section"><div class="resource-callout"><strong>Rozvržení:</strong> 1. hodina A, 2. hodina B a část E, 3. hodina C–D a samostatná konstrukční diagnostika F. Model E je vhodný také pro rychlejší studenty. Části na sebe nenavazují elektrickým propojením.</div></section>
+<section class="resource-section" id="experiment-a"><div class="kicker">EXPERIMENT A · POROVNEJ DESKY</div><h2>Arduino Uno, Raspberry Pi Pico a Raspberry Pi s Linuxem</h2>
+<p>U každého systému bez nápovědy urči: co je čip, co je vývojová deska, zda jde o MCU nebo SBC, jaké jsou úrovně GPIO, zda má běžný OS a co bychom museli ověřit před připojením snímače. Teprve pak přepínej platformy a porovnej popis.</p>
+<div class="mer-model" data-platform-model><h3>Model B · Vyber platformu a srovnej skutečné technické údaje</h3>
+<p>Porovnej <strong>Arduino Uno Rev3 s ATmega328P</strong>, <strong>Raspberry Pi Pico s RP2040</strong> a <strong>Raspberry Pi 4</strong>. První dvě jsou desky s mikrořadičem; třetí je jednodeskový počítač běžně s Linuxem. Hodnoty se týkají těchto přesně pojmenovaných modelů, nikoliv všech produktů jejich výrobců.</p>
+<div class="mer-control-buttons" role="group" aria-label="Vybrat elektronickou platformu"><button type="button" data-platform-choice="uno" aria-pressed="true">Arduino Uno Rev3</button><button type="button" data-platform-choice="pico" aria-pressed="false">Raspberry Pi Pico (RP2040)</button><button type="button" data-platform-choice="pi" aria-pressed="false">Raspberry Pi 4 (SBC)</button></div>
+<h4 class="mer-big-readout" data-platform-name>Arduino Uno Rev3</h4>
+<div class="mer-platform-facts"><article><small>DRUH ZAŘÍZENÍ</small><strong data-platform-kind>Deska s mikrořadičem</strong></article>
+<article><small>PROCESOROVÁ ČÁST</small><strong data-platform-chip>ATmega328P · 8bit AVR</strong></article>
+<article><small>TAKT / VÝKONOVÁ TŘÍDA</small><strong data-platform-speed>16 MHz</strong></article>
+<article><small>OPERAČNÍ PAMĚŤ</small><strong data-platform-ramLabel>2 KB SRAM</strong></article>
+<article><small>NEPOMÍJIVÉ ULOŽENÍ PROGRAMU</small><strong data-platform-flash>32 KB Flash v ATmega328P</strong></article>
+<article><small>VSTUPY A VÝSTUPY</small><strong data-platform-io>14 digitálních I/O a 6 analogových</strong></article>
+<article><small>NAPĚŤOVÁ LOGIKA GPIO</small><strong data-platform-logic>5 V logika</strong></article>
+<article><small>OPERAČNÍ SYSTÉM</small><strong data-platform-system>Bez plnohodnotného OS</strong></article></div>
+<p class="mer-live-status" data-platform-why>Vhodná pro jednoduché školní regulátory.</p>
+<p class="mer-architecture-warning" data-platform-io-warning>Ověř kompatibilitu 5V a 3,3V signálů před jejich propojením.</p>
+<p>Technické parametry: <a data-platform-source href="https://store.arduino.cc/products/arduino-uno-rev3" target="_blank" rel="noopener noreferrer">oficiální dokumentace výrobce</a>. <strong>MHz samo o sobě neurčuje výkon aplikace</strong>: architektury, instrukce, periferie a software se liší.</p></div>
+<div class="mer-lab-scenario"><strong>Zadání:</strong> Pro jednoduché tlačítko a LED zvaž Uno Rev3; pro uložení většího pole údajů a časování Pico; pro kameru a webový dashboard SBC. Obhaj jednu volbu podle technických požadavků, nikoli podle názvu značky.</div>
+</section>
+<section class="resource-section" id="experiment-b"><div class="kicker">EXPERIMENT B · PROGRAM KROK ZA KROKEM</div><h2>Senzor změní hodnotu, ale OUT se ještě nehne</h2>
+<p>Předpověz výsledek pro následující scénář: READ přečetlo 0, poté se senzor změní na 1. Následují TEST a WRITE. Zapíše se už jednička? Pak teprve udělej nový cyklus READ, TEST, WRITE a srovnej PC, ACC, FLAG a OUT.</p>
+<div class="mer-prediction-check" data-prediction-check data-expected="0" data-success="Správně: bez nového READ registr ACC pořád obsahuje 0, takže TEST a WRITE vydají 0.">
+<label for="pred11-lab-cpu">READ už přečetlo 0, senzor pak ukazuje 1. Po TEST a WRITE bez nového READ: OUT = ?</label>
+<div class="mer-predict-row"><input id="pred11-lab-cpu" data-prediction-input type="text" inputmode="numeric" pattern="[01]" maxlength="1" aria-describedby="pred11-lab-cpu-out"><button type="button" data-prediction-evaluate>Ověřit vlastní předpověď</button></div><p id="pred11-lab-cpu-out" data-prediction-output role="status">Nejdřív napiš odpověď.</p></div>
+<div class="mer-model" data-cpu-model><h3>Model A · Výukový procesor vykonává program po instrukcích</h3>
+<p>Jednoduchý smyšlený procesor má <strong>PC</strong> (adresu další instrukce), <strong>ACC</strong> (registr s uloženým vstupním bitem), <strong>FLAG</strong> (výsledek porovnání) a <strong>OUT</strong> (logický výstup). Program provádí <strong>READ → TEST → WRITE → JUMP 0</strong>. Každý klik vykoná <strong>jednu celou pseudoinstrukci</strong>, nikoliv jednu fyzickou fázi procesoru.</p>
+<div class="mer-control-buttons" role="group" aria-label="Ovládání výukového procesoru"><button type="button" data-cpu-sensor aria-pressed="false">Snímač: 0 · díl chybí</button><button type="button" class="mer-clock" data-cpu-step>Vykonat další instrukci →</button><button type="button" data-cpu-reset>Restart procesoru</button></div>
+<div class="mer-cpu-panel"><article><small>PC</small><strong data-cpu-pc>0</strong></article><article><small>ACC</small><strong data-cpu-acc>0</strong></article><article><small>FLAG</small><strong data-cpu-flag>0</strong></article><article><small>OUT</small><strong data-cpu-out role="status">0</strong></article><article><small>KROKŮ</small><strong data-cpu-steps>0</strong></article></div>
+<p class="mer-live-status">Další instrukce: <strong data-cpu-next>READ</strong>. <span data-cpu-status>Změna senzoru sama nepřepíše registr ani výstup.</span></p>
+<div class="mer-two-col"><article><h4>PROGRAM V PAMĚTI · ZVÝRAZNĚNÝ PC</h4><div data-cpu-program aria-label="Čtyři pseudoinstrukce"></div></article><article><h4>HISTORIE VYKONANÝCH INSTRUKCÍ</h4><div data-cpu-history aria-label="Posledních osm instrukcí"><p>Zatím nebyla vykonána žádná instrukce.</p></div></article></div>
+<p class="mer-architecture-warning"><strong>Mez modelu:</strong> READ, TEST, WRITE, JUMP jsou zde výukové <em>pseudoinstrukce</em>, nikoliv konkrétní instrukční sada AVR či Arm. Skutečné CPU vykonává své instrukce podle architektury a může používat pipeline, cache, přerušení a různé druhy registrů.</p></div>
+<div class="mer-lab-scenario"><strong>Protokol:</strong> zaznamenej nejméně osm vykonaných instrukcí a pro každou jejich hodnoty PC, ACC, FLAG a OUT. Podtrhni krok, kdy se OUT skutečně změnil. Pseudoinstrukce nejsou AVR ani Arm ISA.</div>
+</section>
+<section class="resource-section" id="experiment-c"><div class="kicker">EXPERIMENT C · ADC A PWM</div><h2>Hraniční hodnota 599 versus 600</h2>
+<p>Navrhni funkci <strong>ADC ≥ 600 → PWM 75 %</strong>, jinak PWM 0 %. V modelu nastav nejprve ADC=400, pak zkus přesně 599, 600 a 700. Rozhodni, zda je digitální PWM s pracovním cyklem 75 % analogovým napětím 3,75 V (není).</p>
+<div class="mer-model" data-adc-model><h3>Model C · Analogový senzor → ADC → CPU → PWM</h3>
+<p>Zjednodušený model používá <strong>Arduino Uno Rev3</strong> a idealizované 10bitové měření 0–1023 pro referenci 0–5 V. Program porovná číslo s prahem <strong>600</strong>. Při splnění podmínky vydá logický požadavek PWM s pracovním cyklem <strong>75 %</strong>, jinak 0 %. <strong>Nejde o přímé ovládání výkonového pohonu.</strong></p>
+<label for="mer11-adc-slider">Změň napětí senzoru posuvníkem (zobrazujeme odpovídající digitální údaj ADC)</label>
+<input id="mer11-adc-slider" type="range" min="0" max="1023" step="1" value="512" data-adc-slider aria-describedby="mer11-adc-readout">
+<div class="mer-control-buttons" role="group" aria-label="Typické příklady ADC"><button type="button" data-adc-low>Nastavit ADC=400</button><button type="button" data-adc-high>Nastavit ADC=700</button><button type="button" data-adc-reset>Obnovit ADC=512</button></div>
+<div class="mer-state-grid"><article><small>ČÍSLO Z ADC</small><strong data-adc-raw role="status">512</strong></article><article><small>MODELOVÉ NAPĚTÍ</small><strong data-adc-volts>2,50 V</strong></article><article><small>PRÁH</small><strong data-adc-threshold>600</strong></article></div>
+<p class="mer-live-status" id="mer11-adc-readout"><strong data-adc-decision>ČIDLO POD PRAHEM</strong>. PWM: <strong data-adc-duty>0 %</strong></p>
+<div class="mer-binary-result"><p class="mini-label">DIGITÁLNÍ ČASOVÝ PRŮBĚH PWM · 20 ÚSEKŮ</p><p class="mer-big-readout" data-adc-pwm>▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁ ▁</p></div>
+<p data-adc-status>Pod prahem zůstává pracovní cyklus 0 %.</p>
+<p class="mer-architecture-warning"><strong>Pozor:</strong> PWM rychle střídá digitální stavy 0 a 1; není totéž jako trvalý analogový výstup. Akční člen vyžaduje příslušný výkonový driver, napájení a samostatné bezpečnostní řešení. ADC rozsah a referenční napětí v modelu jsou předpoklady zvoleného školního příkladu, ne obecná vlastnost všech MCU.</p></div>
+<div class="mer-lab-scenario"><strong>Zápis:</strong> vysvětli, proč ADC vstup nepřipojíme na libovolné napětí a proč pin PWM nesmí bez driveru napájet motor. Najdi hodnotu přímo na prahu a zaznamenej reakci modelu.</div>
+</section>
+<section class="resource-section" id="experiment-d"><div class="kicker">EXPERIMENT D · POLLING A IRQ</div><h2>Kdy může procesor přehlédnout jeden krátký impuls?</h2>
+<p>Program čte v t=0,3,6. Předpověz rozdíl pro impuls v t=2 a v t=3. Potom přepni model, ověř tabulku a vysvětli, co ideální IRQ řeší a jaká omezení má ve skutečnosti.</p>
+<div class="mer-prediction-check" data-prediction-check data-expected="0" data-success="Správně: impuls v t=2 nesplývá s pravidelným čtením v t=0,3,6, polling ho mine.">
+<label for="pred11-lab-irq">V t=2 proběhne jediný krátký impuls, polling kontroluje t=0,3,6. Zachytí jej polling? Zadej 1 ano, 0 ne.</label>
+<div class="mer-predict-row"><input id="pred11-lab-irq" data-prediction-input type="text" inputmode="numeric" pattern="[01]" maxlength="1" aria-describedby="pred11-lab-irq-out"><button type="button" data-prediction-evaluate>Ověřit předpověď</button></div><p id="pred11-lab-irq-out" data-prediction-output role="status">Nejdřív napiš odpověď.</p></div>
+<div class="mer-model" data-capture-model><h3>Model D · Zachycení krátkého impulsu: polling vs. přerušení</h3>
+<p>Představ si krátký impuls snímače, který trvá <strong>jeden časový krok</strong>. Program kontroluje digitální vstup v t=0,3,6. Při běžném pollingu může impuls mezi kontrolami uniknout. Zjednodušený model přerušení počítá s ideálním hardwarovým zachycením změny.</p>
+<div class="mer-control-buttons" role="group" aria-label="Čas krátkého impulsu"><button type="button" data-event-choice="2" aria-pressed="true">Impuls v t=2</button><button type="button" data-event-choice="3" aria-pressed="false">Impuls v t=3</button><button type="button" data-event-choice="5" aria-pressed="false">Impuls v t=5</button><button type="button" data-event-choice="6" aria-pressed="false">Impuls v t=6</button></div>
+<div class="mer-seq-columns"><article><h4>PRAVIDELNÉ ČTENÍ VSTUPU (POLLING)</h4><p class="mer-state-display" data-capture-poll role="status">NEZACHYCENO</p><p>Čtení probíhá jen v t=0,3,6.</p></article><article><h4>IDEÁLNÍ HARDWAROVÉ PŘERUŠENÍ</h4><p class="mer-state-display" data-capture-irq>ZACHYCENO (ideální IRQ)</p><p>Událost je oznámena i mimo okamžik pollingu.</p></article></div>
+<p class="mer-live-status" data-capture-status>Impuls v t=2 mezi kontrolami polling mine.</p><div data-capture-table aria-label="Časová tabulka krátkých impulsů a čtení"></div>
+<p class="mer-architecture-warning"><strong>Výuková idealizace:</strong> skutečné přerušení není zárukou zachycení libovolně krátkého impulsu. Záleží na minimální délce pulsu, konfiguraci detektoru hrany, maskování přerušení, prioritách, rychlosti obsluhy a přetečení fronty. Pro spolehlivé počítání se může hodit hardwarový čítač nebo vstupní capture periferie.</p></div>
+<div class="mer-lab-scenario"><strong>Otázka k praxi:</strong> pokud jde o velmi rychlý impulz nebo mnoho událostí těsně za sebou, jaké další omezení má přerušení? Kdy je vhodnější hardwarový čítač či capture periferie?<details><summary>Kontrola</summary><p>IRQ má omezení detekce hrany, maskování, priorit a zpracování obsluhy. Hardwarový čítač či capture může v příslušném rozsahu zaznamenat události nezávisle na tom, kdy program právě čte vstup, ale i jeho specifikace má limity.</p></details></div>
+</section>
+<section class="resource-section" id="experiment-e"><div class="kicker">EXPERIMENT E · PAMĚŤOVÝ ROZPOČET</div><h2>Pojme Uno všech 1200 dvoubytových měření?</h2>
+<p>Jedno měření ukládáme do 2 B. Spočítej ručně paměť pro 100, 600 a 1200 vzorků, výsledky porovnej se SRAM Uno Rev3 a Pico RP2040. Zaznamenej rozdíl mezi <strong>celkovou SRAM</strong> a <strong>prostorem opravdu použitelným pro buffer</strong>.</p>
+<div class="mer-model" data-memory-model><h3>Model E · Pojme mikrořadič celý buffer měření?</h3>
+<p>Jeden vzorek ukládáme do <strong>dvou byte</strong>. Porovnej pouze samotný buffer o velikosti 100, 600 nebo 1200 vzorků se SRAM Arduino Uno Rev3 (2 KB) a Pico RP2040 (264 KB). U reálné aplikace ale potřebujeme další SRAM pro proměnné a zásobník, takže údaj „vejde se“ ještě neznamená, že celý program bezpečně poběží.</p>
+<div class="mer-control-buttons" role="group" aria-label="Volba řídicího systému pro buffer"><button type="button" data-memory-platform="uno" aria-pressed="true">Arduino Uno Rev3</button><button type="button" data-memory-platform="pico" aria-pressed="false">Pico RP2040</button></div>
+<div class="mer-control-buttons" role="group" aria-label="Počet dvoubytových vzorků"><button type="button" data-memory-samples="100" aria-pressed="false">100 vzorků</button><button type="button" data-memory-samples="600" aria-pressed="true">600 vzorků</button><button type="button" data-memory-samples="1200" aria-pressed="false">1200 vzorků</button></div>
+<div class="mer-state-grid"><article><small>BUFFER</small><strong data-memory-used role="status">1200 B</strong></article><article><small>CELKOVÁ SRAM</small><strong data-memory-capacity>2 048 B</strong></article><article><small>ROZDÍL</small><strong data-memory-free>848 B</strong></article></div>
+<p class="mer-live-status" data-memory-fits>POUZE BUFFER SE VEJDE</p>
+<p data-memory-warning>Samotný buffer se vejde, ale další data programu také potřebují paměť.</p>
+<p class="mer-architecture-warning"><strong>Mez výpočtu:</strong> jde o hrubý kapacitní odhad, ne o kompilaci ani důkaz funkčnosti. Počet dostupných byte závisí na dalších nárocích programu a případných specifických omezeních paměťového systému.</p></div>
+<div class="mer-lab-scenario"><strong>Kontrola:</strong> 100×2=200 B; 600×2=1200 B; 1200×2=2400 B. Samotných 2400 B se do 2048 B SRAM Uno nevejde. U 1200 B se do celkové SRAM vejde jen buffer, zbytek je potřeba ověřit podle programu. U Pico je prostor větší, ale jiná napěťová logika.</div>
+</section>
+<section class="resource-section" id="experiment-f"><div class="kicker">EXPERIMENT F · DIAGNOSTIKA PODLE CELÉ CESTY SIGNÁLU</div><h2>Software vydal příkaz, ale zařízení se nepohnulo. Proč?</h2>
+<p>Porovnej tři veličiny: <strong>skutečná hodnota čidla</strong>, <strong>hodnota přečtená MCU</strong> a <strong>logický povel na výstupu CPU</strong>. Pak sleduj model skutečné akce. Vyzkoušej vysokou i nízkou chybu snímače a samostatně rozpojený driver.</p>
+<div class="mer-model" data-fault-model><h3>Model F · Správný program, ale špatné čtení nebo rozpojený driver</h3>
+<p>Skutečný analogový údaj čidla je 400 (pod prahem) nebo 700 (nad prahem). Při závadě se na vstup CPU může dostat jiná hodnota: 900 (vstup „uvízl vysoko“) či 100 (uvízl nízko). Další varianta předpokládá, že CPU vydá správný logický povel, ale <strong>výkonový driver je rozpojený</strong>.</p>
+<div class="mer-control-buttons" role="group" aria-label="Skutečná hodnota snímače"><button type="button" data-fault-raw="400" aria-pressed="false">Skutečný ADC=400</button><button type="button" data-fault-raw="700" aria-pressed="true">Skutečný ADC=700</button></div>
+<div class="mer-control-buttons" role="group" aria-label="Simulovaná závada"><button type="button" data-fault-select="ok" aria-pressed="true">Bez závady</button><button type="button" data-fault-select="stuck-high" aria-pressed="false">Vstup čten jako 900</button><button type="button" data-fault-select="stuck-low" aria-pressed="false">Vstup čten jako 100</button><button type="button" data-fault-select="driver-open" aria-pressed="false">Rozpojený driver</button></div>
+<div class="mer-platform-facts"><article><small>SKUTEČNÝ ÚDAJ ČIDLA</small><strong data-fault-true>700</strong></article>
+<article><small>VSTUP PŘEČTENÝ MCU</small><strong data-fault-read>700</strong></article>
+<article><small>SPRÁVNÝ POŽADAVEK (1/0)</small><strong data-fault-wanted>1</strong></article>
+<article><small>SKUTEČNÝ LOGICKÝ POVEL CPU</small><strong data-fault-command>1</strong></article>
+<article><small>FYZICKÝ POHYB V MODELU</small><strong data-fault-motion>1</strong></article></div>
+<p class="mer-live-status" data-fault-status>Výstup a modelový pohyb se v tomto stavu shodují.</p>
+<p class="mer-architecture-warning"><strong>Mez modelu:</strong> fyzický pohyb je zde pouze binární hypotéza „funguje/nefunguje“. Skutečný motor, jeho dynamiku, zpětnou vazbu, bezpečnostní funkce ani fyzické poruchové stavy prohlížeč neměří.</p></div>
+<div class="mer-lab-scenario"><strong>Konstrukční závěr:</strong> nakresli čtyři bloky „senzor → vstupní rozhraní → MCU → driver → fyzický akční člen“. U každé možné závady uveď, ve kterém bloku by technik potřeboval měření. Simulace výslovně neprokazuje bezpečnost reálného zařízení.</div>
+</section>
+<section class="resource-section" id="obhajoba"><h2>Obhaj systém bez simulátoru</h2>
+<p>Ve dvojici navrhněte řídicí systém pro malou třídicí linku: jeden analogový snímač, jeden impulsní snímač, jeden stavový výstup a signalizace. Jeden student volí platformu a zapisuje omezení, druhý provádí kontrolu napájení, napěťových úrovní, zpracování pulsů a potřeby driveru. Role vyměňte. Výstupem je vlastní funkční schéma.</p>
+<p><a href="../pracovni-list/">Pokračuj pracovním listem →</a></p></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main><script src="../lesson.js"></script></body></html>

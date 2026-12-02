@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–10 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–11 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -235,7 +235,23 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Omezení:** idealizovaná 0/1 logika a ručně vyvolané hodiny bez setup/hold, metastability, zákmitu kontaktů a fyzických výstupů. Základní NOR RS při S=R=1 je jiná funkce než STOP-prioritní provozní model. Žádné zdejší ovládání není bezpečnostní funkce.
 - **Stav:** K REVIZI. [Učitelský scénář](VY_3_10_2026_27.md).
 
-## Postup pro témata 11–32
+## Jedenáctý pilot: téma 11 · Mikroprocesory a mikrořadiče
+
+**URL:** `/mechatronika/vyuka/3-rocnik/11/`.
+
+- **Hodina 1 (0–45):** CPU, ALU, registry, řídicí jednotka a podpůrné obvody; typy procesor/MCU/vývojová deska/SBC; vývoj a využití staršího i současného hardware; interaktivní srovnání Uno Rev3, Pico RP2040 a SBC s Linuxem.
+- **Hodina 2 (45–90):** princip fetch–decode–execute a PC; krokování čtyř didaktických pseudoinstrukcí READ, TEST, WRITE a JUMP 0, registr ACC a příznak FLAG; rozdíl RAM a programové Flash, základní periferie.
+- **Hodina 3 (90–135):** analogové a digitální signály, 10bitový ADC v modelu Uno, pracovní cyklus PWM, polling vs IRQ/timer/capture, volba hardware podle požadavků a diagnostika chybných údajů snímače či výstupního driveru.
+- **Výklad:** tři hodinové oblouky, sedm hlavních kapitol, čtyři rozšiřující oddíly, sedm rozbalovacích bodů, funkční schéma CPU/periferií a čtyři interaktivní modely (pseudoprocesor, platformy, ADC/PWM, polling vs IRQ).
+- **Laboratoř:** šest experimentů A–F, čtyři stejné modely a dva nové (paměťový buffer, diagnostika signálů). Vlastní předpověď, vysvětlení a protokol.
+- **Studijní materiál:** deset samostatných kapitol, tři rozšířené části a závěrečné úlohy s kontrolou; tisk A4/PDF.
+- **Pracovní list:** deset úloh / 50 bodů a laboratorní protokol.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě samostatné konstrukční úlohy.
+- **Výstupy ŠVP:** MER3-U04 / MER3-V014 a V015, MER3-U05 / MER3-V016. Téma 12 naváže hlubší architekturou mikropočítače a registrovými sadami (V017+). Dosažená znalost se ověřuje samostatnou prací studenta, ne klikáním.
+- **Omezení:** idealizované pseudoinstrukce nejsou skutečná ISA AVR/Arm; 10bitové ADC a 5V reference platí pouze pro uvedený model Uno; RP2040 má programovou Flash externě na desce Pico, GPIO 3,3V; polling a IRQ modely neprokazují reálnou detekci všech impulsů. Žádné zdejší ovládání není bezpečnostní funkce.
+- **Stav:** K REVIZI. [Učitelský scénář](VY_3_11_2026_27.md).
+
+## Postup pro témata 12–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).

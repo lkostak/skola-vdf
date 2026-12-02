@@ -1,4 +1,4 @@
-/* 5 oblastí, 32 × 3 hodiny; lekce 01–10 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
+/* 5 oblastí, 32 × 3 hodiny; lekce 01–11 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
 window.MER3_COURSE={
   "version": "2026-11-25-mechatronika-svp-practice",
   "hours": 96,
@@ -229,7 +229,7 @@ window.MER3_COURSE={
       "group": "D",
       "title": "Mikroprocesory a mikrořadiče",
       "description": "Typy, vývoj, vlastnosti a použití v řídicích systémech.",
-      "practice": "Porovnat dva mikrořadiče a navrhnout jejich použití.",
+      "practice": "Srovnat Uno Rev3 a Pico RP2040, vykonat pseudoprogram a navrhnout řetězec ADC–MCU–PWM.",
       "hours": 3,
       "slug": "11",
       "svpUnits": [
@@ -241,7 +241,7 @@ window.MER3_COURSE={
         15,
         16
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 12,
