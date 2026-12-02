@@ -1,0 +1,42 @@
+/* Téma 13 · sdílený vzhled výuky 07–12, doplněný o hodiny, CTC a I/O. */
+.mer-clocking{--mer-clock-bg:rgba(5,48,66,.78);--mer-clock-border:rgba(123,216,231,.5);}
+.mer-clocking .mer-model{margin:1.15rem 0;}
+.mer-clocking .mer-clock-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.2rem 0;}
+.mer-clocking .mer-clock-tiles article{padding:.95rem;background:var(--mer-clock-bg);border:1px solid var(--mer-clock-border);border-radius:8px;min-width:0;}
+.mer-clocking .mer-clock-tiles h3{margin:.15rem 0 .45rem;font-size:1.05rem;color:#ffe0a2;}
+.mer-clocking .mer-clock-tiles p{margin:.3rem 0;}
+.mer-clocking .mer-register-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0;}
+.mer-clocking .mer-register-grid article{min-width:0;text-align:center;border:1px solid var(--mer-clock-border);border-radius:8px;padding:.7rem .45rem;background:var(--mer-clock-bg);}
+.mer-clocking .mer-register-grid small{display:block;color:#b9e2e8;}
+.mer-clocking .mer-register-grid strong{font-size:clamp(1.25rem,2.4vw,1.9rem);color:#ffe1a3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.mer-clocking .mer-control-buttons button[aria-pressed=true]{color:#fff3bf;background:#21654f;border-color:#96ebba;}
+.mer-clocking .mer-readout{font-size:clamp(1.15rem,2.8vw,1.75rem);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#ffe5a2;overflow-wrap:anywhere;}
+.mer-clocking .mer-clock-warning{margin:1rem 0;padding:1rem;border-left:4px solid #ffc080;background:rgba(94,57,25,.33);}
+.mer-clocking .mer-clock-warning strong{color:#ffe9b8;}
+.mer-clocking .mer-clock-note{margin:1rem 0;padding:1rem;border-left:4px solid #88dae7;background:rgba(7,70,90,.33);}
+.mer-clocking .mer-status{color:#fff0b5;font-weight:700;background:rgba(6,68,88,.65);border-left:3px solid #ffe6a5;padding:.75rem 1rem;margin:1rem 0;}
+.mer-clocking .mer-timeline{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;}
+.mer-clocking .mer-timeline span{display:inline-flex;min-width:32px;height:40px;padding:.35rem;align-items:center;justify-content:center;border:1px solid #a6dfe4;background:#123d4c;color:#eafaff;border-radius:4px;font-weight:800;}
+.mer-clocking .mer-timeline span.on{background:#ffdf91;color:#163444;border-color:#fff1b7;}
+.mer-clocking .mer-wavechart{width:100%;max-width:900px;margin:1rem auto;display:block;}
+.mer-clocking .mer-model .mer-state-table tr.is-current td{background:#155975!important;color:#fff4b1;font-weight:750;}
+.mer-clocking .mer-chip-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:1.1rem 0;}
+.mer-clocking .mer-chip-path span{border:1px solid var(--mer-clock-border);border-radius:8px;padding:.75rem .4rem;text-align:center;background:#134b60;color:#ffe4aa;font-weight:800;}
+.mer-clocking .mer-double{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0;}
+.mer-clocking .mer-double article{padding:1rem;border:1px solid var(--mer-clock-border);border-radius:9px;background:var(--mer-clock-bg);min-width:0;}
+.mer-clocking .mer-double h4{margin:.15rem 0 .55rem;}
+.mer-clocking .mer-model h3{margin:.3rem 0 .75rem;}
+.mer-clocking .mer-example-tag{display:inline-block;font-size:.83rem;border:1px solid #bedce7;border-radius:99px;padding:.3rem .6rem;color:#ffeab9;}
+.mer-clocking .mer-timer-diagram{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:1rem 0;}
+.mer-clocking .mer-timer-diagram span{background:#0b4e63;border:1px solid #9edbe5;border-radius:8px;padding:.8rem .7rem;font-weight:850;color:#fff0bb;}
+@media(max-width:800px){.mer-clocking .mer-clock-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-clocking .mer-register-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){.mer-clocking .mer-clock-tiles,.mer-clocking .mer-double{grid-template-columns:1fr;}.mer-clocking .mer-chip-path{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media print{.mer-clocking .mer-model{break-inside:avoid;}.mer-clocking .mer-control-buttons{display:none!important;}}
+
+/* Povinný samostatný návrh před odhalením řešení. */
+.mer-clocking .mer-design-review{padding:1.35rem;margin:2.1rem 0;border:2px solid rgba(146,219,227,.8);border-radius:11px;background:rgba(4,51,66,.85);}
+.mer-clocking .mer-design-review h2{margin:.5rem 0 1rem;}
+.mer-clocking .mer-design-review p{max-width:76ch;}
+.mer-clocking .mer-design-review .mer-design-reveal{margin:1rem 0;border:1px solid #91dfe4;border-radius:8px;padding:.7rem 1rem;}
+.mer-clocking .mer-design-review .mer-design-reveal summary{font-weight:800;cursor:pointer;color:#ffe1a3;}
+@media print{.mer-clocking .mer-design-review{break-inside:avoid;}}
