@@ -1,0 +1,26 @@
+/* MER4-06: lokální rozšíření stejného vizuálního systému jako témata 01–05 */
+.mer-mcu .mer-mcu-diagram{display:block;width:100%;height:auto;max-width:980px;background:rgba(1,32,45,.8);border:1px solid rgba(123,218,229,.5);border-radius:8px;margin:1.15rem auto}
+.mer-mcu .mer-mcu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}
+.mer-mcu .mer-mcu-grid>article{background:rgba(5,53,70,.73);border:1px solid rgba(126,218,222,.35);padding:1.1rem;border-radius:8px;min-width:0}
+.mer-mcu .mer-mcu-grid .value{font-size:clamp(1.12rem,3vw,1.8rem);color:#ffe2a1;font-weight:800;overflow-wrap:anywhere}
+.mer-mcu .mer-mcu-grid h4{margin:.05rem 0 .65rem}
+.mer-mcu .mer-mcu-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.mer-mcu .mer-mcu-flow span{background:#104a60;border:1px solid rgba(118,210,231,.45);padding:.75rem .4rem;text-align:center;color:#fff0b0;font-weight:700;font-size:.85rem;overflow-wrap:anywhere}
+.mer-mcu .mer-mcu-flow b{display:block;font-size:1.05rem;margin-bottom:.3rem}
+.mer-mcu .mer-mcu-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.mer-mcu .mer-mcu-strip span{background:#104a60;border:1px solid rgba(118,210,231,.45);padding:.9rem;text-align:center;color:#fff0b0;font-weight:700}
+.mer-mcu .mer-mcu-strip b{display:block;font-size:1.08rem;margin-bottom:.3rem}
+.mer-mcu .mer-mcu-note{padding:1rem 1.15rem;background:rgba(2,52,66,.72);border-left:4px solid #ffd78c;line-height:1.75;margin:1rem 0}
+.mer-mcu .mer-mcu-alert{padding:1rem 1.2rem;background:rgba(81,52,20,.26);border-left:5px solid #ffcf79;line-height:1.75;margin:1rem 0}
+.mer-mcu .mer-mcu-controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin:1rem 0}
+.mer-mcu .mer-mcu-controls label{display:flex;flex-direction:column;gap:.35rem}
+.mer-mcu .mer-mcu-controls select{font:inherit;min-height:44px;background:#082f3e;color:white;border:1px solid #97cbd6;border-radius:6px;padding:.5rem}
+.mer-mcu .mer-mcu-controls button{font:inherit;padding:.6rem .8rem;border:1px solid #96d4de;border-radius:7px;cursor:pointer;background:#104a60;color:#f0f9f9}
+.mer-mcu .mer-mcu-controls button:hover{background:#185f79}
+.mer-mcu .mer-mcu-controls button:focus-visible,.mer-mcu .mer-mcu-controls select:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}
+.mer-mcu .mer-mcu-compare{overflow-x:auto;margin:1rem 0}.mer-mcu .mer-mcu-compare table{width:100%;border-collapse:collapse;min-width:530px}
+.mer-mcu .mer-mcu-compare th,.mer-mcu .mer-mcu-compare td{border-bottom:1px solid rgba(122,198,217,.45);padding:.55rem .65rem;text-align:left}
+.mer-mcu .mer-mcu-compare th{color:#ffe2a1}
+@media(max-width:740px){.mer-mcu .mer-mcu-grid{grid-template-columns:1fr}.mer-mcu .mer-mcu-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.mer-mcu .mer-mcu-strip{grid-template-columns:1fr}}
+@media print{.mer-mcu .mer-mcu-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
