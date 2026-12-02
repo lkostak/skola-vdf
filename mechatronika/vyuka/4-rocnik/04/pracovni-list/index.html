@@ -1,0 +1,39 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pracovní list · Téma 04 · Spínací prvky, rozhraní a ochrana procesoru</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="../../02/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="4">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 04</a><span class="crumb">/ Pracovní list</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sensor mer-switch"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 04">
+<a href="../">Výklad</a><a href="../laborator/" >Laboratoř</a>
+<a href="../studijni-material/" >Studijní materiál</a>
+<a href="../pracovni-list/" class="active" aria-current="page">Pracovní list</a>
+<a href="../test/" >Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · TÉMA 04 · PRACOVNÍ LIST</div><h1>Spínací prvky a ochrana procesoru</h1><p>10 samostatných úloh za 50 bodů a protokol šesti experimentů. Výpočty vždy zapisuj s jednotkami a odlišuj modelové parametry od skutečného datasheetu.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<section class="resource-section"><p>Jméno: _________________________ &nbsp; Třída: ______ &nbsp; Datum: __________</p>
+<p><strong>Rozvržení:</strong> v 1. dvojhodině úlohy 1–4 a pokusy A–C; ve 2. dvojhodině úlohy 5–10 a pokusy D–F. Všechny reálné montáže prováděj pouze na schválené školní nízkonapěťové sestavě pod odborným dohledem.</p></section>
+<section class="resource-section"><article class="worksheet-task"><h3>1. Řídicí a výkonový řetězec (4 b.)</h3><p>Nakresli blokový řetězec PLC → driver → výkonový spínač → cívka, vyznač samostatné napájení 24 V, jištění, ochranu indukční zátěže a případné oddělení. Co lze a nelze odvodit z Q=1?</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>2. Relé, MOSFET a SSR (5 b.)</h3><p>Porovnej kontaktní relé, MOSFET, AC SSR a DC SSR podle principu, možnosti spínání 24V DC indukční cívky a jednoho omezení. Zdůvodni, proč AC SSR nelze bez ověření nahradit DC SSR.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>3. Proud modelové cívky (5 b.)</h3><p>Výuková 24V DC cívka má jmenovitý příkon 8 W. Spočti I=P/U, R=U²/P a porovnej s hypotetickým limitem malého CPU výstupu 0,1 A. Uveď, které parametry musíš ověřit na skutečném PLC.</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>4. Vodivé ztráty MOSFETu (5 b.)</h3><p>Při I=0,333 A spočti přibližné vodivé ztráty pro RDS(on)=0,1 Ω a pro 0,5 Ω. Vysvětli, proč samotný výpočet neprokazuje správné buzení gate a odolnost proti vypnutí indukčnosti.</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>5. Vznik indukční špičky (6 b.)</h3><p>Vysvětli E=½LI², co se stane s proudem po vypnutí cívky a proč může vzniknout napěťová špička. Nakresli paralelní ochrannou diodu pro low-side 24V DC cívku; označ její katodu a anodu.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>6. Ochrany AC a DC (6 b.)</h3><p>Porovnej volnoběžnou diodu, vhodně dimenzovanou TVS/Zenerovu svorku a RC člen. Uveď rozdíl ve svorkovém napětí a rychlosti odpadnutí. Proč nelze běžnou jednosměrnou diodu dát paralelně přes střídavou cívku?</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>7. Ochrana procesoru a vedení (5 b.)</h3><p>Uveď alespoň pět opatření nebo kontrol: dimenzování výstupu, jištění, potlačení indukční špičky, vedení zemí/signálů, izolace, kompatibilita driveru. Co řeší optočlen a co neřeší?</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>8. Diagnostika výkonového stupně (5 b.)</h3><p>Pro Q=1 a chybějící 24V zdroj, Q=1 a přerušenou cívku, Q=0 a trvale vodivý spínač stanov očekávaný proud cívkou a riziko. Proč není Q=0 samo bezpečným odpojením?</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>9. Kontaktní a bezkontaktní poruchy (5 b.)</h3><p>Zvaž svaření kontaktů relé, nechtěně vodivý MOSFET, únik proudu SSR a chybné potvrzení polohy. Ke dvěma poruchám navrhni diagnostiku a urč, co může prokázat až skutečný snímač mechanické polohy.</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>10. Vlastní výstupní rozhraní a BOZP (4 b.)</h3><p>Navrhni blokové HW/SW řešení pro 24V DC ventil s ochranou, napájením, jištěním a kontrolou stavu. Zapiš chybějící technické údaje a odliš provozní STOP od samostatné bezpečnostní funkce.</p><div class="answer-box"></div></article><p><strong>Celkem 50 bodů.</strong> Hodnotí se vysvětlení principů, správné výpočty a zdůvodnění volby HW/SW koncepce a ochrany.</p></section>
+<section class="resource-section mer-lab-protocol" id="protokol"><h2>Laboratorní protokol experimentů A–F</h2>
+<p>Nejdřív vlastní předpověď, potom interaktivní model v <a href="../laborator/">laboratoři</a>. V závěru každého experimentu vysvětli jednu možnou reálnou poruchu nebo omezení modelu.</p>
+<table class="resource-table"><thead><tr><th>Pokus</th><th>Předpověď / výpočet</th><th>Pozorování v modelu</th><th>Závěr a meze</th></tr></thead><tbody>
+<tr><td>A · výkonová cesta</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>B · kontaktní/bezkontaktní</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>C · proud a ztráty</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>D · ochrana cívky</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>E · poruchy</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>F · vlastní návrh</td><td>________</td><td>________</td><td>________</td></tr></tbody></table>
+<h3>Záznam skutečného školního zapojení, pokud proběhlo</h3>
+<p>Typ výstupního modulu: ________________ &nbsp; Zdroj a jištění: ________________</p>
+<p>Akční člen: ________________________ &nbsp; Ochrana zátěže: ________________</p>
+<p>Připojení ověřeno podle dokumentace: __________________________________</p>
+<p>Zjištěný skutečný proud / napětí: ______________________________________</p>
+<p>Pokud byl použit jen webový model, označ: <strong>„Pouze virtuální simulace, fyzické použití akčního členu neověřeno.“</strong></p></section>
+<section class="resource-section"><h2>Kontrola před odevzdáním</h2><ul><li>Logický povel rozlišuji od výkonové energie.</li>
+<li>U volby relé, tranzistoru a SSR uvádím podmínky AC/DC a indukční zátěže.</li>
+<li>Umím vysvětlit polaritu volnoběžné diody a její účinek na dobu vypnutí.</li>
+<li>Nezaměňuji ochranu procesoru a ochrannou funkci stroje.</li>
+<li>Dokážu identifikovat případ, kdy výkonové zařízení zůstává zapnuté při Q=0.</li></ul></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav></main></body></html>

@@ -1,0 +1,77 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 04 · Spínací prvky, rozhraní a ochrana procesoru</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="../../02/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="4">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 04</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sensor mer-switch"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 04"><a href="../">Výklad</a><a href="../laborator/" >Laboratoř</a><a href="../studijni-material/" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/" >Pracovní list</a><a href="../test/" >Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · TÉMA 04 · STUDIJNÍ OPORA</div><h1>Spínací prvky, rozhraní a ochrana procesoru</h1>
+<p>Podrobný text pro dvě 90minutové dvojhodiny. Relé, tranzistor, MOSFET, SSR, přechodové děje a návrh robustního ovládání nízkonapěťového akčního členu.</p></header>
+<div class="resource-callout"><strong>Metodická zásada:</strong> rozliš logický povel procesoru, výkonové napájení a skutečný stav zátěže. Používaný školní příklad cívky 24 V / 8 W a limitu malého CPU výstupu 0,1 A je <strong>hypotetický</strong>; není to univerzální specifikace skutečného PLC.</div>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only"><p class="kicker">STUDIJNÍ CESTA · 2 × 90 MINUT</p><div class="mer-hour-grid"><a href="#povel"><span>1. DVOJHODINA</span><strong>Spínací prvky a dimenzování</strong></a><a href="#indukcnost"><span>2. DVOJHODINA</span><strong>Ochrana, diagnostika a HW/SW</strong></a></div></nav>
+<section class="resource-section" id="povel"><h2>1. Povel CPU není výkonová energie</h2>
+<p>Procesor řídicího systému má logické nebo výkonově omezené výstupy. Akční člen může potřebovat jinou úroveň napětí, více proudu nebo specifické spínání. Proto oddělujme <strong>řídicí cestu</strong> a <strong>výkonovou cestu</strong>. Řídicí výstup Q určuje požadavek; výkonový prvek připojuje/odpojuje napájení zátěže v rozsahu, pro který je navržen.</p>
+<p>V našich hypotetických hodnotách: cívka U=24 V a P=8 W potřebuje I=8/24=<strong>0,333 A</strong>; malý CPU výstup s mezí 0,1 A se přímo použít nesmí. U skutečných PLC ověř katalog modulu, protože některé výstupy zvládnou určité cívky přímo a mohou mít interní obvody proti indukčnímu napětí.</p></section>
+<section class="resource-section" id="rele"><h2>2. Relé jako kontaktní spínací prvek</h2>
+<p>Elektromagnet relé ovládá mechanický kontakt, který připojuje či rozpojuje výkonovou cestu. Ovládací cívka sama odebírá proud a často vyžaduje driver. Výkonový kontakt musí mít správnou zatížitelnost pro <strong>DC či AC, jmenovité napětí, proud a indukční charakter zátěže</strong>. Při rozepnutí indukčnosti mohou vznikat oblouky, opotřebení a svaření kontaktu.</p>
+<p>Kontaktové oddělení obvodů není automaticky bezpečnostní funkcí. Ověř izolační parametry a reakci při případném svaření kontaktů. Odborný zdroj: <a href="https://www.ia.omron.com/product/cautions/36/safety_precautions.html">Omron: bezpečnost a provoz kontaktních relé</a>.</p></section>
+<section class="resource-section" id="tranzistor"><h2>3. Bipolární tranzistor a MOSFET</h2>
+<p>Bipolární tranzistor BJT se v tomto použití ovládá proudem báze a vyžaduje vhodně nastavený pracovní režim a saturační ztráty. MOSFET se řídí napětím na gate vůči source. Pro výkonové DC spínání může mít nízký RDS(on), ale jen při odpovídajícím napětí VGS a teplotě; reálně záleží také na proudu, VDS, gate náboji, tepelném návrhu, napěťových špičkách a způsobu buzení.</p>
+<p>U jednoduchého low-side MOSFETu vede výkonová cesta +24 V → cívka → dren MOSFETu → source → 0 V. Gate je řízená vhodným budičem z logického signálu. Pokud je třeba skutečné galvanické oddělení, musí být oddělené odpovídající napájení a izolační cesta; samotný optočlen není náhradou výkonového budiče.</p></section>
+<section class="resource-section" id="ssr"><h2>4. Polovodičová relé SSR a rozdíl AC/DC</h2>
+<p>SSR je bezkontaktní přepínač s vhodným řídicím vstupem a polovodičovou výkonovou cestou. <strong>Triakové SSR určené pro AC</strong> obvykle při vypnutí spoléhá na pokles proudu kolem nuly; pro obyčejnou stejnosměrnou cívku proto není vhodné. <strong>DC SSR</strong> je možné vybrat pro DC zátěž při kontrole katalogových údajů.</p>
+<p>SSR mohou mít nenulový <strong>unikající proud i ve stavu OFF</strong>, úbytek napětí ve stavu ON, odpadní teplo, minimální zatížení a omezení pro indukční zátěž. Proto nelze automaticky tvrdit, že libovolné „solid-state relé“ je bezpečné pro každou kombinaci AC a DC.</p>
+<p>Odborné reference: <a href="https://www.ia.omron.com/product/cautions/18/safety_precautions.html">Omron: solid-state relays</a>.</p></section>
+<section class="resource-section mer-study-extension" id="kontaktni"><h2>Doplňující výklad A · Jak číst spínací kapacitu</h2>
+<p>Relé může mít v katalogu například vyšší jmenovitý proud při odporové zátěži než při indukční DC zátěži. Převzaté číslo ampérů bez napětí, AC/DC a provozních podmínek je proto zavádějící. Kontakty se mohou opotřebit, svařit nebo odskakovat. U SSR jsou zase důležité únikový proud, ztráty a typ výstupního polovodiče. Výběr se neopírá pouze o jméno součástky.</p></section>
+<section class="resource-section" id="vypocet"><h2>5. Základní dimenzování výkonového prvku</h2>
+<p>Pro modelovou stejnosměrnou cívku používáme <strong>I=P/U</strong>. Ideální ekvivalentní odpor při jmenovitých ustálených podmínkách je R=U²/P. U MOSFETu lze první odhad vodivých ztrát spočítat jako <strong>P<sub>M</sub>=I²R<sub>DS(on)</sub></strong>.</p>
+<div class="mer-solved"><h3>Řešený příklad: cívka 24 V / 8 W, RDS(on)=0,1 Ω</h3><ol>
+<li>I=8/24=<strong>0,333 A</strong>.</li><li>R=24²/8=<strong>72 Ω</strong>.</li>
+<li>P<sub>M</sub>=(1/3)²×0,1≈<strong>0,0111 W</strong>.</li>
+<li>To jsou jen ustálené modelové hodnoty. Je nutné samostatně určit podmínky VGS, VDS, ID, teplotu součástky, proudové rezervy, typ zátěže a ochranu spínače před indukčním přepětím.</li></ol></div>
+<p>Nezaměňuj tuto výukovou sadu různých napětí a výkonů za jeden univerzální fyzický ventil; každá kombinace je samostatný hypotetický model cívky.</p></section>
+<section class="resource-section" id="indukcnost"><h2>6. Co způsobuje indukční napěťovou špičku</h2>
+<p>Cívka je indukčnost L a energie jejího magnetického pole v idealizované aproximaci je <strong>E=½·L·I²</strong>. Když se pokusíme rychle přerušit proud, cívka vytváří napětí, které má pokračování proudu umožnit. Přechodový děj může namáhat tranzistor, vytvořit oblouk na reléovém kontaktu či způsobit rušení procesoru. Ochrana musí energii vhodně odvést a omezit napěťové namáhání.</p>
+<p>Výši špičky nelze stanovit jen ze jmenovitého napětí a příkonu cívky. Závisí na indukčnosti, proudu při vypnutí, parazitních prvcích, rychlosti rozepnutí a ochraně.</p></section>
+<section class="resource-section" id="dioda"><h2>7. Volnoběžná dioda u DC cívky</h2>
+<p>Jednoduchá volnoběžná dioda se zapojí <strong>paralelně přes DC cívku</strong>. Při spínání cívky na záporné straně: <strong>katoda (strana s proužkem) ke kladnému napájení, anoda ke spínanému konci cívky</strong>. V normálním sepnutém provozu je závěrně polarizovaná. Po vypnutí vznikne cesta pro proud, který v cívce doznívá.</p>
+<p>Výhoda: omezení napěťového namáhání. Nevýhoda: často pomalejší pokles proudu, tedy i pozdější odpadnutí elektromagnetického mechanismu. Při opačné polaritě může dioda ve chvíli sepnutí vytvořit nežádoucí proudovou cestu. <strong>Jednosměrnou diodu nelze prostě připojit napříč AC cívkou</strong>.</p></section>
+<section class="resource-section mer-study-extension" id="rychlost"><h2>Doplňující výklad B · Rychlost odpadnutí vs. ochrana spínače</h2>
+<p>Vyšší dovolené svorkové napětí (správně dimenzovaná TVS nebo vhodný Zenerův clamp) může vést k rychlejšímu útlumu proudu než obyčejná dioda. Napětí na vypínacím spínači ale zároveň může být vyšší, a proto je třeba znát jeho VDS, tepelnou a impulzní odolnost. Rozhodnutí není „největší clamp je nejlepší“, nýbrž kompromis mezi rychlostí uvolnění, spolehlivostí a dovoleným namáháním.</p></section>
+<section class="resource-section" id="tvs"><h2>8. TVS, Zenerova svorka a RC člen</h2>
+<p>TVS je součástka pro omezení přepětí na určitou úroveň v rámci své specifikace. Zenerova svorka či kombinovaný obvod může udržet vyšší řízené napětí a umožnit rychlejší zánik proudu. Správný návrh vyžaduje hodnoty napětí, energie, proudu a pulzního výkonu. RC ochranný člen může omezovat rychlost změny napětí i rušení, ale zvyšuje nároky na správné dimenzování a může vytvářet proudové cesty ve stavu OFF.</p>
+<p>Pro AC je nutné zvolit vhodný princip, například příslušný obousměrný ochranný prvek nebo RC sestavu určenou pro dané napětí a zátěž. Nezaměňuj součástky bez ověření datového listu.</p></section>
+<section class="resource-section" id="procesor"><h2>9. Ochrana procesoru a struktura rozhraní</h2>
+<p>Rizikem pro procesor není jen proud cívky, ale také rušení či přepětí přenášené přes napájení, společné vodiče nebo I/O. Navrhujeme vhodný výstupní modul, budič, správné jištění, potlačení indukčního napětí a vhodné vedení signalizační a výkonové větve. <strong>Optočlen</strong> může poskytnout galvanické oddělení pouze při správně navržené izolaci a napájení obou stran.</p>
+<p>U některých polovodičových výstupů Siemens S7-1200 je ochrana pro indukční zátěže již integrována; u reléových výstupů jsou podmínky jiné. Ve skutečné laboratoři vždy porovnej konkrétní doporučení výrobce: <a href="https://docs.tia.siemens.cloud/r/fail_safe_modules_manual_collection_enus_21/device-specific-information/s7-1200-fail-safe-modules/s7-1200-functional-safety-manual/s7-1200-functional-safety-manual/fail-safe-cpu-and-signal-module-sm-installation/control-system-wiring-guidelines/guidelines-for-inductive-loads">Siemens, zásady indukčních zátěží</a>.</p></section>
+<section class="resource-section mer-study-extension" id="izolace"><h2>Doplňující výklad C · Proč optočlen není univerzální ochrana</h2>
+<p>Optočlen odděluje informační cestu prostřednictvím optického přenosu, ale není automaticky schopný budit gate výkonového MOSFETu ani dodávat výkon cívce. Izolační účinek vyžaduje vhodný návrh napájení obou stran a respektování izolačních parametrů. Cesta přepětí může vzniknout také přes napájení, vedení země nebo silovou kabeláž. Je třeba řešit celý obvod, ne jen přidat součástku označenou „opto“.</p></section>
+<section class="resource-section" id="diagnostika"><h2>10. Porucha: PLC Q=1 není důkazem proudu cívkou</h2>
+<p>Ve výukovém modelu může při Q=1 chybět výkonové napájení, být přerušený spínač nebo cívka, případně může selhat potvrzovací snímač. To jsou různé příčiny podobného výsledku. Naopak při Q=0 může výkonový spínač zůstat vodivý a cívka být stále napájená. <strong>Chyba „trvale sepnuto“ je zvlášť nebezpečná</strong>, protože opakovaný softwarový povel OFF nezaručí fyzické odpojení energie.</p>
+<p>Potvrzení proudu cívkou nedokazuje mechanický pohyb ventilu. Pro tuto funkci je třeba vhodný snímač skutečné polohy či jiný nezávislý účinný diagnostický prostředek.</p></section>
+<section class="resource-section" id="bozp"><h2>11. Bezpečné řízení není obyčejný STOP</h2>
+<p>Provozní vypnutí, ochrana elektroniky proti indukčnímu napětí, odpojení výkonové energie a bezpečnostní funkce nejsou totéž. Skutečné bezpečnostní zastavení stroje se navrhuje podle rizik a příslušných požadavků, s vhodnými bezpečnostními komponentami a validací. Nestačí tvrdit, že program zapíše Q=0 nebo že MOSFET za normálních podmínek vypíná.</p>
+<p>Zjednodušené webové modely neanalyzují mechanický doběh, chování při jednotlivých poruchách komponent, svaření kontaktů, elektrickou izolaci ani formální požadavky na bezpečnostní integritu. V reálném zařízení musí tyto otázky řešit odborný návrh.</p></section>
+<section class="resource-section" id="navrh"><h2>12. Návrh HW/SW výstupního rozhraní</h2>
+<p>Student vytvoří funkční blokové schéma pro 24V cívku: (1) logický povel; (2) vhodný budič, je-li nutný; (3) kontaktní či bezkontaktní výkonový spínač; (4) zdroj a jištění; (5) ochranu cívky; (6) potvrzení elektrické a případně mechanické funkce; (7) poruchové scénáře a opatření, která vyžadují zvláštní bezpečnostní posouzení.</p>
+<div class="mer-solved"><h3>Řešený postup technické obhajoby</h3><ol>
+<li>Model cívky: 24 V DC, 8 W → 0,333 A.</li>
+<li>Koncepce spínače: vhodně dimenzovaný MOSFET s driverem nebo odpovídající kontaktní relé, podle skutečných parametrů.</li>
+<li>V DC větvi navrhnout potlačení indukční špičky a vysvětlit rychlost odpadnutí.</li>
+<li>U poruchy Q=0 + trvale vodivý spínač popsat nemožnost spolehnout se pouze na software.</li>
+<li>Určit chybějící datasheetové údaje a bezpečnou zkoušku na schválené školní nízkonapěťové sestavě.</li></ol></div>
+<p><strong>Návaznost na téma 05:</strong> řízení směru a rychlosti motoru je další krok, ale potřebujeme nejprve rozumět výkonovému rozhraní a jeho rizikům.</p></section>
+<section class="resource-section"><h2>Kontrolní otázky s odpověďmi</h2><ol>
+<li>Jaký proud vyžaduje cívka 24 V / 8 W?</li>
+<li>Proč triakové AC SSR není běžně vhodné pro 24V DC cívku?</li>
+<li>Proč nemá samotný logický Q=1 důkazní hodnotu o proudu cívkou?</li>
+<li>Kam patří katoda diody přes DC cívku?</li>
+<li>Proč může ochranná dioda zpomalit odpadnutí?</li>
+<li>Co může způsobit nechtěnou energizaci při Q=0?</li>
+<li>Proč optočlen a softwarový STOP nestačí pro bezpečnostní funkci?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) 0,333 A. 2) Triakové AC SSR při DC běžně nemá průchod proudu nulou pro vypnutí. 3) Povel a výkonová cesta jsou odlišné. 4) Kladné napájení cívky. 5) Udržuje proud a omezuje svorkové napětí, cívka se může pomaleji vybíjet. 6) Trvale vodivý MOSFET nebo svařený kontakt. 7) Bezpečné odpojení vyžaduje posouzení rizik a vhodný ověřený návrh.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav></main></body></html>

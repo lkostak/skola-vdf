@@ -1,0 +1,16 @@
+/* MER4-04: lokální rozšíření stejného designu pro 3. a 4. ročník */
+.mer-switch .mer-switch-diagram{display:block;width:100%;height:auto;max-width:980px;background:rgba(1,32,45,.8);border:1px solid rgba(123,218,229,.5);border-radius:8px;margin:1.15rem auto}
+.mer-switch .mer-switch-diagram text{font-family:Arial,sans-serif}
+.mer-switch .mer-switch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}
+.mer-switch .mer-switch-grid>article{background:rgba(5,53,70,.73);border:1px solid rgba(126,218,222,.35);padding:1.1rem;border-radius:8px;min-width:0}
+.mer-switch .mer-switch-grid .value{font-size:clamp(1.2rem,3vw,1.9rem);color:#ffe2a1;font-weight:800;overflow-wrap:anywhere}
+.mer-switch .mer-switch-grid h4{margin:.05rem 0 .65rem}
+.mer-switch .mer-switch-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.mer-switch .mer-switch-flow span{background:#104a60;border:1px solid rgba(118,210,231,.45);padding:.9rem;text-align:center;color:#fff0b0;font-weight:700}
+.mer-switch .mer-switch-flow b{display:block;font-size:1.12rem;margin-bottom:.3rem}
+.mer-switch .mer-switch-example{padding:.95rem 1.15rem;background:rgba(2,52,66,.72);border-left:4px solid #ffd78c;line-height:1.8}
+.mer-switch .mer-switch-warning{background:rgba(81,52,20,.26);border-left:5px solid #ffcf79;padding:1rem 1.2rem;line-height:1.7;margin:1rem 0}
+.mer-switch .mer-model .mer-sensor-status{margin:1rem 0}
+.mer-switch .mer-model button:focus-visible,.mer-switch .mer-model select:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}
+@media(max-width:740px){.mer-switch .mer-switch-grid{grid-template-columns:1fr}.mer-switch .mer-switch-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.mer-switch .mer-switch-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
