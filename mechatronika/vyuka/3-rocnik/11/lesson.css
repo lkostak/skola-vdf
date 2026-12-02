@@ -33,3 +33,11 @@
 @media(max-width:800px){.mer-processor .mer-chip-layout{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-processor .mer-cpu-panel{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:550px){.mer-processor .mer-chip-layout,.mer-processor .mer-platform-facts{grid-template-columns:1fr;}.mer-processor .mer-cpu-panel,.mer-processor .mer-program-pipeline{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-processor .mer-board-row button{min-width:0;}}
 @media print{.mer-processor .mer-model{break-inside:avoid;}.mer-processor .mer-control-buttons,.mer-processor input[type=range]{display:none;}}
+
+/* Revize tématu 11: studentská předpověď před řešením. */
+.mer-processor .mer-guided-activity{margin:1rem 0;padding:1.04rem 1.2rem;border-left:5px solid #ffd06a;background:rgba(95,65,21,.18);line-height:1.62;}
+.mer-processor .mer-reveal{margin:1rem 0;padding:1rem 1.15rem;border:1px solid rgba(133,201,220,.5);border-radius:11px;background:rgba(5,55,72,.48);}
+.mer-processor .mer-reveal>summary{cursor:pointer;color:#ffe29d;font-weight:750;line-height:1.6;}
+.mer-processor .mer-reveal>summary:focus-visible{outline:3px solid #ffdc72;outline-offset:3px;}
+.mer-processor .mer-reveal[open]>summary{margin-bottom:1rem;}
+@media print{.mer-processor .mer-guided-activity{break-inside:avoid;}.mer-processor .mer-reveal>div{display:block !important;}}
