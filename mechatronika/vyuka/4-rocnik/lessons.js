@@ -163,7 +163,7 @@ window.MER4_COURSE={
         9,
         10
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 7,

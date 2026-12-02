@@ -50,7 +50,7 @@ test("All topics preserve exactly what source ŠVP plan promises, 128 hours and 
    assert.equal(l.title,r.title);assert.equal(l.group,r.area);
    assert.equal(l.description,r.first);assert.equal(l.practice,r.second);
    assert.equal(l.first,r.first);assert.equal(l.second,r.second);
-   assert.equal(l.status,[1,2,3,4,5,10].includes(l.number)?"draft":"outline");
+   assert.equal(l.status,[1,2,3,4,5,6,10].includes(l.number)?"draft":"outline");
    assert.deepEqual(plain(l.svpUnits),r.U);assert.deepEqual(plain(l.svpOutcomes),r.V);
    l.svpUnits.forEach(x=>u.add(x));l.svpOutcomes.forEach(x=>v.add(x));
  }
@@ -62,9 +62,9 @@ test("Every listed topic has real accessible standalone page, and links resolve"
   const filename=t.slug+"/index.html";
   const page=read(filename);
   assert.match(page,new RegExp('data-lesson="'+t.number+'"'));
-  if(![1,2,3,4,5,10].includes(t.number)) assert.match(page,/id="detail"/);
+  if(![1,2,3,4,5,6,10].includes(t.number)) assert.match(page,/id="detail"/);
   assert.match(page,/href="\.\.\/"/);
-  if(![1,2,3,4,5,10].includes(t.number)){
+  if(![1,2,3,4,5,6,10].includes(t.number)){
     assert.ok(page.includes('src="../lessons.js"'));
     assert.ok(page.includes('src="../lesson-page.js"'));
   }else{

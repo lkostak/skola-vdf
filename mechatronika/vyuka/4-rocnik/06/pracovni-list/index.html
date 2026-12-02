@@ -1,0 +1,42 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pracovní list · Téma 06 · Pokročilé mikrořadiče a bezpečný návrh</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="../../02/lesson.css"><link rel="stylesheet" href="../../04/lesson.css"><link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="6">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 06</a><span class="crumb">/ Pracovní list</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sensor mer-smart mer-switch mer-drive mer-mcu"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 06">
+<a href="../">Výklad</a><a href="../laborator/" >Laboratoř</a>
+<a href="../studijni-material/" >Studijní materiál</a>
+<a href="../pracovni-list/" class="active" aria-current="page">Pracovní list</a>
+<a href="../test/" >Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · TÉMA 06 · PRACOVNÍ LIST</div><h1>Pokročilé mikrořadiče a bezpečný návrh</h1>
+<p>10 úloh za 50 bodů a protokol šesti experimentů. Výpočty doplň jednotkami a u každého závěru odděl skutečný datasheet, výukový model a vlastní neověřený předpoklad.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<section class="resource-section"><p>Jméno: _________________________ &nbsp; Třída: ______ &nbsp; Datum: __________</p>
+<p><strong>Rozvržení:</strong> v 1. dvojhodině úlohy 1–5 a experimenty A–C; ve 2. dvojhodině úlohy 6–10 a experimenty D–F. Vždy uveď, které vlastnosti jsi skutečně ověřil na hardwaru, ne pouze v simulaci.</p></section>
+<section class="resource-section"><article class="worksheet-task"><h3>1. CPU, Flash, RAM a periferie (4 b.)</h3><p>Nakresli blokový MCU a popiš CPU, Flash, RAM, GPIO, ADC, PWM/timer, UART a watchdog. Vysvětli rozdíl mezi mikroprocesorem, MCU a jednodeskovým počítačem.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>2. Konzervativní rozpočet GPIO (5 b.)</h3><p>Linka potřebuje 4 DI, 3 DO, 1 ADC, 2 PWM a jeden UART (TX/RX). Vypočti vyhrazené fyzické piny, pak vysvětli, co je pin multiplex a proč samotný celkový počet GPIO nemusí stačit.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>3. Paměti a běhová data (5 b.)</h3><p>Modelová aplikace potřebuje 48 KiB Flash a 12 KiB RAM. Co se ukládá do Flash a co do RAM? Navrhni, které další rezervy programu musí vývojář ověřit (zásobník, buffery, přerušení).</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>4. Reálné rodiny procesorů (5 b.)</h3><p>Porovnej konkrétní zástupce AVR, RP2040, STM32 a ESP32 z hlediska principu použití, prostředí a datových listů. Uveď, které podmínky výběru závisí na konkrétním modelu a nejsou stejné pro celou rodinu.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>5. Výběr podle tvrdých požadavků (6 b.)</h3><p>V modelu P8/P32/PNET rozhodni, které profily vyhoví fiktivní třídicí lince. Pro každého kandidáta uveď alespoň dvě konkrétní splněné/nesplněné podmínky. Zdůrazni, že nejde o datasheet reálného čipu.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>6. Cyklus a návrhová rezerva (6 b.)</h3><p>Řídicí úloha má periodu 10 ms a potřebuje 20 % časovou rezervu. Vypočti dovolený součet časů. Sečti 1,6 + 2,1 + 1,0 + 0,5 + 3,2 ms a variantu, kdy poslední položka klesne na 0,5 ms. Rozliš termín od rezervy.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>7. Časování při přetížení (5 b.)</h3><p>K neblokující variantě z úlohy 6 přidej zátěž +6 ms. Rozhodni, zda program splní termín 10 ms a co je nutné měřit na reálném MCU. Proč vyšší takt, přerušení nebo RTOS automaticky negarantují řešení?</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>8. Vývojové prostředí a debug (5 b.)</h3><p>Pro dostupnou školní desku navrhni postup target → piny → projekt → build → flash → debug → test. Připoj název IDE/SDK a jeden způsob doložení skutečné funkce programu; simulaci označ odděleně.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>9. Watchdog, brown-out a stav po resetu (5 b.)</h3><p>Vysvětli, jaký problém může zjistit watchdog a brown-out. Co se může stát s GPIO při restartu? Proč programový OFF sám neprokazuje bezpečné odpojení výkonové zátěže?</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>10. Bezpečný HW/SW návrh a testy (4 b.)</h3><p>Navrhni blokové řízení třídicí linky: chráněné snímače, MCU, driver a motor. Sepiš postup BOOT/READY/RUN/FAULT, podmínky resetu bez autorestartu a alespoň pět testů poruch včetně výpadku napájení.</p><div class="answer-box"></div></article><p><strong>Celkem 50 bodů.</strong> Hodnotí se pochopení architektury, přesné výpočty a nezaměňování modelových čísel za hardwarová fakta.</p></section>
+<section class="resource-section mer-lab-protocol" id="protokol"><h2>Laboratorní protokol A–F</h2>
+<p>V <a href="../laborator/">laboratoři</a> vypracuj každý pokus nejprve jako předpověď, potom ověř model a zapiš vlastní závěr.</p>
+<table class="resource-table"><thead><tr><th>Pokus</th><th>Předpověď / návrh</th><th>Ověření</th><th>Meze a zdroj dat</th></tr></thead><tbody>
+<tr><td>A · architektura MCU</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>B · piny a výběr</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>C · reálný datasheet</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>D · časový cyklus</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>E · build/flash/debug</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>F · watchdog a porucha</td><td>________</td><td>________</td><td>________</td></tr></tbody></table>
+<h3>Záznam skutečného MCU / vývojového prostředí (pokud bylo k dispozici)</h3>
+<p>Deska a přesný čip: __________________________ &nbsp; IDE/SDK: ___________________</p>
+<p>Verze nástroje / cílový target: ______________________________________________</p>
+<p>Piny a druh signálu: _________________________ &nbsp; Napětí: ____________________</p>
+<p>Build: __________ &nbsp; Flash: __________ &nbsp; Debug/monitor: __________</p>
+<p>Výsledek zkoušky vstupu, LED a resetu: ___________________________________</p>
+<p>Pokud byl použit pouze web, uveď: <strong>„Jen virtuální model; praktické použití mikrořadiče a IDE nebylo ověřeno.“</strong></p></section>
+<section class="resource-section"><h2>Kontrola před odevzdáním</h2><ul><li>Rozlišuji MCU, CPU, Flash a RAM.</li>
+<li>U výběru čipu ověřuji piny, periférie, napětí a časovou rezervu, nejen MHz.</li>
+<li>Modelové profily P8/P32/PNET nevydávám za skutečné procesory.</li>
+<li>Rozlišuji úspěšný build, flash, debug a prokázanou funkci na hardwaru.</li>
+<li>Watchdog, brown-out a softwarový OFF samy nepředstavují bezpečnostní odpojení energie.</li>
+<li>Po odstranění poruchy se zařízení samo nespouští.</li></ul></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav></main></body></html>
