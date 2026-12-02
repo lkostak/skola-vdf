@@ -9,6 +9,7 @@ on:
       - 'mechatronika/vyuka/3-rocnik/lessons.js'
       - 'tests/mer3-03-resources.test.js'
       - 'tests/mer3-03-depth.test.js'
+      - 'tests/mer3-03-myslenkova-linka.test.js'
       - '.github/workflows/mer3-03-tests.yml'
   pull_request:
     paths:
@@ -18,6 +19,7 @@ on:
       - 'mechatronika/vyuka/3-rocnik/lessons.js'
       - 'tests/mer3-03-resources.test.js'
       - 'tests/mer3-03-depth.test.js'
+      - 'tests/mer3-03-myslenkova-linka.test.js'
       - '.github/workflows/mer3-03-tests.yml'
 
 jobs:
@@ -31,8 +33,9 @@ jobs:
       - name: Syntax check
         run: |
           node --check mechatronika/vyuka/3-rocnik/03/lesson.js
+          node --check mechatronika/vyuka/3-rocnik/03/learning-path.js
           node --check mechatronika/vyuka/3-rocnik/03/laborator/lab.js
           node --check mechatronika/vyuka/3-rocnik/03/laborator/advanced.js
           node --check mechatronika/vyuka/3-rocnik/03/test/test.js
       - name: Lesson and resource regression tests
-        run: node --test tests/mer3-03-resources.test.js tests/mer3-03-depth.test.js
+        run: node --test tests/mer3-03-resources.test.js tests/mer3-03-depth.test.js tests/mer3-03-myslenkova-linka.test.js
