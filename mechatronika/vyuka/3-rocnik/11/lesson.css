@@ -1,0 +1,35 @@
+/* Téma 11 sdílí pedagogický design 07–10 a přidává čipové bloky. */
+.mer-processor .mer-chip-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.15rem 0;}
+.mer-processor .mer-chip-layout article{min-width:0;background:#083f52;border:1px solid rgba(126,219,229,.5);border-radius:8px;padding:.95rem;}
+.mer-processor .mer-chip-layout h3{margin:.1rem 0 .45rem;font-size:1.07rem;color:#ffe0a0;}
+.mer-processor .mer-chip-layout p{margin:.25rem 0;font-size:.95rem;}
+.mer-processor .mer-model{margin:1.1rem 0;}
+.mer-processor .mer-platform-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;}
+.mer-processor .mer-platform-facts article{border:1px solid rgba(118,210,220,.37);padding:.8rem;border-radius:7px;background:rgba(5,47,63,.7);}
+.mer-processor .mer-platform-facts small{color:#bddfe5;display:block;margin-bottom:.3rem;}
+.mer-processor .mer-platform-facts strong{color:#fff3bf;}
+.mer-processor .mer-control-buttons button[aria-pressed=true]{color:#ffe7a9;background:#21654f;border-color:#96ebba;}
+.mer-processor .mer-signal-bar{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;}
+.mer-processor .mer-signal-bar span{padding:.75rem .4rem;min-width:35px;text-align:center;border-radius:5px;border:1px solid #6f9ca8;background:#163747;color:#dae9ee;}
+.mer-processor .mer-signal-bar .is-on{color:#15291c;background:#ffdd91;border-color:#ffecc6;font-weight:800;}
+.mer-processor .mer-cpu-program .is-current td{background:#14556d!important;color:#fff4b1;font-weight:800;}
+.mer-processor .mer-state-table tr.is-current td{background:#14556d!important;color:#fff4b1;font-weight:800;}
+.mer-processor input[type=range]{width:100%;accent-color:#e4bd70;cursor:pointer;min-height:44px;}
+.mer-processor .mer-architecture-note{border-left:4px solid #7dd5e0;background:rgba(6,66,79,.35);padding:1rem;margin:1rem 0;}
+.mer-processor .mer-architecture-warning{border-left:4px solid #ffc785;background:rgba(86,57,23,.32);padding:1rem;margin:1rem 0;}
+.mer-processor .mer-architecture-warning strong{color:#ffe6a9;}
+.mer-processor .mer-board-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;}
+.mer-processor .mer-board-row button{min-width:155px;}
+.mer-processor .mer-demo-pill{display:inline-block;padding:.35rem .65rem;background:#18566a;border-radius:50px;border:1px solid #6db8c6;color:#ffeba5;font-weight:800;}
+.mer-processor .mer-program-pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.1rem 0;}
+.mer-processor .mer-program-pipeline span{border:1px solid rgba(139,215,223,.5);background:#12526a;padding:.7rem .45rem;text-align:center;border-radius:7px;font-size:.92rem;color:#fff0c1;font-weight:800;}
+.mer-processor .mer-cpu-panel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:1rem 0;}
+.mer-processor .mer-cpu-panel article{border:1px solid rgba(151,221,233,.4);padding:.6rem;border-radius:7px;text-align:center;background:#073f53;}
+.mer-processor .mer-cpu-panel small{display:block;color:#a6cfd8;}
+.mer-processor .mer-cpu-panel strong{font-size:clamp(1.45rem,2.6vw,2rem);color:#ffe08b;font-variant-numeric:tabular-nums;}
+.mer-processor .mer-live-status{color:#fff0b9;font-weight:700;margin:1rem 0;}
+.mer-processor .mer-case-table th,.mer-processor .mer-case-table td{vertical-align:top;}
+.mer-processor .mer-two-col article{min-width:0;}
+@media(max-width:800px){.mer-processor .mer-chip-layout{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-processor .mer-cpu-panel{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:550px){.mer-processor .mer-chip-layout,.mer-processor .mer-platform-facts{grid-template-columns:1fr;}.mer-processor .mer-cpu-panel,.mer-processor .mer-program-pipeline{grid-template-columns:repeat(2,minmax(0,1fr));}.mer-processor .mer-board-row button{min-width:0;}}
+@media print{.mer-processor .mer-model{break-inside:avoid;}.mer-processor .mer-control-buttons,.mer-processor input[type=range]{display:none;}}
