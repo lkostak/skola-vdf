@@ -1,0 +1,41 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pracovní list · Téma 05 · Elektrické pohony: reverzace, otáčky a signalizace</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="../../02/lesson.css"><link rel="stylesheet" href="../../04/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="5">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 05</a><span class="crumb">/ Pracovní list</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sensor mer-smart mer-switch mer-drive"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 05">
+<a href="../">Výklad</a><a href="../laborator/" >Laboratoř</a>
+<a href="../studijni-material/" >Studijní materiál</a>
+<a href="../pracovni-list/" class="active" aria-current="page">Pracovní list</a>
+<a href="../test/" >Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · TÉMA 05 · PRACOVNÍ LIST</div><h1>Elektrické pohony, reverzace a signalizace</h1>
+<p>Deset úloh za 50 bodů a laboratorní protokol šesti experimentů. Výpočty zapisuj s jednotkami, stavový automat obhaj podle přechodových pravidel.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<section class="resource-section"><p>Jméno: _________________________ &nbsp; Třída: ______ &nbsp; Datum: __________</p>
+<p><strong>Rozvržení:</strong> v 1. dvojhodině úlohy 1–5 a experimenty A–C; ve 2. dvojhodině úlohy 6–10 a experimenty D–F. Vždy rozlišuj modelované žádané veličiny a skutečnou naměřenou rychlost.</p></section>
+<section class="resource-section"><article class="worksheet-task"><h3>1. Vyber výkonové řízení (4 b.)</h3><p>Srovnej kartáčový DC, krokový, BLDC a třífázový asynchronní motor. Ke každému přiřaď H-můstek, STEP/DIR driver, ESC/elektronickou komutaci nebo VFD a zdůvodni rozdíl v potřebném rozhraní.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>2. PWM: směr a ideální průměr pulzů (5 b.)</h3><p>U modelu kartáčového DC motoru se zdrojem 24 V vypočti přikázaný ideální časový průměr napěťových pulzů při 30 %, 60 % a 80 % pro směr VPŘED a VZAD. Vysvětli, proč to nejsou skutečné otáčky.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>3. Volný doběh a elektrické brzdění (5 b.)</h3><p>Vysvětli rozdíl mezi coast a brake u modelového H-můstku. Proč ani jeden stav automaticky neprokazuje okamžité zastavení motoru? Uveď jednu elektrickou a jednu mechanickou podmínku bezpečné změny směru.</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>4. Krokový motor: počet impulzů (5 b.)</h3><p>Motor má 200 celých kroků na otáčku, 1/16 mikrostep. Spočti počet impulsů pro 90°, 180° a jednu celou otáčku. Vypočti ideální čas 90° při 1600 impulzech/s bez rampy.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>5. Frekvence STEP a skutečná poloha (6 b.)</h3><p>Vypočti požadované otáčky při 1600 STEP impulzech/s, 200 krocích/ot. a mikrokrocích 1/16. Potom přejdi na 1/8 bez změny frekvence a porovnej. Uveď důvody ztracených kroků a proč 1/16 nezaručuje 16× lepší přesnost.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>6. Asynchronní pohon a měnič (6 b.)</h3><p>Vypočti synchronní rychlost 4pólového asynchronního motoru při frekvencích 50 Hz a 30 Hz podle n_s=120 f/P. Vysvětli skluz, význam frekvenčního měniče a rozdíl mezi elektronickou komutací BLDC a kartáčovým DC motorem.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>7. Blokování reverzace (5 b.)</h3><p>Nakresli stavový graf STOP, CHOD VPŘED, CHOD VZAD, DOBĚH, PORUCHA. Vyjmenuj podmínky, za kterých lze přejít z VPŘED do VZAD, a napiš, co program udělá při přímém požadavku VZAD za chodu VPŘED.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>8. Signalizace a zpětná vazba (5 b.)</h3><p>Definuj, co musí znamenat kontrolky CHOD, STOP, PORUCHA. Uveď jejich stavy pro START bez potvrzení pohybu, potvrzený pohyb, doběh a uzamčenou poruchu. Proč samotný výstupní Q=1 není potvrzením běhu?</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>9. Porucha a RESET bez autorestartu (5 b.)</h3><p>Zpracuj sled událostí: START VPŘED → potvrzení pohybu → PORUCHA → odstranění příčiny → pokus RESET → potvrzení nuly → RESET. Vysvětli, kdy se RESET povolí a proč se motor po RESET sám znovu nesmí rozběhnout.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>10. Vlastní programový návrh pohonu (4 b.)</h3><p>Navrhni blokové HW/SW řešení dopravníku: driver, motor, snímač otáček, povely VPŘED/VZAD/STOP, tři kontrolky a nejméně šest testovacích scénářů. Urči hranici mezi provozním a bezpečnostním zastavením.</p><div class="answer-box"></div></article><p><strong>Celkem 50 bodů.</strong> Posuzují se výpočty a jednotky, výběr driveru, pravidla stavů, signalizace a zdůvodnění bezpečnostních omezení.</p></section>
+<section class="resource-section mer-lab-protocol" id="protokol"><h2>Laboratorní protokol A–F</h2>
+<p>Ke každému experimentu si <a href="../laborator/">otevři jeho model</a>. Zapiš předpověď, skutečně pozorované chování modelu a kritické omezení, které by měl technik zohlednit v reálném systému.</p>
+<table class="resource-table"><thead><tr><th>Pokus</th><th>Předpověď / výpočet</th><th>Pozorování</th><th>Zdůvodnění a meze</th></tr></thead><tbody>
+<tr><td>A · různé motory</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>B · PWM a H-můstek</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>C · STEP/DIR</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>D · BLDC a VFD</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>E · blokování / PORUCHA</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>F · vlastní řízení</td><td>________</td><td>________</td><td>________</td></tr></tbody></table>
+<h3>Záznam reálné školní sestavy (pokud byla dostupná)</h3>
+<p>Typ motoru: __________________________ &nbsp; Driver: ________________________</p>
+<p>Napájení / jištění: ____________________ &nbsp; Potvrzení pohybu: ______________</p>
+<p>Ověřený programový povel: ______________ &nbsp; Pozorování: __________________</p>
+<p>Výsledek zkoušky STOP a reverzace: __________________________________</p>
+<p>Pokud byl použit pouze simulátor, výslovně uveď: <strong>„Jen virtuální model, praktické použití pohonu procesorem nebylo ověřeno.“</strong></p></section>
+<section class="resource-section"><h2>Kontrola před odevzdáním</h2><ul><li>Pro každý motor vím, jaký driver je potřebný.</li>
+<li>U PWM nezaměňuji střídu s reálnou rychlostí hřídele.</li>
+<li>U STEP/DIR umím vypočítat impulzy, úhel, rychlost a meze otevřené smyčky.</li>
+<li>V programu blokuji přímou změnu směru během běhu a doběhu.</li>
+<li>Kontrolky CHOD, STOP, PORUCHA souvisejí s definovaným stavem a dostupnou zpětnou vazbou.</li>
+<li>RESET poruchy nesmí vyvolat automatický START a provozní STOP nenahrazuje bezpečnostní funkci.</li></ul></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav></main></body></html>
