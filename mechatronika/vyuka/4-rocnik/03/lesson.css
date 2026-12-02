@@ -1,0 +1,18 @@
+/* MER4-03: společný design 3. a 4. ročníku, lokální drobné doplňky. */
+.mer-smart .mer-smart-scheme{display:block;width:100%;height:auto;max-width:980px;background:rgba(1,32,45,.8);border:1px solid rgba(123,218,229,.5);border-radius:8px;margin:1.1rem auto}
+.mer-smart .mer-smart-scheme text{font-family:Arial,sans-serif}
+.mer-smart .mer-smart-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}
+.mer-smart .mer-smart-metrics>article{background:rgba(5,53,70,.73);border:1px solid rgba(126,218,222,.35);padding:1.05rem;border-radius:8px;min-width:0}
+.mer-smart .mer-smart-metrics .value{color:#ffe2a1;font-weight:800;font-size:clamp(1.25rem,3vw,1.9rem);overflow-wrap:anywhere}
+.mer-smart .mer-smart-metrics h4{margin:.1rem 0 .6rem}
+.mer-smart .mer-smart-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.mer-smart .mer-smart-flow span{background:#104a60;border:1px solid rgba(118,210,231,.45);padding:.9rem;text-align:center;color:#fff0b0;font-weight:700}
+.mer-smart .mer-smart-flow b{display:block;font-size:1.05rem;margin-bottom:.3rem}
+.mer-smart input[type=number]{background:#082f3e;color:white;border:1px solid #97cbd6;border-radius:7px;padding:.65rem;min-height:44px;width:7rem;font:inherit}
+.mer-smart .mer-cal-inputs{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:1rem 0}
+.mer-smart .mer-cal-inputs label{display:flex;flex-direction:column;gap:.45rem;color:#d9f3f5}
+.mer-smart .mer-smart-tag{display:inline-block;background:rgba(25,82,107,.8);color:#fff1b1;padding:.35rem .7rem;border:1px solid #7ebed3;border-radius:6px;margin:.25rem}
+.mer-smart .mer-model input:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}
+@media(max-width:740px){.mer-smart .mer-smart-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.mer-smart .mer-smart-metrics{grid-template-columns:1fr}.mer-smart .mer-cal-inputs{flex-direction:column;align-items:stretch}}
+@media print{.mer-smart .mer-smart-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,42 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pracovní list · Téma 03 · Inteligentní snímače a převodníky</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="../../02/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="3">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 03</a><span class="crumb">/ Pracovní list</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sensor mer-smart"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 03">
+<a href="../">Výklad</a><a href="../laborator/" >Laboratoř</a>
+<a href="../studijni-material/" >Studijní materiál</a>
+<a href="../pracovni-list/" class="active" aria-current="page">Pracovní list</a>
+<a href="../test/" >Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · TÉMA 03 · MECHATRONIKA</div>
+<h1>Pracovní list: inteligentní snímače a převodníky</h1>
+<p>10 úloh za 50 bodů a protokol šesti experimentů. Pracuj s jednotkami, uváděj referenční hodnoty a odděluj simulaci od fyzicky ověřeného měření.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<section class="resource-section"><p>Jméno: _________________________ &nbsp; Třída: ______ &nbsp; Datum: __________</p>
+<p><strong>Rozvržení:</strong> v první dvojhodině úlohy 1–4 a pokusy A–C; ve druhé úlohy 5–10 a pokusy D–F. V případě dostupného skutečného inteligentního snímače přilož také praktický záznam o zařízení.</p></section>
+<section class="resource-section"><article class="worksheet-task"><h3>1. Inteligentní snímač jako řetězec (4 b.)</h3><p>Nakresli měřicí element → elektroniku → výstup → PLC. Na schéma umísti procesní hodnotu, jeden parametr, identitu zařízení a diagnostický stav.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>2. Převod a fyzikální omezení (5 b.)</h3><p>U tlakového snímače vysvětli, co je měřicí element a co převodník. Uveď tři možné příčiny chybného údaje, které nezmizí pouhou parametrizací.</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>3. Kalibrace a justování (5 b.)</h3><p>Napiš rozdíl mezi kalibrací, justováním a korekcí. Na modelovém příkladu r=0,3+1,04·p vypočítej surový údaj při referenci p=5 bar a navrhni opravu.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>4. Dvoubodová korekce (5 b.)</h3><p>Znáš dva referenční body: p0=0 bar → r0=0,3 a p10=10 bar → r10=10,7. Sestav vzorec p=10(r−r0)/(r10−r0). Ověř v bodech 0, 5 a 10 bar a vysvětli, co ještě neřeší.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>5. 4–20 mA a chybné škálování (6 b.)</h3><p>Snímač 0–10 bar měří 8 bar. Vypočti proud, potom zobrazovaný tlak při chybném nastavení PLC 0–16 bar. Jak se projeví oprava rozsahu PLC na 0–10 bar?</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>6. IO-Link master, device a IODD (6 b.)</h3><p>Nakresli spojení inteligentní tlakový snímač → IO-Link master → PLC. Popiš funkci IODD, cyklických procesních údajů, parametrů a událostí. Co je potřeba pro kompatibilní zapojení?</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>7. Diagnostika versus drift (5 b.)</h3><p>Porovnej kabelovou poruchu, překročení měřicího rozsahu a skrytý drift. Uveď, co může zjistit analogový vstup, co IO-Link a co musí ověřit nezávislé měření.</p><div class="answer-lines tall"></div></article><article class="worksheet-task"><h3>8. Bezpečná parametrizace (5 b.)</h3><p>Připrav kroky práce se skutečným inteligentním snímačem na školním pracovišti: identifikace, zápis původního nastavení, připojení, načtení hodnot, povolená změna, ověření a návrat.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>9. Výběr technologie (5 b.)</h3><p>Vyber princip a přenos pro tlak se stávajícím analogovým vstupem, koncovou polohu a tlak s diagnostikou na kompatibilním masteru. U každé možnosti zdůvodni výběr.</p><div class="answer-box"></div></article><article class="worksheet-task"><h3>10. Samostatný návrh snímací stanice (4 b.)</h3><p>Navrhni kontrolní měření tlaku 0–10 bar na školní lince. Urči typ snímače, převod, napájení, rozhraní, parametry, případné IODD a způsob ověření bez používání nebezpečného procesu.</p><div class="answer-box"></div></article><p><strong>Celkem 50 bodů.</strong> Hodnotí se vysvětlení, správné veličiny a jednotky, výpočty a odborná obhajoba postupu.</p></section>
+<section class="resource-section mer-lab-protocol" id="protokol"><h2>Laboratorní protokol A–F</h2>
+<p>U každého experimentu z <a href="../laborator/">laboratoře</a> zapiš nejprve předpověď, potom skutečné pozorování ve výukovém modelu a závěr.</p>
+<table class="resource-table"><thead><tr><th>Pokus</th><th>Předpověď</th><th>Pozorování</th><th>Ověření a vysvětlení</th></tr></thead><tbody>
+<tr><td>A · měřicí řetězec</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>B · dvoubodová korekce</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>C · nelinearita a limity</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>D · 4–20 mA a PLC</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>E · diagnostika</td><td>________</td><td>________</td><td>________</td></tr>
+<tr><td>F · výběr a parametrizace</td><td>________</td><td>________</td><td>________</td></tr></tbody></table>
+<h3>Pokud proběhla i skutečná práce s inteligentním snímačem</h3>
+<p>Typ přístroje: ___________________ &nbsp; Master: ___________________</p>
+<p>Výchozí parametr: __________________ &nbsp; Změněný parametr: __________________</p>
+<p>Výsledek kontrolního měření: ______________________________________</p>
+<p>Obnovení původního nastavení ověřeno: ______________________________</p>
+<p>Pokud byl použit pouze simulátor, napiš <strong>„Pouze virtuální model, praktické ověření V014 neproběhlo.“</strong></p></section>
+<section class="resource-section"><h2>Kontrola před odevzdáním</h2>
+<ul><li>Nezaměňuji snímací element, převodník a diagnostickou funkci.</li>
+<li>Vysvětlím rozdíl mezi kalibrací a změnou koeficientů.</li>
+<li>Umím odhalit chybně nastavený rozsah PLC.</li>
+<li>Vím, co znamená IODD a k čemu je IO-Link master.</li>
+<li>Nepovažuji stav OK za automatický důkaz fyzikální přesnosti.</li></ul></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav></main></body></html>
