@@ -13,12 +13,18 @@ function model(){
   vm.runInNewContext(js,{window:w,document:d},{timeout:1000});
   return w.MER3Lesson01Model;
 }
-test("Site follows presentation narrative rather than old accordion",()=>{
-  const chapters=["zaklad","stroje","casti","dopravnik","regulace","automatizace","zavora"];
-  const ids=[...html.matchAll(/class="m-chapter" id="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(ids,chapters);
-  for(const phrase of ["Mechatronika propojuje obory","Klasický stroj × mechatronický stroj","Pět stavebních částí","Celý systém: třídicí dopravník","Proveď povel, nebo sleduj výsledek?","Proč automatizujeme?","Rozebereš automatickou závoru?","Pět věcí, které už víš"])assert.ok(html.includes(phrase),phrase);
-  assert.doesNotMatch(html,/class="topic topic-accordion"|class="lesson-progress"/);
+test("Lesson presents ten logically connected explanations before a self-application",()=>{
+  const marked=[...html.matchAll(/<section[^>]*data-explain-step="(\d+)"[^>]*>/g)].map(m=>({n:Number(m[1]),tag:m[0]}));
+  assert.deepEqual(marked.map(x=>x.n),[1,2,3,4,5,6,7,8,9,10]);
+  for(const id of ["duvody","urovne","system","algoritmus","zaklad","casti","informace-energie","dopravnik","regulace","modelovani","automatizace","zavora"]){
+    assert.match(html,new RegExp('id="'+id+'"'),id);
+  }
+  for(const phrase of ["Od nástroje přes mechanizaci k automatizaci","Systém můžeme nejprve zkoumat jako černou skříňku","Co znamená řídit proces a co je algoritmus?","Pět stavebních částí","Informace a energie putují různými cestami","Celý systém: třídicí dopravník","Proveď povel, nebo sleduj výsledek?","Co nám říká model a co ještě musíme ověřit?","Kdy má automatizace skutečně smysl?","Rozebereš automatickou závoru?"])
+    assert.ok(html.includes(phrase),phrase);
+  assert.equal((html.match(/class="m-hour-banner"/g)||[]).length,3);
+  assert.ok((html.match(/class="m-bridge"/g)||[]).length>=8);
+  assert.ok((html.match(/class="m-optional"/g)||[]).length>=4);
+  assert.doesNotMatch(html,/class="topic topic-accordion"/);
 });
 test("Original portal identity and stable lesson navigation",()=>{
   assert.match(html,/\.\.\/\.\.\/\.\.\/\.\.\/assets\/css\/site\.css/);
@@ -53,7 +59,7 @@ test("Controls are unique and work without network libraries",()=>{
 });
 
 test("Revised first lesson follows the shared learning sequence",()=>{
-  for(const id of ["cile","zaklad","stroje","casti","dopravnik","regulace","automatizace","zavora","overeni"])
+  for(const id of ["cile","duvody","urovne","system","algoritmus","zaklad","casti","dopravnik","regulace","modelovani","automatizace","zavora","overeni"])
     assert.match(html,new RegExp('id="'+id+'"'),id);
   for(const phrase of ["Co se v této lekci naučíš?","Nejdřív předpověz","Hotovo máš, když:","Ověř si, že rozumíš"])
     assert.ok(html.includes(phrase),phrase);
@@ -61,6 +67,10 @@ test("Revised first lesson follows the shared learning sequence",()=>{
   assert.equal((html.match(/<fieldset>/g)||[]).length,4);
   assert.equal((html.match(/class="lesson-predict"/g)||[]).length,2);
   assert.match(html,/class="content mechatronika-01 lesson-standard"/);
+  assert.match(html,/learning-path\.css/);
+  assert.match(html,/learning-path\.js/);
+  assert.match(html,/id="m-concept-lab"/);
+  assert.equal((html.match(/data-concept-choice="/g)||[]).length,3);
   assert.match(js,/quiz\.addEventListener\("reset"/);
   assert.match(js,/result\.replaceChildren\(\)/);
   assert.match(html,/Časovač je zde právě v zapnutém desetiminutovém intervalu/);

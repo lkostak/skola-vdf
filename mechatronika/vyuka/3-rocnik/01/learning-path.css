@@ -1,0 +1,49 @@
+/* Téma 01 · Výklad jako navazující odborné vysvětlení. */
+.mechatronika-01 .m-path-opening{border-left:4px solid var(--yellow);background:rgba(0,39,52,.83)}
+.mechatronika-01 .m-path-opening p{max-width:920px}
+.mechatronika-01 .m-hour-map{scroll-margin-top:28px}
+.mechatronika-01 .m-hour-banner{scroll-margin-top:30px}
+.mechatronika-01 .m-hour-banner p{max-width:930px}
+.mechatronika-01 .m-contents{padding:18px 0 25px;gap:8px 13px}
+.mechatronika-01 .m-contents a{font-size:.87rem}
+.mechatronika-01 .m-chapter{scroll-margin-top:22px}
+.mechatronika-01 .m-chapter>.chapter-num{letter-spacing:.11em}
+.mechatronika-01 .m-reason{font-size:1.04rem;line-height:1.75;color:#e3f3f5;background:rgba(31,111,131,.2);border-left:4px solid #65cbe4;padding:16px 19px;margin:17px 0 23px}
+.mechatronika-01 .m-bridge{font-size:1.04rem;line-height:1.75;background:rgba(255,214,78,.10);border-left:4px solid var(--yellow);padding:17px 21px;margin:28px 0 4px;color:#f8eaca}
+.mechatronika-01 .m-bridge strong{color:#fff3b7}
+.mechatronika-01 .m-chapter>p{max-width:990px}
+.mechatronika-01 .m-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:24px 0}
+.mechatronika-01 .m-step-grid article{padding:20px;background:#063747;border:1px solid rgba(100,204,230,.38);border-radius:8px}
+.mechatronika-01 .m-step-grid article strong{display:block;color:#ffdc76;font-size:1.06rem;margin-bottom:12px}
+.mechatronika-01 .m-step-grid article p{margin:0;font-size:.96rem;line-height:1.7}
+.mechatronika-01 .m-black-box{display:flex;align-items:stretch;gap:9px;margin:25px 0}
+.mechatronika-01 .m-black-box>div{flex:1;min-width:0;border:1px solid #74b7c8;background:#063747;padding:21px 14px;text-align:center;border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.mechatronika-01 .m-black-box>div.m-black-centre{background:#11586a;border:2px solid #ffdc76}
+.mechatronika-01 .m-black-box small{font-weight:800;letter-spacing:.1em;color:#ffdc76}
+.mechatronika-01 .m-black-box strong{font-size:1.1rem;color:#fff}
+.mechatronika-01 .m-black-box span{font-size:.88rem;color:#d4edf1}
+.mechatronika-01 .m-black-box>b{align-self:center;color:#ffdc76;font-size:1.6rem}
+.mechatronika-01 .m-algorithm{display:grid;gap:10px;padding:20px 24px;margin:22px 0;background:#052e3e;border:1px solid #67bfda;border-radius:8px;max-width:720px}
+.mechatronika-01 .m-algorithm span{color:#d8f6ff;font-size:.96rem}
+.mechatronika-01 .m-algorithm strong{padding:9px 13px;border-left:3px solid #ffda67;background:#135063}
+.mechatronika-01 .m-concept-lab{border:2px solid #58cbe3;border-radius:10px;background:#073b4b;padding:24px;margin:26px 0}
+.mechatronika-01 .m-concept-lab h3{margin:0 0 10px}
+.mechatronika-01 .m-concept-prompt{font-size:1.13rem;font-weight:650;color:#fff;background:#124f61;padding:18px 20px;border-radius:6px;margin:14px 0}
+.mechatronika-01 .m-concept-choices{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.mechatronika-01 .m-concept-choices button,.mechatronika-01 #m-concept-next{border:1px solid #74bdd1;background:#0f5267;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:12px 18px;border-radius:5px;min-height:44px}
+.mechatronika-01 .m-concept-choices button:hover,.mechatronika-01 #m-concept-next:hover:not(:disabled){background:#19718a}
+.mechatronika-01 .m-concept-choices button[aria-pressed=true]{background:#f6d46b;color:#073040;border-color:#f6d46b}
+.mechatronika-01 .m-concept-lab #m-concept-feedback{margin:12px 0 16px;min-height:2em;padding:12px 16px;border-left:3px solid #93d6e5;background:#0e475a}
+.mechatronika-01 .m-concept-lab #m-concept-feedback[data-result=wrong]{border-left-color:#ffbf86}
+.mechatronika-01 .m-concept-lab #m-concept-feedback[data-result=right]{border-left-color:#b9e57c}
+.mechatronika-01 #m-concept-next:disabled{opacity:.5;cursor:not-allowed}
+.mechatronika-01 .m-optional{margin:24px 0;border:1px solid #608c9b;background:rgba(0,34,46,.55);border-radius:8px}
+.mechatronika-01 .m-optional>summary{cursor:pointer;padding:18px 20px;color:#ffdc76;font-weight:700;line-height:1.45}
+.mechatronika-01 .m-optional[open]>summary{border-bottom:1px solid #426d79}
+.mechatronika-01 .m-optional>.m-deep,.mechatronika-01 .m-optional>.m-chapter{margin:8px 14px 18px;padding:22px;border-bottom:0}
+.mechatronika-01 .m-source-note{margin-top:42px;padding:24px 28px;background:#073a4b;border:1px solid #517e8b;border-radius:8px}
+.mechatronika-01 .m-source-note p{font-size:.92rem;color:#d3e6ec}
+.mechatronika-01 .m-activity-timing{background:#135668;padding:13px 18px;border-left:4px solid #ffdc76}
+.mechatronika-01 .m-chapter .m-checkpoint{margin-top:24px}
+@media(max-width:850px){.mechatronika-01 .m-step-grid{grid-template-columns:1fr}.mechatronika-01 .m-black-box{flex-direction:column}.mechatronika-01 .m-black-box>b{transform:rotate(90deg)}.mechatronika-01 .m-chapter{padding-left:0;padding-right:0}.mechatronika-01 .m-concept-lab{padding:18px}}
+@media print{.mechatronika-01 .m-black-box>div,.mechatronika-01 .m-step-grid article,.mechatronika-01 .m-concept-lab{background:#fff!important;color:#111!important;border-color:#999!important}.mechatronika-01 .m-bridge,.mechatronika-01 .m-reason{color:#111!important;background:#fff!important}.mechatronika-01 .m-black-box strong,.mechatronika-01 .m-step-grid strong{color:#111!important}}

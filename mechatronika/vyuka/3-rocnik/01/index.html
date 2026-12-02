@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Co je mechatronický systém? Výklad podle prezentace: třídicí dopravník, pět částí stroje, ovládání a regulace, automatizace a samostatný příklad.">
+  <meta name="description" content="Co je mechatronický systém? Výklad krok za krokem: od mechanizace a systému přes řídicí algoritmus, prvky mechatroniky a modely až ke zpětné vazbě.">
   <title>Téma 01 · Co je mechatronický systém? | Mechatronika a robotika</title>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../../assets/css/site.css">
   <link rel="stylesheet" href="../course.css">
   <link rel="stylesheet" href="lesson.css">
   <link rel="stylesheet" href="resource.css">
+  <link rel="stylesheet" href="learning-path.css">
 </head>
 <body data-lesson="1">
 <nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span><a href="../">3. ročník</a><span class="crumb">/ Téma 01</span></nav>
@@ -49,88 +50,62 @@
       <path d="M153 210 L164 227" stroke="#ffd400" stroke-width="2" stroke-dasharray="4 4"/>
     </svg>
   </header>
-  <section class="opening-question" aria-labelledby="question-title">
-    <div class="kicker">ZÁHADA NA ZAČÁTEK</div>
-    <h2 id="question-title">Jak stroj pozná, co má udělat?</h2>
-    <p>Po dopravníku přijíždí kovový díl. Systém ho má sám rozpoznat a přesměrovat do správného zásobníku.</p>
-    <div class="three-questions">
-      <p><span>01</span> Jak pozná kov?</p>
-      <p><span>02</span> Kdo vydá rozhodnutí?</p>
-      <p><span>03</span> Co díl fyzicky odsune?</p>
-    </div>
-    <p class="quiet">Na tyto tři otázky se během výkladu vrátíme.</p>
-  </section>
+  
+<section class="opening-question m-path-opening" aria-labelledby="question-title">
+  <div class="kicker">NA ZAČÁTEK · NEJDŘÍV VLASTNÍ ÚVAHA</div>
+  <h2 id="question-title">Co se musí změnit, aby stroj pracoval bez našeho neustálého řízení?</h2>
+  <p>Člověk může sám přesouvat výrobky, obsluhovat stroj nebo hlídat teplotu. Technika mu může pomáhat, ale kdy už jeho činnost <strong>skutečně automatizujeme</strong>? A co musí zařízení umět, aby se mohlo rozhodovat podle pravidel?</p>
+  <p>Odpověď budeme hledat v deseti navazujících krocích. Nepotřebujeme hned všechny odborné pojmy. Nejdřív pochopíme rozdíl mezi lidskou prací, mechanizací a řízením; teprve potom „otevřeme“ stroj a prozkoumáme jeho části.</p>
+</section>
+<section class="lesson-goals" id="cile" aria-labelledby="cile-title">
+  <div class="kicker">CÍL VÝKLADU</div><h2 id="cile-title">Co se v této lekci naučíš?</h2>
+  <p>Naučíš se popsat jeden celek: <strong>proč automatizace vzniká, co stroj potřebuje vědět, jak rozhoduje, co vykonává a jak pozná výsledek</strong>. Nejde o učení seznamu definic nazpaměť.</p>
+  <div class="lesson-goals-grid">
+    <article><span class="mini-label">ROZLIŠÍM</span><h3>Mechanizaci a automatizaci</h3><p>Vysvětlím, zda člověk řídí každý pohyb, nebo část řízení převzal stroj.</p></article>
+    <article><span class="mini-label">NAKRESLÍM</span><h3>Systém</h3><p>Označím vstupy, výstupy, snímače, řízení, akční člen a zdroj energie.</p></article>
+    <article><span class="mini-label">VYSVĚTLÍM</span><h3>Ovládání a regulaci</h3><p>Rozpoznám, zda systém měří skutečný výsledek a využívá zpětnou vazbu.</p></article>
+    <article><span class="mini-label">POUŽIJI</span><h3>Znalosti v praxi</h3><p>Samostatně vysvětlím jednoduchou závoru, včetně jedné možné poruchy.</p></article>
+  </div>
+  <div class="lesson-before"><strong>Co už potřebuješ znát?</strong><p>Stačí běžná představa o motoru, elektrickém obvodu a pohybu. PLC ani teorii regulace ještě ovládat nemusíš.</p></div>
+</section>
+<nav class="m-hour-map" aria-label="Tři vyučovací hodiny"><p class="kicker">MYŠLENKOVÁ CESTA · 3 × 45 MINUT</p><div class="m-hour-grid">
+  <a href="#hodina-1"><span>HODINA 1</span><strong>Proč a jak řídit</strong><small>Mechanizace → systém → algoritmus</small></a>
+  <a href="#hodina-2"><span>HODINA 2</span><strong>Co je uvnitř systému</strong><small>Mechatronika → funkční bloky → energie → dopravník</small></a>
+  <a href="#hodina-3"><span>HODINA 3</span><strong>Jak poznat výsledek</strong><small>Zpětná vazba → model → rozhodnutí → vlastní návrh</small></a>
+</div><p class="quiet">Vždy nejdřív vysvětlení, potom příklad a vlastní předpověď. Složitější výpočty můžeš otevřít jako prohloubení až ve chvíli, kdy rozumíš základnímu principu.</p></nav>
+<nav class="m-contents" aria-label="Kroky výkladu"><span class="kicker">KROK ZA KROKEM</span>
+  <a href="#duvody">01 · Proč</a><a href="#stroje">02 · Co přebírá stroj</a><a href="#system">03 · Černá skříňka</a><a href="#algoritmus">04 · Řízení</a><a href="#zaklad">05 · Mechatronika</a>
+  <a href="#casti">06 · Součásti</a><a href="#informace-energie">07 · Informace a energie</a><a href="#dopravnik">08 · Vyzkoušení</a><a href="#regulace">09 · Zpětná vazba</a><a href="#modelovani">10 · Model a rozhodnutí</a>
+</nav>
+<section class="m-hour-banner" id="hodina-1"><span>HODINA 1 · ZÁKLADNÍ PŘEDSTAVY</span><h2>Od lidské práce k automatickému řízení</h2><p><strong>Na konci:</strong> rozlišíš mechanizaci a automatizaci, pojmenuješ vstup a výstup systému a vysvětlíš jednoduchý algoritmus.</p><p>Nejdřív pochopíme, proč automatizujeme a jaký je rozdíl mezi strojem, který dodává sílu, a strojem, který vykonává část rozhodování. Pak se naučíme dívat na zařízení jako na systém.</p></section>
+<section class="m-chapter" id="duvody" data-explain-step="1">
+ <div class="chapter-num">KROK 01 / PROČ</div><h2>Proč lidé začali práci automatizovat?</h2>
+ <p class="chapter-intro">Automatizace není samoúčelná technická komplikace. Vzniká tehdy, když určitý úkol chceme vykonávat <strong>spolehlivěji, bezpečněji, rychleji nebo bez neustálého zásahu člověka</strong>.</p>
+ <p>Uvažuj o třídění stovek součástek. Člověk každý kus vezme, prohlédne a položí do správné přihrádky. To zvládne. Pokud ale úkon opakuje celé hodiny, unaví se a může chybovat. Stroj dokáže stejnou posloupnost provádět pravidelně. K výhodám automatizace patří také práce v nebezpečném prostředí nebo udržování podmínek, které by člověk těžko nepřetržitě sledoval.</p>
+ <p>Je tu však podmínka: musíme zajistit správnou funkci, dostatek energie, údržbu a přijatelnou cenu. Automatizace proto není vždy nejlepší řešení.</p>
+ <div class="m-checkpoint"><strong>Zkus vysvětlit:</strong> Proč je užitečné, aby zařízení průběžně samo měřilo a udržovalo teplotu v inkubátoru?<details><summary>Rozbor po vlastní odpovědi</summary><p>Protože potřebujeme soustavně sledovat skutečný stav a reagovat na změny. U skutečného zdravotnického zařízení by ovšem nestačil běžný výukový model: nezbytné jsou ověřené bezpečnostní funkce a dohled.</p></details></div>
+ <p class="m-bridge"><strong>Co potřebujeme pochopit dál?</strong> Stroj může člověku jen usnadnit fyzickou práci, nebo může převzít i část rozhodování. To není stejná věc.</p>
+</section>
 
-
-  <section class="lesson-goals" id="cile" aria-labelledby="cile-title">
-    <div class="kicker">NEŽ ZAČNEME</div>
-    <h2 id="cile-title">Co se v této lekci naučíš?</h2>
-    <p>Na konci nebude stačit pojmy vyjmenovat. Dokážeš je <strong>vysvětlit na skutečném zařízení</strong>.</p>
-    <div class="lesson-goals-grid">
-      <article><span class="mini-label">01 · ROZPOZNÁM</span><h3>Pět částí systému</h3><p>Na příkladu najdu snímač, řídicí jednotku, akční člen, mechaniku a zdroj energie.</p></article>
-      <article><span class="mini-label">02 · VYSVĚTLÍM</span><h3>Tok informace a energie</h3><p>Popíšu, jak stroj získá informaci, rozhodne a vykoná pohyb.</p></article>
-      <article><span class="mini-label">03 · POROVNÁM</span><h3>Ovládání a regulaci</h3><p>Na příkladu poznám, kdy systém používá zpětnou vazbu o skutečném stavu.</p></article>
-      <article><span class="mini-label">04 · POSOUDÍM</span><h3>Smysl automatizace</h3><p>Uvedu alespoň dva přínosy a dvě podmínky, za kterých má automatizace smysl.</p></article>
-    </div>
-    <div class="lesson-before">
-      <strong>Co už potřebuješ znát?</strong>
-      <p>Stačí základní představa o elektrickém obvodu a pohybu stroje. Programování PLC ani regulátory zatím znát nemusíš.</p>
-      <p><strong>Úvodní otázka:</strong> Musí každý automaticky pracující stroj také měřit výsledek své činnosti? Zkus odpovědět dříve, než se dostaneš ke kapitole o regulaci.</p>
-    </div>
-  </section>
-
-
-  <nav class="m-hour-map" aria-label="Tři vyučovací hodiny"><p class="kicker">VÝUKOVÁ CESTA · 3 × 45 MINUT</p><div class="m-hour-grid"><a href="#hodina-1"><span>01 · 45 MIN</span><strong>Rozumím systému</strong><small>Pět funkcí, informace, energie, technické schéma</small></a><a href="#hodina-2"><span>02 · 45 MIN</span><strong>Ověřuji řízení</strong><small>Dopravník, časování, porucha snímače, zpětná vazba</small></a><a href="#hodina-3"><span>03 · 45 MIN</span><strong>Navrhuji řešení</strong><small>Automatizace, závora, bezpečnost, obhajoba</small></a></div><p class="quiet">V každé hodině nejprve předpověz výsledek, potom postupně vysvětli princip, vyzkoušej ho a obhaj technické rozhodnutí. Laboratoř obsahuje další, náročnější modely.</p></nav>
-<section class="lesson-outline" id="kostra" aria-labelledby="kostra-title">
-    <div class="kicker">PŘEHLED K OPAKOVÁNÍ</div>
-    <h2 id="kostra-title">Co musíš umět vysvětlit a předvést</h2>
-    <p>Nejde o seznam definic k naučení nazpaměť. U každého bodu zkus vlastními slovy vysvětlit princip a ukázat ho na skutečném stroji.</p>
-    <div class="lesson-outline-list">
-      <details><summary><span>01</span> Co je mechatronika a proč propojuje více oborů?</summary><div class="outline-answer"><p>Mechatronika spojuje mechanickou konstrukci, elektrické a elektronické části, snímače, řízení a software do jednoho funkčního zařízení. Smyslem není přidat ke stroji počítač, ale navrhnout spolupráci všech částí tak, aby zařízení vykonalo požadovanou činnost.</p><p><strong>Předveď:</strong> Na třídicím dopravníku ukaž, co je mechanika, snímání, řízení a pohon.</p><a href="#zaklad">Přejít k výkladu</a></div></details>
-      <details><summary><span>02</span> V čem se liší ruční a programově řízený stroj?</summary><div class="outline-answer"><p>U ručního soustruhu nastavuje obsluha pohyby přímo. U CNC stroje vykonává řídicí systém program a využívá informace o poloze a stavu stroje. Oba stroje potřebují přesnou mechaniku; rozdíl je ve způsobu řízení.</p><p><strong>Předveď:</strong> Uveď jednu výhodu CNC a jednu situaci, kde je ruční práce vhodná.</p><a href="#stroje">Přejít k výkladu</a></div></details>
-      <details><summary><span>03</span> Jakých pět funkcí hledáme v mechatronickém systému?</summary><div class="outline-answer"><p>Snímač získává informaci, řídicí jednotka rozhoduje podle programu, akční člen mění povel ve fyzickou činnost, mechanika pohyb přenáší a zdroj energie umožňuje provoz. Jedna skutečná součást může plnit více funkcí.</p><p><strong>Nakresli:</strong> Snímač → řídicí jednotka → akční člen → mechanika; doplň zdroj energie.</p><a href="#casti">Přejít k výkladu</a></div></details>
-      <details><summary><span>04</span> Jak projde informace třídicím dopravníkem?</summary><div class="outline-answer"><p>Snímač rozpozná vlastnost dílu a pošle signál řídicí jednotce. PLC podle pravidla aktivuje nebo neaktivuje vyřazovací pohon. Když je signál snímače chybný, může být výsledek špatný i při správném programu.</p><p><strong>Vyzkoušej:</strong> Kovový díl se zapnutým a vypnutým snímačem.</p><a href="#dopravnik">Přejít k výkladu</a></div></details>
-      <details><summary><span>05</span> Jaký je rozdíl mezi ovládáním a regulací?</summary><div class="outline-answer"><p>Automatické ovládání může vykonat předem určený povel bez měření výsledku, například sepnutí topení na čas. Regulace využívá zpětnou vazbu: měří skutečný stav a podle něj mění zásah. V modelu termostat vypne topení po dosažení nastavené teploty.</p><p><strong>Nakresli:</strong> Regulátor → topení → místnost → snímač teploty → regulátor.</p><a href="#regulace">Přejít k výkladu</a></div></details>
-      <details><summary><span>06</span> Proč automatizujeme a kdy to nemusí dávat smysl?</summary><div class="outline-answer"><p>Automatizace může zlepšit opakovatelnost, výkon a bezpečnost. Před nasazením však musíme posoudit náklady, údržbu, spolehlivost a rizika. U tisíců stejných výrobků se investice může vyplatit; u jednorázové opravy nemusí.</p><p><strong>Obhaj:</strong> Dva přínosy a dvě podmínky zavedení automatizace.</p><a href="#automatizace">Přejít k výkladu</a></div></details>
-      <details><summary><span>07</span> Dokážeš rozebrat parkovací závoru?</summary><div class="outline-answer"><p>Urči detekci vozidla, rozhodnutí řídicí jednotky, motor, rameno závory a napájení. Nezapomeň na samostatné bezpečnostní opatření proti zavření do vozidla.</p><p><strong>Předveď:</strong> Blokové schéma, tok signálů a návrh detekce překážky.</p><a href="#zavora">Přejít k příkladu</a></div></details>
-    </div>
-    <p class="outline-footer">Chceš si principy samostatně vyzkoušet? <a href="laborator/">Otevři Laboratoř</a>. K opakování bez simulací slouží <a href="studijni-material/">studijní text</a>.</p>
-  </section>
-
-  <nav class="m-contents" aria-label="Obsah tématu">
-    <span class="kicker">V TOMTO TÉMATU</span>
-    <a href="#cile">Cíle lekce</a>
-    <a href="#kostra">Co musíš umět</a>
-    <a href="#zaklad">Co je mechatronika</a>
-    <a href="#stroje">Klasický a mechatronický stroj</a>
-    <a href="#casti">Pět částí systému</a>
-    <a href="#dopravnik">Třídicí dopravník</a>
-    <a href="#regulace">Ovládání a regulace</a>
-    <a href="#automatizace">Smysl automatizace</a>
-    <a href="#zavora">Samostatný příklad</a>
-    <a href="#overeni">Ověření znalostí</a>
-  </nav>
-
-  <section class="m-hour-banner" id="hodina-1"><span>HODINA 1 · 45 MINUT</span><h2>Jak poznáme mechatronický systém?</h2><p><strong>Na konci:</strong> na neznámém zařízení určíš snímač, řídicí jednotku, pohon, mechaniku a zdroj energie; rozlišíš informační a energetickou cestu.</p><p><strong>Nejdřív si tipni:</strong> Kdybychom odpojili snímač, poběží motor? A kdybychom odpojili zdroj energie motoru, může PLC stále správně vyhodnotit vstup?</p></section>
-<section class="m-chapter" id="zaklad">
-    <div class="chapter-num">01 / ZÁKLADNÍ POJEM</div>
-    <h2>Mechatronika propojuje obory</h2>
-    <p class="chapter-intro">Mechatronika vzniká <strong>promyšlenou spoluprací</strong> mechanických, elektrických, elektronických a informačně-řídicích částí. Nestačí jen přidat ke stroji počítač.</p>
-    <div class="four-disciplines">
-      <article><span class="mini-label">MECHANIKA</span><h3>Konstrukce a pohyb</h3><p>Jak se stroj pohybuje, přenáší síly a vykonává práci.</p></article>
-      <article><span class="mini-label">ELEKTROTECHNIKA</span><h3>Snímače a obvody</h3><p>Jak měříme, přenášíme signály a dodáváme energii.</p></article>
-      <article><span class="mini-label">INFORMATIKA</span><h3>Program a data</h3><p>Jak jsou popsána pravidla a zpracovávány informace.</p></article>
-      <article><span class="mini-label">ŘÍZENÍ</span><h3>Rozhodování</h3><p>Jak systém vybírá požadovanou činnost a reaguje na změny.</p></article>
-    </div>
-    <figure class="flow-figure" aria-label="Zjednodušený tok informací a činnosti">
-      <figcaption>Společný princip mnoha mechatronických systémů</figcaption>
-      <div class="flow-chain"><div><b>SNÍMAČ</b><span>získá informaci</span></div><span class="flow-arrow" aria-hidden="true">→</span><div><b>ŘÍDICÍ JEDNOTKA</b><span>rozhodne</span></div><span class="flow-arrow" aria-hidden="true">→</span><div><b>AKČNÍ ČLEN</b><span>vykoná činnost</span></div></div>
-      <p class="figure-note">Mechanika provádí pohyb. Energie umožňuje činnost. Zpětná vazba může informovat o výsledku.</p>
-    </figure>
-    <p class="takeaway"><strong>Podstatné:</strong> Mechatronický systém je jeden fungující celek, ne jen seznam součástek.</p>
-  </section>
-
-  <section class="m-chapter" id="stroje">
+<section class="m-chapter m-stages" id="urovne" data-explain-step="2">
+ <div class="chapter-num">KROK 02 / CO PŘEBÍRÁ STROJ</div><h2>Od nástroje přes mechanizaci k automatizaci</h2>
+ <p class="chapter-intro">Nejde především o to, zda má zařízení motor. Ptej se: <strong>Kdo dodává sílu a kdo rozhoduje, co se má stát?</strong></p>
+ <div class="m-step-grid">
+   <article><strong>1 · Nástroj (instrumentace)</strong><p>Člověk otáčí klikou ručního navijáku. Sám dodává sílu i řídí pohyb. Učebnice tento stupeň označuje jako instrumentaci.</p></article>
+   <article><strong>2 · Mechanizace</strong><p>Elektrický naviják zvedá břemeno motorem, ale člověk tlačítkem určuje, kdy se má rozběhnout a zastavit.</p></article>
+   <article><strong>3 · Automatizace</strong><p>Naviják po spuštění sám zastaví při dosažení horní polohy, protože snímač a řídicí logika vyhodnotí podmínku.</p></article>
+ </div>
+ <p>Automatizace může být <strong>částečná</strong>: stroj přebírá jen některé řídicí úkony. A automaticky řízené zařízení nemusí obsahovat počítač. Mechanické automatické regulátory existovaly dávno před elektronikou.</p>
+ <div class="m-concept-lab" id="m-concept-lab">
+  <h3>Vyzkoušej: co zařízení přebírá?</h3>
+  <p>Přečti situaci a vyber jednu odpověď. Vysvětlení se ukáže až po tvém rozhodnutí.</p>
+  <p id="m-concept-counter" class="quiet">Situace 1 ze 3</p><p id="m-concept-prompt" class="m-concept-prompt">Člověk otáčí klikou navijáku a zvedá břemeno.</p>
+  <div role="group" aria-label="Zařazení způsobu práce" class="m-concept-choices"><button type="button" data-concept-choice="tool">Nástroj</button><button type="button" data-concept-choice="mech">Mechanizace</button><button type="button" data-concept-choice="auto">Automatizace</button></div>
+  <p id="m-concept-feedback" role="status" aria-live="polite">Vyber odpověď.</p><button id="m-concept-next" type="button" disabled>Další situace →</button>
+ </div>
+ <p class="m-bridge"><strong>Co potřebujeme pochopit dál?</strong> Jak technicky popíšeme zařízení, v němž některé děje a rozhodnutí probíhají automaticky?</p>
+</section>
+<details class="m-optional"><summary>Doplňující příklad: ruční soustruh versus CNC stroj (co řídí pohyb?)</summary><section class="m-chapter" id="stroje">
     <div class="chapter-num">02 / SROVNÁNÍ</div>
     <h2>Klasický stroj × mechatronický stroj</h2>
     <p>Oba mohou vykonávat stejnou práci. Liší se především způsobem, jak se jejich pohyb řídí. Podívejme se například na obrábění materiálu.</p>
@@ -147,11 +122,48 @@
       </article>
     </div>
     <p class="quiet">Nejde o dělení na „hloupý“ a „chytrý“ stroj. Oba mají mechaniku. Rozdíl je v propojení automatického řízení, snímání a pohonů.</p>
-  </section>
+  </section></details>
 
-  <section class="m-chapter" id="casti">
-    <div class="chapter-num">03 / ANATOMIE SYSTÉMU</div>
-    <h2>Pět stavebních částí</h2>
+<section class="m-chapter" id="system" data-explain-step="3">
+ <div class="chapter-num">KROK 03 / VSTUPY A VÝSTUPY</div><h2>Systém můžeme nejprve zkoumat jako černou skříňku</h2>
+ <p class="chapter-intro">Nemusíme hned vědět, co je uvnitř. Nejprve se podívejme, <strong>co do zařízení vstupuje a jak reaguje</strong>. To je výchozí myšlenka systémového pohledu.</p>
+ <div class="m-black-box" role="img" aria-label="Vstupy vstupují do systému, ze systému vycházejí výstupy"><div><small>VSTUPY</small><strong>Co přichází?</strong><span>povel, součástka, informace</span></div><b aria-hidden="true">→</b><div class="m-black-centre"><small>SYSTÉM</small><strong>Co se uvnitř děje?</strong><span>zatím nevíme</span></div><b aria-hidden="true">→</b><div><small>VÝSTUPY</small><strong>Co pozorujeme?</strong><span>pohyb, třídění, změna stavu</span></div></div>
+ <p>Například u automatických dveří je vstupem přítomnost člověka a výstupem otevření dveří. Zkoumáme chování, nikoli zatím každou součástku. <strong>Systém</strong> tvoří prvky a jejich vzájemné vazby. <strong>Struktura</strong> popisuje propojení prvků, <strong>chování</strong> popisuje reakce na vstupy.</p>
+ <p>Do systému může také vstupovat materiál a energie. Konkrétní vstupy a výstupy závisejí na tom, kde vymezíme hranice zkoumaného celku. Právě proto je potřeba každý diagram správně popsat.</p>
+ <div class="m-checkpoint"><strong>Představ si parkovací závoru:</strong> Který podnět může být vstupem a co je jejím pozorovatelným výstupem?<details><summary>Jedno možné řešení</summary><p>Vstup: přítomnost vozidla a platné oprávnění k vjezdu. Výstup: změna polohy závory. Pokud se rameno nezvedne, ze samotného pozorování ještě nepoznáme, zda selhal snímač, řízení nebo pohon.</p></details></div>
+ <p class="m-bridge"><strong>Co potřebujeme pochopit dál?</strong> Vstup sám o sobě neurčí správnou reakci. Systém potřebuje cíl a pravidlo rozhodování.</p>
+</section>
+
+<section class="m-chapter" id="algoritmus" data-explain-step="4">
+ <div class="chapter-num">KROK 04 / JAK VZNIKÁ ROZHODNUTÍ</div><h2>Co znamená řídit proces a co je algoritmus?</h2>
+ <p class="chapter-intro"><strong>Řízení</strong> znamená ovlivňovat děj tak, aby dosáhl požadovaného cíle. Aby automat věděl, jak postupovat, musí mít srozumitelně stanovená pravidla. Jejich uspořádaný popis je <strong>algoritmus řízení</strong>.</p>
+ <p>Uvažuj o třídicím dopravníku. Jednoduché pravidlo zní: když snímač nahlásí kovový díl, aktivuj vyřazovač; jinak nech díl pokračovat. Řídicí jednotka se nerozhoduje podle toho, co by si sama „myslela“ o materiálu. Vyhodnocuje dostupný <strong>signál</strong> podle zadaného pravidla.</p>
+ <div class="m-algorithm"><span>VSTUP: snímač hlásí kov?</span><strong>ANO → aktivuj vyřazovací pohon</strong><strong>NE → nech výrobek pokračovat</strong></div>
+ <p>Řídicí funkci může vykonávat mechanický regulátor, elektrický obvod nebo program v PLC či mikrořadiči. <strong>Automatizace není synonymum programování</strong>, přestože software je v dnešní mechatronice častý.</p>
+ <div class="m-checkpoint"><strong>Zkus předpovědět:</strong> Kovový díl přijede ke snímači, ale vadný snímač vyšle signál „nekov“. Co provede správně fungující program?<details><summary>Vysvětlení</summary><p>Dodrží zadané pravidlo pro signál „nekov“ a vyřazovač nespustí. Výsledek může být chybný, i když algoritmus pracuje přesně podle zadání. Později si tuto situaci vyzkoušíme.</p></details></div>
+ <p class="m-bridge"><strong>Co potřebujeme pochopit dál?</strong> Zatím známe princip rozhodování zvenčí. Teď se podívejme, co musí být uvnitř stroje, aby mohl informaci získat a povel vykonat.</p>
+</section>
+<section class="m-hour-banner" id="hodina-2"><span>HODINA 2 · OTEVŘEME SYSTÉM</span><h2>Jak se rozhodnutí změní ve fyzickou činnost?</h2><p><strong>Na konci:</strong> na neznámém zařízení poznáš pět funkcí a rozlišíš tok informace od přenosu energie.</p><p>Mechatronika propojuje obory. Uvnitř funkčního celku musíme rozeznat snímač, řídicí jednotku, pohon, mechaniku a zdroj energie; pak je vyzkoušíme v modelu.</p></section><section class="m-chapter" data-explain-step="05" id="zaklad">
+    <div class="chapter-num">KROK 05 / MECHATRONIKA</div>
+    <h2>Mechatronika propojuje obory</h2><p class="m-reason"><strong>Proč teď právě tohle?</strong> Už víme, co znamená řízení. Nyní se podíváme, jak různé technické obory společně tvoří jeden funkční celek.</p>
+    <p class="chapter-intro">Mechatronika vzniká <strong>promyšlenou spoluprací</strong> mechanických, elektrických, elektronických a informačně-řídicích částí. Nestačí jen přidat ke stroji počítač.</p>
+    <div class="four-disciplines">
+      <article><span class="mini-label">MECHANIKA</span><h3>Konstrukce a pohyb</h3><p>Jak se stroj pohybuje, přenáší síly a vykonává práci.</p></article>
+      <article><span class="mini-label">ELEKTROTECHNIKA</span><h3>Snímače a obvody</h3><p>Jak měříme, přenášíme signály a dodáváme energii.</p></article>
+      <article><span class="mini-label">INFORMATIKA</span><h3>Program a data</h3><p>Jak jsou popsána pravidla a zpracovávány informace.</p></article>
+      <article><span class="mini-label">ŘÍZENÍ</span><h3>Rozhodování</h3><p>Jak systém vybírá požadovanou činnost a reaguje na změny.</p></article>
+    </div>
+    <figure class="flow-figure" aria-label="Zjednodušený tok informací a činnosti">
+      <figcaption>Společný princip mnoha mechatronických systémů</figcaption>
+      <div class="flow-chain"><div><b>SNÍMAČ</b><span>získá informaci</span></div><span class="flow-arrow" aria-hidden="true">→</span><div><b>ŘÍDICÍ JEDNOTKA</b><span>rozhodne</span></div><span class="flow-arrow" aria-hidden="true">→</span><div><b>AKČNÍ ČLEN</b><span>vykoná činnost</span></div></div>
+      <p class="figure-note">Mechanika provádí pohyb. Energie umožňuje činnost. Zpětná vazba může informovat o výsledku.</p>
+    </figure>
+    <p class="takeaway"><strong>Podstatné:</strong> Mechatronický systém je jeden fungující celek, ne jen seznam součástek.</p>
+  <div class="m-checkpoint"><strong>Ověř si pochopení:</strong> Je mechatronika jen mechanický stroj s přidaným počítačem?<details><summary>Otevři až po vlastní odpovědi</summary><p>Ne. Zásadní je účelné propojení mechaniky, elektroniky, snímání, řízení a programu do jednoho fungujícího celku.</p></details></div><p class="m-bridge"><strong>Co potřebujeme pochopit dál?</strong> Takový celek musí být složen z konkrétních funkčních částí.</p></section>
+
+  <section class="m-chapter" data-explain-step="06" id="casti">
+    <div class="chapter-num">KROK 06 / PĚT FUNKCÍ</div>
+    <h2>Pět stavebních částí</h2><p class="m-reason"><strong>Proč teď právě tohle?</strong> Po pohledu zvenčí otevřeme černou skříňku a postupně sledujeme, kdo zjišťuje stav, kdo rozhoduje a kdo provádí pohyb.</p>
     <p class="chapter-intro">U každého mechatronického zařízení hledej těchto pět funkcí. Jedna součást přitom někdy může zastávat více rolí.</p>
     <div class="five-parts">
       <article><span>01</span><h3>Snímač</h3><p>Co se právě děje?</p></article>
@@ -170,16 +182,15 @@
       </article>
     </div>
     <p class="takeaway"><strong>Rozlišuj:</strong> Signál nese informaci. Energie umožňuje vykonat práci.</p>
-  </section>
+  <div class="m-checkpoint"><strong>Ověř si pochopení:</strong> Co udělá stroj, pokud PLC vyšle správný povel, ale zdroj energie pohonu je odpojen?<details><summary>Otevři až po vlastní odpovědi</summary><p>Řídicí informace může být správná, ale pohyb nevznikne, protože výkonový obvod nedodá energii.</p></details></div><p class="m-bridge"><strong>Co potřebujeme pochopit dál?</strong> Musíme proto odlišit cestu informace od cesty energie.</p></section>
 
-  <section class="m-deep" id="informace-energie"><div class="kicker">TECHNICKÉ SCHÉMA · JAKÉ ŠIPKY KAM VEDOU?</div><h2>Informace a energie putují různými cestami</h2><p>V blokovém schématu je důležité odlišit <strong>informaci</strong> (co má stroj udělat) od <strong>energie</strong> (čím fyzicky vykoná práci). Řídicí jednotka často neposílá do motoru potřebný výkon přímo. Vydá povel vhodnému výkonovému prvku nebo pohonu, který má vlastní napájení. Snímač a PLC přitom také potřebují elektrickou energii pro svou činnost.</p>
+  <section class="m-deep" data-explain-step="7" id="informace-energie"><div class="kicker">TECHNICKÉ SCHÉMA · JAKÉ ŠIPKY KAM VEDOU?</div><h2>Informace a energie putují různými cestami</h2><p>V blokovém schématu je důležité odlišit <strong>informaci</strong> (co má stroj udělat) od <strong>energie</strong> (čím fyzicky vykoná práci). Řídicí jednotka často neposílá do motoru potřebný výkon přímo. Vydá povel vhodnému výkonovému prvku nebo pohonu, který má vlastní napájení. Snímač a PLC přitom také potřebují elektrickou energii pro svou činnost.</p>
 <figure class="m-technical-figure"><svg viewBox="0 0 920 320" role="img" aria-labelledby="mech-block-title mech-block-desc"><title id="mech-block-title">Tok informace a energie v třídicím dopravníku</title><desc id="mech-block-desc">V horní řadě jsou snímač, PLC, výkonový člen s motorem a mechanika. Modré šipky nesou informaci. Žluté šipky ze zdroje 24 V vedou k elektronice a pohonu; skutečné napájení závisí na konkrétním zařízení.</desc><g fill="#063e4d" stroke="#57cde4" stroke-width="2"><rect x="28" y="46" width="172" height="96" rx="8"/><rect x="252" y="46" width="160" height="96" rx="8"/><rect x="463" y="46" width="188" height="96" rx="8"/><rect x="702" y="46" width="185" height="96" rx="8"/></g><g font-size="18" font-weight="700" fill="#fff" text-anchor="middle"><text x="114" y="83">SNÍMAČ</text><text x="114" y="110" font-size="15" font-weight="400">zjistí díl</text><text x="332" y="83">PLC</text><text x="332" y="110" font-size="15" font-weight="400">rozhodne</text><text x="557" y="78">VÝKONOVÝ</text><text x="557" y="101">ČLEN + MOTOR</text><text x="557" y="122" font-size="14" font-weight="400">vykoná povel</text><text x="794" y="83">MECHANIKA</text><text x="794" y="110" font-size="15" font-weight="400">odsune díl</text></g><g stroke="#57cde4" stroke-width="4" fill="none" stroke-linecap="round"><path d="M200 94 H252 M412 94 H463"/><path d="m242 87 10 7-10 7 M453 87 10 7-10 7"/></g><path d="M651 94 H702" stroke="#ffda67" stroke-width="4" fill="none"/><path d="m692 87 10 7-10 7" fill="none" stroke="#ffda67" stroke-width="4"/><g fill="#ffda67" font-size="15" text-anchor="middle"><text x="226" y="39">signál</text><text x="437" y="39">povel</text><text x="676" y="39">pohyb</text></g><rect x="345" y="220" width="220" height="70" rx="8" fill="#3d3717" stroke="#ffda67" stroke-width="2"/><text x="455" y="247" font-size="17" font-weight="700" fill="#ffda67" text-anchor="middle">ZDROJ ENERGIE</text><text x="455" y="271" font-size="14" fill="#fff" text-anchor="middle">např. 24 V DC</text><g stroke="#ffda67" stroke-width="3" fill="none" stroke-dasharray="7 5"><path d="M400 220 V185 H114 V142 M455 220 V142 M514 220 V185 H557 V142"/></g><g fill="#fff" font-size="14"><text x="35" y="186">Modrá: informace</text><text x="35" y="210" fill="#ffda67">Žlutá: energie / pohyb</text></g></svg><figcaption>Principové schéma, nikoli návod k zapojení. Výkonový člen, motor, snímače i PLC musí být napájeny a zapojeny podle dokumentace; 24 V je zde pouze ilustrativní příklad.</figcaption></figure>
 <div class="m-solved"><h3>Řešený příklad: proč výstup PLC nestačí na motor?</h3><p>Modelový motor potřebuje <strong>24 V a 2 A</strong>. Elektrický příkon při těchto hodnotách je <strong>P = U × I = 24 × 2 = 48 W</strong>. Uvažuj výstup řídicí jednotky, který smí podle dokumentace spínat nejvýše <strong>0,2 A</strong>. Motor s požadavkem 2 A na takový výstup nesmíme přímo připojit. Potřebujeme vhodný výkonový člen s odpovídajícím jištěním a ochranou, řízený povelem z PLC.</p><p>Číslo 48 W představuje <strong>elektrický příkon v daném bodě</strong>, nikoli zaručený mechanický výkon na hřídeli. Ztráty a rozběhový proud v tomto jednoduchém příkladu neuvažujeme.</p></div>
 <div class="m-checkpoint"><strong>Nejdřív odpověz:</strong> Pokud PLC pošle logickou jedničku, znamená to, že motor má automaticky dost energie k pohybu?<details><summary>Vysvětlení</summary><p>Ne. Logická jednička je informace, respektive povel. Výkon dodává správně dimenzovaný napájecí a výkonový obvod. Motor, pohon a mechanika musí být provozuschopné.</p></details></div></section>
-<section class="m-hour-banner" id="hodina-2"><span>HODINA 2 · 45 MINUT</span><h2>Kdy nestačí správné rozhodnutí PLC?</h2><p><strong>Na konci:</strong> rozebereš poruchu snímače, vypočítáš čas pro průjezd dílu mezi snímačem a vyřazovačem a vysvětlíš rozdíl mezi ovládáním a regulací.</p><p><strong>Nejdřív si tipni:</strong> Může dopravník třídit špatně, přestože program i snímač fungují správně?</p></section>
-<section class="m-chapter" id="dopravnik">
-    <div class="chapter-num">04 / PŘÍPADOVÁ STUDIE</div>
-    <h2>Celý systém: třídicí dopravník</h2>
+<section class="m-chapter" data-explain-step="08" id="dopravnik">
+    <div class="chapter-num">KROK 08 / FUNKCE V PRAXI</div>
+    <h2>Celý systém: třídicí dopravník</h2><p class="m-reason"><strong>Proč teď právě tohle?</strong> Známe samostatné funkce. Teď je spojíme do celého řetězce a vyzkoušíme, co se stane, když některý vstup selže.</p>
     <p>Vraťme se k našemu kovovému dílu. Dopravník přiváží výrobky, snímač poskytuje informaci, řídicí jednotka vyhodnotí pravidlo a vyřazovací pohon díl přesměruje.</p>
     <div class="conveyor-lab" id="conveyor-lab">
       <div class="lab-header">
@@ -223,16 +234,16 @@
       <li><b>Díl skončí ve správném místě.</b> Stroj vykoná určenou činnost.</li>
     </ol>
     <p class="takeaway"><strong>Důležitý princip:</strong> Program může být správný, ale když snímač nedodá správnou informaci, může být výsledek chybný.</p>
-  </section>
+  <div class="m-checkpoint"><strong>Ověř si pochopení:</strong> Jak poznáme, že vadný snímač může zůstat skrytý u nekovového dílu?<details><summary>Otevři až po vlastní odpovědi</summary><p>Nekovový díl může skončit ve správném zásobníku i při poruše. Správný výsledek jednoho kusu sám o sobě neprokazuje funkčnost snímače.</p></details></div><p class="m-bridge"><strong>Co potřebujeme pochopit dál?</strong> Dosud jsme ověřovali rozhodnutí a výsledek. Jak může systém průběžně sledovat skutečný stav?</p></section>
 
-  <section class="m-deep" id="casovani"><div class="kicker">OD ROZHODNUTÍ K POHYBU · ČASOVÁ REZERVA</div><h2>Správná informace musí přijít také včas</h2><p>Dosavadní model dopravníku ukazuje <strong>logické rozhodnutí</strong>: kov → vyřadit, nekov → nevyřadit. Ve skutečné lince se však díl pohybuje. Mezi snímačem a vyřazovačem je vzdálenost a jednotlivé prvky potřebují určitý čas na reakci. Proto může selhat i logicky správný systém, pokud není správně navrženo časování.</p>
+  <details class="m-optional"><summary>Náročnější výpočet: když řídicí systém rozhodne správně, ale pozdě</summary><section class="m-deep" id="casovani"><div class="kicker">OD ROZHODNUTÍ K POHYBU · ČASOVÁ REZERVA</div><h2>Správná informace musí přijít také včas</h2><p>Dosavadní model dopravníku ukazuje <strong>logické rozhodnutí</strong>: kov → vyřadit, nekov → nevyřadit. Ve skutečné lince se však díl pohybuje. Mezi snímačem a vyřazovačem je vzdálenost a jednotlivé prvky potřebují určitý čas na reakci. Proto může selhat i logicky správný systém, pokud není správně navrženo časování.</p>
 <figure class="m-technical-figure"><svg viewBox="0 0 880 238" role="img" aria-labelledby="timing-title timing-desc"><title id="timing-title">Časování dílu mezi snímačem a vyřazovačem</title><desc id="timing-desc">Díl jede na pásu od snímače k vyřazovači. Vzdálenost je 0,8 metru a rychlost 0,4 metru za sekundu, tedy doba jízdy 2 sekundy. Součet latencí je 0,32 sekundy.</desc><rect x="35" y="83" width="800" height="52" fill="#145568" stroke="#55c9e2" stroke-width="2"/><g stroke="#ffda67" stroke-width="3"><path d="M168 54 V158 M682 54 V158"/><path d="M168 176 H682"/><path d="m180 169-12 7 12 7 M670 169l12 7-12 7"/></g><rect x="143" y="59" width="50" height="22" fill="#063d4b" stroke="#55c9e2"/><rect x="658" y="59" width="50" height="22" fill="#063d4b" stroke="#55c9e2"/><rect x="273" y="89" width="47" height="39" fill="#c7d7dc" stroke="#fff"/><path d="M349 108 H450" stroke="#ffda67" stroke-width="4"/><path d="m439 100 11 8-11 8" stroke="#ffda67" stroke-width="4" fill="none"/><g fill="#fff" font-size="17" text-anchor="middle"><text x="168" y="42">SNÍMAČ</text><text x="682" y="42">VYŘAZOVAČ</text><text x="425" y="201" fill="#ffda67">d = 0,8 m</text><text x="425" y="226">v = 0,4 m/s → t = 2 s</text></g></svg><figcaption>Výukový model jedné součástky na pásu. Nezobrazuje skutečnou délku dílu, přesnou geometrii vyřazovače, zrychlení pásu ani více výrobků současně.</figcaption></figure>
 <div class="m-solved"><h3>Řešený příklad: bude mít vyřazovač čas?</h3><ol><li>Snímač je <strong>0,8 m</strong> před vyřazovačem, pás se pohybuje rychlostí <strong>0,4 m/s</strong>.</li><li>Doba jízdy: <strong>t = s/v = 0,8/0,4 = 2,00 s</strong>.</li><li>Uvažuj zpoždění detekce <strong>0,05 s</strong>, reakci řídicí jednotky <strong>0,02 s</strong> a dobu potřebnou k pohybu vyřazovače <strong>0,25 s</strong>. Součet je <strong>0,32 s</strong>.</li><li>V jednoduchém modelu zbývá rezerva <strong>2,00 − 0,32 = 1,68 s</strong>. Při rychlosti pásu <strong>3 m/s</strong> je však průjezd 0,8/3 ≈ <strong>0,267 s</strong>, což je méně než 0,32 s. Reakce by byla pozdě.</li></ol><p><strong>Důležité:</strong> Nestačí jen porovnat časy. Skutečné řízení musí vyřazovač také <strong>spustit ve správný okamžik</strong>, aby zasáhl správný díl. Zde kontrolujeme pouze minimální časovou možnost reakce, nikoli celý synchronizační algoritmus.</p></div>
 <table class="m-data-table"><thead><tr><th>Rychlost pásu</th><th>Doba do vyřazovače</th><th>Reakce</th><th>Časová rezerva</th></tr></thead><tbody><tr><td>0,4 m/s</td><td>2,00 s</td><td>0,32 s</td><td>1,68 s</td></tr><tr><td>1,0 m/s</td><td>0,80 s</td><td>0,32 s</td><td>0,48 s</td></tr><tr><td>3,0 m/s</td><td>0,267 s</td><td>0,32 s</td><td>−0,053 s: pozdě</td></tr></tbody></table>
-<div class="m-checkpoint"><strong>Vypočti bez nápovědy:</strong> Co se změní, když pás pojede 2 m/s? A co když snímač přestane kov rozpoznávat?<details><summary>Výpočet a interpretace</summary><p>t = 0,8/2 = 0,4 s; rezerva 0,4 − 0,32 = <strong>0,08 s</strong>. Při poruše snímače model vyřazovač pro kov nespustí bez ohledu na dostatek času. Správné časování nenahradí správnou informaci.</p></details></div></section>
-<section class="m-chapter" id="regulace">
-    <div class="chapter-num">05 / OVLÁDÁNÍ A REGULACE</div>
-    <h2>Proveď povel, nebo sleduj výsledek?</h2>
+<div class="m-checkpoint"><strong>Vypočti bez nápovědy:</strong> Co se změní, když pás pojede 2 m/s? A co když snímač přestane kov rozpoznávat?<details><summary>Výpočet a interpretace</summary><p>t = 0,8/2 = 0,4 s; rezerva 0,4 − 0,32 = <strong>0,08 s</strong>. Při poruše snímače model vyřazovač pro kov nespustí bez ohledu na dostatek času. Správné časování nenahradí správnou informaci.</p></details></div></section></details>
+<section class="m-hour-banner" id="hodina-3"><span>HODINA 3 · VÝSLEDEK A TECHNICKÉ ROZHODNUTÍ</span><h2>Proč někdy nestačí správně vykonaný povel?</h2><p><strong>Na konci:</strong> porovnáš ovládání a regulaci, vysvětlíš hranice modelu a načrtneš vlastní jednoduché schéma.</p><p>Ukážeme si zpětnou vazbu, hranice modelu a vlastní návrh funkčního zařízení. Cílem je souvislé vysvětlení, ne odškrtání definic.</p></section><section class="m-chapter" data-explain-step="09" id="regulace">
+    <div class="chapter-num">KROK 09 / ZPĚTNÁ VAZBA</div>
+    <h2>Proveď povel, nebo sleduj výsledek?</h2><p class="m-reason"><strong>Proč teď právě tohle?</strong> Když stroj vykoná povel, nemusí to ještě znamenat, že dosáhl požadované hodnoty. Rozhodující je, jestli výsledek měří a vrací jej do řízení.</p>
     <p><strong>Ovládání</strong> znamená provést určený povel. Například časovač zapne topení na deset minut, aniž by musel měřit teplotu v místnosti.</p>
     <p><strong>Regulace</strong> používá zpětnou vazbu: termostat porovnává skutečnou teplotu s požadovanou a podle rozdílu zapíná nebo vypíná topení.</p>
     <div class="heating-lab">
@@ -255,17 +266,26 @@
       <p class="quiet">Časovač je zde právě v zapnutém desetiminutovém intervalu. Čas neplyne a model nepočítá, jak rychle se místnost ohřeje. Termostat ukazuje zjednodušené dvoupolohové řízení bez hystereze.</p>
     </div>
     <p class="takeaway"><strong>Zapamatuj si:</strong> Regulace měří skutečný stav a využívá jej pro další rozhodování. Automatické ovládání se bez této zpětné vazby může obejít.</p>
-  </section>
+  <div class="m-checkpoint"><strong>Ověř si pochopení:</strong> Proč je časovač automatický, ale nemusí jít o regulaci?<details><summary>Otevři až po vlastní odpovědi</summary><p>Časovač vykoná předem daný časový povel bez měření skutečné teploty. Termostat měřenou teplotu vyhodnocuje a podle ní upravuje zásah.</p></details></div><p class="m-bridge"><strong>Co potřebujeme pochopit dál?</strong> Využíváme schémata a modely, ale co přesně dokážou a co už ne?</p></section>
 
-  <section class="m-deep" id="zpetna-vazba"><div class="kicker">SCHÉMA · OTEVŘENÁ A UZAVŘENÁ SMYČKA</div><h2>Co se stane, když se skutečnost liší od plánu?</h2><p>Časovač může dát povel <strong>TOPIT</strong>, ale neví, zda místnost skutečně dosáhla požadované teploty. Termostat má snímač, který vrací údaj o skutečném stavu. Regulátor tento údaj porovnává s požadovanou hodnotou. Pokud je teplota příliš nízká, v našem modelu topení zapne; pokud dosáhne požadované hodnoty, vypne.</p>
+  <details class="m-optional"><summary>Prohloubení: regulační schéma a hystereze termostatu</summary><section class="m-deep" id="zpetna-vazba"><div class="kicker">SCHÉMA · OTEVŘENÁ A UZAVŘENÁ SMYČKA</div><h2>Co se stane, když se skutečnost liší od plánu?</h2><p>Časovač může dát povel <strong>TOPIT</strong>, ale neví, zda místnost skutečně dosáhla požadované teploty. Termostat má snímač, který vrací údaj o skutečném stavu. Regulátor tento údaj porovnává s požadovanou hodnotou. Pokud je teplota příliš nízká, v našem modelu topení zapne; pokud dosáhne požadované hodnoty, vypne.</p>
 <figure class="m-technical-figure"><svg viewBox="0 0 900 288" role="img" aria-labelledby="feedback-title feedback-desc"><title id="feedback-title">Uzavřená regulační smyčka teploty</title><desc id="feedback-desc">Požadovaná teplota vstupuje do regulátoru, který ovládá topení a tím místnost. Snímač teploty vrací měřenou teplotu do regulátoru, čímž vzniká zpětná vazba.</desc><g fill="#073c4b" stroke="#55c9e2" stroke-width="2"><rect x="215" y="51" width="170" height="85" rx="7"/><rect x="473" y="51" width="155" height="85" rx="7"/><rect x="710" y="51" width="160" height="85" rx="7"/><rect x="485" y="210" width="150" height="60" rx="7"/></g><g fill="#fff" font-size="17" font-weight="700" text-anchor="middle"><text x="300" y="87">REGULÁTOR</text><text x="300" y="112" font-size="14" font-weight="400">porovnává</text><text x="550" y="87">TOPENÍ</text><text x="550" y="112" font-size="14" font-weight="400">dodává teplo</text><text x="790" y="87">MÍSTNOST</text><text x="790" y="112" font-size="14" font-weight="400">skutečný stav</text><text x="560" y="245">SNÍMAČ</text></g><g fill="none" stroke="#55c9e2" stroke-width="4"><path d="M140 95 H215 M385 95 H473 M628 95 H710"/><path d="m205 88 10 7-10 7 M463 88l10 7-10 7 M700 88l10 7-10 7"/></g><g stroke="#ffda67" stroke-width="3" fill="none"><path d="M790 136 V240 H635 M485 240 H300 V136"/><path d="m645 233-10 7 10 7 M293 146l7-10 7 10"/></g><g fill="#fff" font-size="15"><text x="14" y="86">POŽADOVÁNO</text><text x="48" y="108" fill="#ffda67">22 °C</text><text x="675" y="232" fill="#ffda67">měření</text><text x="322" y="192" fill="#ffda67">zpětná vazba</text></g></svg><figcaption>Princip uzavřené regulační smyčky. Skutečný termostat může používat hysterezi a další pravidla. Samotné snímání polohy u závory ještě neznamená regulaci teploty nebo rychlosti.</figcaption></figure>
 <div class="m-solved"><h3>Proč má skutečný termostat často hysterezi?</h3><p>V našem prvním modelu se topení přepne přesně na hranici <strong>22 °C</strong>. Pokud však měření kolísá mezi 21,99 a 22,01 °C, mohlo by topení často spínat. Jednoduchá hystereze může mít dvě hranice: <strong>zapni při 21,5 °C nebo méně</strong>, <strong>vypni při 22,5 °C nebo více</strong>. Mezi nimi se zachová předchozí stav. Takový model brání rychlému přepínání v okolí jediné hranice; neřeší ještě teplotní setrvačnost ani dynamiku místnosti.</p></div>
-<div class="m-checkpoint"><strong>Otázka:</strong> Je systém s časovačem automatický, i když neměří skutečnou teplotu?<details><summary>Vysvětlení</summary><p>Ano. Automatické ovládání může vykonávat předem daný postup bez zpětné vazby o výsledku. Regulace naproti tomu měřenou hodnotu využívá k rozhodování.</p></details></div></section>
-<section class="m-hour-banner" id="hodina-3"><span>HODINA 3 · 45 MINUT</span><h2>Navrhni systém, který umí reagovat i na problém</h2><p><strong>Na konci:</strong> posoudíš přínos automatizace, navrhneš blokové schéma závory, určíš provozní stavy a vysvětlíš, jaký bezpečnostní problém musí řešení zvládnout.</p><p><strong>Nejdřív si tipni:</strong> Má se závora zavřít, pokud program dostal povel ZAVŘÍT, ale detektor hlásí vozidlo pod ramenem?</p></section>
+<div class="m-checkpoint"><strong>Otázka:</strong> Je systém s časovačem automatický, i když neměří skutečnou teplotu?<details><summary>Vysvětlení</summary><p>Ano. Automatické ovládání může vykonávat předem daný postup bez zpětné vazby o výsledku. Regulace naproti tomu měřenou hodnotu využívá k rozhodování.</p></details></div></section></details>
+
+<section class="m-chapter" id="modelovani" data-explain-step="10">
+ <div class="chapter-num">KROK 10 / POROZUMĚT, OVĚŘIT, ROZHODNOUT</div><h2>Co nám říká model a co ještě musíme ověřit?</h2>
+ <p class="chapter-intro">Skutečný stroj má více vlastností, než se vejde na jediné schéma. Proto ho popisujeme <strong>modelem</strong>: vybereme podstatné části a vztahy, které potřebujeme pro určitou otázku.</p>
+ <div class="m-step-grid"><article><strong>Reálné zařízení</strong><p>Má skutečné snímače, energii, pohyby, ztráty, setrvačnost i možné závady.</p></article><article><strong>Blokové schéma</strong><p>Ukazuje podstatné funkce a jejich propojení, nikoli všechny kabely a šrouby.</p></article><article><strong>Interaktivní model</strong><p>Umožní bezpečně zkoušet vybrané situace, ale nemusí simulovat skutečnou fyziku.</p></article></div>
+ <p>V našem modelu třídění jsme mohli ověřit důsledky vadného snímače. Nezjistili jsme z něj ale, zda se skutečný motor nepřehřeje nebo jestli je linka bezpečná. <strong>Správný technik zná hranice svého modelu.</strong> To je jeden z důvodů, proč kybernetika, která se zabývá principy řízení a komunikace v systémech, používá blokové popisy a modely.</p>
+ <p>Se vznikem moderní kybernetiky je výrazně spojen Norbert Wiener a rok 1948. Už Wattův odstředivý regulátor však ukazuje, že technická zpětná vazba existovala dávno před počítači.</p>
+ <div class="m-checkpoint"><strong>Ověř vlastními slovy:</strong> Vysvětlí náš model termostatu i to, jak rychle se konkrétní místnost ohřeje?<details><summary>Odpověď</summary><p>Ne. Model ukazuje rozdíl mezi časovačem a jednoduchým rozhodnutím podle teploty, ale nezahrnuje tepelnou setrvačnost a dynamiku skutečné místnosti.</p></details></div>
+ <p class="m-bridge"><strong>Poslední krok:</strong> Vezmi všechno, co už víš, a rozhodni, jak bys navrhl funkční automatizované zařízení.</p>
+</section>
 <section class="m-chapter" id="automatizace">
-    <div class="chapter-num">06 / SMYSL AUTOMATIZACE</div>
-    <h2>Proč automatizujeme?</h2>
-    <p class="chapter-intro">Automatizace není cíl sama o sobě. Má smysl, když přináší konkrétní užitek.</p>
+    <div class="chapter-num">ZÁVĚREČNÉ ROZHODNUTÍ / JE TO VHODNÉ?</div>
+    <h2>Kdy má automatizace skutečně smysl?</h2>
+    <p class="chapter-intro">Teď už dokážeme technický systém vysvětlit. Ale musí být také <strong>bezpečný, spolehlivý a přiměřeně nákladný</strong>. Vracíme se tedy k otázce z úvodu: proč danou práci automatizovat?</p>
     <div class="benefit-grid">
       <div><span class="mini-label">PŘÍNOSY</span><h3>Co může zlepšit</h3><p><b>Opakovatelnost</b> · Stejnou práci lze provádět spolehlivě.</p><p><b>Rychlost a výkon</b> · Stroj může pracovat dlouho a pravidelně.</p><p><b>Bezpečnost</b> · Člověk nemusí do rizikového prostoru.</p></div>
       <div><span class="mini-label">OMEZENÍ</span><h3>Co musíme zvážit</h3><p><b>Pořizovací náklady</b> · Snímače, řízení, pohony a integrace.</p><p><b>Údržba</b> · Seřízení, opravy a servis.</p><p><b>Odpovědnost</b> · Špatný návrh může vést k nebezpečí.</p></div>
@@ -279,13 +299,13 @@
     <div class="applications"><div><b>Automatické dveře</b><span>Přítomnost člověka → povel → pohyb</span></div><div><b>Pračka</b><span>Hladina a teplota → program → ventily a motor</span></div><div><b>Robotické rameno</b><span>Poloha kloubů → řízení → pohyb pohonů</span></div><div><b>ABS automobilu</b><span>Rychlost kol → vyhodnocení → úprava brzdného tlaku</span></div></div>
   </section>
 
-  <section class="m-deep" id="ekonomika"><div class="kicker">TECHNICKÉ ROZHODNUTÍ · NÁKLADY A PŘÍNOSY</div><h2>Automatizovat umíme. Ale má to smysl?</h2><p>Uvažujme <strong>zjednodušený model</strong> třídění 6 000 výrobků týdně. Ruční třídění zabere průměrně 6 sekund na výrobek, tedy 6 000 × 6/3600 = <strong>10 hodin týdně</strong>. Pokud uvažujeme 300 Kč na hodinu práce, jde o <strong>3 000 Kč týdně</strong>. Automatizovaná linka stojí jednorázově 100 000 Kč a její modelové provozní a servisní náklady jsou 500 Kč týdně.</p>
+  <details class="m-optional"><summary>Rozšíření: výpočet zjednodušené ekonomické návratnosti</summary><section class="m-deep" id="ekonomika"><div class="kicker">TECHNICKÉ ROZHODNUTÍ · NÁKLADY A PŘÍNOSY</div><h2>Automatizovat umíme. Ale má to smysl?</h2><p>Uvažujme <strong>zjednodušený model</strong> třídění 6 000 výrobků týdně. Ruční třídění zabere průměrně 6 sekund na výrobek, tedy 6 000 × 6/3600 = <strong>10 hodin týdně</strong>. Pokud uvažujeme 300 Kč na hodinu práce, jde o <strong>3 000 Kč týdně</strong>. Automatizovaná linka stojí jednorázově 100 000 Kč a její modelové provozní a servisní náklady jsou 500 Kč týdně.</p>
 <div class="m-solved"><h3>Řešený příklad: jednoduchá návratnost</h3><p>Pokud automatizace opravdu ušetří všech 10 hodin placené práce, je čistá modelová týdenní úspora <strong>3 000 − 500 = 2 500 Kč</strong>. Jednoduchá návratnost vychází <strong>100 000 / 2 500 = 40 týdnů</strong>. Ve skutečnosti však musíme započítat i integraci, energii, poruchy, kvalitu, náklady kapitálu, dohled a to, zda se placená práce skutečně ušetří. Výpočet není podnikatelská kalkulace ani záruka návratnosti.</p></div>
-<div class="m-checkpoint"><strong>Zkus změnit zadání:</strong> Co když linka ušetří jen polovinu původních 10 hodin týdně?<details><summary>Výsledek</summary><p>Úspora práce je 5 × 300 = 1 500 Kč týdně. Po odečtení 500 Kč provozních nákladů zbývá 1 000 Kč týdně. Jednoduchá návratnost se prodlouží na <strong>100 týdnů</strong>. Proto je důležité ověřit předpoklady.</p></details></div></section>
+<div class="m-checkpoint"><strong>Zkus změnit zadání:</strong> Co když linka ušetří jen polovinu původních 10 hodin týdně?<details><summary>Výsledek</summary><p>Úspora práce je 5 × 300 = 1 500 Kč týdně. Po odečtení 500 Kč provozních nákladů zbývá 1 000 Kč týdně. Jednoduchá návratnost se prodlouží na <strong>100 týdnů</strong>. Proto je důležité ověřit předpoklady.</p></details></div></section></details>
 <section class="m-chapter" id="zavora">
     <div class="chapter-num">07 / SAMOSTATNÉ POUŽITÍ</div>
     <h2>Rozebereš automatickou závoru?</h2>
-    <p>Představ si závoru u parkoviště. Co potřebuje, aby reagovala na přijíždějící auto a pracovala bezpečně?</p>
+    <p>Představ si závoru u parkoviště. Použij celý postup od první hodiny: <strong>cíl → vstupy a výstupy → algoritmus → snímače a pohon → tok informace a energie → kontrola výsledku</strong>. Co potřebuje, aby reagovala na přijíždějící auto a pracovala bezpečně?</p><p class="m-activity-timing"><strong>Nejdřív pracuj 7 minut samostatně.</strong> Teprve potom porovnej návrh se spolužákem a zobraz možné řešení. Nehledej hned odpověď.</p>
     <svg class="barrier-svg" viewBox="0 0 860 220" role="img" aria-labelledby="barrier-title barrier-description">
       <title id="barrier-title">Schéma parkovací závory</title><desc id="barrier-description">Závora s řídicí skříní, ramenem a automobilem, které se k ní přibližuje.</desc>
       <path d="M35 182 H825" stroke="#72b7c7" stroke-width="4"/>
@@ -309,10 +329,10 @@
   </section>
 
 
-  <section class="m-deep" id="bezpecnost"><div class="kicker">STAVOVÝ NÁVRH · ZÁVORA A PŘEKÁŽKA</div><h2>Jak poznáme, že návrh myslí i na poruchy?</h2><p>Načrtnout snímač, PLC a motor je začátek. Provozní návrh musí řešit také <strong>stavy zařízení</strong>: ZAVŘENO, OTEVÍRÁ, OTEVŘENO, ZAVÍRÁ a PORUCHA. Přechody mezi nimi se nesmějí řídit jen příkazem uživatele; musí respektovat dostupné informace o poloze a překážkách.</p>
+  <details class="m-optional"><summary>Rozšíření: návrh stavů závory a reakce na překážku</summary><section class="m-deep" id="bezpecnost"><div class="kicker">STAVOVÝ NÁVRH · ZÁVORA A PŘEKÁŽKA</div><h2>Jak poznáme, že návrh myslí i na poruchy?</h2><p>Načrtnout snímač, PLC a motor je začátek. Provozní návrh musí řešit také <strong>stavy zařízení</strong>: ZAVŘENO, OTEVÍRÁ, OTEVŘENO, ZAVÍRÁ a PORUCHA. Přechody mezi nimi se nesmějí řídit jen příkazem uživatele; musí respektovat dostupné informace o poloze a překážkách.</p>
 <table class="m-data-table"><thead><tr><th>Aktuální stav</th><th>Událost</th><th>Požadovaná reakce v našem modelu</th></tr></thead><tbody><tr><td>ZAVŘENO</td><td>Platný požadavek na vjezd</td><td>OTEVÍRÁ</td></tr><tr><td>OTEVÍRÁ</td><td>Potvrzená horní poloha</td><td>OTEVŘENO</td></tr><tr><td>OTEVŘENO</td><td>Požadavek zavřít a prostor volný</td><td>ZAVÍRÁ</td></tr><tr><td>OTEVŘENO</td><td>Požadavek zavřít, překážka přítomna</td><td>Zůstává OTEVŘENO</td></tr><tr><td>ZAVÍRÁ</td><td>Detekována překážka</td><td>Zastavit zavírání a v modelu přejít k OTEVÍRÁ</td></tr><tr><td>Libovolný pohyb</td><td>Zjištěná porucha</td><td>PORUCHA; běžné povely se nevykonají</td></tr></tbody></table>
 <p><strong>Pozor:</strong> tato tabulka je pouze <strong>výukový popis požadovaného chování</strong>, nikoli realizace certifikované bezpečnostní funkce. Skutečné zařízení musí používat vhodné bezpečnostní prvky, ověřený návrh a odpovídat příslušným předpisům a dokumentaci. Není bezpečné spoléhat se pouze na běžný program PLC.</p>
-<div class="m-checkpoint"><strong>Rozhodni:</strong> Závora právě zavírá. Detektor překážky hlásí vozidlo. Jaké chování by měl návrh vyžadovat?<details><summary>Kontrolní odpověď</summary><p>Nejdřív musí být zamezeno nebezpečnému pohybu. V našem zjednodušeném stavovém modelu se zavírání přeruší a závora přechází do OTEVÍRÁ. U skutečného zařízení záleží na bezpečnostním návrhu, typech snímačů a požadovaném chování při poruše.</p></details></div></section>
+<div class="m-checkpoint"><strong>Rozhodni:</strong> Závora právě zavírá. Detektor překážky hlásí vozidlo. Jaké chování by měl návrh vyžadovat?<details><summary>Kontrolní odpověď</summary><p>Nejdřív musí být zamezeno nebezpečnému pohybu. V našem zjednodušeném stavovém modelu se zavírání přeruší a závora přechází do OTEVÍRÁ. U skutečného zařízení záleží na bezpečnostním návrhu, typech snímačů a požadovaném chování při poruše.</p></details></div></section></details>
 <section class="lesson-check" id="overeni" aria-labelledby="overeni-title">
     <div class="kicker">ZÁVĚREČNÁ KONTROLA</div>
     <h2 id="overeni-title">Ověř si, že rozumíš</h2>
@@ -359,15 +379,13 @@
     <p class="lesson-criterion"><strong>Ještě důležitější než skóre:</strong> dokážeš bez nápovědy vysvětlit vlastními slovy, proč třídicí dopravník potřebuje snímač, program a pohon?</p>
   </section>
 
-  <section class="resource-section textbook-bridge" id="ucebnice-automatizace"><div class="kicker">PROPOJENÍ S UČEBNICÍ · KAPITOLA 1 · STR. 11–21</div><h2>Od nástroje přes mechanizaci k automatizaci</h2>
-<p><strong>Instrumentace:</strong> člověk vykonává práci pomocí nástrojů. <strong>Mechanizace:</strong> stroj nahrazuje hlavně fyzickou práci. <strong>Automatizace:</strong> stroj podle měřených informací a stanovených pravidel přebírá také část rozhodování a řízení. Tyto stupně jsou orientační model, nikoli povinná životní cesta každého zařízení.</p>
-<div class="mer-guided-activity"><strong>Předpověď (4 min):</strong> Zařaď ruční naviják, elektrický naviják s tlačítkem a naviják s čidlem horní polohy. Který pouze zvyšuje sílu a který už samostatně vyhodnocuje stav?</div>
-<details><summary>Rozbor</summary><p>Ruční naviják je nástroj, elektrický naviják ovládaný člověkem mechanizuje práci; čidlo s řídicí logikou automatizuje alespoň jeden úkon. Závisí ale na konkrétním zapojení, ne jen na přítomnosti motoru.</p></details>
-<h3>Reálné zařízení a jeho model nejsou totéž</h3><p><strong>Systém</strong> tvoří prvky a jejich vazby; <strong>struktura</strong> ukazuje, které prvky jsou propojené; <strong>chování</strong> vyjadřuje, jak reagují na vstupy. Při zkoumání jako <em>černé skříňky</em> sledujeme jen vstupy a výstupy. Ve schématu odděluj <strong>tok energie a materiálu</strong> od <strong>toku informací</strong>. Simulace může odhalit chybu návrhu, ale neprokáže všechny vlastnosti skutečného stroje.</p>
-<h3>Ovládání a regulace</h3><p>U otevřeného ovládání zadáme povel bez průběžného měření výsledku. U <strong>regulace</strong> se skutečná hodnota vrací snímačem a porovnává se se žádanou hodnotou; regulátor reaguje na odchylku. Odchylka bývá definována jako <code>e=w−y</code>; její znaménko závisí na zvolené konvenci. Podrobné veličiny a smyčky navazují v <a href="../24/">tématu 24</a> a <a href="../25/">tématu 25</a>.</p>
-<p><strong>Historická orientace:</strong> samoregulační mechanismy jsou starší než elektřina (mlýny, mechanické regulátory); Wattův odstředivý regulátor je známým příkladem zpětné vazby. Karel Čapek v R.U.R. otevřel také společenské otázky robotizace. Vznik kybernetiky jako oboru řízení a komunikace se výrazně pojí s Norbertem Wienerem a rokem 1948.</p></section>
+  
+<section class="m-source-note textbook-bridge" id="ucebnice-automatizace" aria-labelledby="source-note-title"><div class="kicker">ODBORNÉ VÝCHODISKO A HRANICE VÝKLADU</div><h2 id="source-note-title">Podklady a co nás čeká dál</h2>
+<p>Výklad je didakticky nově sestaven podle učebnice <em>Automatizace a automatizační technika</em>, kapitola 1, str. 11–23, a ŠVP pro 3. ročník. Text není doslovnou reprodukcí učebnice. Podrobnější typy snímačů, elektronické signály, pohony a matematiku regulace probereme v dalších tématech.</p>
+<p>Odborné modely jsou zjednodušené. Nikdy nejsou návodem k realizaci bezpečnostních funkcí skutečného stroje.</p>
+</section>
 <section class="m-summary" aria-labelledby="summary-title">
-    <div class="kicker">SHRNUTÍ</div><h2 id="summary-title">Pět věcí, které už víš</h2>
+    <div class="kicker">SHRNUTÍ</div><h2 id="summary-title">Co už dokážeš vysvětlit</h2>
     <ol><li>Mechatronika propojuje několik technických oborů.</li><li>Snímač poskytuje informaci o okolí nebo stroji.</li><li>Řídicí jednotka rozhoduje podle pravidel.</li><li>Akční člen využívá energii k fyzické činnosti.</li><li>Regulace používá zpětnou vazbu o skutečném stavu.</li></ol>
     <blockquote>Stroj získává informace, rozhoduje a mění skutečný svět.</blockquote>
     <p>Dokážeš-li těchto pět bodů vysvětlit vlastními slovy a ukázat je na konkrétním zařízení, základ mechatroniky chápeš.</p>
@@ -376,5 +394,6 @@
   </section>
 </main>
 <script src="lesson.js"></script>
+<script src="learning-path.js"></script>
 </body>
 </html>
