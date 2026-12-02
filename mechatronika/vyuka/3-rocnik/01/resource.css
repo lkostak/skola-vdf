@@ -73,6 +73,25 @@
 .lesson-subpage .study-flow b{color:var(--yellow)}
 .lesson-subpage .print-only{display:none}
 @media(max-width:720px){.lesson-subpage .resource-grid{grid-template-columns:1fr}.lesson-outline-list .outline-answer{padding-left:22px}.lesson-tabs a{flex:1 1 130px;justify-content:center}}
+
+/* Téma 01 · Dobrovolný laboratorní protokol: viditelné zadání, detaily až na vyžádání. */
+.lesson-subpage .optional-protocol{margin:22px 0;border:1px solid rgba(123,213,233,.55);border-radius:8px;background:rgba(0,39,52,.65);overflow:hidden}
+.lesson-subpage .optional-protocol>summary{cursor:pointer;padding:19px 24px;font-weight:750;color:#ffe08b;font-size:1.04rem;line-height:1.5}
+.lesson-subpage .optional-protocol>summary:hover,.lesson-subpage .optional-protocol>summary:focus-visible{background:rgba(30,108,130,.4)}
+.lesson-subpage .optional-protocol[open]>summary{border-bottom:1px solid rgba(123,213,233,.4)}
+.lesson-subpage .optional-protocol-content{padding:10px 24px 24px}
+.lesson-subpage .optional-protocol-content h3{margin:28px 0 12px;color:#fff}
+.lesson-subpage .optional-protocol-content ol{padding-left:23px}
+.lesson-subpage .optional-protocol-content li{padding-left:3px;margin:12px 0;line-height:1.74}
+.lesson-subpage .protocol-table-wrap{overflow-x:auto;width:100%;margin:16px 0}
+.lesson-subpage .protocol-table{width:100%;font-size:.94rem;line-height:1.6}
+.lesson-subpage .protocol-table th{vertical-align:bottom}
+.lesson-subpage .protocol-table td small{display:block;color:#b9d6dd;margin-top:8px}
+.lesson-subpage .protocol-table .protocol-example td{background:rgba(20,88,102,.72);border-color:#b3d48f}
+.lesson-subpage .protocol-solution{margin:20px 0;border:1px solid rgba(145,207,222,.5);padding:12px 18px}
+.lesson-subpage .protocol-solution summary{font-weight:750;color:#ffe08b;cursor:pointer}
+@media(max-width:720px){.lesson-subpage .optional-protocol>summary{padding:16px}.lesson-subpage .optional-protocol-content{padding:8px 14px 18px}.lesson-subpage .protocol-table{min-width:630px}}
+@media print{.lesson-subpage .optional-protocol{background:#fff!important;border-color:#aaa!important}.lesson-subpage .optional-protocol summary{color:#111!important}.lesson-subpage .optional-protocol-content{padding:0 12px}.lesson-subpage .protocol-table .protocol-example td{background:#f2f2f2!important}.lesson-subpage .protocol-table td small{color:#333!important}.lesson-subpage .protocol-table-wrap{overflow:visible}}
 @media print{
   @page{size:A4;margin:16mm}
   html,body{background:#fff!important;color:#111!important}
