@@ -78,5 +78,5 @@ test("Teacher's three-hour script and worksheet match the basic didactic path",(
  assert.equal((worksheet.match(/class="worksheet-task"/g)||[]).length,10);
  assert.match(worksheet,/Celkem 50 bodů/);
  assert.match(worksheet,/id="protokol"/);
- for(const x of ["0,00385T","5","Hallův","20","100","PNP","300"])assert.ok(worksheet.includes(x),x);
+ for(const x of ["0,00385T","5","Hallův","20","100","PNP","Pt100"])assert.ok(worksheet.includes(x),x);
 });
