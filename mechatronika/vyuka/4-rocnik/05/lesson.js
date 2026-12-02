@@ -21,11 +21,11 @@
       danger:"Motor nepřipojuj přímo na mikrokontrolér. Silovou část i reverzaci musí řešit určený certifikovaný systém a kvalifikovaná osoba."}
   });
   function motor(type){return Object.hasOwn(MOTORS,type)?MOTORS[type]:null;}
-  const BRIDGE=Object.freeze({forward:"PVPŘED",reverse:"VZAD",coast:"VOLNÝ DOBĚH",brake:"ELEKTRICKÉ BRZDĚNÍ"});
+  const BRIDGE=Object.freeze({forward:"VPŘED",reverse:"VZAD",coast:"VOLNÝ DOBĚH",brake:"ELEKTRICKÉ BRZDĚNÍ"});
   function pwmModel(mode,duty,supply=24){
     if(!Object.hasOwn(BRIDGE,mode)||!numeric(duty)||!numeric(supply)||duty<0||duty>100||supply<=0||supply>120)return null;
     const drive=mode==="forward"||mode==="reverse",sign=mode==="forward"?1:mode==="reverse"?-1:0;
-    const ideal=drive?Math.round(sign*supply*duty*1000)/1000:0;
+    const ideal=drive?Math.round(sign*supply*(duty/100)*1000)/1000:0;
     const meaning=mode==="coast"?"Modelový driver odpojuje motor do režimu volného doběhu. Motor se může stále otáčet.":
       mode==="brake"?"Modelový H-můstek přepíná do režimu dynamického elektrického brzdění. Proud a doba zastavení závisejí na skutečném motoru a driveru.":
       "Příkaz PWM: motor je v modelu napájen po "+fmt(duty,1)+" % periody. Zobrazené napětí je jen idealizovaný průměr přikázaných pulzů, nikoli naměřené napětí na motoru či jeho otáčky.";
