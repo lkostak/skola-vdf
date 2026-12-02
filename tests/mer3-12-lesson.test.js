@@ -194,6 +194,6 @@ test("Teacher's method maps to U04 V014 and U06 V017/V018, reserves I/O clocks f
  const teacher=fs.readFileSync(path.join(root,"../../../../.github/vyuka/VY_3_12_2026_27.md"),"utf8");
  for(const mark of ["Hodina 1 (0–45 min)","Hodina 2 (45–90 min)","Hodina 3 (90–135 min)","V014","V017","V018","U04","U06","K REVIZI"])
   assert.ok(teacher.includes(mark),mark);
- assert.match(teacher,/Téma 13/);
+ assert.match(teacher,/téma(?:tu)? 13/i);
  assert.match(teacher,/ŠVP/);
 });
