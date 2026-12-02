@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–12 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-02 (komplexní didaktický audit 12a) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–12 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -17,6 +17,47 @@ Každé téma má **stejnou navigační a pedagogickou osu**, ale přiměřený 
 5. **Test**: uzavřené otázky s vysvětlením a otevřené úlohy s kontrolními body; žádné ukládání ani odesílání výsledků.
 
 Na rozdíl od maturity nepřidáváme samostatnou ústní maturitu nanečisto. Její funkci pro běžnou výuku přebírá přehled **Co musíš umět** a samostatná technická úloha. Počet kapitol a modelů se řídí tématem, nikoli pevnou šablonou.
+
+## Komplexní didaktický audit · závazné pravidlo od tématu 12 (2026-12-02)
+
+**Audit je povinný před didaktickým přepracováním každého tématu, nejen při kontrole hotových slidů.** Nezaměňovat materiálový audit, automatický test a empirické ověření účinku ve třídě. Všechny tři stavy zaznamenat zvlášť.
+
+### A. Osm auditních hledisek a důkazy
+
+| Hledisko | Co konkrétně posoudit | Jaký důkaz vznikne |
+|---|---|---|
+| 1. Kurikulární validita a návaznost | ŠVP, předchozí znalosti, co je v sousedních tématech; co už je zvládnuté a co nové | Mapa cíle → konkrétní žákovský výkon |
+| 2. Odborná přesnost a přenos | Jednotky, funkční princip, meze modelu, podmínky platnosti, omyly mezi simulátorem a praxí | Ověřené krajní příklady, nezávislé technické reference |
+| 3. Kognitivní zátěž | Kolik nových pojmů, čísel a symbolů se učí zároveň; zda je každý krok vysvětlen a je čas jej procvičit | Seznam nutných pojmů/hodinu a plán postupného odkrývání |
+| 4. Typické miskoncepce | Alespoň 3 konkrétní předvídatelné žákovské chyby a čím je odhalíme | Diagnostická otázka → chybná odpověď → vysvětlení → opravný úkol |
+| 5. Kvalita vysvětlení a modelování | Od známého k novému, schéma před zkratkami, předvedení jednoho řešeného kroku, pak vlastní práce; více reprezentací téhož | Srozumitelné schéma, číselný příklad, přechod od slov k modelu |
+| 6. Aktivní učení a transfer | Předpověď před řešením, vlastní kresba/výpočet, pokus s atypickým vstupem, přenos do jiné situace | Samostatný artefakt, zdůvodnění a protipříklad, nikoli jen kliknutí |
+| 7. Formativní ověřování a zpětná vazba | Kontrola předpokladů, miniotázky v průběhu, exit ticket každou hodinu, kritéria správnosti a nápravná větev | Co přesně učitel sleduje a co udělá při chybě; samostatný test přenosu |
+| 8. Reálné tempo a diferenciace | 3×45 minut včetně technických prodlev, času na výklad, experiment, kresbu, diskusi; základ/pomoc/rozšíření | Časový rozpis se součtem 45/45/45, zkrácená větev, plán pro pomalejší/rychlejší |
+
+**Hodnocení před vydáním:** u každého hlediska uvést **0 = chybí, 1 = slabé, 2 = použitelné, 3 = důkladně doložené** a jednověté odůvodnění navázané na konkrétní soubor/úlohu. Zapsat *před změnami* i *po změnách*, nikoli zpětně upravovat výchozí skóre. Číselné skóre je expertní posouzení materiálu, **není to změřený vzdělávací účinek ani známka studenta**.
+
+### B. Povinné didaktické brzdy (publikační blokery)
+
+- Student má v každé hodině **pozorovatelný výstup** odpovídající cíli ŠVP, nikoli pouhý seznam definic.
+- Před odhalením výsledku proběhne **konkrétní individuální předpověď, schéma, výpočet nebo vysvětlení**. Kontrolní řešení může být v `<details>`, v příloze PPT či až za samostatným snímkem. Vyřešený příklad pro nácvik smí předcházet **jiné, nezávislé** úloze.
+- Při více než 3–4 současně nových a vzájemně matoucích pojmech je rozdělit do navazujících kroků a pro každý uvést jeden zřejmý rozdíl. Student nemá při jediné demonstraci držet všechny nové údaje v pracovní paměti.
+- Každá povinná laboratorní aktivita má **předpověď → měření/pozorování → vysvětlení rozdílu → změnu podmínky**. Interaktivní prvky musí fungovat i se zobrazením uvnitř `<details>` a udržet správné výstupy.
+- V hlavní návrhové/diagnostické úloze zpravidla rezervovat **nejméně 12–16 minut nerušené samostatné práce**, doplnit čas na zpětnou vazbu. Pokud povaha tématu neumožňuje návrh, zvolit stejně průkaznou diagnostiku či výpočet.
+- Nepřetížit poslední hodinu nepovinnými technickými odbočkami. Základ, standard a rozšíření jasně odlišit; student s pomalejším tempem dostane *oporu bez prozrazení výsledku*.
+- V každé hodině exit ticket, v závěrečném ověření alespoň jeden **transferový úkol** s jinými hodnotami nebo závadou, než měl řešený příklad.
+- Technický nebo bezpečnostní klam je blokující chyba: přesně uvést idealizace, nepravdivé intuitivní interpretace a co model **nedokazuje**.
+
+### C. Dvoufázové ověřování a pilotáž
+
+1. **Před hodinou (materiálový audit):** provést expertní bodování 0–3, nezávislý výpočet/zdroje, automatické regresní testy, kontrolu zobrazení projektor/mobil, kontrolu časového rozpočtu a kritérií práce. Výsledek `K REVIZI / MATERIÁLOVĚ OVĚŘENO`, nikdy ne `ODUČENO`.
+2. **Po skutečné hodině (empirický audit):** zaznamenat plán vs. realitu minut, počet žáků s dokončeným výstupem, u tří reprezentativních anonymizovaných odpovědí typ chyby (základ / běžná chyba / pokročilá), výsledky exit ticketu a jednu prioritní změnu pro další vyučování. **Nepublikovat osobní údaje studentů.**
+
+### D. Jednotný auditní záznam v učitelské přípravě
+
+Každá revidovaná příprava má obsahovat: **výchozí audit (8× 0–3), návrhové úpravy, výsledný audit (8× 0–3), 3–5 miskoncepcí s diagnostickými otázkami, 3×45 min, kritéria minimálního zvládnutí, variantu s oporou, transferovou úlohu, blokery a evidenci dosud neprovedené/uskutečněné pilotáže**. Výchozí hodnocení je transparentní expertní úsudek, nikoli empirické měření.
+
+Pokud není dostupná žákovská práce, **neprohlašovat, že student učivo zvládl**. Skutečné zvládnutí lze potvrdit jen vyhodnocenou samostatnou odpovědí nebo provedením úkolu. Pro vlastní kontrolu každého tématu používat také [REVIEW.md](REVIEW.md).
 
 ## Didaktické pořadí od revize tématu 06
 
