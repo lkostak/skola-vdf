@@ -8,7 +8,7 @@
 <nav class="lesson-tabs" aria-label="Části tématu 11"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
 <header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 11</div><h1>Mikroprocesory a mikrořadiče</h1>
 <p>Samostatný studijní text pro tři vyučovací hodiny: od CPU, typů a historie přes vykonávání instrukcí až po I/O, časování, výběr platformy a technickou diagnostiku.</p></header>
-<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<div class="resource-callout"><strong>Jak s materiálem pracovat:</strong> tato úplná studijní opora záměrně obsahuje také vzorové postupy a podrobné tabulky. Při výuce nejprve samostatně sestav cestu signálu a trasuj PC/ACC/FLAG/OUT. V závěrečné hodině máš 16 minut na vlastní technický návrh stanice, teprve poté porovnej s příklady níže.</div><div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
 <nav class="mer-hour-map screen-only" aria-label="Studijní plán"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid">
 <a href="#cpu"><span>1. HODINA</span><strong>CPU a typy řídicích systémů</strong></a>
 <a href="#program"><span>2. HODINA</span><strong>Program a jeho prostředky</strong></a>
@@ -109,14 +109,14 @@
 <p><strong>Výstupní driver</strong> odděluje nízkoproudý řídicí signál od výkonového zařízení. Pokud logický povel CPU=1, ale motor nepracuje, ještě to neprokazuje chybu programu. Musíme ověřit čtený vstup, rozhodnutí CPU, výstupní pin, driver, napájení a mechaniku. <strong>Watchdog</strong> může restartovat neodpovídající program, ale nemůže automaticky zaručit bezpečný fyzický stav.</p>
 <p class="mer-architecture-warning"><strong>Bezpečnost:</strong> všechny zdejší příklady představují výukové logické řetězce. Neobsahují elektrické dimenzování, ochrany proti přepětí, řízení nouzového zastavení, bezpečné restartování ani fyzické potvrzení pohybu.</p></section>
 
-<section class="resource-section" id="navrh"><h2>9. Návrhová úloha: jednoduchá řídicí stanice</h2>
+<div class="mer-model-prompt"><strong>Před vzorovým výkladem a modely:</strong> v pracovním listu si sám vyhraď 16 minut na souvislé schéma čidlo → úprava vstupu → ADC/GPIO/IRQ → CPU + Flash/SRAM → PWM/driver → pohon + potvrzení pohybu. K návrhu přidej čtyři náročné testy: 599/600, polling mimo pulz, nepravdivé čtení snímače a výpadek driveru.</div><section class="resource-section" id="navrh"><h2>9. Návrhová úloha: jednoduchá řídicí stanice</h2>
 <p>Navrhni funkční schéma stanice s analogovým snímačem, impulsním snímačem a signalizačním výstupem. Výuková podmínka je ADC≥600 → logický požadavek PWM 75 %, jinak PWM 0 %. Impulzy mají být spolehlivě čítány v rámci reálné specifikace zvoleného vstupu.</p>
 <ol><li>Rozliš vstupní měřicí funkci, výpočetní část a výkonový výstup.</li>
 <li>Rozhodni, zda potřebuješ ADC, GPIO, timer/capture, IRQ či PWM.</li>
 <li>Zvaž Uno Rev3, Pico a případný SBC; napiš zdůvodnění volby.</li>
 <li>Uveď přibližnou velikost bufferu pro 600 dvoubytových vzorků.</li>
 <li>Stanov, jak ověříš napěťové limity vstupů a co bude měřit servisní technik.</li>
-<li>Vysvětli rozdíl mezi správným logickým povelem a skutečně provedeným pohybem.</li></ol>
+<li>Vysvětli rozdíl mezi správným logickým povelem a skutečně provedeným pohybem.</li><li>Dolož funkční kontrolu skutečného pohybu a postup diagnostiky poruchy ADC vstupu či driveru.</li></ol>
 <p><strong>Hodnocení:</strong> správné názvy bloků, zdůvodněný výběr, explicitní technické meze a postup ověření. Bez popisu fyzického driveru a napětí nelze schéma považovat za úplný skutečný elektroprojekt.</p></section>
 
 <section class="resource-section"><h2>10. Procvičování před závěrečným testem</h2>
