@@ -1,6 +1,6 @@
 "use strict";
 /* Téma 12 · didaktický mikropočítač.
-   Symbolické instrukce NESOU skutečný strojový kód, fáze NEJSOU elektrické takty.
+   Symbolické instrukce NEJSOU skutečný strojový kód, fáze NEJSOU elektrické takty.
    Modely ukazují principy paměti, registrů a sběrnic, ne konkrétní ISA. */
 (function(){
   const byte=v=>Number.isInteger(v)&&v>=0&&v<=255;
