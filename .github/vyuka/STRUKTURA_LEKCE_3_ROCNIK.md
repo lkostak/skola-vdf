@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-02 (komplexní didaktický audit 12a) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–13 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-02 (komplexní didaktický audit a učebnicová integrace) · **Stav:** pracovní standard pro 32 témat; webové lekce 01–13, 16–19 a 24–25 mají pět pohledů, vše **K REVIZI**, ostatní témata zůstávají osnovami.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md), [tematický plán](TP_3_ROCNIK_2026_27.md) a [průběžný registr pokrytí učebnice *Automatizace a automatizační technika*](UCEBNICE_AUTOMATIZACE_REGISTR_POKRYTI.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -326,7 +326,17 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Omezení:** uvedené ppm jsou pouze hypotetické modely konstantní odchylky, nikoliv datasheetové záruky; model CTC nereprezentuje ISR latenci; DDRx/PORTx/PINx jsou jména klasických megaAVR, nikoli všech MCU; plovoucí PIN je neurčitý; debounce není fyzický synchronizátor; ideální IRQ/capture není univerzální záruka; žádný model není fyzické ani bezpečnostní řízení.
 - **Stav:** K REVIZI. [Učitelský scénář](VY_3_13_2026_27.md).
 
-## Postup pro témata 14–32
+## Učebnicová integrace dostupných stran 11–61 (2026-12-02)
+
+Učebnice *Automatizace a automatizační technika* je ve veřejném webovém portálu už nejen evidována: [aktuální mapa realizace](UCEBNICE_AUTOMATIZACE_REGISTR_POKRYTI.md#0-realizace-na-webu--revize-2026-12-02) popisuje změněné lekce. **Zahrnuje pouze poskytnutý text**, nikoli nedodanou stranu 24 a stránky 62+.
+
+**Aktivní praxe:** v 01/02/05/06 je vysvětlen doplněk a dovednost v pracovním listu; v bloku 07–09 jsou Booleova algebra, De Morganovy transformace, SOP/POS a Karnaughovy mapy přeneseny z informativních zmínek do hlavních hodnocených úloh. Dříve hotové sčítačky a dekodér zůstávají. Téma 10 má formalizovaný stavový přechod a kontrast polarit NAND/NOR. [Sbírka úloh](../../mechatronika/vyuka/3-rocnik/cviceni-logika/) vytváří diferencovaný nácvik mimo 135 minut jádra.
+
+**Nová tvorba:** témata 16–19 a 24–25 již nejsou pouhými osnovami: každé má výklad 3×45 minut, laboratoř s předpovědí a změnou vstupu, studijní materiál, pracovní list (50 bodů) a test. Každé má vlastní [učitelskou přípravu](VY_3_16_2026_27.md) a 8dílný audit; využívají společný renderer a explicitně označené zdrojové soubory. **JavaScriptové vykreslení není důkaz empirické úspěšnosti**, jednotlivé výukové stránky je třeba ještě vizuálně prověřit na projektoru/mobilu a ověřit ve třídě.
+
+**Kurikulární hranice:** 96 hodin zůstává beze změny. Povinné dovednosti ŠVP odděluj od rozšiřujících úloh (např. složité čtyřproměnné K-mapy, 2bitová násobička, 4bitový komparátor). Nové fyzické laboratorní testy neslibovat bez odpovídajícího vybavení. Provozní START/STOP není certifikovaná bezpečnostní funkce.
+
+## Postup pro témata bez kompletního pětipohledového zpracování (14–15, 20–23, 26–32)
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
