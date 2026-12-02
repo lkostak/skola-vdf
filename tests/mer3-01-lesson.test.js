@@ -76,6 +76,11 @@ test("Revised first lesson follows the shared learning sequence",()=>{
   assert.match(html,/Časovač je zde právě v zapnutém desetiminutovém intervalu/);
 });
 
+test("Information flow arrows have local arrowheads without spurious diagonals",()=>{
+  assert.match(html,/d="M242 87 l10 7 -10 7 M453 87 l10 7 -10 7"/);
+  assert.doesNotMatch(html,/M453 87 10 7-10 7/);
+});
+
 test("Formative self-check evaluates answers and can be reset",()=>{
   const handlers={};
   const answers={"mer3-q1":"b","mer3-q2":"b","mer3-q3":"a","mer3-q4":"c"};
