@@ -1,0 +1,23 @@
+/* MER4-05: vyučovací modely, navazují na společnou podobu témat 01–04 */
+.mer-drive .mer-drive-diagram{display:block;width:100%;height:auto;max-width:980px;background:rgba(1,32,45,.8);border:1px solid rgba(123,218,229,.5);border-radius:8px;margin:1.15rem auto}
+.mer-drive .mer-drive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}
+.mer-drive .mer-drive-grid>article{background:rgba(5,53,70,.73);border:1px solid rgba(126,218,222,.35);padding:1.1rem;border-radius:8px;min-width:0}
+.mer-drive .mer-drive-grid .value{font-size:clamp(1.15rem,3vw,1.8rem);color:#ffe2a1;font-weight:800;overflow-wrap:anywhere}
+.mer-drive .mer-drive-grid h4{margin:.05rem 0 .65rem}
+.mer-drive .mer-drive-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:1rem 0}
+.mer-drive .mer-drive-strip span{background:#104a60;border:1px solid rgba(118,210,231,.45);padding:.9rem;text-align:center;color:#fff0b0;font-weight:700}
+.mer-drive .mer-drive-strip b{display:block;font-size:1.12rem;margin-bottom:.3rem}
+.mer-drive .mer-drive-bar{height:20px;max-width:460px;width:100%;border:1px solid #78c8dc;background:#072837;border-radius:8px;overflow:hidden;margin:.6rem 0}
+.mer-drive .mer-drive-bar>span{display:block;width:60%;height:100%;background:#79ced8;transition:width .15s ease}
+.mer-drive .mer-drive-note{padding:1rem 1.15rem;background:rgba(2,52,66,.72);border-left:4px solid #ffd78c;line-height:1.75;margin:1rem 0}
+.mer-drive .mer-drive-alert{padding:1rem 1.2rem;background:rgba(81,52,20,.26);border-left:5px solid #ffcf79;line-height:1.75;margin:1rem 0}
+.mer-drive .mer-drive-controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin:1rem 0}
+.mer-drive .mer-drive-controls label{display:flex;flex-direction:column;gap:.35rem}
+.mer-drive .mer-drive-controls select,.mer-drive .mer-drive-controls input{font:inherit;min-height:44px;background:#082f3e;color:white;border:1px solid #97cbd6;border-radius:6px;padding:.5rem}
+.mer-drive .mer-drive-controls input[type=range]{width:min(360px,100%);background:transparent}
+.mer-drive .mer-drive-controls button{font:inherit;padding:.6rem .8rem;border:1px solid #96d4de;border-radius:7px;cursor:pointer;background:#104a60;color:#f0f9f9}
+.mer-drive .mer-drive-controls button:hover{background:#185f79}
+.mer-drive .mer-drive-controls button:focus-visible,.mer-drive .mer-drive-controls select:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}
+@media(max-width:740px){.mer-drive .mer-drive-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.mer-drive .mer-drive-strip{grid-template-columns:1fr}}
+@media print{.mer-drive .mer-drive-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
