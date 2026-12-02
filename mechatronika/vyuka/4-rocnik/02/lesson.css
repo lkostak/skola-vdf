@@ -1,0 +1,37 @@
+/* Mechatronika 4. ročník, lekce 02: nové názorné části sdílejí výukovou identitu témat 01 a 10. */
+.mer-sensor .mer-sensor-diagram{display:block;width:100%;height:auto;max-width:980px;background:rgba(1,33,45,.7);border:1px solid rgba(140,224,233,.4);border-radius:8px;margin:1.2rem auto;}
+.mer-sensor .mer-sensor-diagram text{font-family:Arial,sans-serif;fill:#e2f5fb;}
+.mer-sensor .mer-sensor-diagram .unit{fill:#084961;stroke:#77dce8;stroke-width:2.5}
+.mer-sensor .mer-sensor-diagram .line{stroke:#8ae0e3;stroke-width:3;fill:none;stroke-linecap:round}
+.mer-sensor .mer-sensor-diagram .physical{stroke:#ffcf80;stroke-width:4;fill:none;stroke-linecap:round}
+.mer-sensor .mer-sensor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1.15rem 0;}
+.mer-sensor .mer-sensor-grid>article{background:rgba(5,53,70,.73);border:1px solid rgba(126,218,222,.35);padding:1.15rem;border-radius:8px;}
+.mer-sensor .mer-sensor-grid h3{margin:.05rem 0 .7rem}
+.mer-sensor .mer-sensor-grid .value{font-size:clamp(1.3rem,3.8vw,2rem);font-weight:800;color:#ffe2a1;}
+.mer-sensor .mer-sensor-grid p{line-height:1.7;margin:.65rem 0 0}
+.mer-sensor .mer-model{padding:1.3rem;background:rgba(1,40,52,.73);border:1px solid rgba(129,207,222,.43);border-radius:10px;margin:1.25rem 0}
+.mer-sensor .mer-model h3{margin:0 0 .9rem}
+.mer-sensor .mer-control-buttons{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:1rem 0;}
+.mer-sensor .mer-control-buttons label{color:#e8f6f7;font-weight:650;}
+.mer-sensor .mer-choice{width:min(100%,520px);min-height:44px;background:#082f3e;color:white;border:1px solid #97cbd6;border-radius:7px;padding:.65rem;font:inherit;}
+.mer-sensor .mer-range{width:min(100%,690px);accent-color:#ffd471;min-height:40px;cursor:pointer}
+.mer-sensor .mer-control-buttons button{min-height:44px;background:#07556e;color:white;border:1px solid #79cfde;border-radius:7px;cursor:pointer;padding:.7rem 1rem;font:inherit;font-weight:700}
+.mer-sensor .mer-control-buttons button:focus-visible,.mer-sensor .mer-choice:focus-visible,.mer-sensor .mer-range:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}
+.mer-sensor .mer-sensor-status{padding:1rem 1.15rem;background:rgba(5,44,59,.9);border-left:4px solid #ffd484;margin:1rem 0;color:#e5f6f7;line-height:1.75}
+.mer-sensor .mer-sensor-progress{height:15px;background:#154052;border:1px solid #729ba6;border-radius:10px;overflow:hidden;margin:1rem 0;}
+.mer-sensor .mer-sensor-progress>span{display:block;height:100%;width:50%;background:#79cedf;transition:width .1s}
+.mer-sensor .mer-sensor-pill{display:inline-flex;align-items:center;gap:12px;padding:.8rem 1rem;border:1px solid #587b8b;border-radius:8px;background:#123e50;color:#e0e9ed;font-weight:800}
+.mer-sensor .mer-sensor-pill:before{content:"";width:20px;height:20px;background:#293b46;border-radius:50%;border:2px solid #adcad5}
+.mer-sensor .mer-sensor-pill[data-on=true]:before{background:#45d482;box-shadow:0 0 12px #45d482}
+.mer-sensor .mer-sensor-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1rem 0;}
+.mer-sensor .mer-sensor-steps>span{background:#104a60;border:1px solid rgba(118,210,231,.4);padding:.8rem;color:#ffe2a0;text-align:center;font-weight:800;}
+.mer-sensor .mer-sensor-steps b{display:block;font-size:1.18rem;}
+.mer-sensor .mer-sensor-warning{padding:1rem 1.2rem;border-left:5px solid #ffcf79;background:rgba(88,63,22,.23);line-height:1.7;margin:1rem 0}
+.mer-sensor .mer-sensor-warning strong{color:#ffe7ab}
+.mer-sensor .mer-examples{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+.mer-sensor .mer-examples th,.mer-sensor .mer-examples td{padding:.75rem;border-bottom:1px solid rgba(117,212,226,.35);text-align:left;vertical-align:top}
+.mer-sensor .mer-model .mer-sensor-status{min-height:3rem}
+@media(max-width:760px){.mer-sensor .mer-sensor-grid{grid-template-columns:1fr}.mer-sensor .mer-sensor-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:470px){.mer-sensor .mer-control-buttons{flex-direction:column;align-items:stretch}.mer-sensor .mer-choice{width:100%}}
+@media(prefers-reduced-motion:reduce){.mer-sensor .mer-sensor-progress>span{transition:none}}
+@media print{.mer-sensor .mer-control-buttons{display:none!important}.mer-sensor .mer-model{break-inside:avoid}.mer-sensor .mer-sensor-grid{grid-template-columns:1fr}}
