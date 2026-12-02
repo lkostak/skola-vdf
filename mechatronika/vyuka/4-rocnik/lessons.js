@@ -254,7 +254,7 @@ window.MER4_COURSE={
         21,
         37
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 11,

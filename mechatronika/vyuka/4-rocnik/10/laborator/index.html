@@ -1,0 +1,102 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratoř · Téma 10 · LAD, FBD a MNEMO</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="../lesson.css"></head><body data-lesson="10">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 10</a><span class="crumb">/ Laboratoř</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-plc"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 10"><a href="../" >Výklad</a><a href="../laborator/" class="active" aria-current="page">Laboratoř</a><a href="../studijni-material/" >Studijní materiál</a><a href="../pracovni-list/" >Pracovní list</a><a href="../test/" >Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · TÉMA 10 · LAD / FBD / MNEMO</div>
+<h1>Laboratoř: tři zápisy, jeden výsledek</h1><p>Šest experimentů pro dvě dvojhodiny. Každý pokus začíná vlastní předpovědí a končí vyhodnocením shody, nebo vysvětlením nalezeného rozdílu.</p></header>
+<section class="resource-section"><div class="resource-callout"><strong>Postup práce:</strong> Před použitím modelu do <a href="../pracovni-list/#protokol">protokolu</a> zapiš vstupy, vlastní předpověď, mezivýsledky a kontrolu. U modelu čteme <strong>logické provozní požadavky</strong>, nikoli stav skutečného stroje. Přepisuj do konkrétního PLC až po ověření podporovaného programovacího jazyka.</div>
+<p><strong>Časové rozdělení:</strong> první dvojhodina experimenty A–C, druhá dvojhodina D–F. V hodině upřednostni samostatný zápis a diagnostiku před pouhým klikáním.</p></section>
+<section class="resource-section" id="experiment-a"><div class="kicker">EXPERIMENT A · 1. DVOJHODINA</div><h2>Od zadání k úplné pravdivostní tabulce</h2>
+<p>Máme E=provozní povolení, A=automatický požadavek, M=ruční požadavek a F=hlášená porucha. Výstup Y se smí aktivovat právě tehdy, když platí E∧(A∨M)∧¬F. Nejprve samostatně vypiš 16 kombinací v pořadí E,A,M,F. Označ všechny řádky s Y=1, potom ověř model.</p>
+<ol><li>Zapiš všech 16 stavů, ne pouze 4 typické.</li><li>Vyplň A∨M, ¬F a konečné Y u čtyř zvolených řádků.</li><li>Změň jeden vstup a slovně vysvětli, proč se Y změnilo či nezměnilo.</li></ol>
+<div id="spolecny-model"><div class="mer-model" data-plc-model><h3>Model A · Stejné čtyři vstupy, tři zápisy, jeden výstup</h3>
+<p>Výstupní požadavek Y povolíme jen tehdy, když je <strong>E=1 (provozní povolení)</strong>, současně přišel <strong>automatický A nebo ruční M požadavek</strong> a <strong>není hlášena porucha F</strong>. Nastav vstupy tlačítky; model přepočítá všechny tři reprezentace a zvýrazní aktuální řádek pravdivostní tabulky.</p>
+<div class="mer-plc-control" role="group" aria-label="Čtyři vstupy virtuální PLC logiky"><button type="button" data-bit="e" aria-pressed="true">E: 1</button><button type="button" data-bit="a" aria-pressed="true">A: 1</button><button type="button" data-bit="m" aria-pressed="false">M: 0</button><button type="button" data-bit="f" aria-pressed="false">F: 0</button><button type="button" data-plc-reset>Obnovit výchozí hodnoty</button></div>
+<div class="mer-plc-formula">Y = E ∧ (A ∨ M) ∧ ¬F</div>
+<div class="mer-plc-grid"><article><h4>Požadavek A ∨ M</h4><div class="mer-plc-state" data-stage-request>1</div></article><article><h4>Provozní povolení a požadavek</h4><div class="mer-plc-state" data-stage-ready>1</div></article><article><h4>Bez poruchy ¬F</h4><div class="mer-plc-state" data-stage-not-f>1</div></article><article><h4>Konečný provozní výstup Y</h4><div class="mer-plc-state" data-result-y role="status">1</div></article></div>
+<p class="mer-plc-sim-note" data-plc-status>Y=1: provozní požadavek je aktivní. Není to potvrzení skutečného pohybu.</p>
+<h4>1. LAD · Žebříčkové schéma</h4><svg class="mer-plc-diagram" viewBox="0 0 960 245" role="img" aria-labelledby="lad10title lad10desc">
+<title id="lad10title">LAD žebříček se sériovým kontaktem E, dvěma paralelními požadavky A a M, negovaným kontaktem F a výstupní cívkou Y</title>
+<desc id="lad10desc">Z levé napájecí lišty procházíme spínacím kontaktem E, poté dvojicí paralelních spínacích kontaktů A a M, potom rozpínacím kontaktem logické podmínky F a na konci výstupní cívkou Y.</desc>
+<path class="wire" d="M47 24V216M909 24V216M47 116H155M184 116H287M287 116V74H355M287 116V166H355M383 74H530V116M383 166H530V116M530 116H663M693 116H811M851 116H909"/>
+<g class="contact"><path d="M155 93V139M184 93V139M355 52V96M383 52V96M355 143V189M383 143V189M663 93V139M693 93V139M663 139L694 93"/></g>
+<circle cx="831" cy="116" r="20" fill="none" stroke="#ffe0a2" stroke-width="3"/><path d="M820 101Q835 116 820 132M841 101Q827 116 841 132" fill="none" stroke="#ffe0a2" stroke-width="2.5"/>
+<g font-size="21" text-anchor="middle"><text x="169" y="82" data-signal="E">E</text><text x="368" y="43" data-signal="A">A</text><text x="368" y="212" data-signal="M">M</text><text x="677" y="82" data-signal="F">F</text><text x="829" y="76" data-signal="Y">Y</text></g>
+<text x="484" y="236" text-anchor="middle" font-size="15">[ ] = test 1 · [/]= test 0 · ( ) = výstup · větve A/M jsou paralelní</text>
+</svg>
+<p><strong>Čti zleva doprava:</strong> E v sérii, paralelní větev A nebo M, negovaný F a výstupní cívka Y. Zde „rozpínací“ značka [/ F ] znamená logický test <strong>F=0</strong>, nikoli jistotu o fyzické konstrukci tlačítka. Výstup LAD: <strong data-lad-y>1</strong>.</p>
+<h4>2. FBD · Funkční bloky</h4><svg class="mer-plc-diagram" viewBox="0 0 960 270" role="img" aria-labelledby="fbd10title fbd10desc">
+<title id="fbd10title">FBD grafické funkční bloky OR, NOT a AND</title>
+<desc id="fbd10desc">Vstupy A a M vstupují do bloku OR. F vstupuje do bloku NOT. Výsledky OR a NOT se spolu s E přivedou do bloku AND, jehož výstupem je Y.</desc>
+<g class="wire"><path d="M40 43H160M40 99H160M280 71H625V100H680M40 206H355M475 206H625V160H680M40 246H596V130H680M803 130H918"/></g>
+<g class="block"><rect x="160" y="27" width="120" height="90" rx="8"/><rect x="355" y="165" width="120" height="83" rx="8"/><rect x="680" y="77" width="123" height="110" rx="8"/></g>
+<g font-size="23" text-anchor="middle"><text x="219" y="77">≥1 / OR</text><text x="415" y="215">NOT</text><text x="741" y="136">&amp;</text></g>
+<g font-size="22" text-anchor="start"><text x="25" y="35" data-signal="A">A</text><text x="25" y="91" data-signal="M">M</text><text x="23" y="199" data-signal="F">F</text><text x="25" y="240" data-signal="E">E</text><text x="920" y="135" data-signal="Y">Y</text></g></svg>
+<p>Nejdřív OR(A,M), potom NOT(F), nakonec AND(E, OR, NOT). Výstup FBD: <strong data-fbd-y>1</strong>.</p>
+<h4>3. MNEMO · Krokový instrukční zápis (výuková notace)</h4>
+<div class="mer-plc-code" aria-label="Mnemotechnické instrukce">
+LD A     <span class="comment">→ akumulátor</span> <b data-mnemo-step>1</b>
+OR M     <span class="comment">→ akumulátor</span> <b data-mnemo-step>1</b>
+AND E    <span class="comment">→ akumulátor</span> <b data-mnemo-step>1</b>
+ANDN F   <span class="comment">→ akumulátor</span> <b data-mnemo-step>1</b>
+ST Y     <span class="comment">→ výstup</span> <b data-mnemo-step>1</b>
+</div>
+<p>Instrukce čteme postupně; po každém kroku sleduj hodnotu akumulátoru. Výstup MNEMO: <strong data-mnemo-y>1</strong>. Jde o výukovou ukázku, syntaxe v konkrétním PLC se může lišit.</p>
+<h4>Pravdivostní tabulka · všech 16 stavů</h4><div data-truth-table role="region" aria-label="Pravdivostní tabulka 16 kombinací"><p>Tabulku vytvoří interaktivní model.</p></div>
+</div></div>
+<details class="mer-reveal"><summary>Kontrola experimentu A</summary><p>Správná funkce má <strong>3 jedničkové řádky</strong>: E=1,F=0 a dvojice A,M musí být 01,10 nebo 11. Ve zbývajících 13 řádcích je Y=0.</p></details></section>
+<section class="resource-section" id="experiment-b"><div class="kicker">EXPERIMENT B · LAD</div><h2>Nakresli vlastní žebříček bez opisování vzoru</h2>
+<p>Před rozbalením vzoru nakresli jednu příčku: E v sérii, paralelní větve A a M, logicky negovaný F a cívka Y. Označ, kde proudová cesta představuje logický AND, kde OR a kde NOT. Teprve poté otevři <a href="#spolecny-model">společný model</a> a svůj žebříček porovnej.</p>
+<div class="mer-solved"><h3>Kontrolní kombinace před ověřením</h3><ol><li>E=1,A=0,M=1,F=0: očekávaný výstup Y=1.</li><li>E=1,A=1,M=0,F=1: očekávaný Y=0.</li><li>E=0,A=1,M=1,F=0: očekávaný Y=0.</li></ol></div><p>Proč symbol NC [/ F ] není sám o sobě elektrickým schématem bezpečného STOP?</p></section>
+<section class="resource-section" id="experiment-c"><div class="kicker">EXPERIMENT C · FBD</div><h2>Rozlož stejnou logiku do bloků a propojení</h2>
+<p>Nakresli OR(A,M), NOT(F) a AND pro E, výstup OR a výstup NOT. Přesně pojmenuj mezi výsledky T₁ a T₂. Porovnej své schéma se společným <a href="#spolecny-model">modelem LAD/FBD/MNEMO</a>.</p>
+<p>Jestli při E=1,A=0,M=1,F=0 vyjde Y=0, kde bys nejdřív hledal chybu: ve větvi OR, v negaci F, nebo u připojení povolení E? Popiš posloupnost měření a kontroly.</p>
+<details class="mer-reveal"><summary>Kontrolní odpověď</summary><p>OR(A,M)=1 a NOT(F)=1, takže AND(E=1,OR=1,NOT=1)=1. Pokud je Y=0, je některý vstup nebo propojení ve skutečnosti jiný, než předpokládáme, případně je v programu nesprávně zvolená operace.</p></details></section>
+<section class="resource-section" id="experiment-d"><div class="kicker">EXPERIMENT D · 2. DVOJHODINA · MNEMO</div><h2>Proveď instrukce po jedné, jako bys byl PLC</h2>
+<p>U výukového zápisu <code>LD A; OR M; AND E; ANDN F; ST Y</code> si na papír nakresli tabulku se sloupci krok, instrukce, hodnota akumulátoru a zapsaný Y. Zvol dvě vstupní kombinace, například E=1,A=0,M=1,F=0 a E=1,A=1,M=0,F=1. Pak je porovnej s hodnotami ve <a href="#spolecny-model">společném modelu</a>.</p>
+<p><strong>Odborné vymezení:</strong> MNEMO je zde didaktická instrukční notace odpovídající staršímu stylu IL/STL. Není zaručeno, že půjde uvedené instrukce přenést do PLC používaného ve škole.</p>
+<details class="mer-reveal"><summary>Kontrola dvou průchodů</summary><p>Průchod 1: po LD=0, OR=1, AND=1, ANDN=1, ST=1. Průchod 2: po LD=1, OR=1, AND=1, ANDN=0, ST=0. Poslední operace ukládá právě vypočtený výsledek.</p></details></section>
+<section class="resource-section" id="experiment-e"><div class="kicker">EXPERIMENT E · 16 TESTŮ A DIAGNOSTIKA</div><h2>Vyhledej protipříklad každé chybně napsané funkce</h2>
+<p>Na vybranou chybu nejdřív odhadni, který konkrétní řádek bude odlišný od zadání, a kolik chyb může nastat. Teprve potom ověř všechny kombinace a porovnej červeně označené řádky. Vyzkoušej vynechanou negaci F, záměnu OR za AND a chybějící E.</p>
+<div class="mer-model" data-fault-model><h3>Model B · Najdi chybu porovnáním všech kombinací</h3>
+<p>Vyber jednu chybně navrženou variantu. Model srovná <strong>požadovanou funkci</strong> a <strong>chybnou funkci</strong> pro všech 16 kombinací vstupů a označí, kde se liší.</p>
+<div class="mer-plc-control"><label for="plc-fault-select">Druh chyby:</label><select class="mer-plc-select" id="plc-fault-select" data-fault-variant>
+<option value="no-negation">Zapomenutá negace F</option>
+<option value="series-branches">A a M zapojeny sériově místo paralelně</option>
+<option value="missing-enable">Chybí podmínka E</option>
+<option value="missing-manual">Chybí ruční větev M</option></select></div>
+<p><strong>Rozdílných řádků:</strong> <span class="mer-plc-state" data-fault-count>0</span>.</p>
+<p class="mer-plc-sim-note" data-fault-first>Vyber variantu a ověř všechny kombinace.</p>
+<div data-fault-table role="region" aria-label="Srovnání správného a chybného návrhu pro všech 16 stavů"></div>
+<p>Student musí vysvětlit příčinu chybného výstupu, nestačí najít červený řádek.</p></div>
+<h3>Navrhni řešení a vyzkoušej ho</h3><div class="mer-model" data-design-model><h3>Model C · Vyber vlastní návrh a obhaj jej</h3>
+<p>Provozní zadání: povel Y se smí aktivovat jen při E=1, F=0 a alespoň jednom požadavku A nebo M. Vyber logický výraz. Teprve po volbě spusť ověření proti všem řádkům zadání.</p>
+<div class="mer-plc-control"><label for="plc-design-choice">Můj návrh:</label><select class="mer-plc-select" id="plc-design-choice" data-design-variant>
+<option value="series-branches">Y=E ∧ A ∧ M ∧ ¬F</option>
+<option value="no-negation">Y=E ∧ (A ∨ M) ∧ F</option>
+<option value="correct">Y=E ∧ (A ∨ M) ∧ ¬F</option>
+<option value="missing-enable">Y=(A ∨ M) ∧ ¬F</option></select>
+<button type="button" data-design-check>Ověřit všech 16 kombinací</button></div>
+<p class="mer-plc-sim-note" data-design-result role="status">Vyber návrh a potom ho ověř.</p></div>
+<p>Ke každé nalezené chybě napiš jednu větu o očekávaném a skutečném chování stroje. Neodvozuj z provozního programu automaticky bezpečné chování.</p></section>
+<section class="resource-section" id="experiment-f"><div class="kicker">EXPERIMENT F · CYKLUS PLC</div><h2>Změna vstupu není totéž co dokončení scan cyklu</h2>
+<p>V jednoduchém modelu nejdřív změň A na 1, ale nespouštěj další cyklus. Předpověz, proč obraz Y zůstává 0, přestože kombinatorická funkce už dává 1. Teprve potom klikni na <strong>Provést cyklus PLC</strong>. Zopakuj se změnou F na 1 a sleduj rozdíl mezi vypočtenou logickou hodnotou a obrazem výstupu.</p>
+<div class="mer-model" data-scan-model><h3>Model D · Jeden idealizovaný pracovní cyklus PLC</h3>
+<p>Vstupy se mohou změnit, ale uložený <strong>výstupní obraz Y</strong> v tomto výukovém modelu aktualizujeme až stiskem tlačítka <strong>Provést cyklus</strong>. To pomůže rozlišit kombinatorickou funkci od jejího postupného vyhodnocení v PLC.</p>
+<div class="mer-plc-control" role="group" aria-label="Vstupní signály před dalším cyklem"><button type="button" data-scan-bit="e">E: 1</button><button type="button" data-scan-bit="a">A: 0</button><button type="button" data-scan-bit="m">M: 0</button><button type="button" data-scan-bit="f">F: 0</button></div>
+<div class="mer-plc-control"><button type="button" data-scan-cycle>▶ Provést cyklus PLC</button><button type="button" data-scan-reset>Restart modelu</button></div>
+<div class="mer-plc-grid"><article><h4>Nový výpočet ze vstupů</h4><div class="mer-plc-state" data-scan-next>0</div></article><article><h4>Poslední zapsaný obraz výstupu Y</h4><div class="mer-plc-state" data-scan-q role="status">0</div></article></div>
+<p>Počet provedených cyklů: <strong data-scan-cycles>0</strong>.</p><p class="mer-plc-sim-note" data-scan-status>Změň vstup a potom proveď jeden cyklus.</p>
+<div data-scan-history role="region" aria-label="Historie pracovních cyklů">Historie cyklů je prázdná.</div>
+<p class="mer-plc-warning"><strong>Mez simulace:</strong> ukazujeme jeden zjednodušený model cyklu „načíst → vyhodnotit → zapsat“. Skutečná PLC mají různou organizaci procesu, rychlosti I/O, okamžité instrukce a asynchronní komunikaci. Není to přesný časový model konkrétního výrobce.</p>
+</div>
+<p><strong>Rozšiřující otázka:</strong> Jak by musel vypadat test skutečného PLC, aby ověřil chování při výpadku napájení, zpoždění výstupu nebo poškozeném snímači? Nepovažuj virtuální simulaci za hardwarovou validaci.</p></section>
+<section class="resource-section"><h2>Obhajoba bez modelu</h2><p>Student A připraví čtyři vstupní kombinace a jeden chybný program. Student B určí Y a označí, který LAD kontakt, FBD blok nebo MNEMO krok je nesprávný. Potom role vymění a ověří vzájemně úplnou tabulku.</p>
+<p><a href="../pracovni-list/">Dokonči pracovní list a protokol →</a></p></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main><script src="../lesson.js"></script></body></html>

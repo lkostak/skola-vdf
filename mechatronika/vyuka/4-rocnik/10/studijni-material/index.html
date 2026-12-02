@@ -1,0 +1,74 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 10 · LAD, FBD a MNEMO</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css">
+<link rel="stylesheet" href="../../../3-rocnik/01/resource.css"><link rel="stylesheet" href="../../../3-rocnik/05/lesson.css">
+<link rel="stylesheet" href="../../../3-rocnik/07/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/08/lesson.css"><link rel="stylesheet" href="../../../3-rocnik/09/lesson.css">
+<link rel="stylesheet" href="../lesson.css"></head><body data-lesson="10">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">4. ročník</a><span class="crumb">/</span><a href="../">Téma 10</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-plc"><a class="course-back" href="../">← Zpět k výkladu</a><nav class="lesson-tabs" aria-label="Části tématu 10"><a href="../" >Výklad</a><a href="../laborator/" >Laboratoř</a><a href="../studijni-material/" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/" >Pracovní list</a><a href="../test/" >Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">4. ROČNÍK · MECHATRONIKA A ROBOTIKA · TÉMA 10</div>
+<h1>LAD, FBD a MNEMO</h1><p>Studijní text pro dvě dvojhodiny: od pravdivostní tabulky přes žebříček a bloky k instrukčnímu zápisu, ekvivalenci a diagnostice.</p></header>
+<div class="resource-callout"><strong>Samostudijní materiál:</strong> obsahuje hotové vzory, tabulky a řešení. Při výuce nejdřív nakresli vlastní návrh a teprve potom ho porovnej s řešením.</div>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only"><p class="kicker">STUDIJNÍ CESTA · 2 × 90 MINUT</p><div class="mer-hour-grid">
+<a href="#zadani"><span>1. DVOJHODINA</span><strong>Logická funkce → LAD → FBD</strong></a>
+<a href="#mnemo"><span>2. DVOJHODINA</span><strong>MNEMO → shoda → diagnostika</strong></a></div></nav>
+<section class="resource-section" id="zadani"><h2>1. Zadání a význam čtyř vstupů</h2>
+<p>Řízené zařízení potřebuje logický provozní povel Y. Povel smí nastat při povoleném provozu E=1, když je aktivní automatický požadavek A nebo ruční požadavek M a současně není hlášena porucha F. Zápis je <strong>Y=E∧(A∨M)∧¬F</strong>. Závorky jsou podstatné: bezpečně zajišťují, že obě alternativy A a M podléhají stejnému E a ¬F.</p>
+<div class="mer-solved"><h3>Řešený příklad: ruční požadavek bez poruchy</h3><p>E=1,A=0,M=1,F=0. Větev A∨M je 1, negace F je 1. Celkový výsledek Y=1. Jestliže E=0, Y musí být 0, ať jsou A a M jakékoli.</p></div></section>
+<section class="resource-section" id="tabulka"><h2>2. Úplná pravdivostní tabulka</h2>
+<p>Čtyři binární vstupy dávají <strong>2⁴=16 kombinací</strong>. V pořadí E,A,M,F je tabulka jednoznačná. Y=1 přesně v těch třech stavech, kde E=1, F=0 a alespoň jeden z A,M je 1.</p><table class="resource-table"><thead><tr><th>E</th><th>A</th><th>M</th><th>F</th><th>Y</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<p>Výstup 1 nastává pro EAMF = <strong>1010, 1100, 1110</strong>. Například kód 1111 by měl dát 0, protože je aktivní F=1. Jeden správný test ještě neprokazuje správnost návrhu.</p></section>
+<section class="resource-section" id="lad"><h2>3. Jak funguje Ladder Diagram (LAD)</h2>
+<p>LAD znázorňuje logické podmínky jako žebříčkové příčky. Výukové symboly [E] a [A] jsou testy hodnoty 1, [/F] představuje test F=0. <strong>Série</strong> je logická konjunkce AND, <strong>paralelní cesty</strong> logická disjunkce OR. Cívka (Y) představuje zápis výstupu.</p>
+<div class="mer-solved"><h3>Krokový postup návrhu</h3><ol><li>Zařaď E jako povinnou podmínku na začátku příčky.</li>
+<li>Vytvoř paralelní větve A a M.</li><li>Po sloučení větví zařaď negovaný test F.</li>
+<li>Na konec přidej cívku Y.</li><li>Ověř E=1,A=0,M=1,F=0 a E=1,A=1,M=1,F=1.</li></ol></div>
+<p>Popis LAD není návodem na fyzické zapojení bezpečnostního obvodu. Symbol logického kontaktu může testovat například příznak z programu, nikoli stav fyzického spínacího kontaktu.</p></section>
+<section class="resource-section" id="fbd"><h2>4. Function Block Diagram (FBD)</h2>
+<p>FBD reprezentuje logické funkce propojenými bloky. Definujeme mezivýsledky <strong>T₁=OR(A,M)</strong> a <strong>T₂=NOT(F)</strong>; potom <strong>Y=AND(E,T₁,T₂)</strong>. Když bloky správně propojíme, výsledná pravdivostní tabulka je identická s LAD.</p>
+<div class="mer-solved"><h3>Řešený příklad: porucha</h3><p>E=1,A=1,M=0,F=1. OR(A,M)=1, NOT(F)=0. AND(1,1,0)=0. Provozní požadavek je blokován. Pokud některý FBD ukáže 1, existuje chyba v negaci nebo v propojení bloků.</p></div></section>
+<section class="resource-section mer-study-extension" id="kontakt"><h2>Doplňující výklad A · NO/NC v programu versus na svorkovnici</h2>
+<p>Spínací a rozpínací značka LAD jsou booleovské testy vstupní proměnné. Konfigurace fyzického vstupu může mít jinou polaritu; příznak F=1 může znamenat hlášenou poruchu bez ohledu na typ elektrického čidla. Bez dokumentace konkrétní svorky a snímače nelze ze značky [/F] vyvozovat fyzické zapojení. Skutečné bezpečnostní funkce vyžadují zvláštní návrh.</p></section>
+<section class="resource-section" id="mnemo"><h2>5. MNEMO: instrukční textový zápis a akumulátor</h2>
+<p>ŠVP uvádí <strong>MNEMO kód</strong>. Pro tuto lekci používáme následující <strong>didaktický mnemotechnický zápis</strong>, nikoli garantovanou syntax konkrétní PLC:</p>
+<pre class="mer-plc-code">LD A      ; do akumulátoru se načte A
+OR M      ; akumulátor = A OR M
+AND E     ; akumulátor = předchozí AND E
+ANDN F    ; akumulátor = předchozí AND (NOT F)
+ST Y      ; zapiš akumulátor do Y</pre>
+<p>U vstupů E=1,A=0,M=1,F=0 má akumulátor postupně hodnoty <strong>0 → 1 → 1 → 1</strong> a zápis ST Y nastaví Y=1. U F=1 skončí ANDN F na 0. Pořadí instrukcí je důležité a mezivýsledky vysvětlují, kde by mohla vzniknout chyba.</p></section>
+<section class="resource-section mer-study-extension" id="historie"><h2>Doplňující výklad B · IL/STL ve starších PLC a IEC 61131-3:2025</h2>
+<p>V minulých verzích normy, včetně IEC 61131-3:2013, existoval jazyk <strong>Instruction List (IL)</strong>. Vydání <strong>IEC 61131-3:2025</strong> uvádí jazyky ST, LD a FBD; IL už mezi současnými standardními jazyky není. U konkrétního výrobce se může starší MNEMO/STL stále vyskytovat, podpora však není univerzální. Náš ukázkový kód slouží k porozumění <strong>logické posloupnosti instrukcí</strong>. Před použitím na PLC ověř jeho manuál, syntaxi a podporované instrukce.</p>
+<p><a href="https://webstore.iec.ch/en/publication/68533">Oficiální IEC 61131-3:2025</a>; <a href="https://docs.tia.siemens.cloud/r/en-us/v21/program-editor/changing-the-programming-language/rules-for-changing-the-programming-language">Siemens TIA Portal, pravidla převodu jazyků</a>.</p></section>
+<section class="resource-section" id="prevody"><h2>6. Tři různé zápisy jedné funkce</h2>
+<table class="resource-table"><thead><tr><th>Forma</th><th>Základní stavební prvky</th><th>Výstupní rozhodnutí</th></tr></thead><tbody>
+<tr><td>LAD</td><td>E sériově, A nebo M paralelně, negovaný F, cívka</td><td>E∧(A∨M)∧¬F</td></tr>
+<tr><td>FBD</td><td>OR(A,M), NOT(F), AND(E,T₁,T₂)</td><td>E∧(A∨M)∧¬F</td></tr>
+<tr><td>MNEMO</td><td>LD A, OR M, AND E, ANDN F, ST Y</td><td>E∧(A∨M)∧¬F</td></tr></tbody></table>
+<p>Grafická forma, pořadí instrukcí i čtení v editoru jsou různé. <strong>Výsledek booleovské funkce je stejný.</strong> Toto tvrzení se vztahuje na zvolený výukový model a ustálené logické hodnoty, nikoli automaticky na shodné časování všech fyzických programů.</p></section>
+<section class="resource-section" id="ekvivalence"><h2>7. Jak ověřit ekvivalenci a odhalit protipříklad</h2>
+<p>U funkce se čtyřmi vstupy je možné vyčerpávajícím testem ověřit všech 16 kombinací. V každém řádku srovnáme Y požadované funkce se zápisem LAD, FBD a MNEMO. Pokud se pro kterýkoli stav liší, zápisy nejsou ekvivalentní. Zkušený technik hledá nejprve diagnosticky silné kombinace, ale úplný test je v tomto malém modelu snadno dostupný.</p>
+<div class="mer-solved"><h3>Protipříklad: AND místo OR</h3><p>Chybné Y=E∧A∧M∧¬F. Pro E=1,A=0,M=1,F=0 je požadované Y=1, ale chybné Y=0. Jediný takový řádek dokazuje, že chybný návrh není ekvivalentní.</p></div></section>
+<section class="resource-section" id="diagnostika"><h2>8. Nejčastější chyby při přepisu LAD/FBD/MNEMO</h2>
+<ul><li><strong>Chybí NOT(F):</strong> vznikne požadavek při poruše.</li>
+<li><strong>A a M jsou v sérii:</strong> samostatný ruční/automatický požadavek se neprovede.</li>
+<li><strong>Chybí E:</strong> provozní logika ignoruje povolení.</li>
+<li><strong>V MNEMO se zamění OR za AND:</strong> akumulátor už od druhého kroku neodpovídá zadání.</li>
+<li><strong>Není definována polarita vstupu:</strong> student zamění logický příznak F s fyzickým kontaktem.</li></ul></section>
+<section class="resource-section mer-study-extension" id="de-morgan"><h2>Doplňující výklad C · Logická ekvivalence a závorky</h2>
+<p>Závorky v Y=E∧(A∨M)∧¬F jsou významové: E a ¬F omezují obě alternativní žádosti. De Morganovy zákony říkají například ¬(A∨M)=¬A∧¬M. Záměna ¬(A∨M) za ¬A∨¬M by byla chybou. Pro kontrolu vždy použij pravdivostní tabulku.</p></section>
+<section class="resource-section" id="cyklus"><h2>9. Scan cyklus PLC a hranice logického modelu</h2>
+<p>V idealizovaném cyklickém PLC postupujeme podle představy <strong>načíst vstupní obraz → vyhodnotit program → zapsat obraz výstupu</strong>. Vnější vstupní signály se mohou změnit mezi cykly, proto se skutečný čas aktualizace liší od okamžiku výpočtu booleovské tabulky. Skutečné PLC se navíc liší architekturou, přiřazením I/O a speciálními funkcemi. V laboratoři je ruční tlačítko cyklu učební aproximace.</p>
+<div class="mer-solved"><h3>Modelový cyklus</h3><p>Máme poslední zapsané Y=0. Vstup A se změní na 1 při E=1,M=0,F=0, takže logická funkce by dávala 1, ale náš výstupní obraz zůstává 0 až do provedení dalšího modelovaného cyklu. Není to univerzální záruka pro všechny PLC a jejich režimy.</p></div></section>
+<section class="resource-section" id="bezpecnost"><h2>10. Od výukového programu ke skutečnému řízení</h2>
+<p>Provozní Y je <strong>logický požadavek</strong>, nikoli potvrzení skutečného pohybu motoru. Při skutečném zapojení musíme ověřit napěťové úrovně, ochrany, výstupní prvky, chování při výpadku napájení, poruchové stavy a bezpečné zastavení. Ani správně zapsané LAD/FBD/MNEMO není samo o sobě bezpečnostním programem.</p>
+<p>Každý vlastní návrh má obsahovat jasný popis signálů, očekávanou pravdivostní tabulku, program či schéma, testovací protokol a slovní vysvětlení nalezených problémů.</p></section>
+<section class="resource-section"><h2>Kontrolní úlohy s odpověďmi</h2>
+<ol><li>Kolik řádků má pravdivostní tabulka pro E,A,M,F?</li><li>Jaký je Y pro E=1,A=0,M=1,F=0?</li>
+<li>Co v LAD znamená paralelní A a M?</li><li>Co v FBD nejprve vypočítá blok OR?</li><li>Jaká hodnota je v akumulátoru po ANDN F, je-li F=1?</li>
+<li>Proč není jeden správný vstup důkazem ekvivalence?</li><li>Jak odhalíš chybějící povolení E?</li><li>Proč nelze pokládat ilustrační MNEMO za univerzálně spustitelný program?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) 16. 2) 1. 3) OR. 4) A∨M. 5) 0. 6) Zbývající kombinace mohou dávat jiný výstup. 7) Otestuj E=0 při alespoň jednom požadavku a F=0. 8) Jazyk a syntaxe závisí na konkrétním PLC a vydání normy, IL není ve výčtu jazyků IEC 61131-3:2025.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main></body></html>
