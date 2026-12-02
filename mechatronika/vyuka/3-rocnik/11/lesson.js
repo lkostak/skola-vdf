@@ -171,7 +171,7 @@
       set(panel,"[data-memory-used]",r.used+" B");
       set(panel,"[data-memory-capacity]",r.capacity.toLocaleString("cs-CZ")+" B");
       set(panel,"[data-memory-free]",r.remaining.toLocaleString("cs-CZ")+" B");
-      set(panel,"[data-memory-fits]",r.rawFits?"POUZE BUFF ER SE VEJDE":"BUFF ER SE NEVEJDE");
+      set(panel,"[data-memory-fits]",r.rawFits?"POUZE BUFFER SE VEJDE":"BUFFER SE NEVEJDE");
       set(panel,"[data-memory-warning]",r.rawFits?
         "Jde pouze o hrubé porovnání velikosti bufferu se SRAM. Program potřebuje také další proměnné a zásobník.":"Buffer přesahuje celkovou SRAM této desky. Je nutné menší pole, jiné ukládání dat nebo vhodnější platforma.");
     }
