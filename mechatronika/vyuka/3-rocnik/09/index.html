@@ -55,6 +55,32 @@
 <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
 <tr><td>1</td><td>1</td><td>0</td><td>1</td><td><strong>1</strong></td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table>
 </details><div class="mer-stop"><strong>Předpověz:</strong> Pokud je P=1,Q=1,R=1, proč musí být Y=0, přestože první dvě podmínky platí?</div></section>
+<section class="resource-section textbook-bridge" id="ucebnice-minimalizace">
+<div class="kicker">PROPOJENÍ S UČEBNICÍ · KAPITOLA 2, STR. 28–30, 37–43, 53–60</div>
+<h2>Od tabulky k jednoduššímu obvodu: SOP, POS a Karnaughova mapa</h2>
+<p>Učebnice ukazuje dvě rovnocenné cesty od pravdivostní tabulky. <strong>Součet součinů (SOP)</strong> skládáme z řádků s Y=1, <strong>součin součtů (POS)</strong> z řádků s Y=0. Například pro XOR platí <code>Y=¬A·B+A·¬B = (A+B)·(¬A+¬B)</code>. Oba výrazy dávají výsledky 0,1,1,0 pro vstupy 00,01,10,11.</p>
+<div class="mer-guided-activity"><strong>Před odhalením (6 min):</strong> Ze čtyř řádků XOR napiš oba součinové členy pro jedničky a oba součtové členy pro nuly. Proč u nulového řádku 00 v POS napíšeš závorku (A+B)? Ověř všechna čtyři přiřazení.</div>
+<details><summary>Postup SOP a POS</summary><p>SOP: Y=1 při 01 → ¬A·B a při 10 → A·¬B. POS: Y=0 při 00 → (A+B) a při 11 → (¬A+¬B). Každá součtová závorka POS je rovna nule právě pro určenou nulovou kombinaci.</p></details>
+<h3>Mapa dvou proměnných: každé pole je jeden řádek</h3>
+<p>Nejdřív zkus zkrátit <code>Y=A·B+¬A·B</code>. V mapě jsou jedničky na sousedních polích řádku B=1:</p>
+<table><thead><tr><th>B \ A</th><th>0</th><th>1</th></tr></thead><tbody><tr><th>0</th><td>0</td><td>0</td></tr><tr><th>1</th><td><strong>1</strong></td><td><strong>1</strong></td></tr></tbody></table>
+<p>Ve dvojici se mění A, ale <strong>B zůstává 1</strong>, proto se výraz zkrátí na <code>Y=B</code>. Seskupujeme jen sousední jedničky do obdélníků o velikosti 1, 2, 4, 8…; diagonála sousedností není.</p>
+<h3>Tři proměnné: hlasování dva ze tří</h3>
+<div class="mer-guided-activity"><strong>Samostatný návrh (12 minut):</strong> Tři snímače A, B, C hlasují. Výstup Y=1, když alespoň <strong>dva</strong> dávají 1. Vytvoř 8řádkovou tabulku, doplň mapu a v ní seskup jedničky. Napiš zkrácený výraz a nakresli tři AND se společným OR. <em>Oporu</em> poskytne tento seznam aktivních kombinací: 011, 101, 110, 111. Řešení rozbal až potom.</div>
+<details><summary>Kontrola majority 2 ze 3</summary>
+<table><thead><tr><th>ABC</th><th>Y</th><th>Proč</th></tr></thead><tbody>
+<tr><td>000</td><td>0</td><td>0 jedniček</td></tr><tr><td>001</td><td>0</td><td>1 jednička</td></tr><tr><td>010</td><td>0</td><td>1 jednička</td></tr><tr><td>011</td><td>1</td><td>B a C</td></tr><tr><td>100</td><td>0</td><td>1 jednička</td></tr><tr><td>101</td><td>1</td><td>A a C</td></tr><tr><td>110</td><td>1</td><td>A a B</td></tr><tr><td>111</td><td>1</td><td>všechny</td></tr></tbody></table>
+<p>Kanonické SOP má 4 třívstupové členy. Překrývající se dvojice polí 011–111, 101–111 a 110–111 dají <strong>Y=A·B+A·C+B·C</strong>. Kombinace 111 patří do tří skupin a to je správně.</p></details>
+<h3>Čtyři proměnné: proč se první a poslední sloupec dotýkají?</h3>
+<p>Řádky AB i sloupce CD mají <strong>Grayovo pořadí 00, 01, 11, 10</strong>. První a poslední řádek/sloupec jsou také sousedé. Zkus mapu funkce <code>Y=¬B·¬D</code>:</p>
+<table><thead><tr><th>AB \ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead><tbody>
+<tr><th>00</th><td><strong>1</strong></td><td>0</td><td>0</td><td><strong>1</strong></td></tr>
+<tr><th>01</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>11</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>10</th><td><strong>1</strong></td><td>0</td><td>0</td><td><strong>1</strong></td></tr></tbody></table>
+<details><summary>Proč lze spojit čtyři rohy?</summary><p>Všechny čtyři rohy sousedí přes protilehlé okraje, tvoří skupinu čtyř a v ní se mění A a C. Nezměněné zůstávají B=0 a D=0: Y=¬B·¬D.</p></details>
+<p><strong>Pozor:</strong> pole X (*don't care*) smíš využít jen při skutečně zaručených nepoužívaných kombinacích. K-mapová minimalizace neřeší automaticky zpoždění hradel a krátké hazardní impulzy. Sčítačku a dekodér z této lekce stále potřebujeme jako povinné výsledky ŠVP.</p>
+<p><a href="../cviceni-logika/"><strong>Pokračovat samostatnou odstupňovanou sbírkou úloh →</strong></a></p></section>
 <section class="mer-deep" id="minterm"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD A · OD TABULKY K FUNKCI</div><h2>Proč jedničkový řádek určuje jeden součin?</h2>
 <p>V tabulce tří vstupů je osm řádků. Pro jediný jedničkový řádek 110 je výraz <strong>P∧Q∧¬R</strong>: P=1 se zapíše jako P, Q=1 jako Q a R=0 jako ¬R. Takový součin s konkrétní kombinací hodnot se nazývá <strong>minterm</strong>. Při více jedničkových řádcích lze jejich mintermy propojit pomocí OR a funkci následně zjednodušit.</p>
 <div class="mer-solved"><h3>Miniúloha: jedničkové řádky 100 a 110</h3><p>Tabulka požaduje Y=1 pro P=1, R=0 a na Q nezáleží. Mintermy jsou <strong>P∧¬Q∧¬R</strong> a <strong>P∧Q∧¬R</strong>. Sečtením přes OR a vytknutím společného členu získáme <strong>P∧¬R</strong>. Q v konečné funkci vůbec není potřeba.</p></div>
