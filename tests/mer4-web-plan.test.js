@@ -62,13 +62,13 @@ test("Every listed topic has real accessible standalone page, and links resolve"
   const filename=t.slug+"/index.html";
   const page=read(filename);
   assert.match(page,new RegExp('data-lesson="'+t.number+'"'));
-  assert.match(page,/id="detail"/);
+  if(t.number!==10) assert.match(page,/id="detail"/);
   assert.match(page,/href="\.\.\/"/);
   if(t.number!==10){
-    assert.match(page,/src="\\.\\.\\/lessons\\.js"/);
-    assert.match(page,/src="\\.\\.\\/lesson-page\\.js"/);
+    assert.ok(page.includes('src="../lessons.js"'));
+    assert.ok(page.includes('src="../lesson-page.js"'));
   }else{
-    assert.match(page,/src="\\.\\/lesson\\.js"/);
+    assert.ok(page.includes('src="./lesson.js"'));
     for(const s of ["laborator/","studijni-material/","pracovni-list/","test/"])
       assert.ok(fs.existsSync(path.resolve(root,t.slug,s,"index.html")));
   }

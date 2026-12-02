@@ -42,7 +42,7 @@
 <p>Se čtyřmi vstupy existuje <strong>2⁴=16 kombinací</strong>. Pokud otestuješ jen tři, nezjistíš, zda návrh selže při jiné kombinaci. V této lekci pracujeme s ustálenými booleovskými hodnotami, ne s napěťovými průběhy fyzických vstupů.</p></section>
 <section class="mer-section" id="lad"><div class="kicker">02 · LAD / LADDER DIAGRAM</div><h2>Žebříček se čte podle toku logické podmínky zleva doprava</h2>
 <p><strong>LAD (LD, Ladder Diagram)</strong> používá dvě svislé lišty, kontaktní symboly a cívku výstupu. <strong>Sériové</strong> podmínky představují AND, <strong>paralelní</strong> cesty OR. Spínací logický kontakt [ E ] je splněn při E=1; logicky negovaný kontakt [/ F ] je splněn, když F=0. Značka nemusí přímo odpovídat fyzickému zapojení tlačítka ve stroji.</p>
-<svg class="mer-plc-diagram" viewBox="0 0 960 245" role="img" aria-labelledby="lad10outerTitle lad10desc">
+<svg class="mer-plc-diagram" viewBox="0 0 960 245" role="img" aria-labelledby="lad10outerTitle lad10outerDesc">
 <title id="lad10outerTitle">LAD žebříček se sériovým kontaktem E, dvěma paralelními požadavky A a M, negovaným kontaktem F a výstupní cívkou Y</title>
 <desc id="lad10outerDesc">Z levé napájecí lišty procházíme spínacím kontaktem E, poté dvojicí paralelních spínacích kontaktů A a M, potom rozpínacím kontaktem logické podmínky F a na konci výstupní cívkou Y.</desc>
 <path class="wire" d="M47 24V216M909 24V216M47 116H155M184 116H287M287 116V74H355M287 116V166H355M383 74H530V116M383 166H530V116M530 116H663M693 116H811M851 116H909"/>
@@ -57,7 +57,7 @@
 <p class="mer-plc-warning"><strong>Bezpečnost:</strong> výuková kombinatorika není bezpečnostní řízení. Programový příznak F nebo povolení E neprokazují bezpečné zastavení a samotný výstup Y nepotvrzuje mechanický pohyb.</p></section>
 <section class="mer-section" id="fbd"><div class="kicker">03 · FBD / FUNCTION BLOCK DIAGRAM</div><h2>Ve FBD skládáme z operací samostatné funkční bloky</h2>
 <p>Grafický zápis <strong>FBD</strong> popisuje stejnou logickou funkci propojením bloků OR, NOT a AND. Spočítáme mezi výsledky: <strong>T₁=A∨M</strong>, <strong>T₂=¬F</strong> a <strong>Y=E∧T₁∧T₂</strong>. Pořadí bloků je v diagramu zřejmé ze signálových propojení, nikoliv z toho, kde je nakreslený první řádek.</p>
-<svg class="mer-plc-diagram" viewBox="0 0 960 270" role="img" aria-labelledby="fbd10outerTitle fbd10desc">
+<svg class="mer-plc-diagram" viewBox="0 0 960 270" role="img" aria-labelledby="fbd10outerTitle fbd10outerDesc">
 <title id="fbd10outerTitle">FBD grafické funkční bloky OR, NOT a AND</title>
 <desc id="fbd10outerDesc">Vstupy A a M vstupují do bloku OR. F vstupuje do bloku NOT. Výsledky OR a NOT se spolu s E přivedou do bloku AND, jehož výstupem je Y.</desc>
 <g class="wire"><path d="M40 43H160M40 99H160M280 71H625V100H680M40 206H355M475 206H625V160H680M40 246H596V130H680M803 130H918"/></g>
@@ -71,7 +71,7 @@
 <div class="mer-plc-formula">Y = E ∧ (A ∨ M) ∧ ¬F</div>
 <div class="mer-plc-grid"><article><h4>Požadavek A ∨ M</h4><div class="mer-plc-state" data-stage-request>1</div></article><article><h4>Provozní povolení a požadavek</h4><div class="mer-plc-state" data-stage-ready>1</div></article><article><h4>Bez poruchy ¬F</h4><div class="mer-plc-state" data-stage-not-f>1</div></article><article><h4>Konečný provozní výstup Y</h4><div class="mer-plc-state" data-result-y role="status">1</div></article></div>
 <p class="mer-plc-sim-note" data-plc-status>Y=1: provozní požadavek je aktivní. Není to potvrzení skutečného pohybu.</p>
-<h4>1. LAD · Žebříčkové schéma</h4><svg class="mer-plc-diagram" viewBox="0 0 960 245" role="img" aria-labelledby="lad10outerTitle lad10outerDesc">
+<h4>1. LAD · Žebříčkové schéma</h4><svg class="mer-plc-diagram" viewBox="0 0 960 245" role="img" aria-labelledby="lad10title lad10desc">
 <title id="lad10title">LAD žebříček se sériovým kontaktem E, dvěma paralelními požadavky A a M, negovaným kontaktem F a výstupní cívkou Y</title>
 <desc id="lad10desc">Z levé napájecí lišty procházíme spínacím kontaktem E, poté dvojicí paralelních spínacích kontaktů A a M, potom rozpínacím kontaktem logické podmínky F a na konci výstupní cívkou Y.</desc>
 <path class="wire" d="M47 24V216M909 24V216M47 116H155M184 116H287M287 116V74H355M287 116V166H355M383 74H530V116M383 166H530V116M530 116H663M693 116H811M851 116H909"/>
@@ -81,7 +81,7 @@
 <text x="484" y="236" text-anchor="middle" font-size="15">[ ] = test 1 · [/]= test 0 · ( ) = výstup · větve A/M jsou paralelní</text>
 </svg>
 <p><strong>Čti zleva doprava:</strong> E v sérii, paralelní větev A nebo M, negovaný F a výstupní cívka Y. Zde „rozpínací“ značka [/ F ] znamená logický test <strong>F=0</strong>, nikoli jistotu o fyzické konstrukci tlačítka. Výstup LAD: <strong data-lad-y>1</strong>.</p>
-<h4>2. FBD · Funkční bloky</h4><svg class="mer-plc-diagram" viewBox="0 0 960 270" role="img" aria-labelledby="fbd10outerTitle fbd10outerDesc">
+<h4>2. FBD · Funkční bloky</h4><svg class="mer-plc-diagram" viewBox="0 0 960 270" role="img" aria-labelledby="fbd10title fbd10desc">
 <title id="fbd10title">FBD grafické funkční bloky OR, NOT a AND</title>
 <desc id="fbd10desc">Vstupy A a M vstupují do bloku OR. F vstupuje do bloku NOT. Výsledky OR a NOT se spolu s E přivedou do bloku AND, jehož výstupem je Y.</desc>
 <g class="wire"><path d="M40 43H160M40 99H160M280 71H625V100H680M40 206H355M475 206H625V160H680M40 246H596V130H680M803 130H918"/></g>
