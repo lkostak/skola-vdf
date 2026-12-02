@@ -2,7 +2,9 @@
 
 **Verze:** 2026-12-02 (komplexní didaktický audit 12a) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–13 v pěti pohledech **K REVIZI**.
 
-Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
+Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md), [tematický plán](TP_3_ROCNIK_2026_27.md) a [průběžný registr pokrytí učebnice *Automatizace a automatizační technika*](UCEBNICE_AUTOMATIZACE_REGISTR_POKRYTI.md). Není náhradou za ŠVP ani důkazem odučení.
+
+**Pravidlo pro nové učebnicové podklady:** nejprve zapsat stránky, pojmy, schémata, příklady, vazbu na ŠVP a na skutečně vytvořenou lekci do registru. `P` znamená pokrytí ve výukovém materiálu, **nikoli** osvojení studentem; `V` je pouze plánovaná lekce, `D` nepovinný doplněk. Až po souhrnném posouzení dané kapitoly navrhovat úpravy. Nedoplňovat původně nenavštívené strany ani nepřepisovat lekce pouhým převzetím posloupnosti učebnice.
 
 ## Cíl
 

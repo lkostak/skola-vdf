@@ -30,6 +30,14 @@ Kontrola před publikací a použitím. **BLOKER** brání označení HOTOVO; os
 - [ ] Závěrečný test obsahuje transfer na nový stav, nikoli jen opakování příkladu.
 - [ ] Záznam výslovně odlišuje expertní audit materiálu od dosud neprovedené pilotáže.
 
+## A3. Kontrola učebnicových pramenů (pouze tam, kde jsou dodány)
+
+- [ ] Dodané stránky učebnice jsou evidovány s přesným rozsahem v [registru pokrytí](UCEBNICE_AUTOMATIZACE_REGISTR_POKRYTI.md).
+- [ ] Při srovnání rozlišujeme: skutečně odučený výkon / připravené materiály / osnovu budoucí lekce; pouhá existence odkazu není důkaz osvojení.
+- [ ] Rozlišujeme doslovný požadavek ŠVP od inspirativního doplňku z učebnice. Změny 96hodinové struktury se provádějí až po samostatném kurikulárním rozhodnutí.
+- [ ] Zjištěné pojmové, historické a technické nejasnosti z knihy jsou označené k ověření, nikoliv bez kontroly převzaté jako zaručená obecná pravda.
+- [ ] Fotografie a dlouhé pasáže z autorsky chráněné učebnice se neduplikují do veřejného repozitáře; zaznamenáváme jen původní věcné shrnutí a odkazy na strany.
+
 ## B. Odborná, technická a bezpečnostní kontrola
 
 - [ ] **BLOKER** Věcně správné pojmy, značky, jednotky, schémata a popis chování.
