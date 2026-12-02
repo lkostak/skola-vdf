@@ -18,6 +18,18 @@ Kontrola před publikací a použitím. **BLOKER** brání označení HOTOVO; os
 - [ ] Základ, aplikace a rozšíření jsou přiměřeně odděleny.
 - [ ] Student může učivo samostatně doplnit při absenci.
 
+## A2. Komplexní didaktický audit (povinný od 2026-12-02)
+
+- [ ] **BLOKER** Existuje písemný audit 8 oblastí podle [společné metodiky](STRUKTURA_LEKCE_3_ROCNIK.md): před/po, skóre 0–3 a konkrétní doklady.
+- [ ] **BLOKER** Uvedeny alespoň tři typické miskoncepce a pro každou diagnostika + náprava.
+- [ ] **BLOKER** V každé hodině vznikne nezávislá žákovská odpověď; zobrazené řešení ji nepředbíhá.
+- [ ] **BLOKER** Povinný rozsah má reálných 45/45/45 minut, nepovinná rozšíření nepohlcují návrhový blok.
+- [ ] U každé nově zavedené skupiny registrů/pojmů se kontroluje kognitivní zátěž a postupné zavedení.
+- [ ] Každá hodina má kritérium minimálního zvládnutí, exit ticket a reakci při chybném výsledku.
+- [ ] Je připravena opora pro pomalejší žáky, úloha pro rychlejší a varianta bez techniky.
+- [ ] Závěrečný test obsahuje transfer na nový stav, nikoli jen opakování příkladu.
+- [ ] Záznam výslovně odlišuje expertní audit materiálu od dosud neprovedené pilotáže.
+
 ## B. Odborná, technická a bezpečnostní kontrola
 
 - [ ] **BLOKER** Věcně správné pojmy, značky, jednotky, schémata a popis chování.
