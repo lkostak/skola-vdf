@@ -72,5 +72,10 @@
 <section class="resource-section" id="obhajoba"><h2>Obhaj své řešení bez interaktivního modelu</h2>
 <p>Ve dvojici si vyměňte schémata. Jeden vysvětlí signály a logické výrazy, druhý ověří pravdivostní tabulku a navrhne kritickou kombinaci. Potom role vyměňte. Napište, které závěry jsou důkazem vlastnosti <strong>logické funkce</strong> a které by vyžadovaly <strong>reálné měření</strong>.</p>
 <p><a href="../pracovni-list/">Pokračuj pracovním listem →</a></p></section>
+<section class="resource-section textbook-bridge" id="laborator-majorita"><div class="kicker">UČEBNICOVÁ LABORATOŘ · K-MAP A MAJORITA 2 ZE 3</div><h2>Nový model: jak rozhodují tři nezávislé snímače?</h2><p><strong>Předpověď (7 min):</strong> bez kliknutí napiš všech osm ABC a urč, kdy je aktivní funkce <em>alespoň dva ze tří</em>. Vyplň tříproměnnou mapu v Grayově pořadí a vyznač tři překrývající se dvojice polí. Teprve potom ověř svá tvrzení tímto modelem.</p>
+<div class="mer-model" data-book-majority><div class="mer-model-row"><label>A <select data-a><option value="0">0</option><option value="1">1</option></select></label><label>B <select data-b><option value="0">0</option><option value="1">1</option></select></label><label>C <select data-c><option value="0">0</option><option value="1">1</option></select></label></div><p data-result role="status" aria-live="polite">Alespoň dva: Y = 0.</p><button type="button" data-reset>Reset 000</button></div>
+<p><strong>Vysvětlení rozdílu:</strong> změň pouze C při A=B=1 a při A=B=0. Proč u prvního páru zůstává Y=1 a u druhého Y=0? Která dvojice vstupů tvoří ve zkráceném výrazu člen AB?</p>
+<details><summary>Kontrolní rovnice a 8 řádků</summary><p>Y=AB+AC+BC. Řádky 000,001,010,011,100,101,110,111 mají Y=0,0,0,1,0,1,1,1. Dvojice AB sdružuje 110 a 111; AC sdružuje 101 a 111; BC sdružuje 011 a 111.</p></details>
+<p><strong>Další změna:</strong> místo „alespoň dva“ vyžaduj „právě dva“. Při 111 už Y musí být 0. Naplánuj obvod a nezaměň tento důležitý rozdíl. <a href="../../cviceni-logika/">Další úlohy</a>.</p></section>
 <nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
-</main><script src="../lesson.js"></script></body></html>
+</main><script src="../lesson.js"></script><script src="../book-majority.js"></script></body></html>
