@@ -141,5 +141,6 @@ test("Course lists topic 02 as draft and preserves all 32 topics",()=>{
   assert.equal(course.lessons[7].status,"draft");
   assert.equal(course.lessons[8].status,"draft");
   assert.equal(course.lessons[9].status,"draft");
-  assert.equal(course.lessons[10].status,"outline");
+  assert.equal(course.lessons[10].status,"draft");
+  assert.equal(course.lessons[11].status,"outline");
 });
