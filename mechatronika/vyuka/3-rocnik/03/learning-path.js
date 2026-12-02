@@ -28,7 +28,8 @@
   id("mer3-valve-why").textContent="Poloha rozváděče mění spojení portů. Povel jej jen přestaví; sílu vytváří tlak vzduchu na píst. Tento model nepopisuje skutečné bezpečnostní chování.";
   const piston=id("mer3-piston"),rod=id("mer3-rod");
   if(piston)piston.setAttribute("x",extend?"435":"305");
-  if(rod)rod.setAttribute("d",extend?"M448 70 H558":"M318 70 H558");
+  if(rod)rod.setAttribute("d",extend?"M448 70 H623":"M318 70 H493");
  }
+ valves.forEach(button=>button.addEventListener("click",()=>showValve(button.dataset.valvePosition)));
  showEnergy("electric");showValve("extend");
 })();
