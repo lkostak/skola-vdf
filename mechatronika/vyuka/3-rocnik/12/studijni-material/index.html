@@ -1,0 +1,144 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 12 · Jak funguje mikropočítač</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../../07/lesson.css"><link rel="stylesheet" href="../../08/lesson.css"><link rel="stylesheet" href="../../09/lesson.css"><link rel="stylesheet" href="../../10/lesson.css"><link rel="stylesheet" href="../../11/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="12">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 12</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sequence mer-processor mer-architecture"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 12"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 12</div><h1>Jak funguje mikropočítač</h1>
+<p>Samostatný text pro 3 × 45 minut: architektury, procesor, paměti a sběrnice, registrové role, cyklus instrukce, ALU, stack, adresní mapa a technická diagnostika.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only" aria-label="Studijní plán"><p class="kicker">STUDIJNÍ CESTA · 135 MINUT</p><div class="mer-hour-grid">
+<a href="#bloky"><span>1. HODINA</span><strong>Mapa mikropočítače</strong></a>
+<a href="#registry"><span>2. HODINA</span><strong>Registry a instrukce</strong></a>
+<a href="#alu"><span>3. HODINA</span><strong>ALU, zásobník a adresování</strong></a></div></nav>
+
+<section class="resource-section" id="bloky"><h2>1. Mikropočítač jako soustava funkčních bloků</h2>
+<p><strong>Mikropočítač</strong> je funkční počítačový systém, který používá procesor k vykonávání uloženého programu. Základ tvoří <strong>CPU</strong> (procesorové jádro), paměť instrukcí, pracovní paměť dat, vstupně-výstupní bloky a propojení mezi nimi. Dále potřebuje napájení, reset, zdroj hodin a obvykle také periferní řídicí logiku. U mikrořadiče může být mnoho bloků integrováno v jednom čipu; vývojová deska navíc přidává napájecí prvky a přístup ke konektorům.</p>
+<p>CPU má <strong>řídicí jednotku</strong> (organizuje instrukce), <strong>ALU</strong> (aritmetika a logické operace) a <strong>registry</strong> (rychlá malá úložiště hodnot). CPU není totéž co celá RAM ani to není přímo napájení motoru. Řídicí obvod může vydat logický povel, ale fyzický akční člen potřebuje vhodný výkonový driver, napájení a samostatné bezpečnostní řešení.</p>
+<div class="mer-solved"><h3>Řešený příklad: jedna měřená hodnota</h3><ol>
+<li>Vstupní periferie připraví údaj ze senzoru ve vhodném datovém formátu.</li>
+<li>CPU potřebuje instrukci, podle které vstupní hodnotu přečte.</li>
+<li>Program uloží údaj do registru, případně do pracovní RAM.</li>
+<li>ALU jej porovná s další hodnotou, stavový registr může uchovat příznaky výsledku.</li>
+<li>Výstupní periferie nebo paměťově mapovaný registr získá příkaz pro další obvody.</li></ol></div>
+<p>Hlavním důkazem pochopení je blokové schéma, ve kterém jsou správně umístěny CPU, paměť, data, adresy a I/O. Nestačí obrázek černé krabičky s nápisem „procesor“.</p></section>
+
+<section class="resource-section" id="architektury"><h2>2. Von Neumannovo a harvardské uspořádání</h2>
+<p><strong>Von Neumannova architektura</strong> v jednoduchém modelu ukládá instrukce i data do společně adresované paměti a CPU k nim přistupuje sdílenou cestou. <strong>Harvardská architektura</strong> odděluje programovou paměť od paměti dat; přístupy mohou používat zvláštní adresní prostory a přenosové cesty. Například programová adresa 3 a datová adresa 3 se v čistém harvardském modelu nemusejí vztahovat ke stejné buňce.</p>
+<table class="resource-table"><thead><tr><th>Vlastnost</th><th>Von Neumannův ideální model</th><th>Harvardský ideální model</th></tr></thead><tbody>
+<tr><td>Program a data</td><td>Společná paměť a společný adresní prostor</td><td>Oddělené paměťové prostory</td></tr>
+<tr><td>Přístupové cesty</td><td>Jedna konceptuální sdílená cesta</td><td>Oddělené cesty k programu a datům</td></tr>
+<tr><td>Adresování</td><td>Adresa je ve společném prostoru</td><td>Číslo adresy bez uvedení prostoru není dostačující</td></tr>
+<tr><td>Co to není</td><td>Záruka jediné fyzické sběrnice moderního SoC</td><td>Záruka automatického vykonání každé instrukce za jeden takt</td></tr></tbody></table>
+<p><strong>Reálné návrhy jsou složitější.</strong> Mnoho moderních procesorů používá cache, oddělené přístupy pro instrukce a data i jednotně adresovanou paměť. Osmibitové AVR typicky používají modifikované harvardské uspořádání, kde je programová Flash oddělená od SRAM. U konkrétního MCU je třeba otevřít dokumentaci architektury, ne jen odhadovat podle značky desky.</p>
+<p><strong>Oficiální příklad:</strong> <a href="https://developerhelp.microchip.com/xwiki/bin/view/products/mcu-mpu/8-bit-avr/structure/core/" target="_blank" rel="noopener noreferrer">Microchip: AVR CPU Core</a> popisuje oddělené programové a datové přístupy u AVR, <a href="https://developerhelp.microchip.com/xwiki/bin/view/products/mcu-mpu/8-bit-avr/structure/memory/" target="_blank" rel="noopener noreferrer">Microchip: AVR Memory</a> doplňuje paměťové prostory.</p></section>
+
+<section class="resource-section" id="sbernice"><h2>3. Sběrnice: adresová, datová a řídicí</h2>
+<p><strong>Adresová sběrnice</strong> či adresová cesta nese informaci, která paměťová buňka nebo registrovaná periferie je vybrána. <strong>Datová sběrnice</strong> přenáší samotnou hodnotu. <strong>Řídicí signály</strong> určují například čtení READ a zápis WRITE. Adresa odpovídá na otázku „kde?“, data odpovídají na otázku „co?“. Mnoho reálných čipů dnes využívá vnitřní hierarchii sběrnic a jiné protokoly, než by naznačoval jednoduchý výukový obrázek.</p>
+<div class="mer-solved"><h3>Řešený převod adresy a dat</h3><ol>
+<li>Adresová šířka je 4 bity: <strong>2⁴=16</strong> různých adres (0–15).</li>
+<li>Adresové bity <strong>0101₂</strong> znamenají desítkovou adresu 5.</li>
+<li>Datová šířka je 8 bitů: číslo se může pohybovat v rozsahu <strong>0–255</strong>.</li>
+<li>Data <strong>00101010₂</strong> mají hodnotu 32+8+2 = <strong>42</strong>.</li>
+<li>READ z adresy 5 je přenos obsahu RAM[5] směrem k CPU, WRITE 99 do adresy 5 je přenos 99 směrem do paměti.</li></ol></div>
+<table class="resource-table"><thead><tr><th>Operace</th><th>Adresová cesta</th><th>Datová cesta</th><th>Účinek v RAM</th></tr></thead><tbody>
+<tr><td>Vyber pouze adresu 5</td><td>0101</td><td>Bez přenosu</td><td>Nic se nezmění</td></tr>
+<tr><td>READ RAM[5] (42)</td><td>0101</td><td>00101010 směrem do CPU</td><td>RAM[5] stále 42</td></tr>
+<tr><td>WRITE RAM[5] ← 99</td><td>0101</td><td>01100011 směrem do RAM</td><td>RAM[5] nyní 99</td></tr>
+<tr><td>Další READ RAM[5]</td><td>0101</td><td>01100011 směrem do CPU</td><td>RAM[5] zůstává 99</td></tr></tbody></table>
+<p><strong>Pozor:</strong> z 4bitové adresy a 8bitových dat v našem malém modelu můžeme odvodit 16 byte kapacity. Nemůžeme však tvrdit, že takový systém automaticky obsahuje 16 byte programové Flash nebo že všechny reálné instrukce mají délku jeden byte. Model s čitelnými pseudoinstrukcemi není binární obraz skutečné paměti.</p></section>
+
+<section class="resource-section mer-study-extension" id="adresovani"><h2>Doplňující výklad A · Šířka, adresovatelnost a paměťová kapacita</h2>
+<p>Počet adresových kombinací je <strong>2<sup>n</sup></strong>, kde n je počet adresových bitů. Pro n=4 je to 16, pro n=8 je to 256, pro n=16 je to 65 536 různých adres. Teprve když víme, kolik byte patří k jedné adresované jednotce, můžeme správně vypočítat kapacitu. Například 16 adres × 1 byte = 16 byte; 16 adres × 2 byte = 32 byte.</p>
+<p>Moderní mikropočítače mohou mít virtuální adresování, různé typy pamětí, zarovnání dat a paměťově mapované periferie. Některé sběrnice sdílejí fyzické vodiče nebo propojují bloky přes mosty. Neodvozuj tedy počet fyzických pinů procesoru pouze z učebnicového obrázku adresové sběrnice.</p></section>
+
+<section class="resource-section" id="registry"><h2>4. Registrová sada: PC, IR, ACC, MAR, MDR, FLAGS a SP</h2>
+<p><strong>Registry</strong> jsou malá rychlá místa pro aktuálně potřebná data, adresy nebo stavové informace procesoru. Učíme se podle <strong>rolí</strong>, nikoliv podle jediné neexistující univerzální tabulky fyzických registrů. Konkrétní instrukční sada může mít odlišné názvy a počty.</p>
+<table class="resource-table"><thead><tr><th>Jméno</th><th>Úplný název</th><th>Co obsahuje</th></tr></thead><tbody>
+<tr><td>PC</td><td>Program Counter</td><td>Ukazatel adresy další instrukce</td></tr>
+<tr><td>IR</td><td>Instruction Register</td><td>Právě zpracovávanou instrukci</td></tr>
+<tr><td>ACC</td><td>Accumulator</td><td>Pracovní operand nebo výsledek ALU</td></tr>
+<tr><td>MAR</td><td>Memory Address Register</td><td>Adresu aktuálního paměťového přístupu</td></tr>
+<tr><td>MDR</td><td>Memory Data Register</td><td>Právě přenášenou hodnotu z/do paměti</td></tr>
+<tr><td>FLAGS</td><td>Stavové příznaky</td><td>Například Z (nula) a C (přenos) po operaci</td></tr>
+<tr><td>SP</td><td>Stack Pointer</td><td>Ukazatel zásobníkové oblasti</td></tr></tbody></table>
+<div class="mer-solved"><h3>Najdi chybu v úvaze</h3><p>„PC=12, tedy výsledek sčítání je 12.“ To je nesprávné: PC obsahuje adresu instrukce, nikoli výsledek ALU. Výsledek součtu se může uložit například do ACC. Podobně MAR=12 znamená, že procesor adresuje buňku 12, ale <strong>MDR=3</strong> říká, jaká hodnota z této buňky při čtení přišla.</p></div>
+<p>Ve skutečné architektuře AVR je sada 32 osmibitových pracovních registrů, stavový registr a další ukazatele. Jádro Arm Cortex-M0+ používá R0–R12, SP/R13, LR/R14, PC/R15 a stavové registry. Naše PC/IR/ACC/MAR/MDR je zjednodušená interpretace jejich funkcí, nikoliv přímo stejný soubor fyzických názvů.</p></section>
+
+<section class="resource-section" id="cyklus"><h2>5. Instrukční cyklus: načtení, dekódování, vykonání</h2>
+<p>Výukový instrukční cyklus tvoří <strong>FETCH</strong> (načti instrukci), <strong>DECODE</strong> (rozpoznej instrukci) a <strong>EXECUTE</strong> (proveď účinek). Ve skutečném procesoru to mohou být vnitřně složitější a překrývající se fáze. <strong>Jeden klik v modelu není jeden elektrický takt</strong> ani přesná simulace pipeline či instrukční sady AVR/Arm.</p>
+<p>Náš symbolický program sdílí jeden paměťový prostor pro instrukce (adresy 0–3) a osmibitová data (adresy 12–14). Nepopisuje skutečnou binární reprezentaci instrukcí, která by závisela na ISA:</p>
+<table class="resource-table"><thead><tr><th>Adresa</th><th>Obsah</th><th>Význam</th></tr></thead><tbody>
+<tr><td>0</td><td>LOAD 12</td><td>ACC ← RAM[12]</td></tr><tr><td>1</td><td>ADD 13</td><td>ACC ← (ACC + RAM[13]) mod 256; aktualizace Z,C</td></tr>
+<tr><td>2</td><td>STORE 14</td><td>RAM[14] ← ACC</td></tr><tr><td>3</td><td>HALT</td><td>Konec programu</td></tr>
+<tr><td>12</td><td>3</td><td>První operand</td></tr><tr><td>13</td><td>5</td><td>Druhý operand</td></tr>
+<tr><td>14</td><td>0 (před) → 8 (po)</td><td>Výsledková buňka</td></tr></tbody></table>
+<div class="mer-solved"><h3>Podrobné řešení první instrukce LOAD 12</h3><ol>
+<li>Před FETCH je PC=0, ACC=0 a IR zatím prázdný.</li><li>FETCH vybere adresu 0; MAR=0, MDR=„LOAD 12“, IR=„LOAD 12“ a PC=1.</li>
+<li>DECODE rozpozná operaci LOAD a adresu 12. Hodnota ACC zatím zůstává 0.</li>
+<li>EXECUTE požádá paměť o data z adresy 12: MAR=12, MDR=3 a ACC=3.</li>
+<li>Další FETCH vezme instrukci „ADD 13“. Při jejím EXECUTE se přečte RAM[13]=5 a ACC=3+5=8.</li>
+<li>STORE 14 teprve při svém EXECUTE přepíše RAM[14] z 0 na 8. HALT ukončí program.</li></ol></div>
+<p><strong>Kontrolní rozlišení:</strong> hodnota 8 se objeví nejprve v pracovním registru ACC, potom až při STORE v paměti RAM[14]. Nová hodnota ACC se automaticky nezapisuje do všech paměťových buněk. To je jeden z hlavních principů práce procesoru s daty.</p></section>
+
+<section class="resource-section" id="alu"><h2>6. ALU: osmibitový výpočet a příznaky Z/C</h2>
+<p>Pro náš model používáme <strong>8bitový neznaménkový akumulátor</strong> se škálou 0–255. Při sčítání nad 255 se uloží pouze nižších osm bitů součtu, tedy <strong>součet modulo 256</strong>. Příznak C=1 indikuje vznik přenosu nad osm bitů. Z=1 znamená, že uložený osmibitový výsledek je nula.</p>
+<table class="resource-table"><thead><tr><th>Součet</th><th>Matematický výsledek</th><th>ACC po operaci</th><th>C</th><th>Z</th></tr></thead><tbody>
+<tr><td>3 + 5</td><td>8</td><td>8</td><td>0</td><td>0</td></tr>
+<tr><td>250 + 10</td><td>260</td><td>4</td><td>1</td><td>0</td></tr>
+<tr><td>255 + 1</td><td>256</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0 + 0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>
+<div class="mer-solved"><h3>Řešený příklad v dvojkové soustavě</h3><p>250₁₀ = 11111010₂; 10₁₀ = 00001010₂. Součet 260₁₀ potřebuje devět bitů (1 00000100₂). Do osmibitového ACC se uloží <strong>00000100₂ = 4</strong>, zatímco příznak přenosu <strong>C=1</strong>. Protože výsledek ACC není nula, <strong>Z=0</strong>.</p></div>
+<p>U operace AND se kombinují odpovídající dvojice bitů. Například <strong>250 AND 10 = 10</strong>, protože oba operandy mají zapnuté bity, které odpovídají hodnotám 8 a 2. Konkrétní procesor rozhoduje, které příznaky AND ovlivňuje; náš výukový model mění Z a ponechává C na předchozí hodnotě 0.</p></section>
+
+<section class="resource-section mer-study-extension" id="realne-registry"><h2>Doplňující výklad B · Registrové sady AVR a Cortex-M0+</h2>
+<p>U osmibitových AVR je obecně k dispozici <strong>32 pracovních osmibitových registrů R0–R31</strong>, včetně funkčně vyčlenitelných dvojic pro některé ukazatele. Stavový registr SREG obsahuje příznaky dle pravidel architektury a SP se používá pro zásobníkové operace. Jádro Cortex-M0+ používá <strong>R0–R12</strong> jako pracovní registry, <strong>R13 jako SP</strong>, <strong>R14 jako LR</strong> a <strong>R15 jako PC</strong>; stavové a řídicí registry mají další specifické role.</p>
+<p>Nejde tedy o soutěž, který čip má „víc typů“ registrů. Důležité je číst konkrétní datasheet nebo technický manuál a rozpoznat, kde je adresa instrukce, datové operandy, stavový příznak, zásobník a návratová adresa. **MAR a MDR** jsou didaktické názvy rolí paměťového přenosu; fyzická implementace může být skrytá nebo jinak strukturovaná.</p>
+<p><a href="https://developerhelp.microchip.com/xwiki/bin/view/products/mcu-mpu/8-bit-avr/structure/core/" target="_blank" rel="noopener noreferrer">Zdroj Microchip AVR CPU Core</a> · <a href="https://documentation-service.arm.com/static/60411742ee937942ba3016f2" target="_blank" rel="noopener noreferrer">Zdroj Arm Cortex-M0+ TRM</a></p></section>
+
+<section class="resource-section" id="stack"><h2>7. Zásobník: SP, PUSH, POP a LIFO</h2>
+<p><strong>Zásobník</strong> je oblast paměti, ve které se podle pravidla <strong>last in, first out (LIFO)</strong> vrací jako první poslední vložená položka. Používá se například pro návratové adresy podprogramů, dočasná data nebo ukládání částí kontextu. <strong>SP</strong> je ukazatel zásobníku.</p>
+<div class="mer-solved"><h3>Řešený příklad čtyřmístného zásobníku</h3><ol>
+<li>Na začátku je zásobník prázdný: SP=4.</li><li>PUSH 12: SP=3, buňka 3=12.</li>
+<li>PUSH 99: SP=2, buňka 2=99.</li><li>POP vrátí 99, SP=3.</li>
+<li>POP vrátí 12, SP=4.</li><li>Další POP z prázdného zásobníku je chyba; pátý PUSH do čtyřmístného zásobníku by také selhal.</li></ol></div>
+<p>Směr růstu zásobníku ani velikost jednotlivé položky nejsou univerzální. Náš model ukládá vždy jedno číslo do jedné z pozic 0–3 a SP se při PUSH zmenšuje. Některé architektury ukládají návratovou adresu do registru LR a zásobník využívají podle svého volacího protokolu.</p></section>
+
+<section class="resource-section" id="pametova-mapa"><h2>8. Paměťová mapa a adresy periferií</h2>
+<p>Číslo 0x20 nebo 32₁₀ bez dalšího kontextu neříká, zda jde o RAM, programovou Flash nebo registr periferního zařízení. <strong>Paměťová mapa</strong> konkrétního procesorového systému přiřazuje adresním rozsahům význam. V některých systémech je I/O součástí společného adresního prostoru, tedy jde o <strong>memory-mapped I/O</strong>. Jinde existují vyhrazené I/O přístupy či instrukce.</p>
+<table class="resource-table"><thead><tr><th>Typ informace</th><th>Obvyklé místo</th><th>Hlavní pravidlo</th></tr></thead><tbody>
+<tr><td>Instrukce programu</td><td>Flash, ROM nebo další programová paměť</td><td>Číst podle organizace programu a jeho architektury</td></tr>
+<tr><td>Pracovní proměnné</td><td>SRAM či jiná RAM</td><td>Přístup se řídí paměťovou mapou a vlastnostmi paměti</td></tr>
+<tr><td>Stav vstupu a výstupu</td><td>Registry I/O periferie</td><td>Čtení či zápis může mít vedlejší účinky, viz datasheet</td></tr>
+<tr><td>Aktuální obsah PC/ACC</td><td>Vnitřní registry CPU</td><td>Role se liší od libovolné adresované RAM buňky</td></tr></tbody></table>
+<p>Při porovnávání AVR a Cortex-M je proto nutné odlišit <strong>architekturu instrukcí</strong>, <strong>adresní prostor dat</strong> a <strong>periferní mapu</strong>. V tomto tématu stačí rozpoznat princip; přesné nastavení I/O registrů, hodin a synchronizace bude v tématu 13.</p></section>
+
+<section class="resource-section" id="navrh"><h2>9. Návrhový problém: kdo pracoval se špatnou hodnotou?</h2>
+<p>Program požádá o čtení RAM[5], kde je hodnota 42. Požadovaná adresa je tedy 5 (0101₂), očekávaná data 42 (00101010₂). Co se stane, pokud chybně vybereme sousední adresu 6, kde leží 99? A co pokud se pouze překlopí nejnižší bit přečtených dat 42?</p>
+<div class="mer-solved"><h3>Diagnostika krok za krokem</h3><ol>
+<li><strong>Správně:</strong> požadovaná adresa 5, skutečná adresa 5, data 42.</li>
+<li><strong>Chyba adresy:</strong> požadovaná adresa 5, skutečná adresa 6, data 99. Data mohou být platné číslo, přesto je to chyba.</li>
+<li><strong>Chyba datového bitu 0:</strong> požadovaná adresa 5, skutečná adresa 5, data 42 XOR 1 = 43.</li>
+<li>Nejdřív se proto ověřuje adresa, potom směr přenosu, potom očekávaný a pozorovaný obsah.</li></ol></div>
+<p>Jde jen o didaktické příčiny poruchy. Reálný procesor může mít ochranné mechanismy, paměťové řadiče, parity nebo ECC. Tyto funkce naše prohlížečové modely neimplementují.</p></section>
+
+<section class="resource-section mer-study-extension" id="instrukce-v-pameti"><h2>Doplňující výklad C · Proč pseudoinstrukce nejsou skutečný binární program</h2>
+<p>Text <strong>LOAD 12</strong> v našem simulátoru pomáhá číst program člověku, ale reálný mikroprocesor ukládá a zpracovává strojové kódy dané instrukční sadou (<strong>ISA</strong>). Ty mohou mít různé šířky a formáty. To, že náš symbolický program zabírá čtyři adresové pozice, neznamená, že stejné instrukce v každém skutečném CPU zabírají čtyři byte.</p>
+<p>Zjednodušené rozdělení na FETCH, DECODE a EXECUTE pomáhá sledovat informační toky. Moderní mikroarchitektury ale mohou používat pipeline, buffery nebo několik souběžných přístupů. <strong>Neodvozujeme tedy elektrické časování, frekvenci CPU ani latenci paměti z počtu kliknutí modelu.</strong></p></section>
+
+<section class="resource-section"><h2>10. Procvičování před závěrečným testem</h2>
+<ol><li>Nakresli čtyři hlavní funkční bloky mikropočítače, včetně spojení CPU s pamětí.</li>
+<li>Vysvětli rozdíl von Neumannova a harvardského uspořádání pamětí.</li>
+<li>Kolik různých adres poskytují čtyři adresové bity a kolik hodnot osm datových bitů?</li>
+<li>Co jsou PC, IR, ACC, MAR, MDR, FLAGS a SP? U každého uveď jednu funkci.</li>
+<li>V našem programu je RAM[12]=3, RAM[13]=5. Jaký je ACC po LOAD a po ADD?</li>
+<li>Kdy se změní RAM[14] z nuly na osmičku?</li>
+<li>Kolik je (250+10) modulo 256 a jaké jsou příznaky C a Z?</li>
+<li>U výchozího SP=4 vypiš SP po PUSH 12, PUSH 99, POP, POP.</li>
+<li>Co je memory-mapped I/O a proč adresa bez konkrétní paměťové mapy nestačí?</li>
+<li>Vysvětli rozdíl mezi chybou adresy 5→6 a změnou dat 42→43.</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) CPU, programová paměť, datová RAM, I/O s adresovou/datovou/řídicí cestou. 2) Společný vs oddělený programový/datový prostor. 3) 2⁴=16 adres, 2⁸=256 datových hodnot. 4) PC adresa další instrukce, IR instrukce, ACC výsledek, MAR adresa přístupu, MDR hodnota přenosu, FLAGS příznaky, SP zásobník. 5) ACC=3 a pak 8. 6) Teprve EXECUTE STORE 14. 7) ACC=4, C=1, Z=0. 8) SP=3,2,3,4. 9) Periferní registry mají přidělené adresy, jejich význam určuje mapa čipu. 10) Chybné místo vs chyba obsahu na správně vybraném místě.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main></body></html>

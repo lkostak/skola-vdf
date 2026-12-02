@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–11 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-01 (didaktická aktualizace 06c) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–12 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -251,7 +251,23 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Omezení:** idealizované pseudoinstrukce nejsou skutečná ISA AVR/Arm; 10bitové ADC a 5V reference platí pouze pro uvedený model Uno; RP2040 má programovou Flash externě na desce Pico, GPIO 3,3V; polling a IRQ modely neprokazují reálnou detekci všech impulsů. Žádné zdejší ovládání není bezpečnostní funkce.
 - **Stav:** K REVIZI. [Učitelský scénář](VY_3_11_2026_27.md).
 
-## Postup pro témata 12–32
+## Dvanáctý pilot: téma 12 · Jak funguje mikropočítač
+
+**URL:** `/mechatronika/vyuka/3-rocnik/12/`.
+
+- **Hodina 1 (0–45):** blokové schéma CPU/program/RAM/I/O, oddělení a sdílení programového/datového adresního prostoru (Harvard/von Neumann), rozdíl adresové, datové a řídicí cesty. Model 4bitové adresy, osmibitového přenosu a operace READ/WRITE.
+- **Hodina 2 (45–90):** obecné role PC, IR, ACC, MAR, MDR, FLAGS, SP a jejich odlišnost od fyzických registrů AVR/Cortex-M. Mikrokrokový model FETCH/DECODE/EXECUTE symbolického programu LOAD 12, ADD 13, STORE 14, HALT; přenos výsledku z ACC do RAM[14].
+- **Hodina 3 (90–135):** osmibitové ALU, příznaky C/Z, modulo 256; paměťová mapa a I/O, zásobník LIFO se SP, diagnostika chybně vybrané adresy a chybných datových bitů.
+- **Výklad:** tři hodinové oblouky, sedm hlavních kapitol, čtyři rozšiřující oddíly, sedm rozbalovacích bodů, blokové schéma a čtyři interaktivní modely (architektura, sběrnice, fáze CPU, ALU).
+- **Laboratoř:** šest experimentů A–F, čtyři doslova stejné modely a dvě nové simulace (čtyřmístný zásobník SP, chyba adresy/dat). Předpověď, měření modelu, vysvětlení a protokol.
+- **Studijní materiál:** deset samostatných kapitol, tři hlubší oddíly, řešené příklady a kontrolní otázky; tisk A4/PDF.
+- **Pracovní list:** deset úloh / 50 bodů a protokol všech šesti experimentů.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě samostatné konstrukční úlohy.
+- **Vazby na ŠVP:** MER3-U04 / MER3-V014 (návaznost na 11), MER3-U06 / MER3-V017, V018; V019 a V020 se budou věnovat tématu 13. Skutečné osvojení dokládá samostatná práce studenta.
+- **Omezení:** symbolické učební instrukce nejsou AVR/Arm ISA; model s jedním symbolickým paměťovým prostorem je výukový von Neumannův přístup; skutečné AVR používají harvardskou organizaci. Fáze CPU nejsou skutečné hodinové takty; MAR/MDR představují didaktické role; osmibitová ALU a čtyřmístný stack nejsou reálný hardware ani bezpečnostní řízení.
+- **Stav:** K REVIZI. [Učitelský scénář](VY_3_12_2026_27.md).
+
+## Postup pro témata 13–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
