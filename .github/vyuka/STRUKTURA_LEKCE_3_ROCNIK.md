@@ -1,6 +1,6 @@
 # Jednotná struktura webových lekcí · Mechatronika a robotika · 3. ročník
 
-**Verze:** 2026-12-02 (komplexní didaktický audit 12a) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–12 v pěti pohledech **K REVIZI**.
+**Verze:** 2026-12-02 (komplexní didaktický audit 12a) · **Stav:** pracovní standard pro všech 32 témat, pilotní implementace témat 01–13 v pěti pohledech **K REVIZI**.
 
 Navazuje na [standard výuky](README.md), [šablonu](TEMPLATE.md), [kontrolu kvality](REVIEW.md) a [tematický plán](TP_3_ROCNIK_2026_27.md). Není náhradou za ŠVP ani důkazem odučení.
 
@@ -308,7 +308,23 @@ Rozsah textu se nehodnotí samotným počtem slov. **Povinná je odborná gradac
 - **Omezení:** symbolické učební instrukce nejsou AVR/Arm ISA; model s jedním symbolickým paměťovým prostorem je výukový von Neumannův přístup; skutečné AVR používají harvardskou organizaci. Fáze CPU nejsou skutečné hodinové takty; MAR/MDR představují didaktické role; osmibitová ALU a čtyřmístný stack nejsou reálný hardware ani bezpečnostní řízení.
 - **Stav:** K REVIZI. [Učitelský scénář](VY_3_12_2026_27.md).
 
-## Postup pro témata 13–32
+## Třináctý pilot: téma 13 · Hodiny, vstupy a výstupy
+
+**URL:** `/mechatronika/vyuka/3-rocnik/13/`.
+
+- **Hodina 1 (0–45):** zdroj hodin (interní RC, krystal, externí clock), příklad tolerancí v ppm a driftu, prescaler a timer CTC s TOP+1; 16MHz/64/TOP249 pro 1 ms; hardwarové omezení osmibitového vs 16bitového čítače.
+- **Hodina 2 (45–90):** běžné registrové role klasikých megaAVR DDRx/PORTx/PINx, dvoubitový model P0 tlačítko proti GND s pull-up a P1 LED výstup, rozlišení PORT latche a čteného PIN, plovoucí vstup a elektrická omezení GPIO.
+- **Hodina 3 (90–135):** mechanický zákmit, debounce se třemi shodnými 1ms vzorky, rozdíl oproti metastabilitě/synchronizátoru, polling vs IRQ/capture a diagnostika hodin, vstupu i směru LED.
+- **Výklad:** tři hodinové oblouky, sedm hlavních kapitol, čtyři rozšiřující oddíly, sedm rozbalovacích bodů, funkční schéma a čtyři interaktivní modely (clock a ppm, CTC timer, GPIO DDR/PORT/PIN, debounce).
+- **Laboratoř:** šest experimentů A–F, čtyři doslova stejné modely a dvě nové simulace (polling/edge capture, diagnostika hodin, pull-up a chyby směru LED).
+- **Studijní materiál:** deset samostatných kapitol, tři hlubší oddíly, řešené příklady a kontrolní otázky; tisk A4/PDF.
+- **Pracovní list:** deset úloh / 50 bodů a laboratorní protokol šesti experimentů.
+- **Test:** sedm uzavřených otázek s vysvětlením a dvě samostatné konstrukční úlohy.
+- **Vazby na ŠVP:** MER3-U06 / MER3-V018, V019, V020. Programování a další režimy I/O naváže U07/téma 14+. Skutečné osvojení dokládá nezávislý výkon studenta.
+- **Omezení:** uvedené ppm jsou pouze hypotetické modely konstantní odchylky, nikoliv datasheetové záruky; model CTC nereprezentuje ISR latenci; DDRx/PORTx/PINx jsou jména klasických megaAVR, nikoli všech MCU; plovoucí PIN je neurčitý; debounce není fyzický synchronizátor; ideální IRQ/capture není univerzální záruka; žádný model není fyzické ani bezpečnostní řízení.
+- **Stav:** K REVIZI. [Učitelský scénář](VY_3_13_2026_27.md).
+
+## Postup pro témata 14–32
 
 1. Převzít pět propojených pohledů i pedagogickou osu, nikoli slepě kopírovat obsah tématu 01.
 2. U každé lekce zkontrolovat doslovné výstupy a učivo ŠVP v [registru](../kurikulum/VYSTUPY_3_ROCNIK.md).
