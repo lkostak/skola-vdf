@@ -8,6 +8,7 @@ Pět logicky uspořádaných oblastí vytváří cestu: **mechatronický systém
 
 - **Obsahové východisko:** školní [ŠVP Elektrotechnika – Mechatronika 2024](https://www.skolavdf.cz/file/1942y5b91jst1qyxttb3iglh5n47w2by/svp-ele-2024.pdf?v=251017013451), Mechatronika a robotika, 3. ročník, 96 hodin, PDF s. 475–479.
 - **Kontrolní vodítko:** tematický plán Radka Boháče 2025/26, `TP-MER4.pdf` (uvnitř 3. ročník), 15 okruhů, 96 hodin. Zachován [archiv staršího doslovného převodu](ARCHIV_TP_3_2025_26_PREVOD.md). **Dílčí hodinové kvóty loňského plánu nejsou pro nové členění závazné.**
+- **Průběžná kontrola učebnicí:** [Registr pokrytí knihy *Automatizace a automatizační technika*](UCEBNICE_AUTOMATIZACE_REGISTR_POKRYTI.md), první posouzená dávka str. 11–20. Je to kontrolní vodítko k terminologii a souvislostem, nikoli náhrada ŠVP; zjištěné mezery zatím neznamenají změnu schválené struktury 32 témat.
 - **Pedagogická inspirace:** [KYME Michala Bubílka](https://bubilem.github.io/sps-vyukove-materialy/KYME/index.html). Skutečné mechatronické aplikace, robotika, názorný výklad a navazující technické principy. Jeho jiné předmětové zaměření nepřebíráme mechanicky.
 - **Studentský rozcestník:** [32 témat na školním webu](../../mechatronika/vyuka/3-rocnik/index.html). Zobrazuje **pouze názvy a stručný obsah**, bez metodických komentářů a čísel ŠVP.
 
