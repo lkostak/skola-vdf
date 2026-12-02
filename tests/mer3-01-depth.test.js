@@ -131,7 +131,7 @@ test("Worksheet follows basic reasoning before optional protocol, with a demonst
   assert.match(worksheet,/Porucha snímače/);
   assert.match(worksheet,/0,8 ÷ 0,4 = 2,00 s/);
   assert.match(worksheet,/2,00 − 0,32 = \+1,68 s/);
-  assert.match(worksheet,/naše? časový model nesimuluje/i);
+  assert.match(worksheet,/náš časový model nesimuluje/i);
   assert.match(worksheet,/Požadavek otevřít/);
   assert.equal((worksheet.match(/<section\b/g)||[]).length,(worksheet.match(/<\/section>/g)||[]).length);
   assert.equal((worksheet.match(/<details\b/g)||[]).length,(worksheet.match(/<\/details>/g)||[]).length);
