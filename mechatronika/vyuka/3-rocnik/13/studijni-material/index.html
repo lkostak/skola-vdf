@@ -1,0 +1,134 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studijní materiál · Téma 13 · Hodiny, vstupy a výstupy</title><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/site.css"><link rel="stylesheet" href="../../course.css"><link rel="stylesheet" href="../../01/resource.css">
+<link rel="stylesheet" href="../../05/lesson.css"><link rel="stylesheet" href="../../07/lesson.css"><link rel="stylesheet" href="../../08/lesson.css"><link rel="stylesheet" href="../../09/lesson.css"><link rel="stylesheet" href="../../10/lesson.css"><link rel="stylesheet" href="../../11/lesson.css"><link rel="stylesheet" href="../../12/lesson.css"><link rel="stylesheet" href="../lesson.css"></head><body data-lesson="13">
+<nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../">3. ročník</a><span class="crumb">/</span><a href="../">Téma 13</a><span class="crumb">/ Studijní materiál</span></nav>
+<main class="content lesson-standard lesson-subpage mer-actuator mer-digital mer-gates mer-combi mer-sequence mer-processor mer-architecture mer-clocking"><a class="course-back" href="../">← Zpět k výkladu</a>
+<nav class="lesson-tabs" aria-label="Části tématu 13"><a href="../">Výklad</a><a href="../laborator/">Laboratoř</a><a href="./" class="active" aria-current="page">Studijní materiál</a><a href="../pracovni-list/">Pracovní list</a><a href="../test/">Test</a></nav>
+<header class="resource-hero"><div class="eyebrow">MECHATRONIKA A ROBOTIKA · 3. ROČNÍK · TÉMA 13</div><h1>Hodiny, vstupy a výstupy</h1>
+<p>Samostatný studijní text pro 3 × 45 minut: zdroje hodin, přesnost a ppm, CTC timer, směrové a datové registry GPIO, pull-up, zákmit, asynchronní vstupy a obsluha událostí.</p></header>
+<div class="resource-actions screen-only"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+<nav class="mer-hour-map screen-only" aria-label="Studijní cesta"><p class="kicker">STUDIJNÍ CESTA · 3 × 45 MINUT</p><div class="mer-hour-grid"><a href="#hodiny"><span>1. HODINA</span><strong>Clock, timer a přesnost</strong></a>
+<a href="#gpio"><span>2. HODINA</span><strong>Digitální registry a piny</strong></a>
+<a href="#zakmit"><span>3. HODINA</span><strong>Časové události a chyby</strong></a></div></nav>
+
+<section class="resource-section" id="hodiny"><h2>1. Co jsou hodiny mikroprocesorového systému?</h2>
+<p>Časové řízení synchronních částí digitálního systému vychází z opakujících se hran hodinového signálu. Zdroj hodin, často označovaný <strong>oscilátor</strong>, vytváří časovou referenci. Frekvence f se měří v hertzech (Hz); perioda T=1/f se měří v sekundách. Při f=16 MHz je teoretická délka jednoho hodinového intervalu <strong>1/16 000 000 s = 62,5 ns</strong>. To ale <strong>není totéž co doba vykonání jedné instrukce</strong>, neboť různé operace a periferie mohou vyžadovat více kroků a jiné hodinové domény.</p>
+<p>V konkrétním MCU může existovat interní RC oscilátor, krystalový obvod, externí clock input, děličky i PLL. CPU, systémová sběrnice a periferie mohou běžet s jinými frekvencemi. Chceme-li vytvořit událost každou milisekundu, často používáme nezávislou periferní funkci <strong>timer/counter</strong>.</p>
+<div class="mer-solved"><h3>Řešený příklad: jak vznikne 250kHz frekvence čítače?</h3><ol>
+<li>Hodinový vstup pro timer je modelově fCLK=16 MHz.</li><li>Nastavíme <strong>prescaler 64</strong>.</li>
+<li>f<sub>tick</sub>=16 000 000 / 64 = <strong>250 000 Hz</strong>.</li>
+<li>Perioda jednoho ticku je 1/250 000 s = <strong>4 µs</strong>.</li>
+<li>Za jednu milisekundu se vejde 1000/4 = <strong>250 ticků</strong>.</li></ol></div>
+<p><strong>Návaznost:</strong> v tématu 12 se sledoval PC, registr a paměť během symbolických kroků instrukce. Nyní řešíme časovou referenci skutečného systému, nikoliv zpětné počítání hodin z počtu kliknutí předchozího simulátoru.</p></section>
+
+<section class="resource-section" id="zdroje"><h2>2. Výběr zdroje synchronizace podle požadavků</h2>
+<p><strong>Interní RC oscilátor</strong> bývá úsporný na součástky a může mít výhodný start a spotřebu. Přesnost často závisí na kalibraci, napájecím napětí a teplotě. <strong>Krystalový oscilátor</strong> může poskytovat stabilnější časovou referenci, ale vyžaduje správný návrh oscilátorové části a konkrétní parametry krystalu. <strong>Externí clock</strong> nabízí referenci z jiného zařízení, při splnění elektrických podmínek hodinového vstupu.</p>
+<p>Výběr vyžaduje konkrétní zadání: povolená časová chyba, délka sledovaného intervalu, teplotní rozsah, napájení, frekvence CPU/periferií, startovací čas, spotřeba, cena a možnost kalibrace. Například časovač určený k orientačnímu blikání LED nepotřebuje stejnou přesnost jako hodinové měření dlouhého experimentu nebo rozhraní s přísnou frekvenční tolerancí.</p>
+<table class="resource-table"><thead><tr><th>Zdroj (obecně)</th><th>Silná stránka</th><th>Co ověřit v datasheetu</th></tr></thead><tbody>
+<tr><td>Interní RC</td><td>Jednoduchost, méně externích součástek</td><td>Tolerance po kalibraci, teplota, napájení, drift</td></tr>
+<tr><td>Krystalový obvod</td><td>Často lepší stabilita frekvence</td><td>Rozsah, zátěžové kapacity, startovací čas, teplotní a stárnoucí složka tolerance</td></tr>
+<tr><td>Externí hodinový modul</td><td>Specifikovaná reference či společné časování</td><td>Elektrický vstup, napětí, pracovní rozsah, jitter, fáze, spotřeba</td></tr></tbody></table>
+<p><strong>Důležité:</strong> samotný nápis „16 MHz“ neudává přesnost časové základny. Hodiny mohou mít například stejnou jmenovitou frekvenci a rozdílnou toleranci v ppm. Konkrétní číslo ppm je nutné ověřit pro zvolený oscilátor/čip, nikoliv převzít z obecných školních příkladů.</p></section>
+
+<section class="resource-section mer-study-extension" id="ppm"><h2>Doplňující výklad A · Přesnost, ppm, drift a jitter</h2>
+<p><strong>ppm</strong> (parts per million) znamená miliontiny. Například 20 ppm = 20/1 000 000 = 0,000020 = 0,002 %. Při hypoteticky konstantní odchylce hodin může být příslušná časová chyba za interval t přibližně <strong>Δt = t × ppm / 1 000 000</strong>. Za jeden den t=86 400 s by ±20 ppm znamenalo přibližně ±1,728 s. Hypotetická odchylka ±1 % znamená ±10 000 ppm a ±864 s = ±14,4 min za den.</p>
+<p>Jde o <strong>názorné hodnoty</strong>, nikoliv garantované parametry všech RC oscilátorů, krystalů nebo externích clock modulů. Reálný zdroj se může měnit s teplotou, napájením, stárnutím a kalibrací. <strong>Drift</strong> souvisí s odchylkou frekvence nebo času v čase; <strong>jitter</strong> znamená krátkodobé kolísání časových okamžiků hran. Jednoduchá rovnice ppm neuvažuje proměnlivou frekvenci, náhodný jitter ani další chyby měření.</p>
+<div class="mer-solved"><h3>Rozhodovací příklad</h3><p>Výukové zadání dovoluje nejvýše 2 s odchylky za 24 h. Hypotetický kandidát ±20 ppm dává 1,728 s a limit splňuje; hypotetický ±1 % dává 864 s a limit nesplňuje. Je potřeba ještě ověřit, zda jsou hodnoty tolerancí skutečně garantovány ve všech provozních podmínkách.</p></div></section>
+
+<section class="resource-section" id="timer"><h2>3. Čítač a režim CTC: z frekvence odvoď periodu</h2>
+<p><strong>Timer/counter</strong> je periferní obvod, který může počítat hodinové tick-y a vytvářet pravidelné události. <strong>Prescaler</strong> dělí přivedenou hodinovou frekvenci. V jednoduchém režimu <strong>CTC (clear timer on compare match)</strong> počítá čítač od 0 do hodnoty TOP včetně a pak se začne nový cyklus. Událost může nastavit příznak či při vhodné konfiguraci vyvolat přerušení.</p>
+<p>Pro náš výukový model platí:</p>
+<p><strong>f<sub>tick</sub> = f<sub>CLK</sub> / N</strong> a <strong>T<sub>událost</sub> = (TOP + 1) × N / f<sub>CLK</sub></strong>, kde N je předdělička (prescaler). Hodnota TOP je nejvyšší dosažený stav čítače a při počítání od nuly je počet ticků <strong>TOP+1</strong>.</p>
+<div class="mer-solved"><h3>Řešený příklad na 1 ms</h3><ol>
+<li>f<sub>CLK</sub>=16 MHz, N=64 → f<sub>tick</sub>=250 000 Hz.</li>
+<li>Jeden tick trvá 4 µs.</li>
+<li>Požadovaná doba události 1 ms = 1000 µs.</li>
+<li>Počet ticků = 1000/4 = 250.</li>
+<li>CTC čítá 0 až TOP včetně, proto <strong>TOP=250−1=249</strong>.</li>
+<li>TOP=249 se vejde do 8bitového čítače (0–255). Časová událost v modelu nastane <strong>1000krát za sekundu</strong>.</li></ol></div>
+<table class="resource-table"><thead><tr><th>fCLK</th><th>Prescaler</th><th>TOP</th><th>Perioda</th><th>Šířka timeru</th></tr></thead><tbody>
+<tr><td>16 MHz</td><td>64</td><td>249</td><td>1 ms</td><td>8bitový či 16bitový</td></tr>
+<tr><td>8 MHz</td><td>64</td><td>249</td><td>2 ms</td><td>8bitový či 16bitový</td></tr>
+<tr><td>16 MHz</td><td>64</td><td>2499</td><td>10 ms</td><td>Pouze 16bitový v tomto modelu</td></tr>
+<tr><td>16 MHz</td><td>256</td><td>62499</td><td>1000 ms = 1 s</td><td>Pouze 16bitový v tomto modelu</td></tr></tbody></table>
+<p><strong>Omezení:</strong> pokud je register TOP širší než samotný čítač, nelze jej do daného hardware uložit. TOP=2499 se <strong>nevejde do 8 bitů</strong>, přestože výpočtově znamená 10 ms. Přesné režimy a prescalery se odlišují podle MCU a timeru. <a href="https://onlinedocs.microchip.com/oxy/GUID-0EC909F9-8FB7-46B2-BF4B-05290662B5C3-en-US-12.1.1/GUID-A2D59471-CDAB-4F0A-87E5-EA98C4CAB777.html" target="_blank" rel="noopener noreferrer">Microchip: 8bitový Timer0 v CTC</a> popisuje jeden konkrétní typ periferního řešení.</p></section>
+
+<section class="resource-section" id="registry"><h2>4. Registrová sada pro digitální I/O: DDRx, PORTx a PINx</h2>
+<p>V tématu 12 jsme se setkali s obecnými registry CPU (PC, IR, ACC, MAR/MDR, FLAGS). Digitální periferie mikrořadiče používají <strong>další konfigurační a stavové registry</strong>. U klasických 8bitových <strong>megaAVR</strong> patří k portům tři známé názvy: <strong>DDRx</strong> určuje směr, <strong>PORTx</strong> zapisuje výstupní latch nebo při vstupu aktivuje interní pull-up a <strong>PINx</strong> čte úroveň na pinu. Písmeno x označuje konkrétní port, např. B.</p>
+<table class="resource-table"><thead><tr><th>Registr/bit</th><th>Hodnota</th><th>Význam pro klasické megaAVR</th></tr></thead><tbody>
+<tr><td>DDRx.n</td><td>0</td><td>Pin n je vstupem, výstupní driver není aktivní</td></tr>
+<tr><td>DDRx.n</td><td>1</td><td>Pin n je výstupem</td></tr>
+<tr><td>PORTx.n při DDRx.n=0</td><td>0</td><td>Vstup bez interního pull-up</td></tr>
+<tr><td>PORTx.n při DDRx.n=0</td><td>1</td><td>Vstup s interním pull-up (pokud není zakázán jinou konfigurací)</td></tr>
+<tr><td>PORTx.n při DDRx.n=1</td><td>0/1</td><td>Požadovaná výstupní logická úroveň</td></tr>
+<tr><td>PINx.n</td><td>0/1</td><td>Čtená digitální úroveň na daném pinu, pokud je definovaná</td></tr></tbody></table>
+<p><strong>Pozor:</strong> tato terminologie a pravidla platí pro zde uvedenou klasickou AVR skupinu, ne pro každý mikrořadič. Některé novější AVR používají struktury DIR, OUT, IN; ARM GPIO periferie mají další konfigurační registry a alternativní funkce.</p>
+<p>Zdroj: <a href="https://developerhelp.microchip.com/xwiki/bin/view/products/mcu-mpu/8-bit-avr/structure/ioports/" target="_blank" rel="noopener noreferrer">Microchip Developer Help: AVR MCU Digital I/O Ports</a>. Z něj vycházejí základní pravidla směru, zápisu a čtení v našem výukovém modelu.</p></section>
+
+<section class="resource-section" id="gpio"><h2>5. Praktická úloha: tlačítko a LED na dvou pinech</h2>
+<p>Předpokládejme dva symbolické portové bity. <strong>P0 je tlačítko mezi pinem a GND</strong>, přičemž interní pull-up vytáhne uvolněný vstup do logické 1. <strong>P1 je digitální výstup s modelovou LED</strong>. Zpočátku nastavíme dvoubitový DDR1:DDR0=10, PORT1:PORT0=01. To znamená: P1 výstup s nulou, P0 vstup s interním pull-up.</p>
+<div class="mer-solved"><h3>Přechod stisknutého tlačítka</h3><ol>
+<li>Uvolněné tlačítko, DDR0=0 a PORT0=1 → PIN0=1.</li>
+<li>Stisknutím tlačítko spojí P0 se zemí → PIN0=0.</li>
+<li><strong>PORT0 zůstává 1</strong>, protože příkaz k pull-up se nemění. PIN0 a PORT0 tedy nemusí odpovídat.</li>
+<li>Na výstupu P1 nastavíme DDR1=1 a PORT1=1 → modelová LED dostane logický povel rozsvítit.</li>
+<li>Pokud omylem nastavíme DDR1=0, P1 bude vstupem. PORT1=1 v klasickém AVR zapíná slabý pull-up, <strong>není to aktivní výstupní driver pro LED</strong>.</li></ol></div>
+<p>Na nezapojeném digitálním vstupu bez pull-up není poctivé pevně tvrdit PIN=0 či PIN=1. Je to <strong>plovoucí vstup</strong> a může reagovat na rušení. Náš model ho označuje znakem <strong>?</strong>.</p>
+<p class="mer-clock-warning"><strong>Elektrická bezpečnost:</strong> skutečná LED potřebuje správně navržené omezení proudu a respektování maximálních proudů GPIO. Motor se z pinu přímo nenapájí. Před zapojením se musí ověřit datasheet a vhodný driver.</p></section>
+
+<section class="resource-section mer-study-extension" id="fyzicke-limity"><h2>Doplňující výklad B · Pin má elektrický charakter, ne jen logickou hodnotu</h2>
+<p>Digitální vstup má prahová napětí pro rozpoznání nuly a jedničky a výstup má omezené možnosti dodávat či odebírat proud. Interní pull-up je relativně slabé připojení k napájení, nikoliv výkonový výstup. V reálném zařízení je důležité společné referenční napětí GND, správná úroveň GPIO, filtrace rušení, ochrana proti přepětí a případné galvanické oddělení.</p>
+<p>Pin může mít alternativní funkci, například výstup časovače, sériovou komunikaci nebo ADC. V takovém režimu může periferní blok přebrat řízení pinu. Proto nelze automaticky vyvozovat fyzické chování pouze z PORT latche bez konfigurace multiplexoru periferních funkcí. Na reálném zapojení vždy nejprve analyzujeme datasheet a rizika.</p></section>
+
+<section class="resource-section" id="zakmit"><h2>6. Co je zákmit kontaktu a jak jej filtrovat?</h2>
+<p>Mechanický kontakt se při stisku či uvolnění může několik milisekund chvět a střídavě dotýkat. Surová digitální hodnota pak může v krátkém čase několikrát přepnout. Pokud program každou změnu počítá jako samostatný stisk, zaznamená více událostí, než se fyzicky stalo. Jednoduchý softwarový <strong>debounce</strong> může potvrdit novou úroveň až po několika po sobě jdoucích konzistentních vzorcích.</p>
+<div class="mer-solved"><h3>Konkrétní filtr ze tří vzorků</h3><ol>
+<li>Potvrzený stav je 1 (uvolněno), vzorkování v modelu probíhá každou 1 ms.</li>
+<li>První izolovaná nula nespustí potvrzený stisk, počítadlo nových vzorků je 1/3.</li>
+<li>Jestliže následuje 1, počítadlo se vrátí na 0/3.</li>
+<li>Tři následující nuly za sebou potvrdí změnu na 0 (stisk).</li>
+<li>Stejným pravidlem tří jedniček se po uvolnění potvrdí návrat do stavu 1.</li></ol></div>
+<p>V praxi záleží na typu tlačítka, době zákmitu, požadované odezvě a periodě vzorkování. Tři vzorky po 1 ms jsou pouze školní volba, nikoli univerzální norma. <a href="../laborator/#experiment-d">Interaktivní model D</a> umožní vyzkoušet kompletní vzorkovanou sekvenci.</p></section>
+
+<section class="resource-section" id="synchronizace"><h2>7. Asynchronní digitální vstup a synchronizátor</h2>
+<p>Vnější událost, například hrana od snímače, nemusí přijít ve stejném okamžiku jako hodiny CPU. Jestliže překročí časová omezení registru <strong>setup/hold</strong>, může registr dočasně vstoupit do <strong>metastabilního stavu</strong>. Tento stav je fyzikální problém synchronních obvodů, nikoliv totéž jako mechanický zákmit kontaktu.</p>
+<p>Pro samostatný asynchronní bit se v digitálních návrzích často používá <strong>dvoustupňový synchronizátor</strong>. Snižuje pravděpodobnost přenosu metastability do další logiky, ale <strong>nedává absolutní záruku</strong>. U vícebitových signálů je nutné řešit i jejich konzistenci například pomocí handshake, FIFO nebo jiného protokolu pro přechod mezi hodinovými doménami.</p>
+<p>Čistě programový debounce může stabilizovat logicky kolísající přepínání 0/1, ale <strong>sám o sobě neřeší elektrickou metastabilitu</strong>. Jednoduchý prohlížečový model zobrazuje pouze okamžiky a digitální nuly/jedničky; skutečné analogové chování registru v něm neměříme.</p></section>
+
+<section class="resource-section" id="udalosti"><h2>8. Polling, přerušení a hardwarové zachycení hrany</h2>
+<p>Při <strong>pollingu</strong> program pravidelně čte GPIO. Pokud kontroluje vstup v t=0,4,8,12 a impuls nastane pouze v t=3, není během čtení přítomný, takže program jej v tomto idealizovaném případě mine. Pokud impuls nastane přesně v t=4 a trvá dostatečně pro ideální vzorek, polling ho zachytí.</p>
+<p><strong>IRQ (přerušení)</strong> může signalizovat událost mimo hlavní program. <strong>Input capture</strong> a hardwarové čítače mohou zaznamenávat hrany nebo časové značky nezávisle na tom, kdy program právě čte vstup. Záleží však na elektrické kvalitě signálu, minimální délce pulsu, synchronizaci, nastavení detekce hran a fyzických limitech periferie.</p>
+<table class="resource-table"><thead><tr><th>Impuls v čase</th><th>Polling po 4 krocích</th><th>Ideální edge capture</th></tr></thead><tbody>
+<tr><td>t=3</td><td>Nezachytí (čtení t=0,4,8,12)</td><td>Zachytí za předpokladů modelu</td></tr>
+<tr><td>t=4</td><td>Zachytí</td><td>Zachytí za předpokladů modelu</td></tr>
+<tr><td>t=6</td><td>Nezachytí</td><td>Zachytí za předpokladů modelu</td></tr>
+<tr><td>t=8</td><td>Zachytí</td><td>Zachytí za předpokladů modelu</td></tr></tbody></table>
+<p>Nesprávné tvrzení by bylo „IRQ vždy zachytí každý puls“. Ve skutečném MCU může být pulz příliš krátký, filtrován, synchronizován k hodinám, maskován nebo může dojít k přetečení zaznamenávaných událostí.</p></section>
+
+<section class="resource-section" id="diagnostika"><h2>9. Návrhový problém: kdo je příčinou chyby?</h2>
+<p>Zařízení čte tlačítko každou 1 ms a ovládá stavovou LED. Program se zdá správný, ale v praxi pozorujeme časovou odchylku, náhodné přepínání vstupu nebo chybějící reakci LED. Pro každou závadu oddělíme tři vrstvy: <strong>časovou (clock/timer)</strong>, <strong>vstupní (napětí, pull-up, PIN)</strong> a <strong>výstupní (směr DDR, PORT, driver)</strong>.</p>
+<div class="mer-solved"><h3>Tři diagnostické příklady</h3><ol>
+<li>U clock s modelovou odchylkou ±1 % může dlouhodobý čas odvozený od oscilátoru vykazovat přibližně až 14,4 min odchylky za den. Zkontroluj skutečný zdroj clock, jeho kalibraci, děličku, tolerance a teplotu.</li>
+<li>Tlačítko je uvolněné, DDR0=0, PORT0=0 a neexistuje externí odpor. Pin může plavat, proto kontroluj pull-up a elektrické zapojení.</li>
+<li>Program nastaví PORT1=1, ale DDR1=0. Pin je vstupem, případně má pull-up, takže běžná výstupní LED nemusí dostat potřebný proud. Kontroluj DDR, alternativní funkci a fyzickou cestu výstupního signálu.</li></ol></div>
+<p>Jde pouze o didaktické poruchové scénáře. Reálná oprava musí postupovat podle konkrétního datasheetu a při skutečném hardware opatrně měřit elektrické hodnoty. Modelový stav LED není potvrzením funkce skutečného akčního členu.</p></section>
+
+<section class="resource-section mer-study-extension" id="reakce"><h2>Doplňující výklad C · Proč IRQ obsluha není totéž co hardwarová přesná událost</h2>
+<p>Timer může vyvolat událost v relativně přesně definovaném okamžiku podle svých hodin. CPU však nemusí okamžitě začít provádět příslušnou obslužnou rutinu. Mezitím mohou běžet jiné instrukce, přerušení mohou být blokovaná a hardware může potřebovat čas k uložení kontextu. <strong>Latence obsluhy</strong> tak může být jiná než samotná perioda timeru.</p>
+<p>Pokud potřebujeme přesně překlápět signál pro fyzický driver, může konkrétní timer umožňovat hardwarové compare output. Jestliže stačí jen číst tlačítko každých několik milisekund, softwarová obsluha periodického přerušení může být přijatelná. Výběr je nutné ověřit podle maximální tolerance reakce, zatížení CPU a periferních schopností daného MCU.</p></section>
+
+<section class="resource-section"><h2>10. Procvičování před závěrečným testem</h2><ol>
+<li>Co je zdroj hodin? Proč frekvence CPU není automaticky frekvencí timeru?</li>
+<li>Porovnej interní RC, krystal a externí clock. Jaké čtyři vlastnosti jsou rozhodující?</li>
+<li>Co znamená 20 ppm a jaká je přibližná časová odchylka po 24 h při konstantní hodnotě?</li>
+<li>Vypočti f<sub>tick</sub> a periodu pro fCLK 16 MHz, prescaler 64 a TOP 249.</li>
+<li>Proč TOP 2499 nelze použít v 8bitovém CTC čítači, i když 10 ms dává matematicky smysl?</li>
+<li>Vysvětli rozdíl DDRx, PORTx, PINx u klasických megaAVR.</li>
+<li>Co čte PIN0 při stisku aktivně nízkého tlačítka s pull-up a proč?</li>
+<li>Proč neříkáme, že plovoucí vstup bez pull-up má pevnou logickou nulu?</li>
+<li>Co řeší debounce a co dvoustupňový synchronizátor?</li>
+<li>Proč polling v t=0,4,8,12 mine impuls v t=3 a jaké hranice má reálné IRQ/capture?</li></ol>
+<details><summary>Kontrolní odpovědi</summary><p>1) Oscilátor poskytuje rytmus a periferie mohou mít prescalery i jiné hodinové domény. 2) Přesnost, teplota, napájení, spotřeba, cena, náběh či dostupnost. 3) 20 ppm = 20/1 000 000; za 86 400 s ≈1,728 s. 4) 250 000 Hz, 4 µs na tick, 250 ticků a T=1 ms. 5) 8bit TOP je nejvýše 255; vhodná je odpovídající větší šířka čítače. 6) DDR směr, PORT latch či pull-up, PIN čtení signálu. 7) PIN0=0, tlačítko jej spojí s GND. 8) Bez definované úrovně může plavat. 9) Debounce řeší zákmit kontaktu, synchronizátor snižuje riziko šíření metastability. 10) Impuls nenastává při čtení; IRQ/capture mají hardwarové limity.</p></details></section>
+<nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
+</main></body></html>
