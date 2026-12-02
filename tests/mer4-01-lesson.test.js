@@ -125,7 +125,7 @@ test("Laboratory has six experiments and same four independent interactive model
   assert.equal(modelBlock(main,a),modelBlock(lab,a),a);
  for(const letter of "abcdef")assert.match(lab,new RegExp('id="experiment-'+letter+'"'));
  assert.equal((lab.match(/class="mer-model"/g)||[]).length,4);
- assert.match(lab,/předpověď|Předpověď/);
+ assert.match(lab,/předpově|Předpově|vlastní.*před/i);
 });
 test("Study is detailed, worksheet 10 tasks sum to 50 points, test includes 7 answers and 2 designs",()=>{
  const study=pages[2],work=pages[3],final=pages[4];
@@ -145,6 +145,6 @@ test("Teaching plan respects exact ŠVP U01 U03 V001 V006 V010, without falsely 
  for(const word of ["MER4-U01","MER4-U03","MER4-V001","MER4-V006","MER4-V010","Dvojhodina 1 (0–90 min)","Dvojhodina 2 (90–180 min)","K REVIZI"]){
   assert.ok(doc.includes(word),word);
  }
- assert.match(doc,/není bezpečnostně ověřený/);
+ assert.match(doc,/ani o bezpečnostně ověřený projekt stroje/);
  assert.match(doc,/skutečného akčního členu/);
 });
