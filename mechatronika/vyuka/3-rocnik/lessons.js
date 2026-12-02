@@ -1,4 +1,4 @@
-/* 5 oblastí, 32 × 3 hodiny; lekce 01–11 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
+/* 5 oblastí, 32 × 3 hodiny; lekce 01–12 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
 window.MER3_COURSE={
   "version": "2026-11-25-mechatronika-svp-practice",
   "hours": 96,
@@ -249,7 +249,7 @@ window.MER3_COURSE={
       "group": "D",
       "title": "Jak funguje mikropočítač",
       "description": "Procesor, paměti, registry, sběrnice a základní architektura.",
-      "practice": "Poskládat základní blokové schéma mikropočítače.",
+      "practice": "Nakreslit architekturu, přenést data sběrnicí a předpovědět stav PC, IR, ACC, MAR/MDR.",
       "hours": 3,
       "slug": "12",
       "svpUnits": [
@@ -261,7 +261,7 @@ window.MER3_COURSE={
         17,
         18
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 13,
