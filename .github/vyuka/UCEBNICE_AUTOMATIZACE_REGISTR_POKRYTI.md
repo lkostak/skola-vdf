@@ -7,6 +7,26 @@
 **Bibliografické mezery:** úplný titulní list, nakladatelství, rok, vydání a obsah celé knihy ještě nebyly dodány. Nedoplňovat odhadem.  
 **Důkaz pramene:** dávka 01 = 10 fotografií, str. 11–20; dávka 02 = 10 fotografií, str. 21–23, 25–30, ~31; dávka 03 = 10 fotografií, ~32–41; dávka 04 = 10 fotografií, ~42–51, str. 43 viditelně; **dávka 05 = 10 fotografií, přesně str. 52–61, čísla přímo viditelná**. **Strana 24 nebyla dodána; některá čísla starších částečně oříznutých stran jsou kvalifikované odhady.** Obrazy a delší pasáže z knihy **nepřepisujeme a nepublikujeme** v GitHubu, registr uchovává věcnou mapu a stručné vlastní parafráze.
 
+## 0. Realizace na webu · revize 2026-12-02
+
+**Stav:** obsahové promítnutí **dodaných** stránek učebnice do 3. ročníku. Historické tabulky pokrytí dále v dokumentu představují původní zjištěný stav *před změnami* a mají zachovat auditní stopu. Aktuální implementaci ukazuje následující tabulka. Všechny nové materiály mají status **K REVIZI** a nejsou potvrzením odučených hodin ani ovládnutí studenty.
+
+| Identifikátory knihy | Realizace na webu | Rozsah |
+|---|---|---|
+| K1-01 až K1-24, str. 11–23 | [01 · Automatizace a mechatronický systém](../../mechatronika/vyuka/3-rocnik/01/), [02 · Kybernetika a systémy](../../mechatronika/vyuka/3-rocnik/02/), [05 · Typy signálů](../../mechatronika/vyuka/3-rocnik/05/), [24 · Zpětná vazba](../../mechatronika/vyuka/3-rocnik/24/), [25 · Regulační smyčka](../../mechatronika/vyuka/3-rocnik/25/) | Instrumentace, mechanizace, automatizace, historické souvislosti, systém/model, energie/informace, otevřená a uzavřená smyčka, regulační veličiny; pokročilá regulace naváže v tématech 26–32. |
+| K2-01 až K2-04, K2-10 až K2-14 | [06 · Kontakty](../../mechatronika/vyuka/3-rocnik/06/), [07 · Booleova algebra](../../mechatronika/vyuka/3-rocnik/07/), [08 · Logická hradla](../../mechatronika/vyuka/3-rocnik/08/) | Základní hradla a pravdivostní tabulky povinně, 16 všech dvouvstupových funkcí jen referenčně. |
+| K2-05 až K2-07, K2-15 až K2-23, K2-25, K2-40 až K2-44, K2-46 až K2-50 | [07](../../mechatronika/vyuka/3-rocnik/07/), [08](../../mechatronika/vyuka/3-rocnik/08/), [09 · Kombinační logika](../../mechatronika/vyuka/3-rocnik/09/), [sbírka návrhových úloh](../../mechatronika/vyuka/3-rocnik/cviceni-logika/) | Důkaz identity a protipříklad, De Morgan, SOP/POS, K-mapy 2 a 3 proměnné a ukázka čtyř, majorita. Složité čtyřproměnné mapy, hazardy a don't-care jako rozšíření. |
+| K2-08 až K2-09, K2-24, K2-41, K2-45, K2-56 až K2-57 | [06](../../mechatronika/vyuka/3-rocnik/06/), [08](../../mechatronika/vyuka/3-rocnik/08/), [09](../../mechatronika/vyuka/3-rocnik/09/), [17 · PLC ladder](../../mechatronika/vyuka/3-rocnik/17/) | Převody mezi výrazy, kontakty, hradly a žebříčkem. Fyzická měření na skutečných čipech, 7segmentovém displeji a komparátoru zůstávají závislá na vybavení, dosud nebyla provedena. |
+| K2-26 až K2-36, K2-55 | [10 · Sekvenční obvody](../../mechatronika/vyuka/3-rocnik/10/), [19 · Grafcet a stavy](../../mechatronika/vyuka/3-rocnik/19/) | RS aktivně vysoké/nízké, stavové rovnice, časové a přechodové diagramy, D/JK, registr/čítač. Posuvný registr/ripple pro rozšíření. |
+| K2-37 až K2-39 a K2-52 | [16 · Časování](../../mechatronika/vyuka/3-rocnik/16/), [17 · Ladder](../../mechatronika/vyuka/3-rocnik/17/), [18 · FBD](../../mechatronika/vyuka/3-rocnik/18/), [19 · Grafcet](../../mechatronika/vyuka/3-rocnik/19/) | Nové kompletní pětipohledové lekce: CTU/CTD/CTUD, TON/TOF/TP, stavová a postupná logika; model není fyzické měření PLC. |
+| K2-51, K2-53 až K2-54 | [09](../../mechatronika/vyuka/3-rocnik/09/), [sbírka](../../mechatronika/vyuka/3-rocnik/cviceni-logika/) | Povinné sčítačky, dekodér 2→4, jednoduchý komparátor; násobička, prioritní kodér a složitější převodníky jako diferenciace. |
+
+**Skutečné změny:** témata 01, 02, 05–10 mají doplněný výklad, studijní materiály a úlohy. Témata 07–10 mají navíc změněné *povinné hodnocené úlohy, testy, laboratorní návaznost a učitelské scénáře 3×45 minut*. Téma 09 má nový interaktivní model majority 2 ze 3. Témata 16–19 a 24–25 jsou nově vytvořeny v pěti pohledech a mají učitelské přípravy. Všechna témata zůstávají v rámci původního plánu 32×3 hodiny = 96 hodin.
+
+**Meze:** Zpracována byla látka ze stran 11–23 a 25–61, nikoli celá učebnice. **Strana 24 nebyla dodána, obsah stran 62+ zatím neznáme.** Ani kompletní webový model nedokazuje fyzickou přesnost, certifikovanou bezpečnost či empiricky ověřené osvojení ve třídě.
+
+---
+
 ## 1. Účel, stavové kódy a pravidla
 
 Jde o **živou konkordanci** učebnice, školního ŠVP a připravené výuky. Každý další soubor fotografií přidá věcně odpovídající řádky s konkrétním číslem strany, nikoli odhadovanou kapitolu. Až po auditu celého úvodního oddílu zvážit revizi lekcí; **schválené členění 32 tříhodinovek a 96 hodin zatím neměnit**. Učebnice je významné vodítko, **ŠVP je závazné kurikulární východisko**.
@@ -287,4 +307,4 @@ V našich tématech se dnes tyto dílčí kroky vyskytují, ale **ne jako jeden 
 | Další | Dosud nedodáno | Pokračování kapitoly 2 za str. 61 | Pokračovat K2-58 | **ČEKÁ NA PODKLAD** |
 | Ostatní kapitoly knihy | Dosud nedodáno | Neznámé | Bez posouzení | **NEHODNOCENO** |
 
-**Průběžný závěr po dávkách 01–05:** Vytvořená výuka má silný odborný základ v hradlech (08), sčítačkách a dekodéru (09), sekvenčních blocích (10) a hodinové technologii MCU (13). Největší mezera zůstává **Booleova algebra a aktivní Karnaughova minimalizace (07–09)**. Dávka 05 ukazuje, že problém není počet příkladů, ale **samostatná transferová dovednost**: ověřit ekvivalenci, zjednodušit, přeložit slovní problém do schématu, obhájit volbu a případně bezpečně změřit. Budoucí PLC/Grafcet/časovače jsou v 16–19 stále osnovy. **Studentské lekce na webu nebyly zápisem změněny.**
+**Historický závěr materiálového auditu PŘED promítnutím dávky 01–05:** Vytvořená výuka má silný odborný základ v hradlech (08), sčítačkách a dekodéru (09), sekvenčních blocích (10) a hodinové technologii MCU (13). Největší mezera zůstává **Booleova algebra a aktivní Karnaughova minimalizace (07–09)**. Dávka 05 ukazuje, že problém není počet příkladů, ale **samostatná transferová dovednost**: ověřit ekvivalenci, zjednodušit, přeložit slovní problém do schématu, obhájit volbu a případně bezpečně změřit. Budoucí PLC/Grafcet/časovače jsou v 16–19 stále osnovy. **To byl stav před provedenými změnami; současný stav popisuje oddíl 0.**

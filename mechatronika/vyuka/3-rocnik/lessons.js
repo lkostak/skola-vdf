@@ -1,6 +1,6 @@
-/* 5 oblastí, 32 × 3 hodiny; lekce 01–13 mají pět výukových pohledů (k revizi), ostatní jsou osnovy. */
+/* 5 oblastí, 32 × 3 hodiny; lekce 01–13, 16–19 a 24–25 mají pět výukových pohledů (k revizi), ostatní zůstávají osnovy. */
 window.MER3_COURSE={
-  "version": "2026-11-25-mechatronika-svp-practice",
+  "version": "2026-12-02-mechatronika-ucebnice-integration",
   "hours": 96,
   "groups": [
     {
@@ -343,7 +343,7 @@ window.MER3_COURSE={
         35,
         36
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 17,
@@ -362,7 +362,7 @@ window.MER3_COURSE={
         25,
         26
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 18,
@@ -381,7 +381,7 @@ window.MER3_COURSE={
         25,
         26
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 19,
@@ -400,7 +400,7 @@ window.MER3_COURSE={
         26,
         29
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 20,
@@ -501,7 +501,7 @@ window.MER3_COURSE={
         38,
         40
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 25,
@@ -519,7 +519,7 @@ window.MER3_COURSE={
         40,
         41
       ],
-      "status": "outline"
+      "status": "draft"
     },
     {
       "number": 26,

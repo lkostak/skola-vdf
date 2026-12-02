@@ -134,7 +134,7 @@ test("Study, 50-point worksheet and final test require independent design",()=>{
  assert.match(study,/Vytisknout \/ uložit jako PDF/);
  assert.equal((work.match(/class="worksheet-task"/g)||[]).length,10);
  assert.match(work,/50 bodů/);assert.match(work,/id="protokol"/);
- assert.equal((final.match(/data-answer=/g)||[]).length,7);
+ assert.equal((final.match(/data-answer=/g)||[]).length,9);
  assert.equal((final.match(/<fieldset><legend>/g)||[]).length,2);
  assert.match(final,/kombinací|kombinační/);
 });

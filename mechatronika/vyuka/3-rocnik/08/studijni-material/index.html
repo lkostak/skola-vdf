@@ -115,5 +115,11 @@
 <li>Proč XOR=0 u dvou snímačů ještě nedokazuje fyzickou správnost snímání?</li>
 <li>Uveď dva údaje, které se nedají vyčíst z čistě funkční značky hradla.</li></ol>
 <details><summary>Kontrolní odpovědi</summary><p>1) AND=0, OR=1, NOT A=1. 2) NAND=0, NOR=0, XOR=0. 3) NOT A. 4) Ne; pro A=0,B=1,C=1 vyjdou 1 a 0. 5) Y=0, společné E chybí. 6) Oba snímače mohou být shodně chybné. 7) Například prahové napětí, dovolený výstupní proud nebo zpoždění.</p></details></section>
+<section class="resource-section textbook-bridge" id="realizace-opora"><h2>Doplnění: De Morgan, univerzální hradla a kontaktní schémata</h2><p>Při návrhu se překládá mezi výrokem, tabulkou, výrazem a fyzickým zapojením. Sériový spínací kontakt vytváří AND, paralelní větev OR, rozpínací kontakt negaci (po jasné definici polarity). Schematické značky mohou být evropské obdélníkové nebo americké tvarové; negace na výstupu bývá označena kroužkem.</p>
+<p><strong>De Morganovy identity:</strong> <code>¬(A·B)=¬A+¬B</code> a <code>¬(A+B)=¬A·¬B</code>. Jsou to rovnosti úplných pravdivostních tabulek, nikoli libovolné mechanické přesouvání čáry negace.</p>
+<h3>Jak vytvořit OR pouze z hradel NAND?</h3><p><code>Y=NAND(NAND(A,A),NAND(B,B))</code>. První dvě NAND pracují jako invertory, třetí vykoná NAND nad ¬A,¬B. Dle De Morgana je výsledek A+B. Pro AB=00,01,10,11 dává Y=0,1,1,1.</p>
+<h3>Jak vytvořit AND pouze z NOR?</h3><p><code>Y=NOR(NOR(A,A),NOR(B,B))</code>, čili ¬(¬A+¬B)=A·B. Pro AB=00,01,10,11 dostáváme 0,0,0,1.</p>
+<p>U skutečného integrovaného hradla navíc ověř <strong>napájecí napětí, vstupní prahy, fan-out, výstupní proud, LED a ochranný odpor</strong>. Nezapojený vstup nemá automaticky známou 0. Nízké a vysoké logické úrovně závisí na konkrétní technologii.</p>
+<p><strong>Samostatný test:</strong> ze schématu dvou sériových rozpínacích kontaktů A, B odvoď logický výraz a celou tabulku.</p><details><summary>Kontrola</summary><p>Y=¬A·¬B=¬(A+B), tedy NOR. 00→1, 01→0, 10→0, 11→0.</p></details><p>Další úlohy: <a href="../../cviceni-logika/">sbírka logických systémů</a>.</p></section>
 <nav class="course-next"><a href="../">← Výklad</a><a href="../test/">Závěrečný test →</a></nav>
 </main></body></html>

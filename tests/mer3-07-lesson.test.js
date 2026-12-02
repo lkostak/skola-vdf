@@ -117,7 +117,7 @@ test("Study, worksheet and test cover independent application and three-hour dep
  assert.match(work,/id="protokol"/);
  assert.equal((work.match(/class="worksheet-task"/g)||[]).length,10);
  assert.match(work,/Celkem 50 bodů/);
- assert.equal((final.match(/data-answer=/g)||[]).length,7);
+ assert.equal((final.match(/data-answer=/g)||[]).length,9);
  assert.equal((final.match(/<fieldset><legend>/g)||[]).length,2);
  assert.match(final,/zaseknut|vadně|snímač/i);
 });

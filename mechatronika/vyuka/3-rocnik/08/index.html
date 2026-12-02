@@ -70,6 +70,19 @@
 </div>
 <div class="mer-stop"><strong>Předpověz bez modelu:</strong> A=0, B=1. Jaký je výsledek AND, OR a NOT A? <details><summary>Zkontroluj vysvětlení</summary><p>AND=0, OR=1, NOT A=1. Zjisti, proč mají OR a NOT v tomto případě shodný výstup, ale nejsou to stejná hradla.</p></details></div>
 </section>
+<section class="resource-section textbook-bridge" id="ucebnice-realizace">
+<div class="kicker">PROPOJENÍ S UČEBNICÍ · KAPITOLA 2, STR. 31–40, 54–56, 61</div>
+<h2>Jedna logická funkce, různé fyzické realizace</h2>
+<p>Řízení <code>Y=A·B</code> lze uskutečnit dvěma sériovými spínacími kontakty, hradlem AND, příčkou v programu PLC nebo vhodným pneumatickým logickým prvkem. Jsou to různé <strong>technické realizace stejného matematického vztahu</strong>. Analogicky pro <code>Y=A+B</code> použijeme paralelní větve. Schéma hradel není úplné elektrické schéma napájení ani bezpečnostní projekt.</p>
+<div class="mer-guided-activity"><strong>Bez řešení (6 min):</strong> Nakresli dvě různá zapojení pro výstup Y, který je 1 pouze při A=1 a B=1. Pak nakresli výstup X, který svítí při A=1 <em>nebo</em> B=1. Označ, kde proud prochází sérií a kde paralelou.</div>
+<h3>De Morganovy zákony používáme při skutečné konstrukci</h3>
+<p><code>¬(A·B) = ¬A+¬B</code> a <code>¬(A+B) = ¬A·¬B</code>. Díky nim jde například logické OR sestavit <strong>jen z hradel NAND</strong>, AND jen z hradel NOR:</p>
+<ul><li><code>OR(A,B)=NAND(NAND(A,A),NAND(B,B))</code>.</li><li><code>AND(A,B)=NOR(NOR(A,A),NOR(B,B))</code>.</li></ul>
+<div class="mer-guided-activity"><strong>Návrhová úloha (8 min):</strong> Máš k dispozici pouze NAND se dvěma vstupy. Dolož schématem a čtyřřádkovou tabulkou, že z nich vytvoříš OR. Začni tím, že spojíš oba vstupy prvního NAND na A a druhého na B. Teprve pak připoj třetí.</div>
+<details><summary>Vysvětlení a tabulka</summary><p>NAND(A,A)=¬A, NAND(B,B)=¬B, a tedy NAND(¬A,¬B)=¬(¬A·¬B)=A+B. Při AB=00/01/10/11 dostáváme OR=0/1/1/1. U NAND je nutné negovat <strong>oba</strong> vstupy, nestačí přeměnit symbol AND na NAND.</p></details>
+<h3>Značky, polarita a fyzické limity</h3>
+<p>V evropském obdélníkovém zápisu znamená <strong>&amp;</strong> AND a <strong>≥1</strong> OR, zatímco <strong>kroužek na výstupu</strong> obvykle vyjadřuje negaci. U fyzického čipu se 0 a 1 vztahují k povoleným napěťovým rozsahům dané rodiny, nikoliv k univerzálním přesným 0 V a 5 V. Nezapojený vstup není spolehlivě definovaná nula. LED vyžaduje správnou polaritu, předřadný odpor a dodržení výstupního proudu.</p>
+<p><strong>Diagnostika:</strong> u <code>Y=¬(A+B)</code> jsou při A=B=0 oba vstupy nulové a výstup 1. Porovnej NOR s obvodem ze dvou sériových rozpínacích kontaktů (podle definice logických úrovní). Další cvičení: <a href="../cviceni-logika/">sbírka</a>.</p></section>
 <section class="mer-deep" id="znacky"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD A · ZNAČKY A NEGACE</div><h2>Kroužek na výstupu znamená převrácenou hodnotu</h2>
 <p>Často uvidíš na výstupu značky malý <strong>kroužek</strong> (bublinu). Označuje negaci daného signálu, takže například AND s negovaným výstupem je NAND a OR s negovaným výstupem je NOR. Značka samotná neříká nic o napětí, proudu, integrovaném obvodu ani o době reakce. Při kreslení obvodu vždy popiš jeho <strong>signály</strong> a <strong>logické funkce</strong>.</p>
 <div class="mer-two-col"><article><h3>Co do značky patří?</h3><p>Vstupy, výstup, jednoznačná logická funkce a případná inverze. Na funkčním schématu pojmenuj signály A, B, Y.</p></article><article><h3>Co nevyčteš ze značky?</h3><p>Přesné prahové úrovně, povolené napájení, zatěžovací proud, zpoždění nebo typ pouzdra. To patří do katalogového listu.</p></article></div>

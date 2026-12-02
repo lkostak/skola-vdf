@@ -1,0 +1,37 @@
+/* Nové učebnicové moduly: používají stejné barvy a typografii jako hotové lekce 01–13. */
+.book-module-root,.book-module{max-width:1180px;margin:0 auto}
+.book-module-root .resource-hero{margin:28px 0}
+.book-module-root .resource-hero h1{font-size:clamp(2rem,4vw,3rem)}
+.book-module-root .resource-hero p{line-height:1.75;max-width:850px}
+.book-module-root .resource-section{margin:24px 0;padding:24px 28px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.035)}
+.book-module-root .resource-section h2{margin-top:0;font-size:clamp(1.35rem,2.4vw,1.9rem)}
+.book-module-root .resource-section h3{font-size:1.1rem;margin-top:22px}
+.book-module-root p,.book-module-root li{line-height:1.65}
+.book-module-root .mer-guided-activity{margin:24px 0;padding:18px 22px;border-left:4px solid #f6c75c;background:rgba(255,255,255,.08);line-height:1.7}
+.book-module-root details{border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:12px 18px;margin:14px 0;background:rgba(255,255,255,.06)}
+.book-module-root summary{cursor:pointer;font-weight:700;color:#f8d879}
+.book-module-root .book-exit{margin-top:18px;font-size:.95rem;opacity:.95}
+.book-module-root .book-simulator{padding:18px 22px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)}
+.book-module-root .book-input-row{display:flex;gap:14px;flex-wrap:wrap;margin:15px 0}
+.book-module-root .book-input-label{display:flex;flex-direction:column;gap:6px;min-width:170px;font-weight:700}
+.book-module-root .book-input-label input,.book-module-root .book-input-label select{background:#063947;color:#fff;border:1px solid #6abdd1;border-radius:5px;padding:10px;font:inherit;width:100%;max-width:260px}
+.book-module-root button{padding:10px 16px;cursor:pointer;background:#e7c55b;color:#073343;border:0;border-radius:5px;font-weight:750}
+.book-module-root button:hover{background:#fff0a5}
+.book-module-root #book-model-result{padding:12px;background:rgba(5,52,68,.65);border-radius:5px;min-height:44px}
+.book-module-root .book-note{font-size:.84rem;opacity:.75}
+.book-module-root .worksheet-task{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.17)}
+.book-module-root .answer-lines{min-height:100px;border-bottom:1px dotted rgba(255,255,255,.35)}
+.book-module-root .answer-lines.tall{min-height:130px}
+.book-module-root .lesson-quiz fieldset{border:1px solid rgba(255,255,255,.2);padding:17px;margin:12px 0;border-radius:6px}
+.book-module-root .quiz-options{display:grid;gap:7px;margin:12px 0}
+.book-module-root .quiz-options label{display:flex;gap:8px;align-items:flex-start}
+.book-module-root .quiz-result{font-weight:700;font-size:1.1rem}
+.book-module-root .resource-actions{margin:22px 0}
+.book-module-root .lesson-goals{padding:18px 26px;background:rgba(255,255,255,.07);border-radius:8px}
+.book-module-root .mer-hour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 25px}
+.book-module-root .mer-hour-grid a{padding:15px;border-radius:7px;background:rgba(255,255,255,.08);color:#fff}
+.book-module-root .mer-hour-grid span{display:block;color:#f5d477;font-size:.8rem}
+.book-module-root .mer-hour-grid strong{display:block;margin-top:4px}
+.book-module-root .lesson-tabs{flex-wrap:wrap}
+@media(max-width:700px){.book-module-root .mer-hour-grid{grid-template-columns:1fr}.book-module-root .resource-section{padding:20px 14px}.book-module-root .book-input-label{width:100%}}
+@media print{.topbar,.lesson-tabs,.course-back,.course-next,.screen-only,.book-simulator,.book-module-root button{display:none!important}.book-module-root .resource-section{border:0;background:#fff;color:#000;padding:10px 0}.book-module-root *{color:#000!important;background:transparent!important}.book-module-root details{border:1px solid #aaa}.book-module-root .worksheet-task{page-break-inside:avoid}.book-module-root .answer-lines{border-color:#777}}

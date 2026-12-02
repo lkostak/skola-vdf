@@ -64,6 +64,25 @@
 <tr><td>0</td><td>1</td><td>0</td><td>RESET, vymazání</td></tr><tr><td>1</td><td>1</td><td>?</td><td>Zakázaný stav pro tento typ RS</td></tr></tbody></table>
 <p class="mer-tech-warning"><strong>Mez idealizace:</strong> u fyzické dvojice NOR mohou při S=R=1 být oba výstupy nízké, čímž neplatí běžný vztah Q a Q̅. Po současném uvolnění není výsledný stav zaručen. Simulace proto už při této kombinaci ukazuje „?“ a nepředstírá předvídatelný výsledek.</p></div>
 </section>
+<section class="resource-section textbook-bridge" id="ucebnice-stavy">
+<div class="kicker">PROPOJENÍ S UČEBNICÍ · KAPITOLA 2, STR. 43–51, 60–61</div>
+<h2>Jedna sekvenční funkce, tři rovnocenné popisy</h2>
+<p>U paměťového obvodu je třeba rozlišit <strong>stav před změnou Q</strong>, <strong>vstupy S (START) a T (STOP)</strong> a <strong>stav po změně Q⁺</strong>. Pro provozní STOP s předností platí <code>Q⁺=¬T·(S+Q)</code>. Nejde o kompletní bezpečnostní funkci stroje.</p>
+<div class="mer-guided-activity"><strong>Samostatný úkol (8 min):</strong> Doplň tabulku pro Q=0 a Q=1 a vstupy ST=00, 10, 01, 11. Poté do časové osy zakresli posloupnost (S,T): (1,0) → (0,0) → (0,1) → (0,0). Výchozí Q=0. Kdy se stav změní, kdy se uchová a proč?</div>
+<details><summary>Řešení přechodové tabulky a času</summary>
+<table><thead><tr><th>ST</th><th>Q⁺ při Q=0</th><th>Q⁺ při Q=1</th><th>Význam</th></tr></thead><tbody>
+<tr><td>00</td><td>0</td><td>1</td><td>držení</td></tr><tr><td>10</td><td>1</td><td>1</td><td>START</td></tr><tr><td>01</td><td>0</td><td>0</td><td>STOP</td></tr><tr><td>11</td><td>0</td><td>0</td><td>STOP přednost</td></tr></tbody></table>
+<p>Posloupnost Q: výchozí 0 → 1 → 1 → 0 → 0. Stavový diagram má uzly **Q=0** a **Q=1**; šipku 0→1 při S=1,T=0, šipku 1→0 při T=1 a smyčky pro držení. Můžeš také použít obecnou tabulku s Q před a Q⁺ po přechodu.</p></details>
+<h3>Stejný název RS, ale jiná polarita!</h3>
+<table><thead><tr><th>Vlastnost</th><th>NOR RS, S a R aktivní 1</th><th>NAND RS, ¬S a ¬R aktivní 0</th></tr></thead><tbody>
+<tr><th>Držení</th><td>S=R=0</td><td>¬S=¬R=1</td></tr>
+<tr><th>SET</th><td>S=1,R=0</td><td>¬S=0,¬R=1</td></tr>
+<tr><th>RESET</th><td>S=0,R=1</td><td>¬S=1,¬R=0</td></tr>
+<tr><th>Zakázaná kombinace</th><td>S=R=1</td><td>¬S=¬R=0</td></tr></tbody></table>
+<p><strong>D latch versus D flip-flop:</strong> úrovňově řízený <em>latch</em> je při aktivním povolení transparentní pro změny D; hranově řízený <em>flip-flop</em> vzorkuje D až na určené hraně CLK. Samotné hradlování RS s D a C není důkazem hranového řízení.</p>
+<h3>Registry, čítače a časové funkce</h3>
+<p><strong>Posuvný registr</strong> přesouvá bity po taktu, <strong>rotace</strong> vrací vystupující bit zpět; <strong>binární čítač</strong> má modulo 2ⁿ, zkrácený cyklus třeba modulo 10. U <strong>asynchronního ripple čítače</strong> se interní změny šíří postupně; synchronní stupně dostávají společnou hranu. V PLC jsou pak samostatné bloky CTU/CTD/CTUD a časovače TON, TOF, TP. Ty jsou předmětem dalších lekcí PLC, nikoli náhradou našeho modelu D/JK.</p>
+<p><a href="../cviceni-logika/">Úlohy START/STOP, posuvu, čítače a stavových modelů ve sbírce →</a></p></section>
 <section class="mer-deep" id="zpetna-vazba"><div class="kicker">DOPLŇUJÍCÍ VÝKLAD A · PROČ ZPĚTNÁ VAZBA UMOŽŇUJE PAMĚŤ</div><h2>Výstup jednoho hradla ovlivňuje druhé a naopak</h2>
 <p>U dvojice propojených NOR hradel vzniká zpětná vazba. Pro dovolené vstupy S=R=0 existují dva stabilní logické stavy: Q=0 či Q=1, vždy s příslušnou opačnou hodnotou druhého výstupu. Krátký SET nebo RESET vybere jeden z nich. Proto není správné vyhodnotit RS jako pouhý kombinační obvod s tabulkou S,R,Y bez uvedení minulého Q.</p>
 <p class="mer-tech-warning"><strong>Odborné omezení:</strong> při S=R=1 u NOR realizace jsou během trvání tohoto stavu oba fyzické výstupy nízké; po současném uvolnění může být výsledný stav neurčitý nebo časově závislý. Výukový model místo něj ukazuje „?“. Jiné varianty RS (např. s NAND a aktivně nízkými vstupy) mají odlišné tabulky, proto vždy uveď realizaci a polaritu.</p>

@@ -23,7 +23,8 @@ test("Five planned groups, 32 topics and 96 total hours",()=>{
  assert.equal(course.lessons[10].status,"draft");
  assert.equal(course.lessons[11].status,"draft");
  assert.equal(course.lessons[12].status,"draft");
- assert.ok(course.lessons.slice(13).every(l=>l.status==="outline"));
+ assert.ok(course.lessons.filter(l=>[16,17,18,19,24,25].includes(l.number)).every(l=>l.status==="draft"),"six developed textbook lessons must be visible");
+ assert.ok(course.lessons.filter(l=>l.number>13&&![16,17,18,19,24,25].includes(l.number)).every(l=>l.status==="outline"),"unbuilt lessons stay outlines");
 });
 test("Visible topic names match agreed practical mechatronics sequence",()=>{
  const titles=course.lessons.map(l=>l.title);
