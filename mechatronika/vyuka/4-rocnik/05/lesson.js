@@ -34,11 +34,11 @@
       meaning,requiresInterlock:mode==="reverse"||mode==="forward"};
   }
   function stepperPlan(angle,stepsPerRev,microsteps,pulsesPerSecond){
-    if(![90,180,360,720].includes(stepsPerRev)||![1,2,4,8,16,32].includes(microsteps)||
+    if(![200,400].includes(stepsPerRev)||![1,2,4,8,16,32].includes(microsteps)||
        !numeric(angle)||!numeric(pulsesPerSecond)||angle<-720||angle>720||pulsesPerSecond<=0||pulsesPerSecond>100000)return null;
     const pulsesPerRev=stepsPerRev*microsteps,pulses=angle/360*pulsesPerRev;
     const exact=Math.abs(pulses-Math.round(pulses))<1e-8;
-    const commanded=exact?Math.round(pulses):Math.round(pulses);
+    const commanded=Math.round(pulses);
     const achievedAngle=commanded/pulsesPerRev*360;
     const rpm=pulsesPerSecond/pulsesPerRev*60;
     const idealSeconds=Math.abs(commanded)/pulsesPerSecond;
