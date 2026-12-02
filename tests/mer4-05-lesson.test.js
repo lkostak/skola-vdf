@@ -143,7 +143,7 @@ test("Teacher's method plan matches explicit ŠVP U01 V001 V003 V006 and needs a
 test("No false claim PWM equals actual speed, reset causes start or software STOP is safe stop",()=>{
  const main=pages[0],study=pages[2],teacher=fs.readFileSync(path.join(__dirname,"../.github/vyuka/VY_4_05_2026_27.md"),"utf8");
  for(const h of [main,study,teacher]){
-  assert.match(h,/PWM/);assert.match(h,/ot/min/);assert.match(h,/RESET/);
+  assert.match(h,/PWM/);assert.match(h,new RegExp("ot/min"));assert.match(h,/RESET/);
   assert.match(h,/STOP/);assert.match(h,/PORUCHA/);
  }
  assert.match(main,/RESET poruchy nesmí motor sám znovu rozběhnout/);
