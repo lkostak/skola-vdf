@@ -103,3 +103,36 @@ test("Teacher plan explicitly teaches three arcs and maps original ŠVP outcomes
   assert.match(teacher,/K REVIZI/);
   assert.match(standard,/jedno téma = tři skutečné hodiny/);
 });
+
+test("Worksheet follows basic reasoning before optional protocol, with a demonstrated example",()=>{
+  const titles=[
+    "Proč automatizujeme?","Nástroj, mechanizace a automatizace",
+    "Systém jako černá skříňka","Algoritmus řízení",
+    "Pět funkcí mechatronického systému","Signál a energie nejsou totéž",
+    "Předpověz a ověř třídění","Časovač, nebo termostat?",
+    "Co model dokáže a co ne?","Navrhni parkovací závoru"
+  ];
+  let last=-1;
+  for(const name of titles){
+    const i=worksheet.indexOf(name);
+    assert.ok(i>last,"order or missing: "+name);
+    last=i;
+  }
+  assert.equal((worksheet.match(/class="worksheet-task"/g)||[]).length,10);
+  const pts=[...worksheet.matchAll(/<article class="worksheet-task"><h3>.*?\((\d+) (?:body|bodů)\)/g)].map(x=>Number(x[1]));
+  assert.equal(pts.length,10);
+  assert.equal(pts.reduce((a,b)=>a+b,0),50);
+  assert.match(worksheet,/id="protokol"/);
+  assert.match(worksheet,/class="optional-protocol"/);
+  assert.match(worksheet,/mimo povinný scénář|není to povinný úkol/i);
+  assert.match(worksheet,/Běžná linka/);
+  assert.match(worksheet,/Příliš rychlý pás/);
+  assert.match(worksheet,/Pomalý pohon/);
+  assert.match(worksheet,/Porucha snímače/);
+  assert.match(worksheet,/0,8 ÷ 0,4 = 2,00 s/);
+  assert.match(worksheet,/2,00 − 0,32 = \+1,68 s/);
+  assert.match(worksheet,/naše? časový model nesimuluje/i);
+  assert.match(worksheet,/Požadavek otevřít/);
+  assert.equal((worksheet.match(/<section\b/g)||[]).length,(worksheet.match(/<\/section>/g)||[]).length);
+  assert.equal((worksheet.match(/<details\b/g)||[]).length,(worksheet.match(/<\/details>/g)||[]).length);
+});
