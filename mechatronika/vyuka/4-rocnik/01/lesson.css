@@ -1,0 +1,46 @@
+/* Mechatronika 4. ročník / téma 01. Společný výukový design 3. a 4. ročníku. */
+.mer-system .mer-system-diagram{display:block;width:100%;height:auto;max-width:1060px;margin:1.15rem auto;border-radius:8px;border:1px solid rgba(140,224,233,.4);background:rgba(1,33,45,.7)}
+.mer-system .mer-system-diagram text{fill:#e9f8fa;font-family:Arial,sans-serif}
+.mer-system .mer-system-diagram .unit{fill:#0a4b60;stroke:#77dce8;stroke-width:2.5}
+.mer-system .mer-system-diagram .info{fill:none;stroke:#78d9e8;stroke-width:4;stroke-linecap:round}
+.mer-system .mer-system-diagram .power{fill:none;stroke:#ffce80;stroke-width:5;stroke-linecap:round}
+.mer-system .mer-system-diagram .mechanical{fill:none;stroke:#9fe0bb;stroke-width:4;stroke-linecap:round}
+.mer-system .mer-system-mini{color:#d8f1f5;line-height:1.7;font-size:.95rem}
+.mer-system .mer-system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}
+.mer-system .mer-system-grid article{min-width:0;background:rgba(3,53,70,.7);padding:1.1rem;border:1px solid rgba(126,218,222,.35);border-radius:8px}
+.mer-system .mer-system-grid h3{margin:.05rem 0 .65rem}
+.mer-system .mer-system-grid .value{color:#ffdc91;font-weight:800;font-size:clamp(1.3rem,3.8vw,2rem);line-height:1.35}
+.mer-system .mer-system-grid p{margin:.7rem 0 0}
+.mer-system .mer-model{padding:1.3rem;background:rgba(1,40,52,.73);border:1px solid rgba(129,207,222,.43);border-radius:10px;margin:1.2rem 0}
+.mer-system .mer-model h3{margin:0 0 1rem}
+.mer-system .mer-control-buttons{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0}
+.mer-system .mer-control-buttons button,.mer-system .mer-control-buttons select{font:inherit}
+.mer-system .mer-control-buttons button{min-height:44px;background:#07556e;color:white;border:1px solid #79cfde;border-radius:7px;cursor:pointer;padding:.7rem 1rem;font-weight:700}
+.mer-system .mer-control-buttons button[aria-pressed=true]{background:#246451;border-color:#94debb;color:#fff4af}
+.mer-system .mer-control-buttons button[data-stop]{background:#7d332f;border-color:#ffb6a9}
+.mer-system .mer-control-buttons button:focus-visible,.mer-system .mer-choice:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}
+.mer-system .mer-choice{width:min(100%,520px);min-height:44px;background:#082f3e;color:white;border:1px solid #97cbd6;border-radius:6px;padding:.65rem;font:inherit}
+.mer-system .mer-system-status{padding:1rem 1.1rem;border-left:4px solid #ffd484;background:rgba(7,48,62,.9);line-height:1.65;color:#e3f6f7;margin:1rem 0}
+.mer-system .mer-signal-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:1rem 0}
+.mer-system .mer-signal-path>span{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:92px;gap:.4rem;border:1px solid #638f9b;border-radius:7px;background:#123d4c;color:#c5e1e9;font-weight:750;text-align:center;padding:.5rem}
+.mer-system .mer-signal-path>span[data-on=true]{border-color:#9ee6bf;background:#246650;color:#fff1b1}
+.mer-system .mer-signal-path strong{font-size:clamp(1.2rem,2.4vw,1.9rem)}
+.mer-system .mer-lamps{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:1rem 0}
+.mer-system .mer-lamp{display:flex;align-items:center;gap:10px;padding:.75rem 1rem;border:1px solid #587b8b;background:#123e50;border-radius:8px;color:#bedce2}
+.mer-system .mer-lamp:before{content:"";display:inline-block;width:19px;height:19px;flex:0 0 19px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:#253844}
+.mer-system .mer-lamp[data-state-lamp=green][data-on=true]:before{background:#45d482;box-shadow:0 0 10px #45d482}
+.mer-system .mer-lamp[data-state-lamp=amber][data-on=true]:before{background:#ffd46f;box-shadow:0 0 10px #ffd46f}
+.mer-system .mer-lamp[data-state-lamp=red][data-on=true]:before{background:#fd7165;box-shadow:0 0 10px #fd7165}
+.mer-system .mer-lamp[data-on=true]{color:white}
+.mer-system .mer-system-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.mer-system .mer-system-steps span{background:rgba(10,78,97,.7);border:1px solid rgba(118,210,231,.4);padding:.9rem;text-align:center;font-weight:750;color:#ffe4a5}
+.mer-system .mer-system-steps b{display:block;font-size:1.25rem}
+.mer-system .mer-technical-note{padding:1rem 1.2rem;border-left:5px solid #ffd06a;background:rgba(88,63,22,.2);line-height:1.7;margin:1.25rem 0}
+.mer-system .mer-technical-note strong{color:#fff2ba}
+.mer-system .mer-model [data-state-history]{padding-left:1.45rem;font-size:.9rem;color:#cde8ed;line-height:1.75}
+.mer-system .mer-system-sources{font-size:.87rem;line-height:1.75}
+.mer-system .mer-state-table th,.mer-system .mer-state-table td{padding:9px 10px}
+.mer-system .mer-hero-svg{max-width:540px}
+@media(max-width:760px){.mer-system .mer-system-grid{grid-template-columns:1fr}.mer-system .mer-signal-path,.mer-system .mer-system-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:470px){.mer-system .mer-signal-path{grid-template-columns:repeat(2,minmax(0,1fr))}.mer-system .mer-lamps{flex-direction:column;align-items:stretch}}
+@media print{.mer-system .mer-control-buttons{display:none!important}.mer-system .mer-model{break-inside:avoid}.mer-system .mer-system-grid{grid-template-columns:1fr}}
