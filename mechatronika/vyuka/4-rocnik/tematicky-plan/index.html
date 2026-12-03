@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tematický plán po dvojhodinách · Mechatronika 4. ročník</title>
+<meta name="description" content="Tematický plán Mechatronika a robotika 4. ročník: 5 oblastí, 64 dvouhodin, 128 vyučovacích hodin a odkazy na výukové lekce.">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/site.css">
+<link rel="stylesheet" href="../course.css">
+<style>
+.content.plan-view{max-width:1180px;margin:0 auto}
+.plan-hero{padding:2.6rem 0 1.8rem;border-bottom:1px solid rgba(115,189,208,.42)}
+.plan-hero .eyebrow{letter-spacing:.11em}
+.plan-hero h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.15;margin:.45rem 0 1rem}
+.plan-hero p{line-height:1.75;max-width:900px}
+.plan-stats{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.3rem 0}
+.plan-stats span{padding:.55rem .85rem;border:1px solid rgba(128,215,230,.58);border-radius:1rem}
+.plan-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 2rem}
+.plan-nav a{border:1px solid rgba(128,215,230,.48);border-radius:8px;padding:.65rem .75rem;text-decoration:none}
+.plan-group{margin:2.5rem 0 3rem}
+.area-head{display:flex;align-items:center;gap:1.1rem;border-bottom:2px solid rgba(127,212,221,.65);padding-bottom:1rem;margin-bottom:.75rem}
+.area-head h2{margin:0 0 .4rem;font-size:clamp(1.3rem,2.4vw,2rem)}
+.area-head p{margin:0;opacity:.8}
+.area-code{display:grid;place-items:center;flex:0 0 3.6rem;height:3.6rem;border:2px solid #78c9d5;border-radius:12px;font-size:1.5rem;font-weight:700}
+.session{display:grid;grid-template-columns:104px 1fr;gap:1.3rem;padding:1.12rem .45rem;border-bottom:1px solid rgba(128,190,204,.29);scroll-margin-top:2rem}
+.session:nth-child(even){background:rgba(22,108,132,.07)}
+.session-index{font-weight:700;font-size:1.4rem;line-height:1.3;color:#b7e3e5}
+.session-index small{display:block;font-size:.73rem;font-weight:400;color:inherit}
+.session-topic{font-weight:700;line-height:1.6}
+.session-topic span{font-size:.84rem;font-weight:400;opacity:.84;margin-left:.45rem}
+.session-info p{margin:.5rem 0 .6rem;line-height:1.6}
+.session-source{font-size:.85rem;line-height:1.55;opacity:.8}
+.plan-caution{margin:1rem 0 2rem;padding:.9rem 1rem;border-left:3px solid #7bc8d4;line-height:1.7}
+.plan-actions{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.plan-actions button{background:transparent;color:inherit;border:1px solid rgba(128,215,230,.7);border-radius:7px;padding:.55rem 1rem;cursor:pointer}
+.plan-footer{margin:3rem 0 2rem;line-height:1.8;opacity:.9}
+@media(max-width:640px){.session{grid-template-columns:66px 1fr;gap:.7rem}.session-index{font-size:1.1rem}.session-index small{font-size:.65rem}.session-topic span{display:block;margin-left:0}.area-code{flex-basis:2.7rem;height:2.7rem}.area-head{gap:.65rem}.plan-nav a{font-size:.9rem}}
+@media print{body{background:white!important;color:black!important}.topbar,.plan-nav,.plan-actions,.plan-footer{display:none!important}.plan-hero{padding-top:0}.plan-group{break-before:page}.area-head{break-after:avoid}.session{break-inside:avoid;padding:.65rem .15rem;grid-template-columns:82px 1fr;background:white!important}.session-index{color:#222}.session-info a{color:#222;text-decoration:none}.session-source{font-size:.73rem}.plan-hero h1{font-size:24pt}}
+</style></head>
+<body><nav class="topbar" aria-label="Drobečková navigace"><a href="../../../../">Výukový portál</a><span class="crumb">/</span><a href="../../../">Mechatronika a robotika</a><span class="crumb">/</span><a href="../">4. ročník</a><span class="crumb">/ Tematický plán</span></nav>
+<main class="content plan-view">
+<a class="course-back" href="../">← Výuka 4. ročníku</a>
+<header class="plan-hero"><div class="eyebrow">4. ROČNÍK · MECHATRONIKA A ROBOTIKA · ŠKOLNÍ ROK 2026/27</div>
+<h1>Tematický plán po dvojhodinách</h1>
+<p>Učitelský rozpis odvozený z dosavadního ŠVP a tematického plánu. Každé <strong>D01–D64</strong> je samostatné vyučovací setkání o délce <strong>2 × 45 minut</strong>. Dvě dvojhodiny tvoří jedno výukové téma <strong>T01–T32</strong>; kliknutím na jeho název se otevře výuková lekce. Obsah a vazby na ŠVP jsou převzaté z původního plánu, nikoli nově rozdělované podle odhadu.</p>
+<div class="plan-stats"><span>5 oblastí</span><span>64 dvojhodin</span><span>32 témat</span><span>128 vyučovacích hodin</span></div>
+<div class="plan-actions"><button type="button" onclick="window.print()">Vytisknout / uložit jako PDF</button></div>
+</header>
+<p class="plan-caution"><strong>Pracovní plán k revizi.</strong> Rozpis je návrhem roční hodinové dotace, nikoli potvrzeným kalendářem či výkazem odučených hodin. Reálné termíny je nutné upravit podle rozvrhu, praxí, svátků a maturity. Vazby na ŠVP se týkají celého výukového tématu, nejsou důkazem splnění každého výstupu v jedné dvojhodině.</p>
+<nav class="plan-nav" aria-label="Tematické oblasti"><a href="#oblast-a">A · Mechatronická zařízení, snímače a pohony (12×2 h)</a><a href="#oblast-b">B · PLC, programování a řízení procesů (24×2 h)</a><a href="#oblast-c">C · Komunikace, rozhraní a vizualizace (8×2 h)</a><a href="#oblast-d">D · Signály a regulace (10×2 h)</a><a href="#oblast-e">E · Robotika a autonomní systémy (10×2 h)</a></nav>
+<section class="plan-group" id="oblast-a">
+<header class="area-head"><div class="area-code">A</div><div><h2>Oblast A · Mechatronická zařízení, snímače a pohony</h2><p>D01–D12 · 12 dvojhodin · 24 vyučovacích hodin</p></div></header>
+<div class="sessions"><div class="session" id="d01">
+  <div class="session-index">D01<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../01/">T01 · Řídicí systém jako celek a provozní stavy</a> <span>část 1/2</span></div>
+    <p>Výrobní zařízení: informace, energie, akční člen, čidlo, řídicí jednotka.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U03, V001, V006, V010</div>
+  </div>
+</div>
+<div class="session" id="d02">
+  <div class="session-index">D02<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../01/">T01 · Řídicí systém jako celek a provozní stavy</a> <span>část 2/2</span></div>
+    <p>Provozní stavy, signalizace a první rozbor rizik; blokové schéma konkrétního stroje.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U03, V001, V006, V010</div>
+  </div>
+</div>
+<div class="session" id="d03">
+  <div class="session-index">D03<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../02/">T02 · Snímače elektrických a neelektrických veličin</a> <span>část 1/2</span></div>
+    <p>Principy čidel proudu, napětí, teploty, tlaku, polohy a pohybu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U04, V011, V012, V013</div>
+  </div>
+</div>
+<div class="session" id="d04">
+  <div class="session-index">D04<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../02/">T02 · Snímače elektrických a neelektrických veličin</a> <span>část 2/2</span></div>
+    <p>Porovnání analogového a digitálního výstupu, mezí měření a výběr snímače pro aplikaci.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U04, V011, V012, V013</div>
+  </div>
+</div>
+<div class="session" id="d05">
+  <div class="session-index">D05<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../03/">T03 · Inteligentní snímače a převodníky</a> <span>část 1/2</span></div>
+    <p>Inteligentní senzor, kalibrace, fyzikální omezení a přepočet signálu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U04, V013, V014</div>
+  </div>
+</div>
+<div class="session" id="d06">
+  <div class="session-index">D06<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../03/">T03 · Inteligentní snímače a převodníky</a> <span>část 2/2</span></div>
+    <p>Praktická volba snímače s diagnostikou, zapojením a odůvodněním výběru.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U04, V013, V014</div>
+  </div>
+</div>
+<div class="session" id="d07">
+  <div class="session-index">D07<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../04/">T04 · Spínací prvky, rozhraní a ochrana procesoru</a> <span>část 1/2</span></div>
+    <p>Relé, tranzistorové a polovodičové spínače; oddělení řízení od výkonu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U03, V001, V002, V010</div>
+  </div>
+</div>
+<div class="session" id="d08">
+  <div class="session-index">D08<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../04/">T04 · Spínací prvky, rozhraní a ochrana procesoru</a> <span>část 2/2</span></div>
+    <p>Přechodné děje indukční zátěže, potlačení rušení a bezpečný koncept výstupního rozhraní.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U03, V001, V002, V010</div>
+  </div>
+</div>
+<div class="session" id="d09">
+  <div class="session-index">D09<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../05/">T05 · Elektrické pohony: reverzace, otáčky a signalizace</a> <span>část 1/2</span></div>
+    <p>Rozdíly řízení DC, krokových a dalších motorů; řízení směru a rychlosti.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, V001, V003, V006</div>
+  </div>
+</div>
+<div class="session" id="d10">
+  <div class="session-index">D10<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../05/">T05 · Elektrické pohony: reverzace, otáčky a signalizace</a> <span>část 2/2</span></div>
+    <p>Programový návrh pohonu, kontrola blokování a zobrazení stavů CHOD, STOP, PORUCHA.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, V001, V003, V006</div>
+  </div>
+</div>
+<div class="session" id="d11">
+  <div class="session-index">D11<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../06/">T06 · Pokročilé mikrořadiče a bezpečný návrh</a> <span>část 1/2</span></div>
+    <p>Architektura a typové řady procesorů/MCU; porovnání I/O, paměti, časování.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U02, U03, V007, V008, V009, V010</div>
+  </div>
+</div>
+<div class="session" id="d12">
+  <div class="session-index">D12<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../06/">T06 · Pokročilé mikrořadiče a bezpečný návrh</a> <span>část 2/2</span></div>
+    <p>Výběr vhodného procesoru a vývojového prostředí; bezpečnost SW/HW, testovací scénář.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U02, U03, V007, V008, V009, V010</div>
+  </div>
+</div></div></section>
+<section class="plan-group" id="oblast-b">
+<header class="area-head"><div class="area-code">B</div><div><h2>Oblast B · PLC, programování a řízení procesů</h2><p>D13–D36 · 24 dvojhodin · 48 vyučovacích hodin</p></div></header>
+<div class="sessions"><div class="session" id="d13">
+  <div class="session-index">D13<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../07/">T07 · Programovatelný automat: architektura a I/O</a> <span>část 1/2</span></div>
+    <p>Typy PLC, procesor, napájení, vstupní a výstupní jednotky.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U05, V015, V017</div>
+  </div>
+</div>
+<div class="session" id="d14">
+  <div class="session-index">D14<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../07/">T07 · Programovatelný automat: architektura a I/O</a> <span>část 2/2</span></div>
+    <p>Blokové schéma PLC a návrh mapy vstupů a výstupů modelového stroje.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U05, V015, V017</div>
+  </div>
+</div>
+<div class="session" id="d15">
+  <div class="session-index">D15<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../08/">T08 · Pracovní cyklus, režimy a paměti PLC</a> <span>část 1/2</span></div>
+    <p>Cyklus načti–vyhodnoť–zapiš; RUN/STOP a provozní režimy.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U05, U16, V016, V018, V033, V034</div>
+  </div>
+</div>
+<div class="session" id="d16">
+  <div class="session-index">D16<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../08/">T08 · Pracovní cyklus, režimy a paměti PLC</a> <span>část 2/2</span></div>
+    <p>Systémové a uživatelské registry, retence a kontrola stavu při restartu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U05, U16, V016, V018, V033, V034</div>
+  </div>
+</div>
+<div class="session" id="d17">
+  <div class="session-index">D17<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../09/">T09 · Vývojové prostředí PLC a logické instrukce</a> <span>část 1/2</span></div>
+    <p>Projekt PLC, proměnné a instrukce AND, OR, NOT, XOR včetně negací.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U06, U07, U16, V019, V021, V035, V037</div>
+  </div>
+</div>
+<div class="session" id="d18">
+  <div class="session-index">D18<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../09/">T09 · Vývojové prostředí PLC a logické instrukce</a> <span>část 2/2</span></div>
+    <p>Ověření jednoduchého programu ve vývojovém prostředí a kontrola výstupů.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U06, U07, U16, V019, V021, V035, V037</div>
+  </div>
+</div>
+<div class="session" id="d19">
+  <div class="session-index">D19<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../10/">T10 · LAD, FBD a MNEMO: různé zápisy stejné logiky</a> <span>část 1/2</span></div>
+    <p>Od pravdivostní tabulky k žebříčku a grafickým funkčním blokům.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U06, U07, U16, V019, V020, V021, V037</div>
+  </div>
+</div>
+<div class="session" id="d20">
+  <div class="session-index">D20<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../10/">T10 · LAD, FBD a MNEMO: různé zápisy stejné logiky</a> <span>část 2/2</span></div>
+    <p>Přepis do dostupné mnemotechnické reprezentace, srovnání a test shody.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U06, U07, U16, V019, V020, V021, V037</div>
+  </div>
+</div>
+<div class="session" id="d21">
+  <div class="session-index">D21<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../11/">T11 · START/STOP, blokování a provozní podmínky</a> <span>část 1/2</span></div>
+    <p>Stavová logika, tlačítka a blokování protichůdných povelů.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U03, U07, U12, V010, V020, V022, V028</div>
+  </div>
+</div>
+<div class="session" id="d22">
+  <div class="session-index">D22<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../11/">T11 · START/STOP, blokování a provozní podmínky</a> <span>část 2/2</span></div>
+    <p>Samostatný návrh ovládání, test výpadku napájení a posouzení bezpečnosti.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U03, U07, U12, V010, V020, V022, V028</div>
+  </div>
+</div>
+<div class="session" id="d23">
+  <div class="session-index">D23<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../12/">T12 · Časovače PLC a řízení časových dějů</a> <span>část 1/2</span></div>
+    <p>TON, TOF, impulsní funkce a časově závislé procesy.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U08, U15, V023, V032</div>
+  </div>
+</div>
+<div class="session" id="d24">
+  <div class="session-index">D24<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../12/">T12 · Časovače PLC a řízení časových dějů</a> <span>část 2/2</span></div>
+    <p>Naprogramování a test časové posloupnosti včetně přerušení a změny vstupu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U08, U15, V023, V032</div>
+  </div>
+</div>
+<div class="session" id="d25">
+  <div class="session-index">D25<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../13/">T13 · Čítače PLC a zákmit tlačítek</a> <span>část 1/2</span></div>
+    <p>CTU/CTD, předvolba, hrany vstupu a reset čítače.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U11, U12, V027, V028</div>
+  </div>
+</div>
+<div class="session" id="d26">
+  <div class="session-index">D26<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../13/">T13 · Čítače PLC a zákmit tlačítek</a> <span>část 2/2</span></div>
+    <p>Měření či simulace zákmitu, filtrace a počítání výrobků bez dvojího započtení.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U11, U12, V027, V028</div>
+  </div>
+</div>
+<div class="session" id="d27">
+  <div class="session-index">D27<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../14/">T14 · Registry, bitové masky a vektorové signály</a> <span>část 1/2</span></div>
+    <p>Systémové a uživatelské registry, práce s bitovými poli a maskami.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U09, U16, V024, V025, V034</div>
+  </div>
+</div>
+<div class="session" id="d28">
+  <div class="session-index">D28<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../14/">T14 · Registry, bitové masky a vektorové signály</a> <span>část 2/2</span></div>
+    <p>Sdružené logické operace nad vektory/kanály a ukázka vícerozměrných signálových dat.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U09, U16, V024, V025, V034</div>
+  </div>
+</div>
+<div class="session" id="d29">
+  <div class="session-index">D29<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../15/">T15 · Analogové a digitální vstupy/výstupy, AD a DA</a> <span>část 1/2</span></div>
+    <p>Měření napětí, škálování analogového vstupu, rozlišení A/D a D/A převodu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U10, U16, V026, V034</div>
+  </div>
+</div>
+<div class="session" id="d30">
+  <div class="session-index">D30<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../15/">T15 · Analogové a digitální vstupy/výstupy, AD a DA</a> <span>část 2/2</span></div>
+    <p>Simulace vzorkování, kvantování a rekonstrukce, ověření chyby převodu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U10, U16, V026, V034</div>
+  </div>
+</div>
+<div class="session" id="d31">
+  <div class="session-index">D31<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../16/">T16 · PLC algoritmy a stavové automaty</a> <span>část 1/2</span></div>
+    <p>Vývojový diagram, stavová sekvence a reakce na časové podmínky.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U07, U15, U16, V020, V022, V032, V036</div>
+  </div>
+</div>
+<div class="session" id="d32">
+  <div class="session-index">D32<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../16/">T16 · PLC algoritmy a stavové automaty</a> <span>část 2/2</span></div>
+    <p>Program středně složitého řízení se stavem, přechody a testy mezních stavů.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U07, U15, U16, V020, V022, V032, V036</div>
+  </div>
+</div>
+<div class="session" id="d33">
+  <div class="session-index">D33<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../17/">T17 · Řízení technologického procesu v reálném čase</a> <span>část 1/2</span></div>
+    <p>Model dopravníku, semaforu nebo výtahu; časování a vzájemné vazby.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U07, U15, U16, V022, V032, V036</div>
+  </div>
+</div>
+<div class="session" id="d34">
+  <div class="session-index">D34<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../17/">T17 · Řízení technologického procesu v reálném čase</a> <span>část 2/2</span></div>
+    <p>Programové ověření sekvence, poruchových stavů a chování při ztrátě signálu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U07, U15, U16, V022, V032, V036</div>
+  </div>
+</div>
+<div class="session" id="d35">
+  <div class="session-index">D35<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../18/">T18 · Ladění a spolehlivost PLC programu</a> <span>část 1/2</span></div>
+    <p>Online diagnostika, režimy, sledování registrů, ladění projektu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U03, U07, U16, V010, V021, V022, V033, V035, V037</div>
+  </div>
+</div>
+<div class="session" id="d36">
+  <div class="session-index">D36<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../18/">T18 · Ladění a spolehlivost PLC programu</a> <span>část 2/2</span></div>
+    <p>Optimalizace, ošetření chyb a dokumentace ověřeného programu i bezpečných omezení.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U03, U07, U16, V010, V021, V022, V033, V035, V037</div>
+  </div>
+</div></div></section>
+<section class="plan-group" id="oblast-c">
+<header class="area-head"><div class="area-code">C</div><div><h2>Oblast C · Komunikace, rozhraní a vizualizace</h2><p>D37–D44 · 8 dvojhodin · 16 vyučovacích hodin</p></div></header>
+<div class="sessions"><div class="session" id="d37">
+  <div class="session-index">D37<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../19/">T19 · Synchronní a asynchronní přenos dat</a> <span>část 1/2</span></div>
+    <p>Rámec zprávy, taktování, přenosové chyby a interpretace dat.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U13, U14, V029, V031</div>
+  </div>
+</div>
+<div class="session" id="d38">
+  <div class="session-index">D38<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../19/">T19 · Synchronní a asynchronní přenos dat</a> <span>část 2/2</span></div>
+    <p>Praktický návrh přenosu hodnoty ze snímače do řídicí jednotky.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U13, U14, V029, V031</div>
+  </div>
+</div>
+<div class="session" id="d39">
+  <div class="session-index">D39<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../20/">T20 · UART/USART a průmyslové sériové linky</a> <span>část 1/2</span></div>
+    <p>UART a USART; rozdíly logické komunikace a RS-232, RS-422, RS-485.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U14, V029, V031</div>
+  </div>
+</div>
+<div class="session" id="d40">
+  <div class="session-index">D40<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../20/">T20 · UART/USART a průmyslové sériové linky</a> <span>část 2/2</span></div>
+    <p>Nastavení rychlosti, rámce a diagnostika chyby při komunikaci dvou zařízení.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U14, V029, V031</div>
+  </div>
+</div>
+<div class="session" id="d41">
+  <div class="session-index">D41<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../21/">T21 · I²C, SPI, Dallas a paralelní rozhraní</a> <span>část 1/2</span></div>
+    <p>Porovnání I²C/TWI, SPI, Dallas/1-Wire a paralelních portů.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U05, U14, V017, V029, V031</div>
+  </div>
+</div>
+<div class="session" id="d42">
+  <div class="session-index">D42<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../21/">T21 · I²C, SPI, Dallas a paralelní rozhraní</a> <span>část 2/2</span></div>
+    <p>Připojení nebo simulace periferie, kontrola adresování, hodin a dat.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U05, U14, V017, V029, V031</div>
+  </div>
+</div>
+<div class="session" id="d43">
+  <div class="session-index">D43<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../22/">T22 · Zobrazování, HMI a komunikace s obsluhou</a> <span>část 1/2</span></div>
+    <p>Displej, stavové prvky a přenos naměřených hodnot; synchronní/asynchronní zprávy.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U13, V006, V029, V030</div>
+  </div>
+</div>
+<div class="session" id="d44">
+  <div class="session-index">D44<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../22/">T22 · Zobrazování, HMI a komunikace s obsluhou</a> <span>část 2/2</span></div>
+    <p>Aplikace zobrazení CHOD/STOP/PORUCHA, rozhraní obsluhy a diagnostika ztráty dat.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U13, V006, V029, V030</div>
+  </div>
+</div></div></section>
+<section class="plan-group" id="oblast-d">
+<header class="area-head"><div class="area-code">D</div><div><h2>Oblast D · Signály a regulace</h2><p>D45–D54 · 10 dvojhodin · 20 vyučovacích hodin</p></div></header>
+<div class="sessions"><div class="session" id="d45">
+  <div class="session-index">D45<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../23/">T23 · Signály v čase, derivace a integrál</a> <span>část 1/2</span></div>
+    <p>Časové funkce, změna signálu, rychlost změny a souhrn v čase.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U09, U18, V025, V042</div>
+  </div>
+</div>
+<div class="session" id="d46">
+  <div class="session-index">D46<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../23/">T23 · Signály v čase, derivace a integrál</a> <span>část 2/2</span></div>
+    <p>Grafické a výpočtové příklady derivace/integrálu v řízení a práce s vektorem hodnot.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U09, U18, V025, V042</div>
+  </div>
+</div>
+<div class="session" id="d47">
+  <div class="session-index">D47<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../24/">T24 · Frekvenční oblast, Fourier a Laplace</a> <span>část 1/2</span></div>
+    <p>Spektrum harmonického a složeného signálu; smysl Fourierovy transformace.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U10, U18, V026, V042</div>
+  </div>
+</div>
+<div class="session" id="d48">
+  <div class="session-index">D48<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../24/">T24 · Frekvenční oblast, Fourier a Laplace</a> <span>část 2/2</span></div>
+    <p>Význam Laplaceovy transformace pro dynamický model; souvislost se vzorkováním a aliasingem.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U10, U18, V026, V042</div>
+  </div>
+</div>
+<div class="session" id="d49">
+  <div class="session-index">D49<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../25/">T25 · Regulační smyčka, soustava a její parametry</a> <span>část 1/2</span></div>
+    <p>Zpětná vazba, regulátor, regulovaná veličina, porucha a blokové schéma.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U16, V004, V005, V038</div>
+  </div>
+</div>
+<div class="session" id="d50">
+  <div class="session-index">D50<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../25/">T25 · Regulační smyčka, soustava a její parametry</a> <span>část 2/2</span></div>
+    <p>Určení zesílení, časové konstanty a požadavků pro konkrétní model soustavy.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U16, V004, V005, V038</div>
+  </div>
+</div>
+<div class="session" id="d51">
+  <div class="session-index">D51<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../26/">T26 · Regulátory P, PI, PD a PID a jejich nastavování</a> <span>část 1/2</span></div>
+    <p>Vliv P, I a D složek, ustálená chyba, překmit a rychlost odezvy.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U16, V005, V038</div>
+  </div>
+</div>
+<div class="session" id="d52">
+  <div class="session-index">D52<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../26/">T26 · Regulátory P, PI, PD a PID a jejich nastavování</a> <span>část 2/2</span></div>
+    <p>Návrh parametrů PID pro konkrétní jednoduchý proces a porovnání reakcí.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U01, U16, V005, V038</div>
+  </div>
+</div>
+<div class="session" id="d53">
+  <div class="session-index">D53<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../27/">T27 · Číslicová regulace a PLC v uzavřené smyčce</a> <span>část 1/2</span></div>
+    <p>Vzorkovací perioda, analogová I/O, omezení aktuátoru a řízení v reálném čase.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U10, U13, U16, V026, V029, V036, V038</div>
+  </div>
+</div>
+<div class="session" id="d54">
+  <div class="session-index">D54<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../27/">T27 · Číslicová regulace a PLC v uzavřené smyčce</a> <span>část 2/2</span></div>
+    <p>Implementace nebo simulace PID, ladění, test poruch a obhajoba nastavení.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U10, U13, U16, V026, V029, V036, V038</div>
+  </div>
+</div></div></section>
+<section class="plan-group" id="oblast-e">
+<header class="area-head"><div class="area-code">E</div><div><h2>Oblast E · Robotika a autonomní systémy</h2><p>D55–D64 · 10 dvojhodin · 20 vyučovacích hodin</p></div></header>
+<div class="sessions"><div class="session" id="d55">
+  <div class="session-index">D55<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../28/">T28 · Robotika: druhy robotů, kinematika a použití</a> <span>část 1/2</span></div>
+    <p>Průmyslový robot, manipulátor a autonomní systém; typy konstrukcí.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U17, V039, V040</div>
+  </div>
+</div>
+<div class="session" id="d56">
+  <div class="session-index">D56<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../28/">T28 · Robotika: druhy robotů, kinematika a použití</a> <span>část 2/2</span></div>
+    <p>Základní kinematika, pracovní prostor a volba robotického řešení pro úlohu.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U17, V039, V040</div>
+  </div>
+</div>
+<div class="session" id="d57">
+  <div class="session-index">D57<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../29/">T29 · Chapadla, senzory a řízení robota</a> <span>část 1/2</span></div>
+    <p>Koncové efektory, akční členy, vstupy/výstupy a zpětná vazba.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U04, U17, V014, V040, V041</div>
+  </div>
+</div>
+<div class="session" id="d58">
+  <div class="session-index">D58<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../29/">T29 · Chapadla, senzory a řízení robota</a> <span>část 2/2</span></div>
+    <p>Volba chapadla, snímačů a jednoduché řídicí architektury robota.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U04, U17, V014, V040, V041</div>
+  </div>
+</div>
+<div class="session" id="d59">
+  <div class="session-index">D59<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../30/">T30 · Grafické programování autonomního systému</a> <span>část 1/2</span></div>
+    <p>Programovací bloky, algoritmus robota, stavy a rozhodování podle snímačů.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U15, U17, V032, V039, V041</div>
+  </div>
+</div>
+<div class="session" id="d60">
+  <div class="session-index">D60<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../30/">T30 · Grafické programování autonomního systému</a> <span>část 2/2</span></div>
+    <p>Sestavení a základní oživení jednoduchého autonomního systému.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U15, U17, V032, V039, V041</div>
+  </div>
+</div>
+<div class="session" id="d61">
+  <div class="session-index">D61<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../31/">T31 · Integrovaný autonomní projekt: realizace</a> <span>část 1/2</span></div>
+    <p>Propojení snímačů, I/O, pohonů a programového řízení v jednom zařízení.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U03, U16, U17, V010, V036, V041</div>
+  </div>
+</div>
+<div class="session" id="d62">
+  <div class="session-index">D62<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../31/">T31 · Integrovaný autonomní projekt: realizace</a> <span>část 2/2</span></div>
+    <p>Realizace, dokumentace a bezpečnostní kontrola autonomního systému.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U03, U16, U17, V010, V036, V041</div>
+  </div>
+</div>
+<div class="session" id="d63">
+  <div class="session-index">D63<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../32/">T32 · Oživení, ladění a obhajoba autonomního projektu</a> <span>část 1/2</span></div>
+    <p>Ověření hraničních situací, poruch, spolehlivosti a pohybu robota.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U03, U16, U17, V010, V036, V041</div>
+  </div>
+</div>
+<div class="session" id="d64">
+  <div class="session-index">D64<small>2 × 45 min</small></div>
+  <div class="session-info">
+    <div class="session-topic"><a href="../32/">T32 · Oživení, ladění a obhajoba autonomního projektu</a> <span>část 2/2</span></div>
+    <p>Obhajoba projektu, shrnutí návaznosti na ŠVP a cílené maturitní opakování.</p>
+    <div class="session-source">Předběžná vazba tématu na ŠVP: U03, U16, U17, V010, V036, V041</div>
+  </div>
+</div></div></section>
+<footer class="plan-footer"><p>Všechny čtyřhodinové lekce zůstávají na svých stávajících adresách T01–T32. Plán D01–D64 slouží jako samostatný plánovací pohled, aniž by měnil dosud zpracované výukové stránky. Metodika i mapování na ŠVP zůstávají zachované.</p><p><a href="../">Zpět na výuková témata 4. ročníku</a></p></footer>
+</main></body></html>
