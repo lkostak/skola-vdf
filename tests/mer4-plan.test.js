@@ -17,7 +17,9 @@ test("Four-year topic plan has 32 four-hour blocks in five areas, a total of 128
  for(const [area,n] of Object.entries(groups))assert.equal(rows.filter(r=>r.area===area).length,n,area);
  assert.equal(rows.length*4,128);
  assert.match(document,/2 × 2 vyučovací hodiny týdně/);
- assert.match(document,/32 čtyřhodinových bloků × 4 vyučovací hodiny = 128/);
+ assert.match(document,/64 dvouhodin × 2 vyučovací hodiny = 128 vyučovacích hodin/);
+ assert.equal(document.split("\n").filter(line=>line.startsWith("| **D")&&/^[0-9]{2}$/.test(line.slice(5,7))).length,64);
+ assert.match(document,/Příloha: všech 32 čtyřhodinových výukových témat/);
  assert.match(document,/Kalendář maturity/);
  assert.match(document,/Stav: NÁVRH TEMATICKÉHO PLÁNU K REVIZI/);
 });
